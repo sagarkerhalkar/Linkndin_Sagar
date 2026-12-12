@@ -4,7 +4,7 @@ Every day this agent writes a professional, CEO-style LinkedIn post with a brand
 includes your photo, sends it to you on **Telegram for approval**, and posts it on LinkedIn at
 **3 PM IST**. Nothing goes to LinkedIn unless you approve it.
 
-It runs on **GitHub Actions** and stays online all day (each run listens for 40 minutes, then starts the next), so your laptop does not need to be on and the bot answers within seconds.
+It runs on **GitHub Actions** and stays online all day (each run listens for about 5 hours, then starts the next), so your laptop does not need to be on and the bot answers within seconds.
 You can approve from your phone anytime; approved posts queue up, one per day.
 
 ## How it works
@@ -27,7 +27,7 @@ You can approve from your phone anytime; approved posts queue up, one per day.
 3. At 3 PM IST the approved post for today goes live and you get the link on Telegram.
 4. At 12 PM IST you get a reminder if nothing is approved for today.
 
-**AI photo:** from the one photo you sent, each post gets a new professional CEO-style photo of you, made with free Hugging Face models (PuLID-FLUX, InstantID, PhotoMaker). If they are busy, the post uses your real photo in a designed card; send `image N` to try again. A free `HF_TOKEN` secret (huggingface.co → Settings → Access Tokens → Read) gives more free GPU time.
+**Your photos:** send as many photos as you like to the bot; all are kept. Each post uses one of them (rotating, never the same one twice in a row), cut out and placed on a professional studio background with light and colour fixed. Your face is never changed or generated. Photos you approve come up more often; photos you reject or change come up less. `image 2` / `photo badlo 2` / `ye main nahi hu` gives draft #2 a different photo and look, with the same wording.
 
 **Learning mode:** every approve, change and reject updates `data/learnings.md` (your style
 memory), and your last approved posts are used as examples. The more feedback you give, the

@@ -58,7 +58,8 @@ def render(cfg, d, extra="", state=None, new_photo=False):
             d["photo_seed"] = __import__("random").randint(0, 10**6)
         path = IMAGES_DIR / f"post-{d['id']}-{d['photo_seed']}.jpg"
         try:
-            studio.make_studio_photo(photo, path, seed=d["photo_seed"])
+            framing = [0.62, 0.5, 0.75][d["photo_seed"] % 3]  # vary how close the shot is
+            studio.make_studio_photo(photo, path, seed=d["photo_seed"], framing=framing)
             d["image"] = str(path.relative_to(ROOT))
             return
         except Exception:
@@ -133,6 +134,9 @@ def change_image(cfg, state, d, instructions):
         d.update(writer.new_image_text(d["text"], d["headline"], instructions))
     render(cfg, d, extra=instructions, state=state, new_photo=True)
     save_state(state)
+    if len(photos.all_photos(cfg)) < 2:
+        telegram.send_text("ℹ️ Mere paas abhi aapki sirf 1 photo hai, isliye sirf background/frame badal sakta hoon. "
+                           "Aur 3-5 achhi photos bhejo (clear face, achhi light) — phir har baar alag photo aayegi.")
     status = (f"approved for {nice_date(d['scheduled_date'])} {slot_of(cfg, d)[1]}" if d["status"] == "approved"
               else "waiting for approval")
     telegram.send_photo(ROOT / d["image"], f"🖼️ New image for #{d['id']} · {d['subject']} (post wording unchanged, {status})")
@@ -175,6 +179,7 @@ def handle_message(cfg, state, msg):
     if text.lower() in ("/start", "/help", "help"):
         telegram.send_text(HELP)
         return
+    telegram.send_text("👍 Samajh raha hoon...")
     pend = drafts_with(state, "pending")
     sched = drafts_with(state, "approved")
     last = max((d["id"] for d in pend + sched), default=None)

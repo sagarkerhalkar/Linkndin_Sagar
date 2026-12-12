@@ -1,1 +1,59 @@
-{"telegram_offset": 0, "next_id": 1, "topic_index": 0, "drafts": [], "last_reminder_date": null}
+{
+  "telegram_offset": 83569439,
+  "next_id": 4,
+  "topic_index": 3,
+  "drafts": [
+    {
+      "id": 1,
+      "topic": "ai_it_news",
+      "tag": "AI & TECH",
+      "status": "pending",
+      "created": "2026-12-12T16:19+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Pull request security agents",
+      "headline": "Security review is moving into the pull request",
+      "subline": "AI reviewers can now flag and block risky code before it merges.",
+      "text": "Security is moving to where the code is written.\n\nThis week, Anthropic released Claude Security in beta as a GitHub Action. It reviews each pull request for vulnerabilities, suggests fixes you can commit, and can block a merge.\n\nThe feature itself is useful. The bigger point is where it sits.\n\nFor years, security review happened late. A scan before release, a ticket in a queue, a conversation nobody wanted to have on a Friday.\n\nWhen the check runs inside the pull request, it becomes part of how engineers normally work. That is how DevOps changed testing and deployment, and security is following the same path.\n\nFrom my DevOps experience, I'd keep three things in mind:\n\n→ Treat AI findings as a strong first reviewer, not the final authority.\n→ Decide in advance which severities may block a merge, so teams don't just learn to ignore the tool.\n→ Keep humans accountable for the decision to ship.\n\nThe teams that benefit most won't be the ones with the most AI tools. They'll be the ones with clear guardrails and good engineering habits.\n\nThis is still a beta, and I'd pilot it on one repository before rolling it out widely.\n\nWhere does your team run security checks today: at the pull request, or closer to release?\n\n#AI #DevOps #DevSecOps #SoftwareEngineering #Leadership",
+      "sources": [
+        "https://www.buildfastwithai.com/blogs/ai-weekly-recap-week-06-december-2026"
+      ],
+      "image": "data/images/post-1.jpg"
+    },
+    {
+      "id": 2,
+      "topic": "cloud",
+      "tag": "CLOUD",
+      "status": "pending",
+      "created": "2026-12-12T16:19+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Bedrock agent guardrails",
+      "headline": "AWS gives AI agents a budget and a rulebook",
+      "subline": "re:Invent 2026 showed the hard part of agents is governance, not intelligence.",
+      "text": "The most interesting thing at re:Invent 2026 wasn't a model. It was a budget.\n\nAWS previewed a Bedrock Gateway that sets dollar limits per user, group or role. It also previewed Greenlight, which turns plain-language business rules into guardrails that agents can't see or change.\n\nOne line from Allianz's COO stayed with me: AI pilots work because they have no customers, no auditors and no on-call rotation.\n\nThat is why so many agent projects stall after the demo.\n\nThe data points the same way. AWS's honeypot data showed attacks on known AI software vulnerabilities rising from about 680,000 in Q1 to 6.2 million in Q3 2026.\n\nAgents are becoming a production workload. They need the same discipline we give any service:\n\n→ cost limits\n→ policy enforcement\n→ audit trails\n→ a check before they act\n\nI've spent years in DevOps and cloud. Every platform shift ends the same way. The exciting capability arrives first. Then the unglamorous controls decide who can run it at scale.\n\nA caveat: most of these launches are still in preview. Pricing and regional availability will matter more than the keynote.\n\nMy takeaway for engineering leaders is simple. Before you ask which agent to build, ask who pays for it, who bounds it and who is on call when it misbehaves.\n\nWhat is the first guardrail you would put on an AI agent in production?\n\n#AWS #reInvent #AIAgents #CloudComputing #DevOps",
+      "sources": [
+        "https://itwire.com/business-it-news/data/aws-re-invent-2026-wrap-ai-agents-get-a-home-a-budget-a-rulebook-and-a-security-guard",
+        "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"
+      ],
+      "image": "data/images/post-2.jpg"
+    },
+    {
+      "id": 3,
+      "topic": "devops_tools",
+      "tag": "DEVOPS TOOLS",
+      "status": "pending",
+      "created": "2026-12-12T16:19+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "GitOps with ArgoCD",
+      "headline": "Your cluster should never surprise you",
+      "subline": "ArgoCD turns Git into the single source of truth for deployments.",
+      "text": "The most expensive question in operations is: \"What is actually running in production?\"\n\nI have seen teams lose hours to it. Someone hotfixed a deployment by hand. Someone else changed a config map during an incident. Nobody wrote it down.\n\nThis is the problem ArgoCD solves well.\n\nIt treats Git as the single source of truth. The cluster is continuously compared with what the repository says it should be. If the two drift apart, ArgoCD shows the difference. It can also correct it automatically.\n\nHere is how teams commonly use it:\n\n→ Application manifests live in Git, reviewed like any other code\n→ ArgoCD syncs each environment from its own folder or branch\n→ Rollback is a git revert, not a late-night scramble\n→ Every change has an author, a reason and a history\n\nThe real value is not the tooling. It is the discipline.\n\nWhen deployments go through pull requests, production stops depending on one person's memory. Audits get easier. New engineers become productive sooner. Incidents are calmer because the state of the system is knowable.\n\nMy advice: start with one non-critical service. Turn on drift detection before auto-sync. Let the team build trust in the process first.\n\nGood platforms do not make engineers faster by adding more tools. They make the system easier to reason about.\n\nHow does your team handle drift between Git and production today?\n\n#DevOps #ArgoCD #GitOps #Kubernetes #PlatformEngineering",
+      "sources": [],
+      "image": "data/images/post-3.jpg"
+    }
+  ],
+  "last_reminder_date": null,
+  "telegram_chat_id": "8780218913"
+}

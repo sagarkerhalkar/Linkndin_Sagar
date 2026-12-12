@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569477,
-  "next_id": 7,
-  "topic_index": 6,
+  "telegram_offset": 83569480,
+  "next_id": 9,
+  "topic_index": 8,
   "drafts": [
     {
       "id": 1,
@@ -27,9 +27,9 @@
       "id": 2,
       "topic": "cloud",
       "tag": "CLOUD",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T16:19+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-13",
       "feedback": [],
       "subject": "Bedrock agent guardrails",
       "headline": "AWS gives AI agents a budget and a rulebook",
@@ -42,7 +42,8 @@
       "image": "data/images/post-2-785668.jpg",
       "style": "portrait_left",
       "photo": "assets/photos/photo-003.jpg",
-      "photo_seed": 785668
+      "photo_seed": 785668,
+      "scheduled_time": "15:00"
     },
     {
       "id": 3,
@@ -127,9 +128,9 @@
       "id": 6,
       "topic": "devops_news",
       "tag": "DEVOPS NEWS",
-      "status": "pending",
+      "status": "posted",
       "created": "2026-12-12T16:59+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-12",
       "feedback": [],
       "subject": "Kubernetes CRD patch lesson",
       "headline": "Your cluster's real risk is who can create CRDs",
@@ -149,7 +150,60 @@
       ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 671859,
-      "image": "data/images/post-6-671859.jpg"
+      "image": "data/images/post-6-671859.jpg",
+      "scheduled_time": "16:59",
+      "posted_urn": "urn:li:share:7537478856870432768",
+      "posted_at": "2026-12-12T16:59+05:30"
+    },
+    {
+      "id": 7,
+      "topic": "nexttoppers",
+      "tag": "NEXT TOPPERS",
+      "status": "pending",
+      "created": "2026-12-12T17:00+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Educators Next Toppers",
+      "headline": "The best platform is still a great teacher",
+      "subline": "What working with Digraj, Shobhit and Prashant taught me as an IT leader",
+      "points": [
+        "Technology serves the teacher",
+        "Clarity beats complexity",
+        "Trust is the real metric"
+      ],
+      "viral_tip": "Post ke turant baad Digraj sir, Shobhit sir aur Prashant sir ko tag karo aur first comment me ek real student-impact moment likho. Subah 8-9 baje ya shaam 6-8 baje post karo, aur team ke logo se comment karne ko bolo.",
+      "scene": "Casual-professional portrait in a bright modern studio-style workspace with monitors softly blurred behind, smart navy shirt with no blazer, relaxed half-smile, leaning on a desk with a laptop beside him",
+      "text": "I work in IT. But some of the best product lessons I have learned came from watching teachers.\n\nAt Next Toppers, I get to work alongside Digraj Singh Rajput, Shobhit Nirwan and Prashant Kirad.\n\nMy job is the technology behind the learning: platforms, reliability, access. Their job is harder. They have to make a student feel \"I can do this\".\n\nThree things I have learned from them:\n\n1. Clarity is a form of respect. They take a hard idea and make it simple without making it shallow. Good engineers do the same with systems.\n\n2. Consistency builds trust. Students show up because the teacher shows up. Uptime is the same promise in a different form.\n\n3. The user is not a metric. Behind every view or login is a student with an exam, a doubt and a worry.\n\nIt is easy for tech and edtech leaders to think the product is the platform. I see it differently now.\n\nThe platform is the road. The teacher is the reason someone starts the journey.\n\nOur role is to remove friction so a good explanation reaches a student without a buffer, a crash or a confusing screen.\n\nThank you, Digraj, Shobhit and Prashant, for the standard you set for the whole team.\n\nWho was the one teacher whose way of explaining stayed with you long after school?\n\n#EdTech #Education #Leadership #AI #NextToppers",
+      "sources": [],
+      "photo": "assets/photos/photo-003.jpg",
+      "photo_seed": 202696,
+      "image": "data/images/post-7-202696.jpg"
+    },
+    {
+      "id": 8,
+      "topic": "ai_it_news",
+      "tag": "AI & TECH",
+      "status": "pending",
+      "created": "2026-12-12T17:00+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Astra cost per task",
+      "headline": "Stop comparing AI models by price per token",
+      "subline": "GPT-6.3 Astra's launch shows cost per completed task is the number that matters.",
+      "points": [
+        "Measure cost per task",
+        "Benchmarks are vendor-reported",
+        "Test on your own workflows"
+      ],
+      "viral_tip": "Post 8-10 AM IST on a weekday. In the first comment, ask: 'Which metric do you track for AI coding tools: cost per task or per token?' Tag 2-3 engineering managers who run AI pilots.",
+      "scene": "Seated at a modern co-working space table with a laptop showing a simple cost dashboard, smart-casual navy sweater, looking at the screen with a thoughtful half-smile, natural window light",
+      "text": "The AI model price that matters is not the one on the pricing page.\n\nOpenAI launched GPT-6.3 Astra on December 11. The API list price stays the same as the previous version: $8 per million input tokens and $40 per million output tokens.\n\nThe number I found more interesting is in OpenAI's own benchmark tables. On Terminal-Bench 4.1, they report 67.3% at about $4.40 per task. They report Claude Fable 5.2 at 65.8% and about $49.98 per task.\n\nThese are vendor-reported figures, and independent evaluations are still pending. I would not make a buying decision on them.\n\nBut the framing is the real shift.\n\nFor two years we compared models by price per token. A model that thinks longer, retries more, or needs less hand-holding can make that number misleading.\n\nWhat a business pays for is a finished task.\n\nIf I were running an AI pilot in my team this month, I would track:\n\n→ Cost per merged pull request, not per token\n→ How often a human has to rescue the output\n→ Time to a reviewed result, not time to first answer\n\nBenchmarks tell you where to look. Your own repositories tell you what is true.\n\nThe teams that win with AI will not have the best model. They will have the best measurement.\n\nWhat metric do you use to judge whether an AI tool is actually paying for itself?\n\n#AI #GenerativeAI #EngineeringLeadership #AIinEngineering #DevOps",
+      "sources": [
+        "https://explainx.ai/blog/openai-gpt-6-3-astra-launch-pricing-benchmarks-december-2026"
+      ],
+      "photo": "assets/photos/photo-018.jpg",
+      "photo_seed": 609333,
+      "image": "data/images/post-8-609333.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -176,9 +230,17 @@
     "assets/photos/photo-013.jpg": {
       "approved": 1,
       "rejected": 0
+    },
+    "assets/photos/photo-003.jpg": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "assets/photos/photo-002.jpg": {
+      "approved": 1,
+      "rejected": 0
     }
   },
-  "next_photo": 23,
+  "next_photo": 24,
   "creator_cards_v1": true,
   "photo_quality": {
     "assets/photos/photo-000.jpg": {
@@ -272,6 +334,10 @@
     "assets/photos/photo-022.jpg": {
       "score": 3,
       "reason": "The person is a good subject: a smart-casual checked blazer, clear eyes behind glasses, a confident smile, and he is alone in the frame. But this file is not a raw photo. It is an already-finished LinkedIn graphic with the headline, bullet points, name banner and a dark and orange background baked in. Cutting him out would leave a halo and edge artifacts, and the text would overlap the result. A clean original photo is needed."
+    },
+    "assets/photos/photo-023.jpg": {
+      "score": 3,
+      "reason": "This file is already a finished LinkedIn post graphic, not a raw photo. It has the headline, bullet points, footer text and a dark background baked in, so cutting out the person would leave text and background artifacts, and the existing cutout has rough edges around the head and shoulders. The man himself is suitable: one person, glasses with eyes visible, a clear face, a smart-casual polo and a natural smile. The pose is relaxed rather than confident, and the logo on the polo is a minor issue. An original, unprocessed photo should be used instead."
     }
   }
 }

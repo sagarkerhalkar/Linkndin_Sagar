@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569519,
-  "next_id": 24,
-  "topic_index": 23,
+  "telegram_offset": 83569520,
+  "next_id": 25,
+  "topic_index": 24,
   "drafts": [
     {
       "id": 1,
@@ -659,9 +659,9 @@
       "id": 21,
       "topic": "devops_practice",
       "tag": "DEVOPS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T19:38+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-16",
       "feedback": [],
       "subject": "Rollback rehearsal",
       "headline": "Untested rollbacks are just hopes",
@@ -683,7 +683,8 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 629387,
       "theme": "dark",
-      "image": "data/images/post-21-629387.jpg"
+      "image": "data/images/post-21-629387.jpg",
+      "scheduled_time": "15:00"
     },
     {
       "id": 22,
@@ -750,6 +751,36 @@
       "photo_seed": 448901,
       "theme": "dark",
       "image": "data/images/post-23-448901.jpg"
+    },
+    {
+      "id": 24,
+      "topic": "software_dev",
+      "tag": "SOFTWARE DEVELOPMENT",
+      "status": "pending",
+      "created": "2026-12-12T19:40+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Queries per request",
+      "headline": "214 Queries For One Page Load",
+      "subline": "Clean-looking code can hide an expensive database habit.",
+      "statement": "Code that reads cleanly in review can still talk to the database 214 times. Reviews check style. Production checks the query count.",
+      "big_number": "214",
+      "big_number_label": "database queries for one dashboard load",
+      "points": [
+        "Count queries per request",
+        "Fail CI on N+1",
+        "Review AI code for data access"
+      ],
+      "viral_tip": "Pehle comment mein ORM query-count check ka ek chhota snippet daalo (link nahi, sirf code). Subah 8-10 baje post karo aur pehle ghante mein har reply ka jawab do.",
+      "scene": "Standing at a bright co-working space window with a laptop open on a high table, charcoal sweater over open-collar shirt, mid-conversation with a colleague, relaxed and focused",
+      "text": "214 database queries. For one dashboard page load.\n\nWe found it while checking a slow endpoint during a load test. The code looked tidy. An AI assistant had helped write it, and it passed review without a single comment.\n\nThe ORM was lazy-loading related records inside a loop. Classic N+1. At 20 users it is invisible. At exam-day traffic it is a database on fire.\n\nOne eager join and a composite index brought it down to 3 queries. The p95 went from about 900 ms to under 100 ms.\n\nWhat I changed: our integration tests now assert a maximum query count per endpoint. If a pull request pushes it over, the build fails.\n\nI might be wrong, but I think AI-assisted code makes this more common. It reads cleanly, so we review it less carefully, and the data access is exactly where it hides cost.\n\nDo you track query count per request in CI, or do you only find out from production?\n\n#SoftwareEngineering #AI #TechLeadership #CTO #Databases #DevOps",
+      "sources": [],
+      "format": "one number",
+      "image_style": "stat",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 12900,
+      "theme": "light",
+      "image": "data/images/post-24-12900.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -782,7 +813,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 11,
+      "approved": 12,
       "rejected": 9
     }
   },
@@ -896,5 +927,5 @@
     ]
   },
   "paused": false,
-  "format_index": 13
+  "format_index": 14
 }

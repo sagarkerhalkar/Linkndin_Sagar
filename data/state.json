@@ -11,29 +11,32 @@
       "created": "2026-12-12T16:19+05:30",
       "scheduled_date": null,
       "feedback": [
-        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience."
+        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
+        "Rewrite this post from scratch in the required NEW format. It is Sagar sharing his own experience, knowledge or a new thing that is coming and how he uses it. Not teaching: never use the words lesson, teach, or 'leaders should'. Humble peer voice, real technical detail, a clear opinion people can reply to. Completely new opening line. No marketing, no repost/follow lines."
       ],
-      "subject": "Hardware quote repricing risk",
-      "headline": "A signed server quote is no longer a price",
-      "subline": "Memory costs are repricing hardware orders after contracts are signed. Plan for it.",
-      "text": "I used to treat a signed hardware quote as a fixed price. I no longer do.\n\nAccording to TrendForce, citing Financial Times reporting, Dell, HPE, Lenovo and Supermicro have been raising prices on some GPU server orders, by up to 45% for some customers. They have reportedly done it even on deals agreed months earlier.\n\nThe reported cause is memory. DRAM and high-bandwidth memory capacity is being pulled towards AI accelerators, so everything that needs RAM gets more expensive.\n\nHPE's CEO said the company has changed its quoting terms, so existing orders can be repriced if component costs rise between quotation and shipment. He expects elevated memory and storage prices to last into 2027.\n\nI run infrastructure for a growing ed-tech company, so this changes how I plan. My view is that the price on a purchase order is now a forecast, not a commitment, unless the contract says otherwise.\n\nWhat I would do differently:\n\n→ Read the repricing and shipment-date clauses before the technical specs\n→ Size servers for the next 12 months of load, not 36 months of hope\n→ Keep burst capacity in cloud, so a delayed or costlier rack does not block a launch\n\nThe cheapest server is no longer the one with the lowest quote. It is the one you can still afford to buy on delivery day.\n\nIf you bought hardware this year, did the final invoice match the quote?\n\n#CTO #CIO #TechLeadership #Infrastructure #CloudComputing #DigitalTransformation",
-      "sources": [
-        "https://trendforce.com/news/2026/11/23/news-ai-server-prices-reportedly-rise-up-to-45-as-dell-hpe-and-others-raise-prices-after-deals",
-        "https://www.trendforce.com/research/download/RP261130FX"
-      ],
-      "image": "data/images/post-1-400459.jpg",
+      "subject": "Calendar laptop refresh",
+      "headline": "Stop refreshing laptops by birthday",
+      "subline": "Battery cycles and SSD wear tell you more than purchase dates.",
+      "text": "I'm trying to stop refreshing laptops on a three-year calendar.\n\nA laptop's birthday tells me when we bought it. Not whether it's finished.\n\nI'd rather pull SSD wear and battery cycle counts from the fleet and replace the machines that are actually worn out.\n\nWith memory prices where they are, a blanket refresh feels like paying for a ritual.\n\nI might be wrong. What signal do you use to decide a laptop is done?\n\n#CTO #CIO #TechLeadership #Infrastructure #ITManagement",
+      "sources": [],
+      "image": "data/images/post-1-911924.jpg",
       "style": "portrait_left",
       "photo": "assets/photos/photo-002.jpg",
-      "theme": "dark",
+      "theme": "light",
       "points": [
-        "Quotes can now be repriced",
-        "Memory drives server cost",
-        "Buy by need, not by hope"
+        "Refresh by health, not age",
+        "Track SSD wear and battery cycles",
+        "Memory is costly to replace now"
       ],
-      "photo_seed": 400459,
       "scheduled_time": "15:00",
-      "viral_tip": "Post Tue-Thu morning IST (8-10 AM) so US/EU leaders see it. In the first comment, add the TrendForce link and ask procurement/finance leaders how their last server PO went. Reply to every early comment.",
-      "scene": "Standing in a data centre aisle between server racks, dark navy jacket over a plain shirt, holding a tablet, looking at the racks with a calm, thoughtful expression"
+      "viral_tip": "Post in the morning India time (8-10 AM IST) and reply to every comment in the first hour. In the first comment, ask IT managers which signal they use to decide a refresh: battery cycles, SSD wear or warranty end.",
+      "scene": "Standing in a quiet storage room at an office with shelves of laptops and a tablet in hand, checking inventory, smart casual shirt, calm focused expression",
+      "statement": "A laptop's age tells me when it was bought. Its SSD wear and battery cycles tell me whether it's finished.",
+      "big_number": "",
+      "big_number_label": "",
+      "format": "short take",
+      "image_style": "quote",
+      "photo_seed": 911924
     },
     {
       "id": 2,
@@ -296,26 +299,32 @@
       "created": "2026-12-12T17:23+05:30",
       "scheduled_date": null,
       "feedback": [
-        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience."
+        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
+        "Rewrite this post from scratch in the required NEW format. It is Sagar sharing his own experience, knowledge or a new thing that is coming and how he uses it. Not teaching: never use the words lesson, teach, or 'leaders should'. Humble peer voice, real technical detail, a clear opinion people can reply to. Completely new opening line. No marketing, no repost/follow lines."
       ],
-      "subject": "Cardinality Prometheus memory",
-      "headline": "One label took down our monitoring",
-      "subline": "Metrics cost is decided by label design, not by the tool you choose.",
+      "subject": "Terraform saved plan",
+      "headline": "The plan said destroy. We stopped.",
+      "subline": "A Saturday-night Terraform plan and the habit it left me with.",
       "points": [
-        "Every label multiplies series",
-        "Cap cardinality at scrape time",
-        "Review labels like schema changes"
+        "Plan saved to a file",
+        "prevent_destroy on critical resources",
+        "Apply only the reviewed plan"
       ],
-      "viral_tip": "Post Tuesday-Thursday subah 8-10 IST. First comment mein apna sample_limit / metric_relabel_configs snippet daalo aur 2-3 SRE/platform leaders ko tag karo jo Prometheus chalate hain.",
-      "scene": "Walking through a data centre aisle with server racks and blue LED lighting, charcoal sweater over a collared shirt, holding a tablet, looking thoughtfully at the racks",
-      "text": "The most dangerous line in our monitoring setup was a single label.\n\nI have seen Prometheus fall over more than once. It was never traffic that did it. It was a well-meaning change that added a label like user_id, or a raw URL path with an ID in it, to a metric.\n\nHere is why that hurts. Prometheus creates one time series for every unique combination of label values.\n\nA metric with 50 endpoints, 5 status codes and 20 pods is 5,000 series. Add a label with 10,000 distinct values and you have 50 million. Every active series sits in memory, so the server runs out of RAM and restarts. Then you lose your dashboards at the exact moment you need them.\n\nMy view: cardinality is a design decision, not a tuning problem. Bigger machines only delay the failure.\n\nWhat I now insist on:\n\n→ sample_limit on every scrape job, so one bad service fails alone\n→ metric_relabel_configs that drop labels holding IDs\n→ Per-user or per-request detail goes into traces and logs, not metrics\n→ A label change is reviewed like a database schema change\n\nThe business point is simple. Observability bills and outages both come from the same place: nobody owned the shape of the data.\n\nWhat is the worst label you have ever seen added to a metric, and how did you find it?\n\n#Prometheus #DevOps #SRE #Observability #CTO #TechLeadership",
+      "viral_tip": "Post Tuesday or Wednesday morning IST. In the first comment, ask people to share their own near-miss plan output. Reply to every comment in the first hour.",
+      "scene": "Late evening in a quiet office, Sagar in a casual dark sweater leaning over a laptop showing terminal output, a mug beside him, focused and calm, warm desk-lamp light",
+      "text": "At 11:40 pm on a Saturday, a terraform plan told me it wanted to destroy our production load balancer.\n\nWe were mid-migration, a weekend I had planned for weeks. My stomach dropped.\n\nThe cause was boring. Someone had renamed a resource block during a cleanup. Terraform doesn't see a rename. It sees one resource to delete and one to create.\n\nNothing was applied. I only caught it because I read the plan line by line instead of skimming for the summary count.\n\nI keep thinking about how close a tired person at midnight comes to typing \"yes\".\n\nWhat I do differently now:\n\n→ terraform plan -out=tfplan, and apply only that exact file, so what was reviewed is what runs\n→ lifecycle { prevent_destroy = true } on load balancers, databases and DNS\n→ moved blocks for every rename\n\nI might be wrong, but I think a plan file is closer to a change ticket than a preview. If it wasn't reviewed, it shouldn't run.\n\nHave you ever had a plan show something you didn't expect, and what stopped you from applying it?\n\n#Terraform #DevOps #InfrastructureAsCode #CTO #TechLeadership #CloudComputing",
       "sources": [],
       "photo": "assets/photos/photo-002.jpg",
-      "image": "data/images/post-10-44689.jpg",
+      "image": "data/images/post-10-325061.jpg",
       "style": "portrait_left",
-      "theme": "dark",
-      "photo_seed": 44689,
-      "scheduled_time": "21:00"
+      "theme": "light",
+      "scheduled_time": "21:00",
+      "statement": "A Terraform plan is a promise. Apply the exact file you reviewed, not a fresh guess.",
+      "big_number": "",
+      "big_number_label": "",
+      "format": "personal story",
+      "image_style": "photo",
+      "photo_seed": 325061
     },
     {
       "id": 11,
@@ -352,27 +361,34 @@
       "created": "2026-12-12T18:58+05:30",
       "scheduled_date": null,
       "feedback": [
-        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience."
+        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
+        "Rewrite this post from scratch in the required NEW format. It is Sagar sharing his own experience, knowledge or a new thing that is coming and how he uses it. Not teaching: never use the words lesson, teach, or 'leaders should'. Humble peer voice, real technical detail, a clear opinion people can reply to. Completely new opening line. No marketing, no repost/follow lines."
       ],
-      "subject": "GPU driver trust boundary",
-      "headline": "Your GPU driver is your weakest wall",
-      "subline": "A container is not a security boundary when the driver runs in the kernel.",
+      "subject": "Nitro sandboxes pod isolation",
+      "headline": "Hardware isolation for every Kubernetes pod",
+      "subline": "AWS Nitro Sandboxes: promising on paper, but I want the numbers first.",
       "points": [
-        "GPU drivers run in the kernel",
-        "Containers share that attack surface",
-        "Inventory driver versions like firmware"
+        "Isolation per pod, not per node",
+        "Nitro v7 card underneath",
+        "No benchmarks published yet"
       ],
-      "viral_tip": "Post Tue-Thu morning IST. First comment mein NHN Cloud source link daalo aur CTO/security friends ko tag karke poochho: GPU nodes ka driver patch cycle kitna hai?",
-      "scene": "standing in a quiet data centre aisle between server racks, charcoal blazer over a plain shirt, holding a tablet, thoughtful look toward the racks",
-      "text": "We patch our web servers every month. Our GPU nodes get patched when someone remembers.\n\nThat gap is what I thought about when I read the NHN Cloud incident this week.\n\nAccording to a BigGo Finance report, NHN Cloud says attackers entered its Gwangju AI data centre on 29 November through a flaw in Nvidia GPU drivers. They planted malware in a container environment, and the intrusion then reached the hypervisor. The driver version and CVE have not been disclosed. How the attackers moved from the container to the hypervisor is still under investigation.\n\nI will not guess at the rest. But the lesson is already clear to me.\n\nA GPU driver is kernel-level code, and every container on that node shares it. So a container on a GPU host is a weaker wall than most teams assume. Isolation there depends on a large, fast-moving binary that we treat as a plain dependency.\n\nMy position: GPU nodes are the most privileged machines in the fleet, and usually the least patched. Nobody wants to reboot a node in the middle of a training run.\n\nWhat I would do this quarter:\n\n→ Record the exact driver and CUDA version on every GPU node\n→ Never mix workloads from different trust levels on one node\n→ Put a patch window in the schedule, and treat it like a firmware update\n\nSpeed of GPU delivery has pushed security off the plan.\n\nHow often do you patch GPU drivers in production, and who makes the call to interrupt a job for it?\n\n#CTO #CIO #CyberSecurity #AIInfrastructure #DevOps #TechLeadership",
+      "viral_tip": "First comment mein AWS re:Invent summary ka link daalo. Kisi cloud security ya platform engineering friend ko tag karo aur poochho ki wo kahan multi-tenant pods chalate hain. Subah 8-9 baje IST post karo.",
+      "scene": "Standing in a data centre aisle between server racks, dark casual jacket, holding a tablet, looking at the racks with a calm, thoughtful expression",
+      "text": "Nobody on my team has ever asked me for a bigger blast radius.\n\nThat is why one re:Invent announcement stayed with me. AWS introduced Nitro Sandboxes.\n\nWhat it is, as I read it:\n\nHardware-level isolation for an individual workload, covering an EKS pod, an ECS task or an EC2 workload. It sits on the new 7th-generation Nitro card, which AWS says offers up to 1.6 Tbps of network bandwidth, 4x Nitro v6.\n\nHow I would use it:\n\nTwo namespaces on my list. First, anything that runs code we did not write, such as third-party scripts or AI agent tool calls. Second, jobs from different trust levels that share a node today only because it saved a few instances.\n\nI would run it in staging first. I would compare p99 pod start time and cost per pod against our current node-level separation. Today we pay for that separation with dedicated node pools and taints, and the idle capacity is real money.\n\nMy honest doubt:\n\nThe summaries I found, including AWS's own builder write-up, give no detail on how the isolation works. They also give no pricing, no performance numbers and no GA dates. A stronger wall is only useful if cold starts and cost stay sane.\n\nI might be wrong, but I think a shared kernel was always the weakest wall in container security.\n\nHas anyone tried it, or a similar microVM approach, in production? What did it do to your pod startup time?\n\n#CloudComputing #AWS #Kubernetes #CTO #TechLeadership #DevOps",
       "sources": [
-        "https://finance.biggo.com/news/0b63e2d5-56de-4c37-8558-2b709a8297b5"
+        "https://builder.aws.com/content/3MubwxzJBRA5aAROTY3eWSinnkQ/7th-generation-aws-nitro-v7-card-nitro-sandboxes-for-workload-level-isolation-9th-generation-graviton-5-instances-ec2-p7-vera-rubin-ultraservers-and-updated-aws-trainium-ai-chips",
+        "https://www.datacenterdynamics.com/en/news/aws-launches-seventh-generation-nitro-card/"
       ],
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 684489,
-      "theme": "light",
-      "image": "data/images/post-12-684489.jpg",
-      "scheduled_time": "15:00"
+      "theme": "dark",
+      "image": "data/images/post-12-579566.jpg",
+      "scheduled_time": "15:00",
+      "statement": "A shared kernel was always the weak wall in container security. Moving that wall into hardware is the right question to ask.",
+      "big_number": "1.6 Tbps",
+      "big_number_label": "Nitro v7 network bandwidth, 4x Nitro v6",
+      "format": "new thing + how I'd use it",
+      "image_style": "terminal",
+      "photo_seed": 579566
     },
     {
       "id": 13,
@@ -411,25 +427,31 @@
       "scheduled_date": null,
       "feedback": [
         "Rewrite this Next Toppers post completely with a NEW angle, different from the earlier Next Toppers posts (no 'I work in technology', no 'lessons from teachers', no 'invisible technology' framing). New angle: the hands-on IT infrastructure behind a fast-growing ed-tech company - e.g. how we keep live classes and exam-day traffic spikes running (network redundancy, cloud + on-prem mix, monitoring, failover), with 2-3 concrete technical lessons a CXO can use. Mention Digraj Sir, Shobhit Sir and Prashant Sir respectfully only if natural. New subject, new headline, new opening line.",
-        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience."
+        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
+        "Rewrite this post from scratch in the required NEW format. It is Sagar sharing his own experience, knowledge or a new thing that is coming and how he uses it. Not teaching: never use the words lesson, teach, or 'leaders should'. Humble peer voice, real technical detail, a clear opinion people can reply to. Completely new opening line. No marketing, no repost/follow lines. This is a Next Toppers post: keep it simple and human, e.g. a moment from running IT for live classes. Names of the founders are not needed; mention them only if it truly fits, respectfully."
       ],
-      "subject": "Calendar autoscaling opinion",
-      "headline": "Autoscaling is a bet you can't predict",
-      "subline": "Exam traffic sits on a calendar, so capacity should be scheduled, not discovered.",
+      "subject": "Segment spinner thinking",
+      "headline": "Six seconds decides the spinner",
+      "subline": "Why a live class surge is often a video delivery problem, not a server one",
       "points": [
-        "Schedule capacity before exams",
-        "Cache video segments at the edge",
-        "Alert on playback, not CPU"
+        "Watch playback start time",
+        "Cache absorbs the surge",
+        "CPU can look healthy"
       ],
-      "viral_tip": "Post Tue-Thu, 8-9 AM IST. In the first comment, add the HLS segment and origin shield detail and tag a DevOps friend. Reply to the first 5 comments within an hour.",
-      "scene": "Standing at a window in a quiet server-room corridor, charcoal sweater over a collared shirt, holding a tablet showing a graph, looking thoughtfully at the racks, calm focused mood",
-      "text": "Autoscaling is a bet that you cannot predict your traffic.\n\nFor an exam calendar, I think that is the wrong bet.\n\nWhen Digraj Sir, Shobhit Sir or Prashant Sir schedule a live class before an exam, we know the date weeks ahead. So I stopped treating that load as a surprise to react to. I treat it as an appointment.\n\nReactive scaling has a built-in delay. Metrics lag. New nodes need to boot, pull images and pass health checks. During that gap, thousands of students join at the same minute, and some of them see a spinner.\n\nWhat I prefer instead:\n\n→ Raise the minimum capacity on a schedule, before the class, not after the CPU graph moves\n→ Serve video as short HLS segments from a CDN with an origin shield, so a surge hits the cache and not our servers\n→ Keep autoscaling as a safety net for the unexpected, not the main plan\n\nThe trade-off is real. You pay for capacity that may sit partly idle for an hour. I accept that, because an hour of extra compute costs far less than a student leaving before an exam.\n\nAnd I alert on playback start time and buffering rate, because a server at 40% CPU can still be failing a student on a 4G phone.\n\nPredictable load deserves a plan, not a reaction.\n\nHow does your team handle traffic you can see coming: scheduled capacity, pure autoscaling, or something in between?\n\n#DevOps #CloudComputing #CTO #TechLeadership #EdTech #SRE",
+      "viral_tip": "Post Tue-Thu morning IST (8-9 am). In the first comment, ask engineers what playback metric they alert on. Tag one CDN or SRE friend who has handled live-event traffic.",
+      "scene": "Sagar in a small team huddle room with a wall display of streaming health charts, charcoal sweater over a collared shirt, pointing at the screen while two colleagues look on, relaxed and focused",
+      "text": "Six seconds.\n\nThat is the segment length Apple's HLS authoring guidelines recommend. I keep coming back to it when I think about live classes.\n\nA student on a weak 4G phone never sees our CPU graph. They see a spinner, and a spinner is measured in segments.\n\nIt made me change what I watch. I now care more about playback start time and rebuffering than about server load. A server can sit at a comfortable CPU and still fail someone.\n\nIt also made me prefer letting a CDN cache absorb a surge over hoping new nodes boot in time. I might be wrong, but I think many video problems get blamed on compute when delivery is the real cause.\n\nFor those of you running live video or any event-style traffic: which single metric tells you first that users are struggling?\n\n#DevOps #CloudComputing #CTO #TechLeadership #EdTech #SRE",
       "sources": [],
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 189293,
-      "theme": "light",
-      "image": "data/images/post-14-189293.jpg",
-      "scheduled_time": "15:00"
+      "theme": "dark",
+      "image": "data/images/post-14-378363.jpg",
+      "scheduled_time": "15:00",
+      "statement": "A student on a weak 4G phone doesn't see our CPU graph. They see a spinner.",
+      "big_number": "6 sec",
+      "big_number_label": "Apple's recommended HLS segment length",
+      "format": "one number",
+      "image_style": "stat",
+      "photo_seed": 378363
     },
     {
       "id": 15,
@@ -439,26 +461,32 @@
       "created": "2026-12-12T19:03+05:30",
       "scheduled_date": null,
       "feedback": [
-        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience."
+        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
+        "Rewrite this post from scratch in the required NEW format. It is Sagar sharing his own experience, knowledge or a new thing that is coming and how he uses it. Not teaching: never use the words lesson, teach, or 'leaders should'. Humble peer voice, real technical detail, a clear opinion people can reply to. Completely new opening line. No marketing, no repost/follow lines."
       ],
-      "subject": "Flash tiering decision",
-      "headline": "Stop buying NVMe for data nobody reads",
-      "subline": "Enterprise SSD prices are still rising. Tiering is now a budget decision.",
+      "subject": "Wear-based NVMe replacement",
+      "headline": "We replace drives by wear, not age",
+      "subline": "One Prometheus rule changed how we plan SSD spend in a rising NAND market.",
       "points": [
-        "Enterprise SSD is the tight one",
-        "Measure hot data first",
-        "Tier before you buy"
+        "Alert on SMART wear, not age",
+        "Keep two spares on the shelf",
+        "Buy before the next price move"
       ],
-      "viral_tip": "Post karne ke 1 ghante baad first comment mein TrendForce ka source link daalo. Comments mein jo bhi apna hot-data % bataye, usko reply karo. Subah 8-9 AM IST ya shaam 6-7 PM IST best rahega.",
-      "scene": "Walking through a bright, tidy server room aisle with racks on both sides, holding a tablet, charcoal knit sweater, relaxed and thoughtful expression, shallow depth of field",
-      "text": "Most of the NVMe we buy holds data nobody has read in 90 days.\n\nI think that is the most expensive habit in infrastructure right now.\n\nAccording to TrendForce's Q4 2026 outlook, NAND contract prices are expected to rise 15-20% quarter over quarter. It also expects enterprise SSD price growth to accelerate in Q4, as AI inference buildouts take most of the supply. These are forecasts, not guarantees, but the direction is hard to ignore.\n\nWhen flash was cheap, I could be lazy. Put everything on NVMe, stop arguing about tiers, move on.\n\nThat trade-off has changed.\n\nHere is what I would do before approving any storage purchase:\n\n1. Measure access, not capacity. Look at how many bytes were actually read in the last 30 and 90 days. On many systems the hot set is a small fraction of what is provisioned.\n\n2. Separate latency-bound from throughput-bound. Databases and live-session state need NVMe. Recordings, backups, logs and old artefacts rarely do. Object storage or large HDD pools are fine for them.\n\n3. Cost the refresh in 2027 terms, not last year's price list.\n\nThe risk is not that you pay more. It is that you pay more for capacity you never needed, then lock it in for five years.\n\nMy view: the next storage saving will come from a lifecycle policy, not a better vendor discount.\n\nWhat share of your NVMe do you think has not been read in 90 days, and has anyone actually measured it?\n\n#CTO #CIO #TechLeadership #DataCenter #CloudComputing #Infrastructure",
+      "viral_tip": "Post Tue-Thu, 8:30-9:30 am IST. In the first comment, share the exact alert rule and ask storage and SRE folks to reply with their own wear threshold.",
+      "scene": "Standing in a small on-prem server room with racks behind him, holding a tablet showing a Grafana dashboard, charcoal blazer over a plain shirt, calm and focused expression",
+      "text": "Our database nodes have a drive replacement rule that has nothing to do with age.\n\nEach node runs a mirrored pair of enterprise NVMe drives. We scrape the SMART data with smartctl_exporter into Prometheus, and one alert matters more than the rest:\n\nWhen \"percentage used\" on either drive crosses 80%, or media errors go above zero, a replacement ticket opens automatically.\n\nThe alternative was a fixed 4-year refresh on every server. It is simple, and it is what most procurement calendars assume.\n\nI moved away from it for a practical reason. Our write load is uneven. The nodes that handle live-class session state and exam-day spikes wear their drives far faster than the nodes that mostly serve reads. A fixed calendar retires healthy drives on one box and is late on another.\n\nThe NAND market makes this matter more now. TrendForce expects NAND contract prices to rise another 15-20% in Q4 2026, with enterprise SSDs rising faster (as reported by Notebookcheck). That is a forecast, not a promise.\n\nSo I keep two spare drives of the same model on the shelf, and I buy when the wear data says so, not when the calendar does.\n\nI might be wrong about this. Wear counters are not perfect, and a controller can fail long before the NAND does.\n\nBut I would rather make a purchase decision from evidence than from a spreadsheet date.\n\nDo you replace drives by age or by wear, and has a wear counter ever misled you?\n\n#CTO #TechLeadership #Infrastructure #DevOps #DataCenter #CIO",
       "sources": [
-        "https://iconnect007.com/article/151792/ai-server-demand-drives-4q26-memory-price-increases-consumer-pressure-persists/151789/design"
+        "https://www.notebookcheck.net/SSD-prices-explode-by-303-in-a-year-as-AI-fuels-NAND-flash-shortage.1433261.0.html"
       ],
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 957078,
-      "theme": "dark",
-      "image": "data/images/post-15-957078.jpg"
+      "theme": "light",
+      "image": "data/images/post-15-903212.jpg",
+      "statement": "A drive's birthday tells me nothing. Its wear counter tells me when to spend money.",
+      "big_number": "80%",
+      "big_number_label": "NVMe percentage-used threshold that triggers our replacement ticket",
+      "format": "behind the scenes",
+      "image_style": "terminal",
+      "photo_seed": 903212
     },
     {
       "id": 16,
@@ -468,27 +496,33 @@
       "created": "2026-12-12T19:03+05:30",
       "scheduled_date": null,
       "feedback": [
-        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience."
+        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
+        "Rewrite this post from scratch in the required NEW format. It is Sagar sharing his own experience, knowledge or a new thing that is coming and how he uses it. Not teaching: never use the words lesson, teach, or 'leaders should'. Humble peer voice, real technical detail, a clear opinion people can reply to. Completely new opening line. No marketing, no repost/follow lines."
       ],
-      "subject": "Graviton migration bottleneck",
-      "headline": "Graviton5 is fast. Your pipeline is the limit.",
-      "subline": "The real cost of moving to Arm is in CI, not compute.",
+      "subject": "Azure regional price rise",
+      "headline": "Azure is repricing by region. Now what?",
+      "subline": "Up to 17% more in some regions from February 1, 2027.",
       "points": [
-        "Multi-arch builds first",
-        "Benchmark your own workload",
-        "Migrate one service at a time"
+        "Region choice is a cost decision",
+        "Legacy v1/v2 VMs rise about 25%",
+        "Reservation exchange rules are changing"
       ],
-      "viral_tip": "Pehle 1 ghante mein comments ka reply do. First comment mein AWS ka X9g announcement link daalo aur CTO/DevOps friends ko tag karo jo Graviton use karte hain. Best time: Tue-Thu subah 8-10 IST.",
-      "scene": "Standing in a bright server-room corridor of a modern data centre, navy blazer over a plain shirt, holding a tablet and looking at a rack of equipment, calm and focused",
-      "text": "Most teams don't avoid Graviton because of the chip. They avoid it because of their build pipeline.\n\nAWS launched EC2 X9g and X9gd instances on December 1, powered by Graviton5. AWS says they deliver up to 25% better compute performance than the Graviton4-based X8g. Coverage of the re:Invent keynote also says Graviton is now used by more than 98% of AWS's top 1,000 EC2 customers.\n\nThose are AWS's numbers. I would not budget around them until I had run my own workload.\n\nBut here is my view after running mixed infrastructure for years: the instance is the easy part. The hard part is that every container image, every native dependency and every CI runner quietly assumes x86.\n\nThe first real step is not changing the instance type. It is building both architectures in the same pipeline, for example `docker buildx build --platform linux/amd64,linux/arm64`, and seeing what fails.\n\nThings that usually surface:\n\n→ A base image with no arm64 tag\n→ A Python wheel that compiles from source and slows the build\n→ A vendor agent that ships only for x86\n\nNone of these is hard. But each one is a small decision that someone has to own.\n\nSo I treat Graviton as a pipeline project that happens to save money, not a cost project that happens to touch the pipeline.\n\nThe saving is real only if you can move back as easily as you moved forward.\n\nWhat was the one dependency that blocked your Arm migration, or made you stay on x86?\n\n#AWS #Graviton #DevOps #CloudComputing #CTO #TechLeadership",
+      "viral_tip": "Pehle comment mein nOps article ka link daalo. Europe/Azure wale CTOs aur FinOps logon ko tag karo. Subah 8-9 baje IST post karo.",
+      "scene": "Walking through a bright modern data centre aisle with server racks behind, charcoal blazer over a plain shirt, holding a tablet, thoughtful expression",
+      "text": "Should a region ever be chosen once and left alone for five years?\n\nI keep asking myself this after reading about Azure's regional price changes.\n\nAccording to nOps, Microsoft has started emailing customers. From February 1, 2027, VM and storage prices rise 8% to 17% in some regions. Ireland is 17%, France 11%, Netherlands 9%. Older v1 and v2 VM series reportedly rise about 25% everywhere.\n\nWhere I stand: I would not move a workload because of this. But I would treat it as a reason to check which of our VMs are still on old series, and which regions we picked out of habit.\n\nI might be wrong, but a region decision is really a pricing decision.\n\nDo you review region choice every year, or only when a bill forces you to?\n\n#Azure #CloudComputing #FinOps #CTO #TechLeadership",
       "sources": [
-        "https://www.itpro.com/it-infrastructure/live/aws-re-invent-2026-all-the-news-updates-and-announcements-from-the-day-one-keynote",
-        "https://infoq.com/news/2026/12/aws-reinvent-2026-highlights/"
+        "https://www.nops.io/blog/azure-vm-price-increase-february-2027/",
+        "https://www.techzine.eu/news/infrastructure/145049/azure-price-hike-european-workloads-face-up-to-17-percent-price-increase/"
       ],
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 717644,
-      "theme": "light",
-      "image": "data/images/post-16-717644.jpg"
+      "theme": "dark",
+      "image": "data/images/post-16-932371.jpg",
+      "statement": "A region is not just a location. It is a pricing decision you made once and never revisited.",
+      "big_number": "17%",
+      "big_number_label": "Azure Ireland VM and storage increase from Feb 2027",
+      "format": "open question",
+      "image_style": "quote",
+      "photo_seed": 932371
     },
     {
       "id": 17,
@@ -498,25 +532,31 @@
       "created": "2026-12-12T19:04+05:30",
       "scheduled_date": null,
       "feedback": [
-        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience."
+        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
+        "Rewrite this post from scratch in the required NEW format. It is Sagar sharing his own experience, knowledge or a new thing that is coming and how he uses it. Not teaching: never use the words lesson, teach, or 'leaders should'. Humble peer voice, real technical detail, a clear opinion people can reply to. Completely new opening line. No marketing, no repost/follow lines."
       ],
-      "subject": "Pinning GitHub Actions",
-      "headline": "Your CI pipeline is your most trusted stranger",
-      "subline": "A version tag is not a promise. A commit SHA is.",
+      "subject": "Helm versus Kustomize",
+      "headline": "Helm or Kustomize? I ran both.",
+      "subline": "One service, two tools, one quarter. Where each one actually won.",
       "points": [
-        "Pin actions to commit SHA",
-        "Use OIDC, not stored keys",
-        "Default token to read-only"
+        "Helm wins for third-party charts",
+        "Kustomize wins for our own services",
+        "Templating hides what actually ships"
       ],
-      "viral_tip": "Post Tue-Thu morning IST. First comment mein tj-actions incident ka GitHub advisory link daalo aur 2-3 DevOps/security leaders ko tag karo.",
-      "scene": "Standing beside a glass wall with a whiteboard of pipeline diagrams in a bright modern engineering office, charcoal jacket over a plain shirt, holding a notebook, calm and thoughtful expression",
-      "text": "Most of our CI pipelines trust a stranger's tag more than they trust our own engineers.\n\nThat is how I read a typical GitHub Actions workflow now.\n\nA line like `uses: some-org/some-action@v4` looks harmless. But a tag is just a pointer, and the owner can move it. In March 2025, the widely used tj-actions/changed-files action was compromised. Tags were repointed to malicious code that tried to expose CI secrets in build logs. Thousands of repositories pulled it without changing a single line of their own.\n\nI don't think the lesson is \"avoid open source actions\". I think it is that CI is the most privileged place in the company, and we treat it like a convenience.\n\nThree changes I now insist on:\n\n1. Pin third-party actions to a full commit SHA, and let Dependabot propose updates so a human reviews each change.\n2. Replace long-lived cloud keys in secrets with OIDC, so the job gets a short-lived role only when it runs.\n3. Set `permissions: contents: read` at the top, and grant more only to the job that needs it.\n\nThe trade-off is real. Pinning adds review work every week, and some engineers see it as noise.\n\nBut a pipeline that can deploy to production should be reviewed like production.\n\nHow many third-party actions does your main deployment workflow trust today, and could you name who owns each one?\n\n#DevOps #GitHubActions #CyberSecurity #CTO #TechLeadership #SupplyChainSecurity",
+      "viral_tip": "Pehle 1 ghante mein 3-4 DevOps/platform engineers ko tag karo jo Helm ya Kustomize use karte hain. First comment mein apna ArgoCD overlay folder structure share karo.",
+      "scene": "Standing beside a rack in a tidy data centre aisle, charcoal sweater, holding a tablet, calm and thoughtful look",
+      "text": "I ran Helm and Kustomize side by side on the same service for one quarter. I didn't expect either to win outright, and neither did.\n\nThe service was an internal API that sits behind our live-class platform. Same cluster, same ArgoCD, two ways of describing it.\n\nWhere Helm won for me:\n\nThird-party software. Ingress controllers, Prometheus, cert-manager. I don't want to maintain someone else's YAML, and a versioned chart with a values file is a clean contract.\n\nWhere Kustomize won:\n\nOur own services. A base folder plus a small overlay per environment. A pull request shows the exact lines that change in production. No template logic, no guessing.\n\nThe pitfall with Helm was never installing it. It was `values.yaml` growing to 400 lines, with `if` blocks nobody wanted to touch. Reviewers were approving a template, not the manifest that actually shipped. Running `helm template` in CI and diffing the output helped, but it's one more step to maintain.\n\nKustomize has its own annoyance. Patches get awkward once you need real conditionals.\n\nWhere I've landed, and I might be wrong: Helm for what we consume, Kustomize for what we write. I'd rather have a boring diff than a clever chart.\n\nIf you run both, where do you draw the line between them, and has a template ever hidden a production change from your reviewers?\n\n#DevOps #Kubernetes #ArgoCD #Helm #PlatformEngineering #CTO",
       "sources": [],
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 80104,
-      "theme": "dark",
-      "image": "data/images/post-17-80104.jpg",
-      "scheduled_time": "15:00"
+      "theme": "light",
+      "image": "data/images/post-17-350696.jpg",
+      "scheduled_time": "15:00",
+      "statement": "Helm is better at shipping software to strangers. Kustomize is better at running software you own.",
+      "big_number": "2 tools",
+      "big_number_label": "run side by side on one service for a quarter",
+      "format": "this vs that",
+      "image_style": "leader",
+      "photo_seed": 350696
     }
   ],
   "last_reminder_date": null,
@@ -661,5 +701,7 @@
       "19:07",
       "21:00"
     ]
-  }
+  },
+  "paused": true,
+  "format_index": 7
 }

@@ -1,27 +1,31 @@
 # What Sagar likes (learned from feedback)
 
-- Write in Sagar's own first-person voice as an IT Manager who runs real infrastructure: one clear opinion, real reasoning, and a concrete technical detail (config, cost, outage, trade-off) so people want to reply.
-- On rewrites, give a completely new subject, headline, opening line, and structure, not a light edit. Avoid reusing the structure of recent posts. The "Flash tiering decision", "Graviton migration bottleneck", and "Pinning GitHub Actions" drafts were all sent back for full rewrites.
+- Write in Sagar's own first-person voice as an IT Manager who runs real infrastructure: one clear opinion, real reasoning, and one concrete technical detail (config, cost, outage, trade-off) that invites replies.
+- Format: share Sagar's own experience, knowledge, or something new coming and how he uses it. Humble peer voice, not teaching. Never use "lesson", "teach", or "leaders should".
+- On rewrites, deliver a completely new subject, headline, opening line, and structure, not a light edit. Avoid reusing the structure of recent posts. Full rewrites requested so far: "Flash tiering decision", "Graviton migration bottleneck", "Pinning GitHub Actions", "Calendar laptop refresh", "Terraform saved plan", "Nitro sandboxes pod isolation", "Segment spinner thinking", "Wear-based NVMe replacement", "Azure regional price rise", "Helm versus Kustomize".
 - No marketing tone, no hype hooks, no "repost/follow/save" lines.
 - End with a specific question about the reader's own experience.
 - Professional, confident tone, like big-company CEOs and tech leaders.
-- Favor engineering culture, accountability, and ownership, framed with a leadership voice.
-- Technical lessons from real production experience, framed as leadership takeaways, work well.
+- Favor engineering culture, accountability, and ownership, framed with a leadership voice (without preaching).
+- Real production experience works best; keep takeaways personal, not instructional.
 - Topics in play:
   - monitoring/observability (e.g., Prometheus cardinality memory)
-  - infrastructure security (e.g., GPU driver trust boundary)
+  - infrastructure security (e.g., GPU driver trust boundary, Nitro sandboxes pod isolation)
   - CI/CD supply-chain security (e.g., pinning GitHub Actions)
+  - IaC/Terraform (e.g., saved plan)
+  - Kubernetes packaging/config (e.g., Helm versus Kustomize)
   - autoscaling/capacity (e.g., scheduled autoscaling)
-  - storage/tiering (e.g., flash tiering)
-  - cloud migration/compute (e.g., Graviton)
-- For each topic, use one opinion plus a concrete detail (memory cost, config, outage, trade-off).
-- Next Toppers angle: hands-on IT infrastructure behind a fast-growing ed-tech company (live classes, exam-day traffic spikes, network redundancy, cloud + on-prem mix, monitoring, failover), with 2-3 concrete technical lessons a CXO can use.
+  - storage/tiering (e.g., flash tiering, wear-based NVMe replacement)
+  - cloud migration/compute/pricing (e.g., Graviton, Azure regional price rise)
+  - device/laptop fleet refresh
+- Next Toppers angle: hands-on IT behind a fast-growing ed-tech company (live classes, exam-day traffic spikes, network redundancy, cloud + on-prem mix, monitoring, failover), with 2-3 concrete technical details a CXO can use.
+- Next Toppers posts: keep them simple and human, ideally a real moment from running IT for live classes.
 - Next Toppers posts: avoid earlier framings ("I work in technology", "lessons from teachers", "invisible technology").
-- Mention Digraj Sir, Shobhit Sir, and Prashant Sir respectfully, only if natural.
+- Founders (Digraj Sir, Shobhit Sir, Prashant Sir): mention respectfully, only if it truly fits. Names are not required.
 - Strongest approved examples: "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity" (posted immediately).
 - Other approved examples: "OpenTofu licence risk"; "Blameless postmortems ownership"; "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson"; "Invisible technology classroom".
-- Rejected topics: "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt" (no reasons given). Don't infer a cause; avoid repeating these angles unless he asks.
-- Image change requests: change only the image, keep the post wording the same.
+- Rejected topics: "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt" (no reasons given). Don't infer a cause; avoid repeating unless he asks.
+- Image change requests: change only the image, keep the post wording identical.
 - Images: he often asks for a different photo with no direction, so vary visuals and avoid repeating the same scene style.
 - Avoid the conference-stage podium speaker scene (dark blazer, open-collar shirt, gesturing mid-sentence, softly lit audience); rejected.
 - Avoid the seated standing-desk office scene (two dashboard monitors, rolled-up sleeves, light blue shirt, half-smile over laptop); replaced.

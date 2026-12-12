@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569467,
+  "telegram_offset": 83569468,
   "next_id": 5,
   "topic_index": 4,
   "drafts": [
@@ -187,5 +187,6 @@
       "score": 5,
       "reason": "One person in a smart-casual checked blazer and jeans, with a clear smile, visible eyes (clear glasses) and a confident pose. Weaknesses: it's a full-body shot, so the face is small. The ornate wedding-venue background is busy and the lighting is warm, which would make a clean cutout harder. The pose is a bit stiff, and a blurry object intrudes at the bottom. It's usable but not ideal."
     }
-  }
+  },
+  "awaiting_edit": 3
 }

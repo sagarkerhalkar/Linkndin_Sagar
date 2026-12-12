@@ -52,15 +52,57 @@ def find_draft(state, did):
     return None
 
 
-def next_free_date(cfg, state) -> str:
-    """Earliest day (today if before post time) that has no approved post yet."""
-    taken = {d["scheduled_date"] for d in drafts_with(state, "approved", "posted") if d.get("scheduled_date")}
-    day = now_local(cfg).date()
-    if past_time(cfg, cfg["post_time"]):
+def day_slots(cfg, state, day_iso):
+    """Posting times for a day: your custom plan for that day, else one post at post_time (3 PM)."""
+    return state.get("day_slots", {}).get(day_iso) or [cfg["post_time"]]
+
+
+def slot_of(cfg, d):
+    return d.get("scheduled_date"), d.get("scheduled_time") or cfg["post_time"]
+
+
+def next_free_slot(cfg, state):
+    """Earliest free (date, time) slot that is still in the future."""
+    taken = {slot_of(cfg, d) for d in drafts_with(state, "approved", "posted") if d.get("scheduled_date")}
+    now = now_local(cfg)
+    soon = (now + timedelta(minutes=5)).strftime("%H:%M")
+    day = now.date()
+    for _ in range(400):
+        iso = day.isoformat()
+        for t in day_slots(cfg, state, iso):
+            if iso == now.date().isoformat() and t <= soon:
+                continue
+            if (iso, t) not in taken:
+                return iso, t
         day += timedelta(days=1)
-    while day.isoformat() in taken:
-        day += timedelta(days=1)
-    return day.isoformat()
+    raise RuntimeError("no free slot")
+
+
+def plan_days(cfg, state, count, days, start_offset=0):
+    """e.g. count=5, days=1 -> 5 posts today; count=3, days=3 -> 3 posts a day for 3 days.
+    Times are spread between 10:00 and 21:00 (from now on, for today)."""
+    now = now_local(cfg)
+    plan = state.setdefault("day_slots", {})
+    out = {}
+    for i in range(days):
+        day = now.date() + timedelta(days=start_offset + i)
+        start = now.replace(hour=10, minute=0, second=0, microsecond=0)
+        start = start.replace(year=day.year, month=day.month, day=day.day)
+        end = start.replace(hour=21, minute=0)
+        if day == now.date():
+            start = max(start, now + timedelta(minutes=10))
+            if end - start < timedelta(minutes=45 * max(count - 1, 0)):
+                end = start + timedelta(minutes=45 * max(count - 1, 0))
+        if count == 1:
+            times = [cfg["post_time"]] if day != now.date() or (now.strftime("%H:%M") < cfg["post_time"]) \
+                else [start.strftime("%H:%M")]
+        else:
+            step = (end - start) / (count - 1)
+            times = [(start + step * k).strftime("%H:%M") for k in range(count)]
+        times = sorted(set(t for t in times if t <= "23:59"))
+        plan[day.isoformat()] = times
+        out[day.isoformat()] = times
+    return out
 
 
 def nice_date(iso: str) -> str:

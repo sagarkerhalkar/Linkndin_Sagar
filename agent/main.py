@@ -9,16 +9,18 @@ import os
 import sys
 import traceback
 
-from . import aiphoto, hfphoto, image, linkedin, photos, telegram, writer
-from .common import (IMAGES_DIR, ROOT, drafts_with, find_draft, load_config, load_state, next_free_date,
+from . import aiphoto, hfphoto, image, linkedin, photos, studio, telegram, writer
+from .common import (IMAGES_DIR, ROOT, drafts_with, find_draft, load_config, load_state, next_free_slot, plan_days, slot_of,
                      nice_date, now_local, past_time, save_state)
 
 HELP = """🤖 LinkedIn agent commands (English / Hinglish dono chalega):
 
-approve 1            → post #1 approve (next free day, 3 PM pe jayega)
+approve 1            → post #1 approve (next free slot; default roz 3 PM)
 approve 1 3          → multiple approve, ek-ek din schedule
 approve devops       → subject ke first word se
 approve all          → sab approve
+aaj 5 post bhejo     → aaj 5 post (10 AM - 9 PM ke beech)
+next 3 din 3 post daily → 3 din tak roz 3 post
 change 2 thoda short karo, AWS example add karo   (wording change)
 image 2 / photo badlo 2 → sirf photo change (dusri photo + naya look), wording same
 📷 Kai photos bhejo  → har post me alag photo use hogi
@@ -41,27 +43,40 @@ def send_draft(d, note=""):
 
 
 def render(cfg, d, extra="", state=None, new_photo=False):
-    """Post picture: an AI-made professional photo of you, or the designed card as a fallback."""
+    """Post picture: your real photo on a professional background (default), or AI / card modes."""
+    old = d.get("image")
+    if old and (ROOT / old).exists():
+        (ROOT / old).unlink()  # keep the repo small
     if state is not None and (new_photo or not d.get("photo") or not (ROOT / d["photo"]).exists()):
         avoid = set(photos.recent_used(state)) | ({d["photo"]} if d.get("photo") else set())
         d["photo"] = photos.pick(cfg, state, avoid=avoid)
     photo = ROOT / (d.get("photo") or cfg["photo"])
+    mode = cfg.get("photo_mode", "studio")
+    if photo.exists() and mode == "studio":
+        # your REAL photo on a professional background; your face is never changed
+        if new_photo or "photo_seed" not in d:
+            d["photo_seed"] = __import__("random").randint(0, 10**6)
+        path = IMAGES_DIR / f"post-{d['id']}-{d['photo_seed']}.jpg"
+        try:
+            studio.make_studio_photo(photo, path, seed=d["photo_seed"])
+            d["image"] = str(path.relative_to(ROOT))
+            return
+        except Exception:
+            traceback.print_exc()
     scene = d.get("scene") or "modern corporate office with city skyline, confident smile"
     if extra:
         scene += ", " + extra
-    if photo.exists() and cfg.get("ai_photo", True):
+    if photo.exists() and mode == "ai":
         path = IMAGES_DIR / f"post-{d['id']}-ai.jpg"
         try:
-            if aiphoto.enabled():  # optional paid Gemini, only if GEMINI_API_KEY is set
+            if aiphoto.enabled():
                 aiphoto.make_ai_photo(photo, scene, path, model=cfg.get("gemini_image_model", "gemini-3.1-flash-image"))
-            else:  # free Hugging Face
+            else:
                 hfphoto.make_ai_photo(photo, scene, path)
             d["image"] = str(path.relative_to(ROOT))
             return
-        except Exception as e:
+        except Exception:
             traceback.print_exc()
-            telegram.send_text(f"⚠️ AI photo for #{d['id']} didn't work this time (free service busy). "
-                               f"Using your real photo design instead. Send 'image {d['id']}' later to try again.")
     path = IMAGES_DIR / f"post-{d['id']}.jpg"
     image.make_image(path, d["topic"], d["tag"], d["headline"], d["subline"], cfg["name"], cfg["title"],
                      photo, style=d.get("style", image.STYLES[0]))
@@ -114,21 +129,37 @@ def change_image(cfg, state, d, instructions):
     photos.feedback(state, d.get("photo"), "rejected")  # he didn't like this photo
     writer.update_learnings(f"He asked for a different photo/image on the post '{d['subject']}'. Old scene: "
                             f"{d.get('scene', '')}. His wish: {instructions or 'none'}")
-    d.update(writer.new_image_text(d["text"], d["headline"], instructions))
+    if cfg.get("photo_mode", "studio") != "studio":
+        d.update(writer.new_image_text(d["text"], d["headline"], instructions))
     render(cfg, d, extra=instructions, state=state, new_photo=True)
     save_state(state)
-    status = f"approved for {nice_date(d['scheduled_date'])}" if d["status"] == "approved" else "waiting for approval"
+    status = (f"approved for {nice_date(d['scheduled_date'])} {slot_of(cfg, d)[1]}" if d["status"] == "approved"
+              else "waiting for approval")
     telegram.send_photo(ROOT / d["image"], f"🖼️ New image for #{d['id']} · {d['subject']} (post wording unchanged, {status})")
 
 
 def queue_text(state):
+    cfg = load_config()
     pend = drafts_with(state, "pending")
-    sched = sorted(drafts_with(state, "approved"), key=lambda d: d["scheduled_date"])
+    sched = sorted(drafts_with(state, "approved"), key=lambda d: slot_of(cfg, d))
     lines = ["📋 Waiting for approval:"]
     lines += [f"  #{d['id']} {d['subject']}" for d in pend] or ["  (none)"]
-    lines.append("📅 Scheduled (3 PM):")
-    lines += [f"  {nice_date(d['scheduled_date'])}: #{d['id']} {d['subject']}" for d in sched] or ["  (none)"]
+    lines.append("📅 Scheduled:")
+    lines += [f"  {nice_date(d['scheduled_date'])} {slot_of(cfg, d)[1]}: #{d['id']} {d['subject']}" for d in sched] or ["  (none)"]
     return "\n".join(lines)
+
+
+def assign_slot(cfg, state, d):
+    d["scheduled_date"], d["scheduled_time"] = next_free_slot(cfg, state)
+
+
+def reschedule_all(cfg, state):
+    """Re-pack every approved (not yet posted) post into the earliest free slots, in the same order."""
+    todo = sorted(drafts_with(state, "approved"), key=lambda d: slot_of(cfg, d) if d.get("scheduled_date") else ("9999", ""))
+    for d in todo:
+        d["scheduled_date"] = d["scheduled_time"] = None
+    for d in todo:
+        assign_slot(cfg, state, d)
 
 
 def handle_message(cfg, state, msg):
@@ -156,8 +187,8 @@ def handle_message(cfg, state, msg):
                 d = find_draft(state, i)
                 if d and d["status"] == "pending":
                     d["status"] = "approved"
-                    d["scheduled_date"] = next_free_date(cfg, state)
-                    done.append(f"#{d['id']} {d['subject']} → {nice_date(d['scheduled_date'])} 3 PM")
+                    assign_slot(cfg, state, d)
+                    done.append(f"#{d['id']} {d['subject']} → {nice_date(d['scheduled_date'])} {d['scheduled_time']}")
                     photos.feedback(state, d.get("photo"), "approved")
                     writer.update_learnings(f"He approved this post (good example of what he likes): {d['subject']}")
             telegram.send_text("✅ Approved:\n" + "\n".join(done) if done else "Koi pending draft nahi mila. 'list' bhejo.")
@@ -184,11 +215,28 @@ def handle_message(cfg, state, msg):
             for i in ids:
                 d = find_draft(state, i)
                 if d and d["status"] == "approved":
-                    d["status"], d["scheduled_date"] = "pending", None
+                    d["status"], d["scheduled_date"], d["scheduled_time"] = "pending", None, None
             telegram.send_text(queue_text(state))
         elif act == "new":
             telegram.send_text("🧠 Naya draft bana raha hoon...")
             new_draft(cfg, state, ins)
+        elif act == "schedule":
+            count, days = max(1, min(a.get("count") or 1, 10)), max(1, min(a.get("days") or 1, 30))
+            plan = plan_days(cfg, state, count, days, max(0, a.get("start_offset") or 0))
+            reschedule_all(cfg, state)
+            save_state(state)
+            lines = [f"📅 Plan set: {count} post/day for {days} day(s)"]
+            lines += [f"  {nice_date(day)}: {', '.join(t)}" for day, t in plan.items()]
+            need = sum(len(t) for t in plan.values())
+            have = len([d for d in drafts_with(state, "approved") if d["scheduled_date"] in plan])
+            lines.append(f"\n✅ {have} approved posts fit in these slots.")
+            missing = need - have - len(drafts_with(state, "pending"))
+            if need > have:
+                lines.append(f"👉 {need - have} more needed. Pending drafts approve karo"
+                             + (f"; {missing} naye drafts bana raha hoon..." if missing > 0 else "."))
+            telegram.send_text("\n".join(lines) + "\n\n" + queue_text(state))
+            for _ in range(max(0, min(missing, 6))):
+                new_draft(cfg, state)
         elif act == "list":
             telegram.send_text(queue_text(state))
         elif act == "help":
@@ -223,22 +271,24 @@ def process_telegram(cfg, state):
 
 
 def publish_due(cfg, state):
-    if not past_time(cfg, cfg["post_time"]):
-        return
-    today = now_local(cfg).date().isoformat()
-    for d in drafts_with(state, "approved"):
-        if d["scheduled_date"] and d["scheduled_date"] <= today:
-            try:
-                urn = linkedin.create_post(d["text"], ROOT / d["image"], f"{d['headline']} - {cfg['name']}")
-                d["status"], d["posted_urn"] = "posted", urn
-                d["posted_at"] = now_local(cfg).isoformat(timespec="minutes")
-                save_state(state)
-                link = f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
-                telegram.send_text(f"🚀 Posted on LinkedIn: #{d['id']} {d['subject']}\n{link}")
-            except Exception as e:
-                traceback.print_exc()
-                telegram.send_text(f"⚠️ LinkedIn post #{d['id']} failed: {e}\nToken expire ho gaya ho to naya token secret me daalo.")
-            break  # one post per day
+    now = now_local(cfg)
+    key = (now.date().isoformat(), now.strftime("%H:%M"))
+    due = sorted((d for d in drafts_with(state, "approved") if d.get("scheduled_date") and slot_of(cfg, d) <= key),
+                 key=lambda d: slot_of(cfg, d))
+    for d in due[:1]:  # one post per run; the next one goes a few seconds later
+        try:
+            urn = linkedin.create_post(d["text"], ROOT / d["image"], f"{cfg['name']} - {d['subject']}")
+            d["status"], d["posted_urn"] = "posted", urn
+            d["posted_at"] = now.isoformat(timespec="minutes")
+            save_state(state)
+            link = f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
+            telegram.send_text(f"🚀 Posted on LinkedIn: #{d['id']} {d['subject']}\n{link}")
+        except Exception as e:
+            traceback.print_exc()
+            d["scheduled_time"] = (now + __import__("datetime").timedelta(minutes=30)).strftime("%H:%M")  # retry later
+            save_state(state)
+            telegram.send_text(f"⚠️ LinkedIn post #{d['id']} failed: {e}\nToken expire ho gaya ho to naya token secret me daalo. "
+                               f"30 min baad dobara try karunga.")
 
 
 def remind(cfg, state):
@@ -266,14 +316,14 @@ def run():
     state = load_state()
     telegram.CHAT["id"] = os.environ.get("TELEGRAM_CHAT_ID", "").strip() or str(state.get("telegram_chat_id") or "")
     process_telegram(cfg, state)
-    if telegram.CHAT["id"] and cfg.get("ai_photo", True) and not state.get("ai_photos_v1"):
-        # one-time: give drafts made before the AI-photo feature a professional AI photo
-        state["ai_photos_v1"] = True
+    if telegram.CHAT["id"] and not state.get("studio_photos_v1"):
+        # one-time: replace the wrong AI photos with your real photo on a professional background
+        state["studio_photos_v1"] = True
         save_state(state)
         for d in drafts_with(state, "pending", "approved"):
-            render(cfg, d, state=state)
+            render(cfg, d, state=state, new_photo=True)
             save_state(state)
-            telegram.send_photo(ROOT / d["image"], f"🖼️ New AI photo for #{d['id']} · {d['subject']} (wording same)")
+            telegram.send_photo(ROOT / d["image"], f"🖼️ #{d['id']} · {d['subject']}: your REAL photo now (wording same)")
     if not telegram.CHAT["id"]:
         print("Waiting for you to send 'hi' to the Telegram bot.")
         return

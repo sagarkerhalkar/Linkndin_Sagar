@@ -149,11 +149,14 @@ COMMAND_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "action": {"type": "string", "enum": ["approve", "change", "image", "reject", "unschedule", "new", "list", "help", "chat"]},
+                    "action": {"type": "string", "enum": ["approve", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
                     "ids": {"type": "array", "items": {"type": "integer"}},
                     "instructions": {"type": "string"},
+                    "count": {"type": "integer"},
+                    "days": {"type": "integer"},
+                    "start_offset": {"type": "integer"},
                 },
-                "required": ["action", "ids", "instructions"],
+                "required": ["action", "ids", "instructions", "count", "days", "start_offset"],
                 "additionalProperties": False,
             },
         }
@@ -182,6 +185,10 @@ Convert it to actions on the drafts above.
 - reject: discard these drafts. unschedule: move an approved draft back to waiting.
 - new: he wants a post now ("i want post", "post chahiye", "post do", "ek post banao", "new"); create a fresh
   draft; instructions = any topic he asked for (empty if none).
+- schedule: he wants a different number of posts per day, e.g. "aaj 5 post bhejo" -> count=5, days=1,
+  start_offset=0; "next 3 din roz 3 post" -> count=3, days=3, start_offset=0 (1 if he says from tomorrow / kal se).
+  For every other action set count=0, days=0, start_offset=0.
+- image: also when he says the photo is wrong / not him ("ye main nahi hu", "not me", "photo galat hai").
 - list: show the queue. help: show commands. chat: anything else (instructions = short friendly reply in his language).
 Drafts may be referred to by number ("1", "#1", "pehla", "dusra" = order in the waiting list) or by
 the first word of the subject. Map them to the draft ids shown.

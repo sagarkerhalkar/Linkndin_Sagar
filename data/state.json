@@ -1,15 +1,15 @@
 {
-  "telegram_offset": 83569489,
-  "next_id": 13,
-  "topic_index": 12,
+  "telegram_offset": 83569490,
+  "next_id": 14,
+  "topic_index": 13,
   "drafts": [
     {
       "id": 1,
       "topic": "ai_it_news",
       "tag": "AI & TECH",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T16:19+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-13",
       "feedback": [],
       "subject": "Pull request security agents",
       "headline": "Security review is moving into the pull request",
@@ -27,7 +27,8 @@
         "AI reviews first; humans decide shipping",
         "Set blocking rules before rollout"
       ],
-      "photo_seed": 400459
+      "photo_seed": 400459,
+      "scheduled_time": "15:00"
     },
     {
       "id": 2,
@@ -358,6 +359,34 @@
       "photo_seed": 684489,
       "theme": "light",
       "image": "data/images/post-12-684489.jpg"
+    },
+    {
+      "id": 13,
+      "topic": "devops_news",
+      "tag": "DEVOPS NEWS",
+      "status": "pending",
+      "created": "2026-12-12T18:59+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Kubernetes upgrade debt",
+      "headline": "Old clusters have no patch. Only a bill.",
+      "subline": "Two Kubernetes CVEs show why upgrade discipline is a leadership decision, not an ops chore.",
+      "points": [
+        "Two high-severity CVEs chain together",
+        "1.34 and older: no fix",
+        "Upgrade cadence is risk policy"
+      ],
+      "viral_tip": "Post Tue-Thu 8-9 AM IST ya 9 AM CET for global reach. First comment mein ek simple 'Kubernetes version audit' checklist daalo aur CTO/platform leaders ko tag karo.",
+      "scene": "in a bright, modern data centre aisle with rows of server racks, navy blazer over a plain shirt, holding a tablet, looking at the camera with a calm, confident expression",
+      "text": "On December 9, Kubernetes shipped patches for two high-severity vulnerabilities. For anyone running version 1.34 or older, the message was simple: there is no patch for you.\n\nAccording to the Kubernetes Security Response Committee's disclosure, as summarised by ComputingForGeeks, the fixes landed in 1.37.4, 1.36.8 and 1.35.12. Older minor lines get no fix. You have to upgrade the whole minor version.\n\nThe two flaws are rated 8.0 and 8.8. One is in the API server. The other is in the controller manager's garbage collector. Reportedly, the second can leak a powerful service account token, and that token can be used to reach the first.\n\nThat chaining is the part I want leaders to notice.\n\nSmall gaps rarely hurt alone. They hurt when they connect.\n\nAn old cluster is not a stable cluster. It is a decision to take on risk, with the bill delayed.\n\nWhat I would ask this quarter:\n\n1. Which production clusters are on a version that no longer gets patches?\n2. How long would an emergency minor upgrade take us, in days?\n3. Who has permission to write CRDs, and do they still need it?\n4. Do we have audit logging on before we need it?\n\nSecurity is not only about reacting fast. It is about keeping the ground flat enough that you can.\n\nUpgrade cadence is a risk policy. Treat it like one.\n\nWhen did your team last do a Kubernetes minor upgrade, and how did it go?\n\n#Kubernetes #CTO #DevOps #CloudSecurity #TechLeadership",
+      "sources": [
+        "https://computingforgeeks.com/kubernetes-cve-2026-124275-126533-check-patch/",
+        "https://www.secnews.gr/en/757120/kubernetes-cve-2026-124275-kube-apiserver/"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 645607,
+      "theme": "dark",
+      "image": "data/images/post-13-645607.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -390,7 +419,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 2,
+      "approved": 3,
       "rejected": 1
     }
   },

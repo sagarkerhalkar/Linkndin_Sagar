@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569484,
+  "telegram_offset": 83569485,
   "next_id": 11,
   "topic_index": 10,
   "drafts": [
@@ -258,9 +258,10 @@
       "scene": "Seated at a standing desk in a bright modern engineering office, two monitors showing dashboards behind him, rolled-up sleeves, light blue shirt, relaxed half-smile while reviewing a laptop",
       "text": "Most teams do not have an observability problem. They have a telemetry routing problem.\n\nI see the same pattern often. Every service ships logs, metrics and traces straight to one vendor, using that vendor's agent.\n\nIt works well, until the bill arrives. Or until someone wants to change tools.\n\nThen the real cost appears: every service has to be re-instrumented.\n\nThis is why I like OpenTelemetry, and especially the Collector.\n\nThe SDKs give you one standard way to instrument your code. The Collector sits in the middle and gives you control over what happens next.\n\nIn practice, teams use it to:\n\n→ Drop noisy health-check traces before they cost money\n→ Remove sensitive fields before data leaves your network\n→ Sample traces so errors and slow requests are kept\n→ Send the same data to two backends during a migration\n\nNone of this needs a change in application code. It is a config change in one place.\n\nThe lesson goes beyond tooling.\n\nWhen you own the pipeline, the vendor becomes a choice you can revisit. When you do not, it becomes a dependency you defend.\n\nGood leaders keep their options open before they need them.\n\nInstrument once. Decide later.\n\nIf you could filter out one type of telemetry noise today, what would it be?\n\n#OpenTelemetry #DevOps #Observability #PlatformEngineering #SRE",
       "sources": [],
-      "photo": "assets/photos/photo-021.jpg",
-      "photo_seed": 807420,
-      "image": "data/images/post-10-807420.jpg"
+      "photo": "assets/photos/photo-018.jpg",
+      "photo_seed": 675216,
+      "image": "data/images/post-10-675216.jpg",
+      "style": "portrait_left"
     }
   ],
   "last_reminder_date": null,
@@ -282,7 +283,7 @@
     },
     "assets/photos/photo-021.jpg": {
       "approved": 0,
-      "rejected": 1
+      "rejected": 2
     },
     "assets/photos/photo-013.jpg": {
       "approved": 2,

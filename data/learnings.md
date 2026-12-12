@@ -15,7 +15,7 @@
   - IaC/Terraform
   - Kubernetes packaging/config (e.g., Helm versus Kustomize)
   - autoscaling/capacity (e.g., scheduled autoscaling)
-  - storage/tiering (e.g., flash tiering, wear-based NVMe replacement)
+  - storage/tiering (e.g., flash tiering)
   - cloud migration/compute/pricing (e.g., Graviton, Azure regional price rise)
   - device/laptop fleet refresh
 - Next Toppers angle: hands-on IT behind a fast-growing ed-tech company (live classes, exam-day traffic spikes, network redundancy, cloud + on-prem mix, monitoring, failover), with 2-3 concrete technical details a CXO can use.
@@ -24,7 +24,7 @@
 - Founders (Digraj Sir, Shobhit Sir, Prashant Sir): mention respectfully, only if it truly fits. Names are not required.
 - Strongest approved examples: "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity" (posted immediately); "Nitro sandboxes pod isolation"; "Segment spinner thinking".
 - Other approved examples: "OpenTofu licence risk"; "Blameless postmortems ownership"; "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson".
-- Rejected topics (no reasons given; don't infer a cause; avoid repeating unless he asks): "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt", "Calendar laptop refresh", "Terraform saved plan".
+- Rejected topics (no reasons given; don't infer a cause; avoid repeating unless he asks): "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt", "Calendar laptop refresh", "Terraform saved plan", "Wear-based NVMe replacement".
 - Images: change only the image when asked and keep the post wording identical. He often asks for a different photo with no direction, so vary visuals and avoid repeating the same scene style.
 - Avoid the conference-stage podium speaker scene (dark blazer, open-collar shirt, gesturing mid-sentence, softly lit audience); rejected.
 - Avoid the seated standing-desk office scene (two dashboard monitors, rolled-up sleeves, light blue shirt, half-smile over laptop); replaced.

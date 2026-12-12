@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569511,
-  "next_id": 18,
-  "topic_index": 17,
+  "telegram_offset": 83569512,
+  "next_id": 19,
+  "topic_index": 18,
   "drafts": [
     {
       "id": 1,
@@ -457,7 +457,7 @@
       "id": 15,
       "topic": "ai_it_news",
       "tag": "AI & TECH",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-12T19:03+05:30",
       "scheduled_date": null,
       "feedback": [
@@ -557,6 +557,36 @@
       "format": "this vs that",
       "image_style": "leader",
       "photo_seed": 350696
+    },
+    {
+      "id": 18,
+      "topic": "devops_tools",
+      "tag": "DEVOPS TOOLS",
+      "status": "pending",
+      "created": "2026-12-12T19:36+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Argo self-heal observations",
+      "headline": "ArgoCD never forgets what Git said",
+      "subline": "Five small things from running GitOps with ArgoCD on live-class infrastructure",
+      "statement": "Self-heal doesn't remove manual fixes. It just makes them visible within three minutes.",
+      "big_number": "3 min",
+      "big_number_label": "default ArgoCD reconcile interval",
+      "points": [
+        "Synced is not healthy",
+        "HPA replicas fight Git",
+        "Prune only stateless apps"
+      ],
+      "viral_tip": "Post around 8-9 am IST on a weekday. In the first comment, ask people whether they run selfHeal on production. Reply to every early comment quickly.",
+      "scene": "Standing beside a rack in a small, tidy server room, charcoal sweater over a collared shirt, holding a tablet that shows a deployment graph, calm and focused",
+      "text": "ArgoCD notes from the last few weeks:\n\nA quick kubectl edit during a live class was quietly reverted. selfHeal put Git's version back, and the default reconcile interval is 3 minutes.\n\nAn app showed Synced in green while its pods were crash-looping. Synced only means the cluster matches Git. It doesn't mean the app is healthy.\n\nOur HPA and Git kept arguing about replica counts until I added ignoreDifferences for spec.replicas.\n\nI turned prune on only for stateless apps. I'm not ready to let a deleted YAML file take a PVC with it.\n\nThe best alert we added was not for failed syncs. It fires when an app stays OutOfSync for more than 15 minutes.\n\nWhat connects them: ArgoCD doesn't make a team disciplined. It makes every shortcut visible, and it does that within minutes.\n\nI might be wrong, but I think selfHeal is more of a culture setting than a technical one.\n\nDo you run selfHeal on production, or only on staging? What made you choose that?\n\n#DevOps #Kubernetes #ArgoCD #GitOps #TechLeadership #CTO",
+      "sources": [],
+      "format": "observations",
+      "image_style": "leader",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 57027,
+      "theme": "light",
+      "image": "data/images/post-18-57027.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -590,7 +620,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 8,
-      "rejected": 5
+      "rejected": 6
     }
   },
   "next_photo": 24,
@@ -703,5 +733,5 @@
     ]
   },
   "paused": false,
-  "format_index": 7
+  "format_index": 8
 }

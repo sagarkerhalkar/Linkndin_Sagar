@@ -495,7 +495,7 @@
       "id": 16,
       "topic": "cloud",
       "tag": "CLOUD",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-12T19:03+05:30",
       "scheduled_date": "2026-12-12",
       "feedback": [
@@ -526,7 +526,9 @@
       "format": "open question",
       "image_style": "quote",
       "photo_seed": 932371,
-      "scheduled_time": "21:31"
+      "scheduled_time": "21:31",
+      "posted_urn": "urn:li:share:7537547090617556992",
+      "posted_at": "2026-12-12T21:31+05:30"
     },
     {
       "id": 17,

@@ -370,6 +370,12 @@ def process_telegram(cfg, state):
 
 def replace_posted(cfg, state):
     """Delete + repost published posts listed in state['repost_queue'] with the new image (only when he asked)."""
+    req = ROOT / "data" / "repost_request.json"
+    if req.exists():  # request file written outside the bot (e.g. from the setup chat)
+        import json
+        state["repost_queue"] = (state.get("repost_queue") or []) + json.loads(req.read_text())
+        req.unlink()
+        save_state(state)
     queue = state.get("repost_queue") or []
     while queue:
         i = queue[0]

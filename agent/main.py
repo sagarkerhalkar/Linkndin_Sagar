@@ -132,9 +132,24 @@ def render(cfg, d, extra="", state=None, new_photo=False):
 
 
 def build_context(state):
-    recent = [d["subject"] for d in state["drafts"][-20:]]
+    recent = [d["subject"] for d in state["drafts"][-30:]]
     approved = [d["text"] for d in drafts_with(state, "approved", "posted")][-3:]
     return recent, approved
+
+
+def too_similar(data, state):
+    """True if the new draft's opening or subject is too close to a recent one."""
+    from difflib import SequenceMatcher
+    first = data["text"].splitlines()[0].lower()
+    words = set(data["subject"].lower().split())
+    for d in state["drafts"][-20:]:
+        if not d.get("text"):
+            continue
+        if SequenceMatcher(None, first, d["text"].splitlines()[0].lower()).ratio() > 0.55:
+            return True
+        if len(words & set(d["subject"].lower().split())) >= 2:
+            return True
+    return False
 
 
 def new_draft(cfg, state, topic_hint=""):
@@ -144,7 +159,16 @@ def new_draft(cfg, state, topic_hint=""):
     if topic_hint:
         topic["brief"] = f"{topic_hint} (user's request)"
     recent, approved = build_context(state)
-    data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat())
+    openings = [d["text"].splitlines()[0][:140] for d in state["drafts"][-15:] if d.get("text")]
+    fmt = writer.FORMATS[state.get("format_index", 0) % len(writer.FORMATS)]
+    state["format_index"] = state.get("format_index", 0) + 1
+    data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
+                             recent_openings=openings, fmt=fmt)
+    if too_similar(data, state):  # one retry with a stronger nudge
+        fmt = writer.FORMATS[state["format_index"] % len(writer.FORMATS)]
+        state["format_index"] += 1
+        data = writer.write_post(topic, recent + [data["subject"]], approved, now_local(cfg).date().isoformat(),
+                                 recent_openings=openings + [data["text"].splitlines()[0][:140]], fmt=fmt)
     d = {"id": state["next_id"], "topic": topic["key"], "tag": topic["tag"], "status": "pending",
          "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data}
     state["next_id"] += 1
@@ -429,6 +453,25 @@ def process_telegram(cfg, state):
             telegram.send_text(f"⚠️ Error: {e}")
 
 
+def rewrite_requested(cfg, state):
+    """Rewrite drafts listed in data/rewrite_request.json with a fresh angle and send them for approval again."""
+    import json
+    req = ROOT / "data" / "rewrite_request.json"
+    if not req.exists():
+        return
+    items = json.loads(req.read_text())
+    req.unlink()
+    save_state(state)
+    for it in items:
+        d = find_draft(state, it["id"])
+        if d and d["status"] in ("approved", "pending"):
+            try:
+                change_draft(cfg, state, d, it["instructions"])
+            except Exception as e:
+                traceback.print_exc()
+                telegram.send_text(f"⚠️ Rewrite #{it['id']} failed: {e}")
+
+
 def replace_posted(cfg, state):
     """Delete + repost published posts listed in state['repost_queue'] with the new image (only when he asked)."""
     req = ROOT / "data" / "repost_request.json"
@@ -520,6 +563,7 @@ def run():
     cfg["_performance"] = performance_summary(state)
     writer.init(cfg)
     replace_posted(cfg, state)
+    rewrite_requested(cfg, state)
     process_telegram(cfg, state)
     if not telegram.CHAT["id"]:
         print("Waiting for you to send 'hi' to the Telegram bot.")

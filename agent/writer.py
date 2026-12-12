@@ -175,9 +175,33 @@ def read_stats(text="", image_path=None):
     return json.loads(re.search(r"\{.*\}", out, re.S).group(0))
 
 
-def write_post(topic, recent_subjects, approved_examples, today, change_request=None, previous=None):
+FORMATS = [
+    "a short real story (an outage, a migration, a hardware failure) told in 5-6 lines, then the lesson",
+    "a striking number or statistic as the first line, then what it means",
+    "myth vs reality: 3 common myths and the truth",
+    "a practical step-by-step checklist (5 steps) a team can apply this week",
+    "a clear comparison (A vs B: when to choose which), with a simple decision rule",
+    "a contrarian opinion that challenges common advice, backed by evidence",
+    "a 'what I would tell a new CTO/CIO' advice list",
+    "a mini case study of a well-known company (what they did, result, takeaway)",
+    "a prediction for the next 12-24 months with 3 reasons",
+    "a question-led post: open with a sharp question, answer it in 3 points",
+]
+
+
+def write_post(topic, recent_subjects, approved_examples, today, change_request=None, previous=None,
+               recent_openings=None, fmt=None):
     parts = [f"Today is {today}. Write one LinkedIn post.",
              f"Topic area: {topic['brief']}"]
+    if fmt:
+        parts.append(f"Post format for this one (must follow): {fmt}.")
+    if recent_openings:
+        parts.append("VARIETY IS CRITICAL. He complained that posts feel the same. Here are the first lines of his "
+                     "recent posts. Your post must use a completely different subject, angle, opening style, sentence "
+                     "pattern and structure. Do NOT start with 'I work in', 'The most ... is', 'Most teams', "
+                     "'Your company', or any pattern below:\n- " + "\n- ".join(recent_openings))
+    parts.append("Mix leader-level business impact with real hands-on technical depth (specific technologies, "
+                 "versions, specs, commands or architecture details) so engineers AND executives learn something.")
     if topic["key"] == "nexttoppers":
         parts.append(f"Context: {CFG.get('nexttoppers_note', '')}")
     if topic.get("news"):

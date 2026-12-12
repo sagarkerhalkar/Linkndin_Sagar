@@ -19,7 +19,9 @@ THEMES = {
 ACCENTS = {
     "ai_it_news": (124, 58, 237), "cloud": (2, 132, 199), "devops_tools": (5, 150, 105),
     "devops_culture": (37, 99, 235), "infra_softdev": (234, 88, 12), "devops_news": (225, 29, 72),
-    "nexttoppers": (217, 119, 6),
+    "nexttoppers": (217, 119, 6), "it_hardware": (71, 85, 105), "networking": (8, 145, 178),
+    "onprem_infra": (180, 83, 9), "cloud_infra": (14, 116, 144), "devops_practice": (22, 163, 74),
+    "ai_infra": (147, 51, 234), "security_infra": (220, 38, 38), "software_dev": (79, 70, 229),
 }
 
 

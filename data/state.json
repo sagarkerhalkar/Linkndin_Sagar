@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569537,
-  "next_id": 27,
-  "topic_index": 26,
+  "telegram_offset": 83569538,
+  "next_id": 28,
+  "topic_index": 27,
   "drafts": [
     {
       "id": 1,
@@ -818,9 +818,9 @@
       "id": 26,
       "topic": "it_hardware",
       "tag": "IT HARDWARE",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T19:41+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-17",
       "feedback": [],
       "subject": "Switches outlive servers",
       "headline": "Buy the switch for ten years",
@@ -842,7 +842,38 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 787471,
       "theme": "light",
-      "image": "data/images/post-26-787471.jpg"
+      "image": "data/images/post-26-787471.jpg",
+      "scheduled_time": "15:00"
+    },
+    {
+      "id": 27,
+      "topic": "networking",
+      "tag": "NETWORKING",
+      "status": "pending",
+      "created": "2026-12-12T19:42+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Mesh versus wired campus",
+      "headline": "Wi-Fi mesh lost. Wired backhaul won.",
+      "subline": "Two ways I tried to extend our office network, and where each won",
+      "statement": "A mesh network is great until the day everyone needs it at once. Cables don't care how many people join.",
+      "big_number": "40%",
+      "big_number_label": "throughput drop on mesh hop during peak",
+      "points": [
+        "Mesh: fast to deploy",
+        "Wired backhaul: predictable",
+        "Monitor before you decide"
+      ],
+      "viral_tip": "Pehle 1 ghante mein reply karo. First comment mein apna Wi-Fi channel/UniFi ya Aruba setup poochho. Network engineers aur IT heads ko tag karo.",
+      "scene": "standing in a bright open-plan office corridor beside a ceiling-mounted Wi-Fi access point, charcoal shirt, holding a laptop under one arm, relaxed half-smile",
+      "text": "When we added a second floor, I had two options for the Wi-Fi: wireless mesh or wired backhaul. I tried both, one after the other.\n\nMesh came first. Four access points, no cabling work, live in a single afternoon. I'll be honest, I loved it.\n\nFor three weeks it was fine.\n\nThen an all-hands plus a live-class rehearsal landed in the same hour. Roughly 120 clients, and the AP two hops from the switch dropped about 40% of its throughput. Every wireless hop shares the same radio airtime, so each hop costs you roughly half of what the previous one carried. Video calls started freezing on one side of the floor, and the monitoring showed retries climbing well before anyone complained.\n\nSo we ran Cat6A to each AP, on PoE+ ports in their own VLAN, with the uplinks on a separate management segment.\n\nWhere each one won for me:\n\n→ Mesh: speed of deployment, and a good fit for temporary spaces and events\n→ Wired backhaul: predictable latency, easier to monitor, and one failure only hurts one AP\n\nThe cabling cost us two days and a little patience. The mesh saved us a week of planning, but it gave us a problem we could only see at peak.\n\nWhere I've landed: I now treat mesh as a bridge, not a foundation. I might be wrong for small offices, where it can last for years.\n\nHave you ever run a mesh network past its comfortable size? At what number of users did you first notice it?\n\n#Networking #CTO #TechLeadership #ITInfrastructure #Wifi #DigitalTransformation",
+      "sources": [],
+      "format": "this vs that",
+      "image_style": "leader",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 337204,
+      "theme": "dark",
+      "image": "data/images/post-27-337204.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -875,7 +906,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 12,
+      "approved": 13,
       "rejected": 11
     }
   },
@@ -989,5 +1020,5 @@
     ]
   },
   "paused": false,
-  "format_index": 16
+  "format_index": 17
 }

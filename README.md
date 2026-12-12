@@ -18,6 +18,7 @@ You can approve from your phone anytime; approved posts queue up, one per day.
 | `approve 1 3` / `approve all` | Several approved, scheduled on following days |
 | `approve devops` | Approve by the first word of the subject |
 | `change 2 thoda short karo, AWS ka example daalo` | Rewrites draft #2 and sends it again |
+| `image 2` / `photo badlo 2` | New image design and headline for #2; the post wording stays exactly the same |
 | `reject 3` | Drops draft #3 |
 | `new` / `new kubernetes 1.35 pe post` | Makes a new draft now |
 | `list` | Shows waiting and scheduled posts |

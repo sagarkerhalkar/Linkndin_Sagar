@@ -18,7 +18,8 @@ approve 1            → post #1 approve (next free day, 3 PM pe jayega)
 approve 1 3          → multiple approve, ek-ek din schedule
 approve devops       → subject ke first word se
 approve all          → sab approve
-change 2 thoda short karo, AWS example add karo
+change 2 thoda short karo, AWS example add karo   (wording change)
+image 2              → sirf image/photo design change, wording same rahegi
 reject 3             → draft hatao
 new                  → naya draft banao (new kubernetes pe post)
 list                 → queue dekho
@@ -40,7 +41,7 @@ def send_draft(d, note=""):
 def render(cfg, d):
     path = IMAGES_DIR / f"post-{d['id']}.jpg"
     image.make_image(path, d["topic"], d["tag"], d["headline"], d["subline"], cfg["name"], cfg["title"],
-                     ROOT / cfg["photo"])
+                     ROOT / cfg["photo"], style=d.get("style", image.STYLES[0]))
     d["image"] = str(path.relative_to(ROOT))
 
 
@@ -81,6 +82,17 @@ def change_draft(cfg, state, d, instructions):
     save_state(state)
     send_draft(d, note="✏️ Updated as you asked.\n\n")
     writer.update_learnings(f"He asked to change a draft about '{d['subject']}': {instructions}")
+
+
+def change_image(cfg, state, d, instructions):
+    """New image design + headline; the post wording stays exactly the same."""
+    cur = d.get("style", image.STYLES[0])
+    d["style"] = image.STYLES[(image.STYLES.index(cur) + 1) % len(image.STYLES)] if cur in image.STYLES else image.STYLES[0]
+    d.update(writer.new_image_text(d["text"], d["headline"], instructions))
+    render(cfg, d)
+    save_state(state)
+    status = f"approved for {nice_date(d['scheduled_date'])}" if d["status"] == "approved" else "waiting for approval"
+    telegram.send_photo(ROOT / d["image"], f"🖼️ New image for #{d['id']} · {d['subject']} (post wording unchanged, {status})")
 
 
 def queue_text(state):
@@ -128,6 +140,11 @@ def handle_message(cfg, state, msg):
                 if d and d["status"] in ("pending", "approved"):
                     telegram.send_text(f"✏️ Draft #{i} change kar raha hoon...")
                     change_draft(cfg, state, d, ins or text)
+        elif act == "image":
+            for i in ids:
+                d = find_draft(state, i)
+                if d and d["status"] in ("pending", "approved"):
+                    change_image(cfg, state, d, ins)
         elif act == "reject":
             for i in ids:
                 d = find_draft(state, i)

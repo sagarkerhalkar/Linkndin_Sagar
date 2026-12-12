@@ -113,7 +113,7 @@ COMMAND_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "action": {"type": "string", "enum": ["approve", "change", "reject", "unschedule", "new", "list", "help", "chat"]},
+                    "action": {"type": "string", "enum": ["approve", "change", "image", "reject", "unschedule", "new", "list", "help", "chat"]},
                     "ids": {"type": "array", "items": {"type": "integer"}},
                     "instructions": {"type": "string"},
                 },
@@ -140,7 +140,9 @@ The user sent this Telegram message (English, Hindi or Hinglish):
 
 Convert it to actions on the drafts above.
 - approve: publish these drafts (they will be scheduled one per day). "approve all"/"sab approve" = all pending.
-- change: rewrite these drafts; put exactly what he wants changed in instructions.
+- change: rewrite the post WORDING of these drafts; put exactly what he wants changed in instructions.
+- image: he wants only the image/photo/picture/design changed and the post wording kept exactly the same
+  (e.g. "image change karo 2", "photo badlo", "change pic of 1"); instructions = any wish for the image.
 - reject: discard these drafts. unschedule: move an approved draft back to waiting.
 - new: create a fresh draft; instructions = any topic he asked for.
 - list: show the queue. help: show commands. chat: anything else (instructions = short friendly reply in his language).
@@ -168,3 +170,22 @@ Return only the Markdown."""
                 [{"role": "user", "content": prompt}], max_tokens=3000, effort="low")
     if new.strip().startswith("#"):
         LEARNINGS_FILE.write_text(new.strip() + "\n", encoding="utf-8")
+
+
+IMAGE_SCHEMA = {
+    "type": "object",
+    "properties": {"headline": {"type": "string"}, "subline": {"type": "string"}},
+    "required": ["headline", "subline"],
+    "additionalProperties": False,
+}
+
+
+def new_image_text(post_text, old_headline, instructions=""):
+    """Fresh headline + sub-line for the image only. The post wording is not touched."""
+    prompt = f"""LinkedIn post:\n\n{post_text}\n\nThe current image headline is: "{old_headline}".
+Write a NEW, different image headline (max 8 words, punchy, CEO-style) and sub-line (max 14 words)
+for this same post. Wishes from the author (may be Hinglish, may be empty): {instructions}"""
+    text = _call("You write short, striking headlines for professional LinkedIn post images.",
+                 [{"role": "user", "content": prompt}], max_tokens=2000, effort="low",
+                 output_format={"type": "json_schema", "schema": IMAGE_SCHEMA})
+    return json.loads(text)

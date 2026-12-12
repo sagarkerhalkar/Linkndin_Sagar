@@ -357,7 +357,7 @@
       "id": 12,
       "topic": "infra_softdev",
       "tag": "IT INFRASTRUCTURE",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-12T18:58+05:30",
       "scheduled_date": "2026-12-12",
       "feedback": [
@@ -388,7 +388,9 @@
       "big_number_label": "Nitro v7 network bandwidth, 4x Nitro v6",
       "format": "new thing + how I'd use it",
       "image_style": "terminal",
-      "photo_seed": 579566
+      "photo_seed": 579566,
+      "posted_urn": "urn:li:share:7537524433788235776",
+      "posted_at": "2026-12-12T20:01+05:30"
     },
     {
       "id": 13,

@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569440,
+  "telegram_offset": 83569441,
   "next_id": 4,
   "topic_index": 3,
   "drafts": [
@@ -18,7 +18,10 @@
       "sources": [
         "https://www.buildfastwithai.com/blogs/ai-weekly-recap-week-06-december-2026"
       ],
-      "image": "data/images/post-1-ai.jpg"
+      "image": "data/images/post-1-625200.jpg",
+      "style": "portrait_left",
+      "photo": "assets/photos/photo-000.jpg",
+      "photo_seed": 625200
     },
     {
       "id": 2,
@@ -36,7 +39,10 @@
         "https://itwire.com/business-it-news/data/aws-re-invent-2026-wrap-ai-agents-get-a-home-a-budget-a-rulebook-and-a-security-guard",
         "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"
       ],
-      "image": "data/images/post-2-ai.jpg"
+      "image": "data/images/post-2-624163.jpg",
+      "style": "portrait_left",
+      "photo": "assets/photos/photo-000.jpg",
+      "photo_seed": 624163
     },
     {
       "id": 3,
@@ -51,10 +57,14 @@
       "subline": "ArgoCD turns Git into the single source of truth for deployments.",
       "text": "The most expensive question in operations is: \"What is actually running in production?\"\n\nI have seen teams lose hours to it. Someone hotfixed a deployment by hand. Someone else changed a config map during an incident. Nobody wrote it down.\n\nThis is the problem ArgoCD solves well.\n\nIt treats Git as the single source of truth. The cluster is continuously compared with what the repository says it should be. If the two drift apart, ArgoCD shows the difference. It can also correct it automatically.\n\nHere is how teams commonly use it:\n\n→ Application manifests live in Git, reviewed like any other code\n→ ArgoCD syncs each environment from its own folder or branch\n→ Rollback is a git revert, not a late-night scramble\n→ Every change has an author, a reason and a history\n\nThe real value is not the tooling. It is the discipline.\n\nWhen deployments go through pull requests, production stops depending on one person's memory. Audits get easier. New engineers become productive sooner. Incidents are calmer because the state of the system is knowable.\n\nMy advice: start with one non-critical service. Turn on drift detection before auto-sync. Let the team build trust in the process first.\n\nGood platforms do not make engineers faster by adding more tools. They make the system easier to reason about.\n\nHow does your team handle drift between Git and production today?\n\n#DevOps #ArgoCD #GitOps #Kubernetes #PlatformEngineering",
       "sources": [],
-      "image": "data/images/post-3-ai.jpg"
+      "image": "data/images/post-3-589314.jpg",
+      "style": "portrait_left",
+      "photo": "assets/photos/photo-000.jpg",
+      "photo_seed": 589314
     }
   ],
   "last_reminder_date": null,
   "telegram_chat_id": "8780218913",
-  "ai_photos_v1": true
+  "ai_photos_v1": true,
+  "studio_photos_v1": true
 }

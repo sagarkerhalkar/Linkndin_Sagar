@@ -1,6 +1,6 @@
 # ---- Your profile (shown on every image) ----
 name: "Sagar Kerhalkar"
-title: "DevOps & Cloud Engineer"      # change to your exact job title
+title: "IT & AI Expert | IT Manager, Next Toppers"
 photo: "assets/photo.jpg"            # send your photo to the Telegram bot, or put it here
 
 # ---- Schedule ----
@@ -40,13 +40,14 @@ topics:
     news: true
   - key: nexttoppers
     tag: "NEXT TOPPERS"
-    brief: "A post about Next Toppers and its educators Digraj Singh Rajput, Shobhit Nirwan and Prashant Kirad: their impact on students, what tech/edtech leaders can learn from them, appreciation. Mention their names so Sagar can tag them. Never invent facts, numbers or claims of affiliation."
+    brief: "A post about Next Toppers and its educators Digraj Singh Rajput, Shobhit Nirwan and Prashant Kirad: their impact on students, what tech/edtech leaders can learn from them, appreciation. Mention their names so Sagar can tag them. Sagar works at Next Toppers as IT Manager, so he can speak as part of the team (e.g. the tech behind learning for lakhs of students), but never invent facts or numbers."
     news: true
 
 # Extra context about you and Next Toppers that the writer should know (edit freely)
 about_me: >
-  Sagar is a DevOps and cloud professional in India. He wants to be seen as a thoughtful
-  technology leader: practical, experienced, forward-looking.
+  Sagar is an IT and AI expert in India and works as IT Manager at Next Toppers. He has strong
+  DevOps and cloud experience. He wants to be seen as a thoughtful technology leader:
+  practical, experienced, forward-looking.
 nexttoppers_note: >
-  Next Toppers is an education platform/YouTube channel for school students. Sagar admires
-  the educators Digraj, Shobhit and Prashant.
+  Next Toppers is an education platform/YouTube channel for school students. Sagar is its
+  IT Manager and works with the educators Digraj, Shobhit and Prashant.

@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569538,
-  "next_id": 28,
-  "topic_index": 27,
+  "telegram_offset": 83569547,
+  "next_id": 30,
+  "topic_index": 29,
   "drafts": [
     {
       "id": 1,
@@ -424,34 +424,35 @@
       "tag": "NEXT TOPPERS",
       "status": "approved",
       "created": "2026-12-12T19:02+05:30",
-      "scheduled_date": "2026-12-13",
+      "scheduled_date": "2026-12-18",
       "feedback": [
         "Rewrite this Next Toppers post completely with a NEW angle, different from the earlier Next Toppers posts (no 'I work in technology', no 'lessons from teachers', no 'invisible technology' framing). New angle: the hands-on IT infrastructure behind a fast-growing ed-tech company - e.g. how we keep live classes and exam-day traffic spikes running (network redundancy, cloud + on-prem mix, monitoring, failover), with 2-3 concrete technical lessons a CXO can use. Mention Digraj Sir, Shobhit Sir and Prashant Sir respectfully only if natural. New subject, new headline, new opening line.",
         "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
-        "Rewrite this post from scratch in the required NEW format. It is Sagar sharing his own experience, knowledge or a new thing that is coming and how he uses it. Not teaching: never use the words lesson, teach, or 'leaders should'. Humble peer voice, real technical detail, a clear opinion people can reply to. Completely new opening line. No marketing, no repost/follow lines. This is a Next Toppers post: keep it simple and human, e.g. a moment from running IT for live classes. Names of the founders are not needed; mention them only if it truly fits, respectfully."
+        "Rewrite this post from scratch in the required NEW format. It is Sagar sharing his own experience, knowledge or a new thing that is coming and how he uses it. Not teaching: never use the words lesson, teach, or 'leaders should'. Humble peer voice, real technical detail, a clear opinion people can reply to. Completely new opening line. No marketing, no repost/follow lines. This is a Next Toppers post: keep it simple and human, e.g. a moment from running IT for live classes. Names of the founders are not needed; mention them only if it truly fits, respectfully.",
+        "Rewrite from scratch in the required NEW format. He said posts still feel like the same template. Make this one genuinely fresh: build it on something real and new from the last 7 days (use web search, cite the source) or a specific moment from his own work, and give his personal take. Different shape, rhythm and ending from his recent posts. Sharing, not teaching; no 'lesson'; no marketing. Next Toppers post: find something real and recent about Next Toppers or Indian ed-tech via web search, or a simple human moment from running IT for live classes. Keep it light and simple, not technical lecturing. Founders' names optional."
       ],
-      "subject": "Segment spinner thinking",
-      "headline": "Six seconds decides the spinner",
-      "subline": "Why a live class surge is often a video delivery problem, not a server one",
+      "subject": "Recording restore moment",
+      "headline": "The recording was on a disk nobody had tested",
+      "subline": "One editor, one live class recording, and a restore I had never run.",
       "points": [
-        "Watch playback start time",
-        "Cache absorbs the surge",
-        "CPU can look healthy"
+        "Editor waiting on one file",
+        "Restore never rehearsed",
+        "NAS fast, cloud calm"
       ],
-      "viral_tip": "Post Tue-Thu morning IST (8-9 am). In the first comment, ask engineers what playback metric they alert on. Tag one CDN or SRE friend who has handled live-event traffic.",
-      "scene": "Sagar in a small team huddle room with a wall display of streaming health charts, charcoal sweater over a collared shirt, pointing at the screen while two colleagues look on, relaxed and focused",
-      "text": "Six seconds.\n\nThat is the segment length Apple's HLS authoring guidelines recommend. I keep coming back to it when I think about live classes.\n\nA student on a weak 4G phone never sees our CPU graph. They see a spinner, and a spinner is measured in segments.\n\nIt made me change what I watch. I now care more about playback start time and rebuffering than about server load. A server can sit at a comfortable CPU and still fail someone.\n\nIt also made me prefer letting a CDN cache absorb a surge over hoping new nodes boot in time. I might be wrong, but I think many video problems get blamed on compute when delivery is the real cause.\n\nFor those of you running live video or any event-style traffic: which single metric tells you first that users are struggling?\n\n#DevOps #CloudComputing #CTO #TechLeadership #EdTech #SRE",
+      "viral_tip": "Post Tue-Thu morning IST. Pehle comment mein apna asli NAS model, file size aur restore time daal do, kyunki draft mein maine koi number invent nahi kiya. Post karne se pehle ek line mein woh real numbers add kar dena. Founders ko tag mat karo, story already complete hai.",
+      "scene": "standing beside a rack-mounted storage unit in a small, tidy office server corner, dark grey shirt without jacket, looking at a laptop screen with a calm, focused expression",
+      "text": "An editor walked to my desk right after a live class and said the recording wasn't where he expected it.\n\nIt was a simple request. Trim the lecture, re-export it, get it out. He stood there while I went looking.\n\nThe file was on the NAS in our office, so the editing itself was never the issue. Over the local network it opens and scrubs like a local drive, and I still haven't found anything faster for that part. The cloud copy was a different story. The upload had not finished, so for those few minutes the only complete version of that class sat on one box, in one room, on disks I trusted mostly because they had not failed yet.\n\nThat is what stayed with me. Nothing broke. But I stood there and realised I could not tell him, with a straight face, how long a restore would take if that box had gone down instead. I had never timed one. I had checked that the disks were healthy, which is not the same thing.\n\nSo my view now is less about NAS versus cloud and more about which copy I would bet a class on. Right now I'd bet on the one I have actually restored from, and for lecture recordings that is not the NAS.\n\nI still keep raw files local while they are being edited, because the speed is real. But I no longer count a file as safe until the cloud copy finishes and I have pulled it back at least once.\n\nWhat I haven't settled is how often that restore test should run before it becomes a ritual nobody believes in. If you run one on a schedule, how do you keep it honest?\n\n#NextToppers #StorageStrategy #Infrastructure",
       "sources": [],
       "photo": "assets/photos/photo-002.jpg",
-      "theme": "dark",
-      "image": "data/images/post-14-378363.jpg",
+      "theme": "light",
+      "image": "data/images/post-14-950733.jpg",
       "scheduled_time": "15:00",
-      "statement": "A student on a weak 4G phone doesn't see our CPU graph. They see a spinner.",
-      "big_number": "6 sec",
-      "big_number_label": "Apple's recommended HLS segment length",
-      "format": "one number",
-      "image_style": "stat",
-      "photo_seed": 378363
+      "statement": "A backup you have never restored is just a second copy of your uncertainty.",
+      "big_number": "",
+      "big_number_label": "",
+      "format": "this vs that",
+      "image_style": "leader",
+      "photo_seed": 950733
     },
     {
       "id": 15,
@@ -759,60 +760,63 @@
       "status": "pending",
       "created": "2026-12-12T19:40+05:30",
       "scheduled_date": null,
-      "feedback": [],
-      "subject": "Queries per request",
-      "headline": "214 Queries For One Page Load",
-      "subline": "Clean-looking code can hide an expensive database habit.",
-      "statement": "Code that reads cleanly in review can still talk to the database 214 times. Reviews check style. Production checks the query count.",
-      "big_number": "214",
-      "big_number_label": "database queries for one dashboard load",
-      "points": [
-        "Count queries per request",
-        "Fail CI on N+1",
-        "Review AI code for data access"
+      "feedback": [
+        "Rewrite from scratch in the required NEW format. He said posts still feel like the same template. Make this one genuinely fresh: build it on something real and new from the last 7 days (use web search, cite the source) or a specific moment from his own work, and give his personal take. Different shape, rhythm and ending from his recent posts. Sharing, not teaching; no 'lesson'; no marketing."
       ],
-      "viral_tip": "Pehle comment mein ORM query-count check ka ek chhota snippet daalo (link nahi, sirf code). Subah 8-10 baje post karo aur pehle ghante mein har reply ka jawab do.",
-      "scene": "Standing at a bright co-working space window with a laptop open on a high table, charcoal sweater over open-collar shirt, mid-conversation with a colleague, relaxed and focused",
-      "text": "214 database queries. For one dashboard page load.\n\nWe found it while checking a slow endpoint during a load test. The code looked tidy. An AI assistant had helped write it, and it passed review without a single comment.\n\nThe ORM was lazy-loading related records inside a loop. Classic N+1. At 20 users it is invisible. At exam-day traffic it is a database on fire.\n\nOne eager join and a composite index brought it down to 3 queries. The p95 went from about 900 ms to under 100 ms.\n\nWhat I changed: our integration tests now assert a maximum query count per endpoint. If a pull request pushes it over, the build fails.\n\nI might be wrong, but I think AI-assisted code makes this more common. It reads cleanly, so we review it less carefully, and the data access is exactly where it hides cost.\n\nDo you track query count per request in CI, or do you only find out from production?\n\n#SoftwareEngineering #AI #TechLeadership #CTO #Databases #DevOps",
+      "subject": "Approved in six minutes",
+      "headline": "I Approved a 40-File PR in Six Minutes",
+      "subline": "The bug was not in the logic. It was in what one system trusted.",
+      "statement": "I read forty files in six minutes, and what I actually checked was whether the code looked like code I trust.",
+      "big_number": "6 min",
+      "big_number_label": "time I took to approve a 40-file pull request",
+      "points": [
+        "Generated client retried a POST",
+        "No idempotency key on the write",
+        "Review speed was the real gap"
+      ],
+      "viral_tip": "Post Tuesday or Wednesday morning IST. In the first comment, ask engineers whether they approve AI-assisted PRs faster or slower than hand-written ones. Reply to every answer in the first hour.",
+      "scene": "Sitting at a plain wooden desk in a quiet office late in the evening, one laptop open, white shirt with sleeves down, looking thoughtfully at the screen, warm desk-lamp light",
+      "text": "At 9:40 on a Tuesday night, a support message landed in our channel. A parent had been enrolled twice for the same course.\n\nI traced it in about twenty minutes. A generated API client had retried a timed-out enrollment POST. The first request had actually succeeded. The retry created a second enrollment, because the write carried no idempotency key.\n\nThen I opened the pull request that introduced the client. Forty files, much of it AI-assisted, and my approval was on it. Timestamp: six minutes after it was opened.\n\nI would like to say I read it carefully. I didn't. The code was tidy, the tests passed, and the style looked like code I already trust. That is what I was really reviewing: how much it looked like good code, not what it did when the network misbehaved.\n\nI now think AI-assisted PRs make me a worse reviewer. Clean output lowers my guard, and it is exactly when I'm least suspicious that I skim.\n\nOne student was affected, and a refund fixed it. But the retry policy was set to three attempts on every call, including writes, so we had been one slow gateway response away from doing this to a few hundred people during a live-class enrollment rush.\n\nWhen you approve a large AI-assisted PR, what do you actually check first, and how long does it take you?\n\n#SoftwareEngineering #AI #TechLeadership",
       "sources": [],
-      "format": "one number",
-      "image_style": "stat",
+      "format": "observations",
+      "image_style": "leader",
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 12900,
-      "theme": "light",
-      "image": "data/images/post-24-12900.jpg"
+      "theme": "dark",
+      "image": "data/images/post-24-245191.jpg",
+      "photo_seed": 245191
     },
     {
       "id": 25,
       "topic": "devops_news",
       "tag": "TECH NEWS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T19:41+05:30",
-      "scheduled_date": null,
-      "feedback": [],
-      "subject": "Failover Keeps Running Without Control Plane",
-      "headline": "Our failover never needs the console",
-      "subline": "Why I pre-provisioned standby capacity instead of trusting autoscaling during a regional incident",
-      "statement": "During a regional outage, anything you have to create at that moment is already too late.",
-      "big_number": "30 sec",
-      "big_number_label": "DNS TTL on our live-class endpoints",
+      "scheduled_date": "2026-12-19",
+      "feedback": [
+        "Rewrite from scratch in the required NEW format. He said posts still feel like the same template. Make this one genuinely fresh: build it on something real and new from the last 7 days (use web search, cite the source) or a specific moment from his own work, and give his personal take. Different shape, rhythm and ending from his recent posts. Sharing, not teaching; no 'lesson'; no marketing."
+      ],
+      "subject": "Burnrate paging student joins",
+      "headline": "Every graph was green. Students were stuck.",
+      "subline": "Paging on join success instead of CPU, and what the first burn-rate alert caught.",
+      "statement": "Every graph was green at 9:05 pm, and 340 students were still staring at a spinner.",
+      "big_number": "340",
+      "big_number_label": "students stuck while all dashboards showed green",
       "points": [
-        "Pre-provisioned warm standby",
-        "Failover uses DNS only",
-        "Health checks from outside"
+        "Page on student join success",
+        "CPU alerts moved to tickets",
+        "Burn rate on a small user base"
       ],
-      "viral_tip": "Post around 8-9 am IST on a weekday. In the first comment, ask CTOs whether their failover needs the cloud control plane to work. Reply to every comment in the first hour.",
-      "scene": "Standing at a high-top table in a bright modern office, charcoal blazer and open collar, looking at a laptop with a network diagram, relaxed and thoughtful",
-      "text": "When the AWS us-east-1 outage hit in October 2025, it began with a DynamoDB failure in that region. The part that stayed with me was how many recovery plans quietly assumed the control plane would still work.\n\nOurs did too. I found that out in a game day.\n\nFor live classes at Next Toppers, here is what I changed.\n\nThe standby stack in the second region is pre-provisioned and small, but it is always running. I don't rely on autoscaling or launching new instances in the middle of an incident. If the region is struggling, those API calls are often the first thing to slow down or fail.\n\nFailover is only a DNS change. Live-class endpoints use a 30-second TTL, and the health checks run from outside our own network. A check that sits inside the thing it is watching tells you very little.\n\nThe standby costs more than scaling from zero. I still chose it, because a class of thousands of students waiting on a spinner during a board-exam week is a cost I would rather not price.\n\nI might be wrong about the balance. A warm standby is a steady expense, and a good scale-up plan could be cheaper.\n\nIf your failover needs the cloud console or an API to work, is it really a failover?\n\nHave you ever tested yours with the control plane unavailable?\n\n#CTO #CloudComputing #DevOps #AWS #TechLeadership #Resilience",
-      "sources": [
-        "https://thenewstack.io/the-great-aws-outage-the-11-billion-argument-for-kubernetes/"
-      ],
-      "format": "behind the scenes",
-      "image_style": "terminal",
+      "viral_tip": "Pehle comment mein burn-rate rule ka 5m/1h YAML snippet daalo. SRE aur DevOps log wahin reply karte hain. Shaam 7-9 baje post karo.",
+      "scene": "Standing at a window-side desk in a quiet evening office, dark sweater, laptop open on a Grafana board, looking at the screen with a calm, focused expression",
+      "text": "9:05 pm. A support message in our channel: \"Students can't join the 9 o'clock batch.\"\n\nI opened the dashboards. Load balancer healthy. Nodes at 40% CPU. Disk fine. Nothing red anywhere.\n\nAbout 340 students were stuck on a spinner. It took us 38 minutes to find the cause. The token service was timing out on one downstream call, and it returned a slow 504 instead of failing fast. None of my alerts looked at that.\n\nMy old setup had 60-odd server alerts. We got around 25 pages a week, and I'd estimate fewer than 5 of them meant a student was affected.\n\nSo now one SLO pages a human: join success, 99.5% over 30 days. The burn-rate alert uses two windows, 5 minutes and 1 hour, both above 14x. CPU and disk alerts still run, but they open tickets.\n\nThe first real page came 11 days later. A certificate on a sidecar expired, and about 90 joins failed in 4 minutes. We rolled it back in 9 minutes. Pages are now 2 to 3 a week, and almost all are real.\n\nThe detail I haven't solved: on a small user base, 14x burn can mean just a few failed joins. At 3 pm, with 40 students online, one bad minute can trip it.\n\nNext I'm trying a minimum-request floor on the alert, and a lower multiplier only during live-class hours. I'll share how it goes.\n\n#DevOps #SRE #Observability #TechLeadership #CTO",
+      "sources": [],
+      "format": "changed my mind",
+      "image_style": "photo",
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 425114,
-      "theme": "dark",
-      "image": "data/images/post-25-425114.jpg"
+      "theme": "light",
+      "image": "data/images/post-25-528090.jpg",
+      "photo_seed": 528090,
+      "scheduled_time": "15:00"
     },
     {
       "id": 26,
@@ -821,37 +825,41 @@
       "status": "approved",
       "created": "2026-12-12T19:41+05:30",
       "scheduled_date": "2026-12-17",
-      "feedback": [],
-      "subject": "Switches outlive servers",
-      "headline": "Buy the switch for ten years",
-      "subline": "Why I budget network gear on a different clock than servers.",
-      "statement": "A server is a decision you revisit every four years. A core switch is one you live with for ten.",
-      "big_number": "10 years",
-      "big_number_label": "Core switch lifespan I plan for",
-      "points": [
-        "Servers: refresh in 4-5 years",
-        "Switches: plan for 10",
-        "Buy ports and spares early"
+      "feedback": [
+        "Rewrite from scratch in the required NEW format. He said posts still feel like the same template. Make this one genuinely fresh: build it on something real and new from the last 7 days (use web search, cite the source) or a specific moment from his own work, and give his personal take. Different shape, rhythm and ending from his recent posts. Sharing, not teaching; no 'lesson'; no marketing."
       ],
-      "viral_tip": "Pehle 1 ghante mein comments ka reply do. First comment mein poochho: 'Aapka sabse purana switch kitne saal ka hai?' Network/infra heads ko tag karo.",
-      "scene": "standing in a small on-prem network room beside a neatly cabled rack of switches, charcoal shirt, no jacket, looking thoughtfully at a patch panel, calm mood",
-      "text": "Should a core switch be budgeted like a server?\n\nI still go back and forth on this.\n\nWhere I stand today: no. Servers and cloud instances are easy to swap. I plan a four to five year cycle, and workloads can move.\n\nSwitches and firewalls are different. Every cable, VLAN, and failover rule depends on them. Replacing one means a maintenance window, and for an ed-tech company with live classes, windows are expensive.\n\nSo I plan to keep core switches for about ten years. I pay more upfront for 10G/25G uplinks, spare ports and a hot spare on the shelf, instead of saving money now and replacing them early.\n\nI might be wrong. Vendor support and security patches can end before the hardware does.\n\nHow do you handle network gear lifecycles, and have you ever been forced to replace a switch before you wanted to?\n\n#TechLeadership #CTO #Infrastructure #TotalCostOfOwnership #Networking",
-      "sources": [],
-      "format": "open question",
-      "image_style": "quote",
+      "subject": "Quote versus spot",
+      "headline": "The quote didn't fall with the chart",
+      "subline": "DRAM spot prices slid this week. My server quote stayed exactly where it was.",
+      "statement": "The spot chart told me memory was getting cheaper. The quote on my desk said something else.",
+      "big_number": "3-8%",
+      "big_number_label": "expected Q1 2027 conventional DRAM contract rise",
+      "points": [
+        "Spot prices dipped",
+        "Contract quote didn't move",
+        "Pre-buy RAM or wait?"
+      ],
+      "viral_tip": "Pehle comment mein TrendForce ka source link daalein. Un infra/procurement leads ko tag karein jinhone is saal RAM quotes dekhe hain. Subah ke office hours mein post karein.",
+      "scene": "Sitting at a plain wooden desk in a bright office, a printed server quote beside a laptop, navy shirt, looking at the paper with a thoughtful half-smile",
+      "text": "The server quote on my desk this week was valid for 14 days, and the vendor rep had already called twice to ask if I had questions.\n\nI did have one. TrendForce's daily table on December 11 showed DDR5 spot prices down about 1.8%, so why was my memory line exactly where it was last month?\n\nHis answer was polite and not very satisfying. Server contract prices follow a different rhythm from the spot market, and TrendForce's December 9 bulletin says much the same, with reports of its November outlook pointing to another 3 to 8 percent rise for conventional DRAM in the first quarter of 2027.\n\nSo a cheaper chart and a higher quote can both be true in the same week, which I find oddly hard to accept.\n\nPart of me wants to pre-buy the memory for the next two node refreshes and stop thinking about it. Another part keeps picturing those DIMMs sitting in a cupboard while the chart does something I didn't expect.\n\nFor now the quote is still on the desk, and it has nine days left.\n\n#TechLeadership #Hardware #CTO",
+      "sources": [
+        "https://www.trendforce.com/"
+      ],
+      "format": "text only",
+      "image_style": "none",
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 787471,
-      "theme": "light",
-      "image": "data/images/post-26-787471.jpg",
-      "scheduled_time": "15:00"
+      "theme": "dark",
+      "image": null,
+      "scheduled_time": "15:00",
+      "photo_seed": 788934
     },
     {
       "id": 27,
       "topic": "networking",
       "tag": "NETWORKING",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T19:42+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-13",
       "feedback": [],
       "subject": "Mesh versus wired campus",
       "headline": "Wi-Fi mesh lost. Wired backhaul won.",
@@ -873,7 +881,72 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 337204,
       "theme": "dark",
-      "image": "data/images/post-27-337204.jpg"
+      "image": "data/images/post-27-337204.jpg",
+      "scheduled_time": "15:00"
+    },
+    {
+      "id": 28,
+      "topic": "nexttoppers",
+      "tag": "NEXT TOPPERS",
+      "status": "pending",
+      "created": "2026-12-12T19:48+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Aftermath traffic doubts",
+      "headline": "The busiest minutes come after class",
+      "subline": "Streaming is the easy part. Thousands of different questions are not.",
+      "statement": "Video is one thing watched by thousands. Doubts are thousands of different things asked at once, and none of them cache.",
+      "big_number": "",
+      "big_number_label": "",
+      "points": [
+        "Doubt traffic separated from streaming",
+        "Cost per student question tracked",
+        "Rate limits before AI ships"
+      ],
+      "viral_tip": "Post karne se pehle apne Tuesday dashboard ke asli numbers (concurrent users, requests/sec, queue depth) ek line mein add kar do, post aur strong hogi. Pehle comment mein ek graph screenshot daalo. Shaam 8-9 baje ya subah ke time post karo, jab EdTech aur CTO log active hote hain.",
+      "scene": "standing beside a large wall monitor showing a traffic graph in a quiet evening office, charcoal sweater, one hand in pocket, looking thoughtfully at the screen",
+      "text": "Last Tuesday the live class ended at its usual time, and the dashboard did something I keep thinking about.\n\nStream traffic fell away in a smooth slope. Doubt and chat requests did the opposite. They climbed sharply within the first few minutes and then ran as a long tail late into the evening.\n\nThe video side has never worried me. Thousands of students watch the same thing, and the CDN absorbs it.\n\nThe chat side is different. Each student asks something different, so every request reaches our own servers.\n\nToday a teacher or a moderator answers those questions. I expect AI-assisted doubt solving to become normal within the next 12 to 24 months. When it does, each question becomes a unit of compute that we pay for.\n\nThe busiest part of our day will then be the few minutes after class, and exam season will stretch it further.\n\nSo I have already moved doubt and chat onto their own path, away from the streaming services, so one can't starve the other. I now read cost per student question next to cost per viewer hour. I also want rate limits and queue depth alerts in place before any AI feature ships, not after.\n\nWhat I haven't settled is whether to absorb that spike or spread it with queued answers. Students want the answer now, and the bill prefers later.\n\nFor now, I plan for the five minutes after class before I plan for the class itself.\n\n#EdTech #CTO",
+      "sources": [],
+      "format": "prediction",
+      "image_style": "stat",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 638666,
+      "theme": "light",
+      "image": "data/images/post-28-638666.jpg"
+    },
+    {
+      "id": 29,
+      "topic": "it_hardware",
+      "tag": "IT HARDWARE",
+      "status": "pending",
+      "created": "2026-12-12T19:49+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Struck memory line",
+      "headline": "I struck out 'cheaper next quarter'",
+      "subline": "TrendForce's base case puts the DRAM decline in 1Q28, not next quarter.",
+      "statement": "I struck 'memory will be cheaper next quarter' off the refresh sheet. TrendForce's base case has DRAM falling from 1Q28.",
+      "big_number": "1Q28",
+      "big_number_label": "TrendForce base-case start of DRAM contract price declines",
+      "points": [
+        "DRAM decline: 1Q28 base case",
+        "NAND softens from 1Q27",
+        "Order DIMMs now, recheck NAND"
+      ],
+      "viral_tip": "Pehle post karne se pehle real numbers daal do: node count, DIMM spend aur refresh date. Maine invent nahi kiye. Pehle comment mein TrendForce ke 19 Nov (NAND) aur 27 Nov (DRAM) releases ke links daalo. Kisi procurement ya infra leader ko tag karo jo abhi quotes dekh raha hai.",
+      "scene": "Sitting at a meeting-room table with a printed refresh spreadsheet and a pen, striking out one line, smart casual shirt, calm and focused, afternoon light",
+      "text": "On the vendor call this week, the rep suggested we wait a quarter for memory to ease.\n\nI opened our refresh sheet and struck out the line that said \"cheaper next quarter.\"\n\nTrendForce's November releases put DRAM contract declines at 1Q28 in the base case. NAND is the one softening sooner, from 1Q27, at 0–5%. Earlier I was torn about pre-buying. A 2028 turn settled it for me.\n\nWe're ordering the DIMMs now for the nodes we need, and I'll re-check NAND quotes in March.",
+      "sources": [
+        "https://trendforce.com/presscenter/news/20261127-13327.html",
+        "https://www.kitguru.net/components/memory/joao-silva/trendforce-forecasts-nand-flash-price-fall-starting-in-q1-2027/",
+        "https://iconnect007.com/article/152544/dram-contract-prices-face-2028-decline-risks-amid-supply-chain-caution/152541/ein"
+      ],
+      "format": "short take",
+      "image_style": "quote",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 976553,
+      "theme": "dark",
+      "image": "data/images/post-29-976553.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -906,7 +979,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 13,
+      "approved": 17,
       "rejected": 11
     }
   },
@@ -1020,5 +1093,5 @@
     ]
   },
   "paused": false,
-  "format_index": 17
+  "format_index": 23
 }

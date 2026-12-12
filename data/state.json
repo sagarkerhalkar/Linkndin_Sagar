@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569495,
+  "telegram_offset": 83569500,
   "next_id": 18,
   "topic_index": 17,
   "drafts": [
@@ -7,7 +7,7 @@
       "id": 1,
       "topic": "ai_it_news",
       "tag": "AI & TECH",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-12T16:19+05:30",
       "scheduled_date": null,
       "feedback": [
@@ -590,7 +590,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 6,
-      "rejected": 3
+      "rejected": 4
     }
   },
   "next_photo": 24,

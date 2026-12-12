@@ -2,12 +2,12 @@
 
 - Write in Sagar's own first-person voice as an IT Manager who runs real infrastructure: one clear opinion, real reasoning, and one concrete technical detail (config, cost, outage, trade-off) that invites replies.
 - Format: share Sagar's own experience, knowledge, or something new coming and how he uses it. Humble peer voice, not teaching. Never use "lesson", "teach", or "leaders should".
-- On rewrites, deliver a completely new subject, headline, opening line, and structure, not a light edit. Avoid reusing the structure of recent posts. Full rewrites requested so far: "Flash tiering decision", "Graviton migration bottleneck", "Pinning GitHub Actions", "Calendar laptop refresh", "Terraform saved plan", "Nitro sandboxes pod isolation", "Segment spinner thinking", "Wear-based NVMe replacement", "Azure regional price rise", "Helm versus Kustomize".
-- No marketing tone, no hype hooks, no "repost/follow/save" lines.
+- Tone: professional and confident, like big-company CEOs and tech leaders. No marketing tone, no hype hooks, no "repost/follow/save" lines.
 - End with a specific question about the reader's own experience.
-- Professional, confident tone, like big-company CEOs and tech leaders.
 - Favor engineering culture, accountability, and ownership, framed with a leadership voice (without preaching).
 - Real production experience works best; keep takeaways personal, not instructional.
+- On rewrites, deliver a completely new subject, headline, opening line, and structure, not a light edit. Avoid reusing the structure of recent posts.
+- Full rewrites requested so far: "Flash tiering decision", "Graviton migration bottleneck", "Pinning GitHub Actions", "Calendar laptop refresh", "Terraform saved plan", "Nitro sandboxes pod isolation", "Segment spinner thinking", "Wear-based NVMe replacement", "Azure regional price rise", "Helm versus Kustomize".
 - Topics in play:
   - monitoring/observability (e.g., Prometheus cardinality memory)
   - infrastructure security (e.g., GPU driver trust boundary, Nitro sandboxes pod isolation)
@@ -17,14 +17,14 @@
   - autoscaling/capacity (e.g., scheduled autoscaling)
   - storage/tiering (e.g., flash tiering, wear-based NVMe replacement)
   - cloud migration/compute/pricing (e.g., Graviton, Azure regional price rise)
-  - device/laptop fleet refresh
+  - device/laptop fleet refresh (note: "Calendar laptop refresh" was rejected, no reason given; don't infer a cause)
 - Next Toppers angle: hands-on IT behind a fast-growing ed-tech company (live classes, exam-day traffic spikes, network redundancy, cloud + on-prem mix, monitoring, failover), with 2-3 concrete technical details a CXO can use.
 - Next Toppers posts: keep them simple and human, ideally a real moment from running IT for live classes.
 - Next Toppers posts: avoid earlier framings ("I work in technology", "lessons from teachers", "invisible technology").
 - Founders (Digraj Sir, Shobhit Sir, Prashant Sir): mention respectfully, only if it truly fits. Names are not required.
 - Strongest approved examples: "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity" (posted immediately).
 - Other approved examples: "OpenTofu licence risk"; "Blameless postmortems ownership"; "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson"; "Invisible technology classroom".
-- Rejected topics: "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt" (no reasons given). Don't infer a cause; avoid repeating unless he asks.
+- Rejected topics: "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt", "Calendar laptop refresh" (no reasons given). Don't infer a cause; avoid repeating unless he asks.
 - Image change requests: change only the image, keep the post wording identical.
 - Images: he often asks for a different photo with no direction, so vary visuals and avoid repeating the same scene style.
 - Avoid the conference-stage podium speaker scene (dark blazer, open-collar shirt, gesturing mid-sentence, softly lit audience); rejected.

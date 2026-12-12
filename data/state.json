@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569547,
-  "next_id": 30,
-  "topic_index": 29,
+  "telegram_offset": 83569548,
+  "next_id": 31,
+  "topic_index": 30,
   "drafts": [
     {
       "id": 1,
@@ -888,9 +888,9 @@
       "id": 28,
       "topic": "nexttoppers",
       "tag": "NEXT TOPPERS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T19:48+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-20",
       "feedback": [],
       "subject": "Aftermath traffic doubts",
       "headline": "The busiest minutes come after class",
@@ -912,7 +912,8 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 638666,
       "theme": "light",
-      "image": "data/images/post-28-638666.jpg"
+      "image": "data/images/post-28-638666.jpg",
+      "scheduled_time": "15:00"
     },
     {
       "id": 29,
@@ -947,6 +948,36 @@
       "photo_seed": 976553,
       "theme": "dark",
       "image": "data/images/post-29-976553.jpg"
+    },
+    {
+      "id": 30,
+      "topic": "networking",
+      "tag": "NETWORKING",
+      "status": "pending",
+      "created": "2026-12-12T19:50+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Resolver cache failover night",
+      "headline": "The router failed over. The students didn't.",
+      "subline": "A 3,600-second TTL kept students pointed at a dead ISP link.",
+      "statement": "The router moved in 20 seconds. Some resolvers kept sending students to the dead link for ten minutes.",
+      "big_number": "3,600 s",
+      "big_number_label": "TTL on the record that pointed at the dead link",
+      "points": [
+        "Failover took 20 seconds",
+        "DNS TTL was 3,600 seconds",
+        "Fixed to 60 seconds"
+      ],
+      "viral_tip": "Post around 8-9 am IST on a weekday. In the first comment, add the TTL value you use now, and tag your network lead if he is on LinkedIn.",
+      "scene": "Sagar sitting at a laptop in a dim home office at night, phone with a class-join screen beside him, casual dark sweater, tired but focused.",
+      "text": "The first message didn't come from monitoring. It came from a teacher: \"Sir, the join button keeps spinning.\"\n\nOur primary ISP link had dropped at 8:52, eight minutes before a live batch. The router moved to the second link in about 20 seconds. I watched it happen and relaxed.\n\nThen the support chat kept filling up.\n\nSome students got in. Others on one particular carrier couldn't. A few said it worked once they switched from home Wi-Fi to mobile data. I should have read that as a clue straight away. It took me almost ten minutes.\n\nThe record for the class entry point still pointed at the old link's public IP, with a TTL of 3,600. Some resolvers obeyed it faithfully. Others had already moved on. That unevenness is what made it so confusing.\n\nThe next day I dropped the TTL to 60 and moved that record to health-checked failover. Our network lead thinks 60 is too aggressive. I haven't convinced him, and he hasn't convinced me.\n\nWhat I still haven't solved is the carriers whose resolvers ignore low TTLs. I can't see them from inside our office, and I don't know how many of our students sit behind them.\n\n#DNS #NetworkEngineering #DevOps",
+      "sources": [],
+      "format": "personal story",
+      "image_style": "photo",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 551357,
+      "theme": "light",
+      "image": "data/images/post-30-551357.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -979,7 +1010,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 17,
+      "approved": 18,
       "rejected": 11
     }
   },
@@ -1093,5 +1124,5 @@
     ]
   },
   "paused": false,
-  "format_index": 23
+  "format_index": 24
 }

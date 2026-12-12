@@ -38,7 +38,10 @@ def draft_caption(d):
 
 
 def send_draft(d, note=""):
-    telegram.send_photo(ROOT / d["image"], draft_caption(d))
+    if d.get("image"):
+        telegram.send_photo(ROOT / d["image"], draft_caption(d))
+    else:
+        note = "📝 Text-only post (no image, like many top creators do; tap Change photo to add one)\n\n" + note
     src = ("\n\nSources:\n" + "\n".join(d["sources"])) if d.get("sources") else ""
     if d.get("viral_tip"):
         src += f"\n\n🚀 Viral tip: {d['viral_tip']}"
@@ -78,6 +81,11 @@ def render(cfg, d, extra="", state=None, new_photo=False):
         theme = d.get("theme", "light") if theme == "auto" else theme
         style = d.get("image_style", "leader")
         ph = ROOT / d["photo"] if d.get("photo") else None
+        if style == "none" and not new_photo:
+            d["image"] = None
+            return
+        if style == "none":
+            style = d["image_style"] = "photo"
         if style == "stat" and not d.get("big_number"):
             style = "quote"
         if style != "leader":
@@ -194,7 +202,16 @@ def new_draft(cfg, state, topic_hint=""):
     approved = []  # old approved posts all had one shape; don't copy it
     fmt = next_format(state)
     data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
-                             recent_openings=openings, fmt=fmt)
+                             recent_openings=openings, fmt=fmt, own_idea=topic_hint)
+    recent_texts = [x["text"] for x in state["drafts"][-12:] if x.get("text")]
+    try:  # tough editor: is this genuinely fresh compared with his recent posts? if not, rewrite once
+        review = writer.editor_check(data["text"], recent_texts)
+        if review["score"] < 8:
+            data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
+                                     change_request="Editor feedback (make it genuinely fresh): " + review["fix"],
+                                     previous=data["text"], fmt=fmt, recent_openings=openings, own_idea=topic_hint)
+    except Exception:
+        traceback.print_exc()
     if too_similar(data, state):  # one retry with a stronger nudge
         fmt = next_format(state)
         data = writer.write_post(topic, recent + [data["subject"]], approved, now_local(cfg).date().isoformat(),
@@ -218,6 +235,16 @@ def change_draft(cfg, state, d, instructions, new_format=False):
     data = writer.write_post(topic, recent, [], now_local(cfg).date().isoformat(),
                              change_request=instructions, previous=d["text"], fmt=fmt,
                              recent_openings=openings if new_format else None)
+    if new_format:
+        try:
+            recent_texts = [x["text"] for x in state["drafts"][-12:] if x.get("text") and x is not d]
+            review = writer.editor_check(data["text"], recent_texts)
+            if review["score"] < 8:
+                data = writer.write_post(topic, recent, [], now_local(cfg).date().isoformat(),
+                                         change_request="Editor feedback (make it genuinely fresh): " + review["fix"],
+                                         previous=data["text"], fmt=fmt, recent_openings=openings)
+        except Exception:
+            traceback.print_exc()
     d.update(data)
     if fmt:
         d["format"], d["image_style"] = fmt["name"], fmt["image"]
@@ -546,7 +573,8 @@ def replace_posted(cfg, state):
                 d.pop("photo_seed", None)
                 render(cfg, d, state=state)
                 linkedin.delete_post(d["posted_urn"])
-                urn = linkedin.create_post(d["text"], ROOT / d["image"], f"{cfg['name']} - {d['subject']}")
+                urn = linkedin.create_post(d["text"], ROOT / d["image"] if d.get("image") else None,
+                                         f"{cfg['name']} - {d['subject']}")
                 d["old_urns"] = d.get("old_urns", []) + [d["posted_urn"]]
                 d["posted_urn"], d["posted_at"] = urn, now_local(cfg).isoformat(timespec="minutes")
                 telegram.send_text(f"♻️ Reposted #{i} {d['subject']} with the new image:\n"
@@ -569,7 +597,8 @@ def publish_due(cfg, state, only=None):
         key=lambda d: slot_of(cfg, d))
     for d in due[:1]:  # one post per run; the next one goes a few seconds later
         try:
-            urn = linkedin.create_post(d["text"], ROOT / d["image"], f"{cfg['name']} - {d['subject']}")
+            urn = linkedin.create_post(d["text"], ROOT / d["image"] if d.get("image") else None,
+                                         f"{cfg['name']} - {d['subject']}")
             d["status"], d["posted_urn"] = "posted", urn
             d["posted_at"] = now.isoformat(timespec="minutes")
             save_state(state)

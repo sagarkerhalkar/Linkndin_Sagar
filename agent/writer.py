@@ -220,16 +220,37 @@ FORMATS = [
             "connects them"},
     {"name": "changed my mind", "image": "photo",
      "how": "something he believed a year ago and no longer believes, what changed his mind, and where he is now"},
+    {"name": "text only", "image": "none",
+     "how": "a text-only post, no image: a candid 100-180 word reflection about something that happened this week "
+            "in tech, in plain conversational sentences (no list, no bold claims), ending without a question"},
     {"name": "prediction", "image": "stat",
      "how": "one specific prediction for the next 12-24 months in his area, with his reasons and what he is "
             "already doing about it"},
 ]
 
 
+ENDINGS = [
+    "End with a specific question about the reader's own setup or experience.",
+    "End with a plain statement of where he stands now. No question.",
+    "End by inviting people who disagree to say why, in one short line.",
+    "End with what he will try next and that he'll share how it goes. No question.",
+]
+
+
 def write_post(topic, recent_subjects, approved_examples, today, change_request=None, previous=None,
-               recent_openings=None, fmt=None):
+               recent_openings=None, fmt=None, own_idea=""):
+    import random
     parts = [f"Today is {today}. Write one LinkedIn post.",
              f"Topic area: {topic['brief']}"]
+    if own_idea:
+        parts.append(f"This post is built on HIS OWN idea/thought (keep his view at the centre, expand it with real "
+                     f"detail, don't replace it): {own_idea}")
+    elif not previous:
+        parts.append("FRESHNESS: use web search first and build the post on something genuinely NEW from the last "
+                     "7 days in this area (a release, an outage, a price change, a vulnerability, research, a launch). "
+                     "Name it, put the source URL in sources, and give his own take on it. If nothing real is found, "
+                     "use a specific moment from his own work instead. Never write generic evergreen advice.")
+    parts.append(random.choice(ENDINGS) + f" Use {random.choice([2, 3, 3, 4, 5])} hashtags.")
     if fmt:
         fmt_text = fmt["how"] if isinstance(fmt, dict) else fmt
         parts.append(f"Post format for this one (must follow, including its length): {fmt_text}.")
@@ -267,6 +288,30 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
     data.setdefault("points", [])
     data.setdefault("viral_tip", "")
     return data
+
+
+EDITOR_SCHEMA = {
+    "type": "object",
+    "properties": {"score": {"type": "integer"}, "fix": {"type": "string"}},
+    "required": ["score", "fix"], "additionalProperties": False,
+}
+
+
+def editor_check(text, recent_texts):
+    """A tough LinkedIn editor: does this draft feel fresh, or like the same template as his recent posts?"""
+    prompt = ("Recent posts by the same author:\n\n" + "\n\n=====\n\n".join(t[:900] for t in recent_texts) +
+              "\n\nNEW DRAFT:\n\n" + text +
+              "\n\nScore the NEW DRAFT 1-10 for freshness. Score low if it repeats the recent posts' template: same "
+              "kind of hook (one-line provocative statement then short lines), same rhythm, same 'I used to... now I' "
+              "arc, same ending, generic evergreen advice, a lecturing/teaching tone, or marketing tone. Score high only "
+              "if it reads like a different person on a different day: new shape, new rhythm, concrete news or a "
+              "real moment, a personal view. In 'fix' give 2-3 concrete instructions to make it fresh.")
+    text_out = _call("You are a sharp, honest LinkedIn ghost-writing editor for senior tech people.",
+                     [{"role": "user", "content": prompt}], max_tokens=3000, effort="medium",
+                     output_format={"type": "json_schema", "schema": EDITOR_SCHEMA})
+    m = text_out[text_out.find("{"): text_out.rfind("}") + 1]
+    r = json.loads(m)
+    return {"score": int(r.get("score", 10)), "fix": r.get("fix", "")}
 
 
 COMMAND_SCHEMA = {
@@ -314,7 +359,8 @@ Convert it to actions on the drafts above.
   (e.g. "image change karo 2", "photo badlo", "change pic of 1"); instructions = any wish for the image.
 - pause: stop all posting ("posting band karo", "stop posting"). resume: start posting again ("resume", "posting chalu karo").
 - reject: discard these drafts. unschedule: move an approved draft back to waiting.
-- new: he wants a post now ("i want post", "post chahiye", "post do", "ek post banao", "new"); create a fresh
+- new: he wants a post now; if he gives his own idea/thought/topic ("idea: ...", "is pe post likho ..."), put
+  it in instructions ("i want post", "post chahiye", "post do", "ek post banao", "new"); create a fresh
   draft; instructions = any topic he asked for (empty if none); count = how many drafts he wants
   ("2 draft do" -> 2, "10 post chahiye" -> 10, default 1).
 - schedule: he wants a different number of posts per day, e.g. "aaj 5 post bhejo" -> count=5, days=1,

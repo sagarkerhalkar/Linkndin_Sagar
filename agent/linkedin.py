@@ -57,16 +57,17 @@ def _commentary(text):
 
 def create_post(text, image_path, alt_text):
     author = person_urn()
-    image_urn = upload_image(author, image_path)
+    image_urn = upload_image(author, image_path) if image_path else None
     body = {
         "author": author,
         "commentary": _commentary(text),
         "visibility": "PUBLIC",
         "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
-        "content": {"media": {"altText": alt_text[:4000], "id": image_urn}},
         "lifecycleState": "PUBLISHED",
         "isReshareDisabledByAuthor": False,
     }
+    if image_urn:
+        body["content"] = {"media": {"altText": alt_text[:4000], "id": image_urn}}
     r = requests.post(f"{BASE}/posts", headers=_headers(), json=body, timeout=60)
     if r.status_code >= 400:
         raise RuntimeError(f"LinkedIn error {r.status_code}: {r.text[:500]}")

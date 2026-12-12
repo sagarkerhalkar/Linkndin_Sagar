@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569520,
-  "next_id": 25,
-  "topic_index": 24,
+  "telegram_offset": 83569537,
+  "next_id": 27,
+  "topic_index": 26,
   "drafts": [
     {
       "id": 1,
@@ -690,7 +690,7 @@
       "id": 22,
       "topic": "ai_infra",
       "tag": "AI INFRASTRUCTURE",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-12T19:39+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -723,7 +723,7 @@
       "id": 23,
       "topic": "security_infra",
       "tag": "IT SECURITY",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-12T19:39+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -781,6 +781,68 @@
       "photo_seed": 12900,
       "theme": "light",
       "image": "data/images/post-24-12900.jpg"
+    },
+    {
+      "id": 25,
+      "topic": "devops_news",
+      "tag": "TECH NEWS",
+      "status": "pending",
+      "created": "2026-12-12T19:41+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Failover Keeps Running Without Control Plane",
+      "headline": "Our failover never needs the console",
+      "subline": "Why I pre-provisioned standby capacity instead of trusting autoscaling during a regional incident",
+      "statement": "During a regional outage, anything you have to create at that moment is already too late.",
+      "big_number": "30 sec",
+      "big_number_label": "DNS TTL on our live-class endpoints",
+      "points": [
+        "Pre-provisioned warm standby",
+        "Failover uses DNS only",
+        "Health checks from outside"
+      ],
+      "viral_tip": "Post around 8-9 am IST on a weekday. In the first comment, ask CTOs whether their failover needs the cloud control plane to work. Reply to every comment in the first hour.",
+      "scene": "Standing at a high-top table in a bright modern office, charcoal blazer and open collar, looking at a laptop with a network diagram, relaxed and thoughtful",
+      "text": "When the AWS us-east-1 outage hit in October 2025, it began with a DynamoDB failure in that region. The part that stayed with me was how many recovery plans quietly assumed the control plane would still work.\n\nOurs did too. I found that out in a game day.\n\nFor live classes at Next Toppers, here is what I changed.\n\nThe standby stack in the second region is pre-provisioned and small, but it is always running. I don't rely on autoscaling or launching new instances in the middle of an incident. If the region is struggling, those API calls are often the first thing to slow down or fail.\n\nFailover is only a DNS change. Live-class endpoints use a 30-second TTL, and the health checks run from outside our own network. A check that sits inside the thing it is watching tells you very little.\n\nThe standby costs more than scaling from zero. I still chose it, because a class of thousands of students waiting on a spinner during a board-exam week is a cost I would rather not price.\n\nI might be wrong about the balance. A warm standby is a steady expense, and a good scale-up plan could be cheaper.\n\nIf your failover needs the cloud console or an API to work, is it really a failover?\n\nHave you ever tested yours with the control plane unavailable?\n\n#CTO #CloudComputing #DevOps #AWS #TechLeadership #Resilience",
+      "sources": [
+        "https://thenewstack.io/the-great-aws-outage-the-11-billion-argument-for-kubernetes/"
+      ],
+      "format": "behind the scenes",
+      "image_style": "terminal",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 425114,
+      "theme": "dark",
+      "image": "data/images/post-25-425114.jpg"
+    },
+    {
+      "id": 26,
+      "topic": "it_hardware",
+      "tag": "IT HARDWARE",
+      "status": "pending",
+      "created": "2026-12-12T19:41+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Switches outlive servers",
+      "headline": "Buy the switch for ten years",
+      "subline": "Why I budget network gear on a different clock than servers.",
+      "statement": "A server is a decision you revisit every four years. A core switch is one you live with for ten.",
+      "big_number": "10 years",
+      "big_number_label": "Core switch lifespan I plan for",
+      "points": [
+        "Servers: refresh in 4-5 years",
+        "Switches: plan for 10",
+        "Buy ports and spares early"
+      ],
+      "viral_tip": "Pehle 1 ghante mein comments ka reply do. First comment mein poochho: 'Aapka sabse purana switch kitne saal ka hai?' Network/infra heads ko tag karo.",
+      "scene": "standing in a small on-prem network room beside a neatly cabled rack of switches, charcoal shirt, no jacket, looking thoughtfully at a patch panel, calm mood",
+      "text": "Should a core switch be budgeted like a server?\n\nI still go back and forth on this.\n\nWhere I stand today: no. Servers and cloud instances are easy to swap. I plan a four to five year cycle, and workloads can move.\n\nSwitches and firewalls are different. Every cable, VLAN, and failover rule depends on them. Replacing one means a maintenance window, and for an ed-tech company with live classes, windows are expensive.\n\nSo I plan to keep core switches for about ten years. I pay more upfront for 10G/25G uplinks, spare ports and a hot spare on the shelf, instead of saving money now and replacing them early.\n\nI might be wrong. Vendor support and security patches can end before the hardware does.\n\nHow do you handle network gear lifecycles, and have you ever been forced to replace a switch before you wanted to?\n\n#TechLeadership #CTO #Infrastructure #TotalCostOfOwnership #Networking",
+      "sources": [],
+      "format": "open question",
+      "image_style": "quote",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 787471,
+      "theme": "light",
+      "image": "data/images/post-26-787471.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -814,7 +876,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 12,
-      "rejected": 9
+      "rejected": 11
     }
   },
   "next_photo": 24,
@@ -927,5 +989,5 @@
     ]
   },
   "paused": false,
-  "format_index": 14
+  "format_index": 16
 }

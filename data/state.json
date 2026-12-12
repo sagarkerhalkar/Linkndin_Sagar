@@ -18,10 +18,10 @@
       "sources": [
         "https://www.buildfastwithai.com/blogs/ai-weekly-recap-week-06-december-2026"
       ],
-      "image": "data/images/post-1-625200.jpg",
+      "image": "data/images/post-1-517740.jpg",
       "style": "portrait_left",
-      "photo": "assets/photos/photo-000.jpg",
-      "photo_seed": 625200
+      "photo": "assets/photos/photo-017.jpg",
+      "photo_seed": 517740
     },
     {
       "id": 2,
@@ -39,10 +39,10 @@
         "https://itwire.com/business-it-news/data/aws-re-invent-2026-wrap-ai-agents-get-a-home-a-budget-a-rulebook-and-a-security-guard",
         "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"
       ],
-      "image": "data/images/post-2-624163.jpg",
+      "image": "data/images/post-2-785668.jpg",
       "style": "portrait_left",
-      "photo": "assets/photos/photo-000.jpg",
-      "photo_seed": 624163
+      "photo": "assets/photos/photo-003.jpg",
+      "photo_seed": 785668
     },
     {
       "id": 3,
@@ -57,10 +57,10 @@
       "subline": "ArgoCD turns Git into the single source of truth for deployments.",
       "text": "The most expensive question in operations is: \"What is actually running in production?\"\n\nI have seen teams lose hours to it. Someone hotfixed a deployment by hand. Someone else changed a config map during an incident. Nobody wrote it down.\n\nThis is the problem ArgoCD solves well.\n\nIt treats Git as the single source of truth. The cluster is continuously compared with what the repository says it should be. If the two drift apart, ArgoCD shows the difference. It can also correct it automatically.\n\nHere is how teams commonly use it:\n\n→ Application manifests live in Git, reviewed like any other code\n→ ArgoCD syncs each environment from its own folder or branch\n→ Rollback is a git revert, not a late-night scramble\n→ Every change has an author, a reason and a history\n\nThe real value is not the tooling. It is the discipline.\n\nWhen deployments go through pull requests, production stops depending on one person's memory. Audits get easier. New engineers become productive sooner. Incidents are calmer because the state of the system is knowable.\n\nMy advice: start with one non-critical service. Turn on drift detection before auto-sync. Let the team build trust in the process first.\n\nGood platforms do not make engineers faster by adding more tools. They make the system easier to reason about.\n\nHow does your team handle drift between Git and production today?\n\n#DevOps #ArgoCD #GitOps #Kubernetes #PlatformEngineering",
       "sources": [],
-      "image": "data/images/post-3-966126.jpg",
+      "image": "data/images/post-3-495105.jpg",
       "style": "circle",
-      "photo": "assets/photos/photo-000.jpg",
-      "photo_seed": 966126
+      "photo": "assets/photos/photo-020.jpg",
+      "photo_seed": 495105
     },
     {
       "id": 4,
@@ -76,9 +76,9 @@
       "scene": "leading a whiteboard session with a small engineering team in a bright meeting room, smart casual blazer, open posture, warm and attentive expression",
       "text": "The fastest way to make an outage worse is to ask, \"Who did this?\"\n\nPeople stop sharing details. Logs get explained away. The real cause stays hidden until it happens again.\n\nJohn Allspaw wrote about this at Etsy years ago in his piece on blameless postmortems and just culture. The idea is simple. Engineers make reasonable decisions with the information they had. If the system let one person take production down, the system needs fixing.\n\nBlameless doesn't mean accountless. I see it as the opposite.\n\nOwnership means the person closest to the incident helps lead the fix. They explain what they saw, what they expected, and what surprised them. Nobody has to defend themselves.\n\nThis is also why I like DORA metrics, when they're used well:\n\n→ Deployment frequency and lead time show how easily we ship.\n→ Change failure rate and time to restore show how safely we recover.\n\nThey're a mirror for the team, not a scorecard for managers. The moment they become individual targets, people start gaming them.\n\nPlatform engineering follows the same logic. Good paved roads make the safe path the easy path. Developers shouldn't need heroics to deploy well.\n\nFrom my DevOps work, one lesson keeps coming back. Culture is what happens at 2 a.m. when something breaks and someone has to decide whether to speak up.\n\nWhat's one change your team made after an incident that you're still glad about?\n\n#DevOps #PlatformEngineering #DORA #EngineeringLeadership #DeveloperExperience",
       "sources": [],
-      "photo": "assets/photos/photo-006.jpg",
-      "photo_seed": 241006,
-      "image": "data/images/post-4-241006.jpg",
+      "photo": "assets/photos/photo-017.jpg",
+      "photo_seed": 196354,
+      "image": "data/images/post-4-196354.jpg",
       "scheduled_time": "15:00"
     }
   ],
@@ -96,5 +96,96 @@
       "rejected": 0
     }
   },
-  "next_photo": 22
+  "next_photo": 22,
+  "creator_cards_v1": true,
+  "photo_quality": {
+    "assets/photos/photo-000.jpg": {
+      "score": 5,
+      "reason": "Smart-casual look in a checked blazer, jeans and dark shirt. He is alone, smiling and relaxed, and his eyes are visible behind clear glasses. Two things hurt it. It's a full-body shot, so the face is small, about 10% of the frame width, and will lose detail when cropped. The background is a busy wedding or event setting with ornate drapes, lights and carpet, which makes a clean cutout harder. The pose is a bit stiff, there is a blurry smudge in the bottom foreground, and the warm lighting is uneven. It's usable but not ideal."
+    },
+    "assets/photos/photo-001.jpg": {
+      "score": 5,
+      "reason": "Full-body shot of one man in a smart-casual polo and light jeans. He is well lit, smiling, and his eyes are visible through clear glasses. The face is small in the frame, so a cutout would give low facial detail. The pose is slightly tilted and relaxed, not confident. Two other people stand in the background and the ballroom is busy, which makes a clean cutout harder. It would work only if cropped to the upper body."
+    },
+    "assets/photos/photo-002.jpg": {
+      "score": 8,
+      "reason": "Sharp, well-lit, front-facing headshot of one person on a plain white background, so it should cut out cleanly. The face is large and both eyes are visible through clear glasses, with only a slight lens glare. The black polo is smart-casual. The expression is neutral and a little stiff, like a passport photo, so it is less warm and confident than ideal. There is also a thin grey border to crop out."
+    },
+    "assets/photos/photo-003.jpg": {
+      "score": 5,
+      "reason": "One person with a confident crossed-arms pose, clear glasses with visible eyes, and smart-casual attire (sweatshirt and jeans). The full-body shot makes the face small, so a cutout would lose detail. The night flash lighting is harsh. The sandals and wet outdoor setting look casual. It would work better as a tighter head-and-shoulders crop."
+    },
+    "assets/photos/photo-004.jpg": {
+      "score": 4,
+      "reason": "Only one person, and the casual smart-casual look (sweatshirt, jeans) is acceptable. The photo is a full-body shot taken at night, so the face is small and not very sharp. The lighting is uneven. The eyes are visible behind clear glasses. The pose is stiff, with hands in pockets, and the background is busy with a temple and benches, which would make a cutout harder. Sandals and the casual outdoor setting reduce the professional feel. A closer, well-lit head-and-shoulders photo would suit better."
+    },
+    "assets/photos/photo-005.jpg": {
+      "score": 2,
+      "reason": "He is wearing sunglasses, so his eyes are hidden. He also has a pink wedding turban, which makes it a wedding-costume look. The face is small in a full-body shot, so it would be a weak cutout. The burgundy suit is smart, and the lighting and pose are fine, but the sunglasses and turban rule it out."
+    },
+    "assets/photos/photo-006.jpg": {
+      "score": 3,
+      "reason": "He's wearing a pink wedding turban with a decorative ornament, which reads as wedding attire. The photo is full-body, so the face is small. The suit is smart and he's the only person, with clear lighting and visible eyes behind clear glasses. The wedding headwear and the small face make it a poor choice for a professional LinkedIn graphic."
+    },
+    "assets/photos/photo-007.jpg": {
+      "score": 4,
+      "reason": "The photo is well-lit and sharp, and it shows one person in a smart suit with a confident pose. The eyes are visible, and the glasses are clear, not sunglasses. Two things lower the score. He wears a pink ornate turban (safa) at a wedding venue, which reads as wedding or festive attire. The face is also small in this full-body frame, so a cutout would need heavy cropping, and the chair and curtains complicate the cutout. It would work for a cultural or event-themed post but not for a standard professional LinkedIn graphic."
+    },
+    "assets/photos/photo-008.jpg": {
+      "score": 2,
+      "reason": "He is wearing sunglasses, so his eyes are hidden. He also has a pink floral wedding turban (pagdi) with a gold ornament, which counts as a wedding costume. The full-body framing makes the face small. The burgundy suit and the lighting are fine, and he is the only person in the photo, but the sunglasses and the turban rule it out."
+    },
+    "assets/photos/photo-009.jpg": {
+      "score": 4,
+      "reason": "The photo is sharp and well-lit, and Sagar is the main subject. His eyes are visible behind clear glasses, and his smile is natural. There are three problems. It is a full-body shot, so his face is small in the frame, and a cutout would need a heavy crop. He is wearing a sequined festive sherwani, which reads as wedding or occasion wear, not professional or smart-casual. Other guests are visible in the background, and they would complicate the cutout."
+    },
+    "assets/photos/photo-010.jpg": {
+      "score": 3,
+      "reason": "The photo is clear and well-lit, and the man is alone in the frame with his eyes visible behind glasses. However, the face is small because it is a full-body shot in a large hall. He is wearing a sequined dark-green sherwani-style outfit, which looks like wedding or festive attire and not professional or smart-casual. The pose is stiff and static. A busy wedding-hall background with other people visible would also make the cutout harder."
+    },
+    "assets/photos/photo-011.jpg": {
+      "score": 3,
+      "reason": "Full-body shot at a wedding venue, so the face is small in the frame. He wears a festive sequined sherwani-style outfit, which is ethnic wedding wear and not professional or smart-casual. The stance is stiff and the expression is neutral. His eyes are visible behind clear glasses and he is the only main subject, but a person is partly visible at the right edge. The busy red carpet and striped drapes would make a cutout messy. This is a poor fit for a professional LinkedIn graphic."
+    },
+    "assets/photos/photo-012.jpg": {
+      "score": 3,
+      "reason": "The face is clear and he is smiling with his glasses on, and his smart-casual polo is fine. But he is crouching in a cluttered event venue while working on cables, so the pose isn't a confident portrait. Several other people are in the frame, which breaks the one-person requirement and would make the cutout messy. His face is also fairly small in the frame."
+    },
+    "assets/photos/photo-013.jpg": {
+      "score": 5,
+      "reason": "Sagar is clearly visible and well lit. He wears smart-casual clothes (a branded navy polo and light jeans), has a friendly, natural smile, and his eyes are visible through clear glasses. Two things lower the score. The full-body shot in a large banquet hall makes his face small, so a cutout would need a heavy crop. Two other people stand in the background near his right side, which makes a clean cutout harder. The polo logo is also a minor branding concern. A closer, tighter shot would suit the graphic better."
+    },
+    "assets/photos/photo-014.jpg": {
+      "score": 5,
+      "reason": "Smart-casual look in a checked blazer, with the eyes visible through clear glasses and a relaxed smile. The full-body shot makes the face small. The pose is tilted and awkward, and the night wedding-venue setting has other people in the background. That setting makes a clean cutout harder. The photo is usable but not ideal."
+    },
+    "assets/photos/photo-015.jpg": {
+      "score": 4,
+      "reason": "Full-body shot of one man in a smart-casual polo and light jeans. He is well lit, his eyes are visible through clear glasses, and his expression is friendly. The face is small in the frame, which hurts a cutout. The pose is slightly stiff and tilted. The busy ballroom background, with chandeliers, a patterned carpet and people nearby, would make cutting him out messy. A closer, larger-face photo would work better."
+    },
+    "assets/photos/photo-016.jpg": {
+      "score": 5,
+      "reason": "Full-body shot of one man in a smart-casual outfit (navy polo, light trousers). He is smiling, wears clear glasses, and his eyes are visible. The pose is relaxed and friendly. However, his face is small in the frame because he is far from the camera. The busy banquet hall background, with people behind him, will make the cutout harder. The lighting is only moderate. A closer, tighter shot would work better."
+    },
+    "assets/photos/photo-017.jpg": {
+      "score": 5,
+      "reason": "He is wearing a smart-casual checked blazer, dark shirt and grey jeans. He is standing upright, smiling, and his eyes are visible behind clear glasses, so the attire and pose work. The photo is a full-body shot at night, so his face is small in the frame. The background is a busy outdoor event with many people, and the lighting is uneven. A cutout would be harder to do cleanly, and the face would have low resolution once cropped. It is usable but not ideal, and a closer, better-lit portrait would score higher."
+    },
+    "assets/photos/photo-018.jpg": {
+      "score": 5,
+      "reason": "He's dressed smart-casual in a checked blazer and has a natural, confident stance, with his eyes visible through clear glasses. But the shot is a full-body view from far away, so his face is small. It was taken at night at an event, so the lighting is mediocre. Other people are in the background, including a child and guests, which makes a clean cutout harder, though he is the only person in the foreground. Usable, but a closer, better-lit portrait would be better."
+    },
+    "assets/photos/photo-019.jpg": {
+      "score": 5,
+      "reason": "Smart-casual look in a checked blazer with a relaxed, confident pose, and his eyes are visible behind clear glasses. Against that, it's a full-body shot at night, so his face is small in the frame. The lighting is uneven and the background is a busy wedding venue with many other people close behind him. That makes a clean cutout harder. He is the only person in the foreground, and the outfit is not a wedding costume. A tighter, better-lit crop would work better."
+    },
+    "assets/photos/photo-020.jpg": {
+      "score": 5,
+      "reason": "One person in a smart-casual plaid blazer, and the eyes are visible behind clear glasses. The pose is relaxed and fairly natural. The face is small in the frame because it's a full-body shot. The lighting is warm and uneven, with a busy ornate event background of curtains, lights and carpet that would make a clean cutout harder. The setting looks like a wedding or event venue, though his attire isn't a wedding costume. The expression is neutral and a bit stiff, so the photo works only moderately well for a professional graphic."
+    },
+    "assets/photos/photo-021.jpg": {
+      "score": 5,
+      "reason": "One person in a smart-casual checked blazer and jeans, with a clear smile, visible eyes (clear glasses) and a confident pose. Weaknesses: it's a full-body shot, so the face is small. The ornate wedding-venue background is busy and the lighting is warm, which would make a clean cutout harder. The pose is a bit stiff, and a blurry object intrudes at the bottom. It's usable but not ideal."
+    }
+  }
 }

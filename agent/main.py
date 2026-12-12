@@ -25,6 +25,7 @@ next 3 din 3 post daily → 3 din tak roz 3 post
 change 2 thoda short karo, AWS example add karo   (wording change)
 image 2 / photo badlo 2 → sirf photo change (dusri photo + naya look), wording same
 📷 Kai photos bhejo  → har post me alag photo use hogi
+📊 stats 3 2500 views 40 likes → post ka result (ya analytics screenshot, caption 'stats 3')
 reject 3             → draft hatao
 post chahiye / i want post / new  → turant naya post (new kubernetes pe post)
 list                 → queue dekho
@@ -225,7 +226,62 @@ def handle_button(cfg, state, cb):
                              "start_offset": 0}], "")
 
 
+def last_posted_id(state):
+    posted = drafts_with(state, "posted")
+    return posted[-1]["id"] if posted else None
+
+
+def save_stats(cfg, state, d, st):
+    d["stats"] = {k: v for k, v in st.items() if v is not None and v >= 0}
+    d["stats_at"] = now_local(cfg).isoformat(timespec="minutes")
+    save_state(state)
+    s = d["stats"]
+    telegram.send_text(f"📊 Saved for #{d['id']} {d['subject']}: " + ", ".join(f"{k} {v}" for k, v in s.items()) +
+                       "\nIsse seekh kar aage ke posts aur better banaunga.")
+    writer.update_learnings(f"Performance of the post '{d['subject']}' (topic {d['topic']}, hook: "
+                            f"'{d['text'].splitlines()[0][:120]}'): {s}. Compare with others and keep what works.")
+
+
+def performance_summary(state):
+    rows = []
+    for d in drafts_with(state, "posted"):
+        st = d.get("stats")
+        if st:
+            rows.append((st.get("impressions", 0), st.get("reactions", 0), st.get("comments", 0), d))
+    if not rows:
+        return "(no data yet)"
+    rows.sort(key=lambda r: (r[0], r[1] + 3 * r[2]), reverse=True)
+    return "\n".join(f"- {d['topic']}: \"{d['text'].splitlines()[0][:110]}\" -> {i} views, {r} reactions, {c} comments"
+                     for i, r, c, d in rows[:8])
+
+
+def ask_for_stats(cfg, state):
+    """Two days after a post goes live, ask him for its numbers (LinkedIn doesn't share them with this app)."""
+    from datetime import datetime
+    now = now_local(cfg)
+    for d in drafts_with(state, "posted"):
+        if d.get("stats") or d.get("stats_asked") or not d.get("posted_at"):
+            continue
+        if (now - datetime.fromisoformat(d["posted_at"])).total_seconds() > 48 * 3600:
+            d["stats_asked"] = True
+            save_state(state)
+            telegram.send_text(f"📊 #{d['id']} \"{d['subject']}\" ko 2 din ho gaye. Kaisa chala? LinkedIn me post ke neeche "
+                               f"'View analytics' ka screenshot bhejo caption 'stats {d['id']}' ke saath, ya likho: "
+                               f"'stats {d['id']} 2500 views 40 likes 6 comments'. Main seekh kar reach badhaunga.")
+
+
 def handle_message(cfg, state, msg):
+    caption = (msg.get("caption") or "").lower()
+    if (msg.get("photo") or msg.get("document")) and any(w in caption for w in ("stat", "analytic", "views", "impression", "like")):
+        import re as _re
+        m = _re.search(r"\d+", caption)
+        d = find_draft(state, int(m.group(0))) if m else find_draft(state, last_posted_id(state))
+        shot = ROOT / "data" / "stats-shot.jpg"
+        if d and telegram.download_photo(msg, shot):
+            telegram.send_text("👀 Screenshot padh raha hoon...")
+            save_stats(cfg, state, d, writer.read_stats(caption, str(shot)))
+            shot.unlink(missing_ok=True)
+        return
     saved = photos.add_photo(state, lambda path: telegram.download_photo(msg, path))
     if saved:
         save_state(state)
@@ -279,6 +335,11 @@ def do_actions(cfg, state, actions, text):
                     save_state(state)
                     telegram.send_text(f"🚀 #{i} abhi LinkedIn pe daal raha hoon...")
                     publish_due(cfg, state, only=d)
+        elif act == "stats":
+            for i in ids or [last_posted_id(state)]:
+                d = find_draft(state, i)
+                if d and d["status"] == "posted":
+                    save_stats(cfg, state, d, writer.read_stats(ins or text))
         elif act == "change":
             for i in ids:
                 d = find_draft(state, i)
@@ -444,9 +505,9 @@ def run():
     writer.init(cfg)
     state = load_state()
     telegram.CHAT["id"] = os.environ.get("TELEGRAM_CHAT_ID", "").strip() or str(state.get("telegram_chat_id") or "")
-    if telegram.CHAT["id"] and not state.get("leader_cards_v1"):
+    if telegram.CHAT["id"] and not state.get("leader_cards_v2"):
         # one-time: replace the wrong AI photos with your real photo on a professional background
-        state["leader_cards_v1"] = True
+        state["leader_cards_v2"] = True
         save_state(state)
         telegram.send_text("🔧 Naya premium post design aa gaya (sharp, clean, aapki clear photo ke saath). "
                            "Sab pending drafts nayi image ke saath bhej raha hoon...")
@@ -456,6 +517,8 @@ def run():
             save_state(state)
             send_draft(d, note="🖼️ New post image (your real photo, wording same)\n\n"
                        + (f"✅ Already approved for {nice_date(d['scheduled_date'])} {slot_of(cfg, d)[1]}\n\n" if d["status"] == "approved" else ""))
+    cfg["_performance"] = performance_summary(state)
+    writer.init(cfg)
     replace_posted(cfg, state)
     process_telegram(cfg, state)
     if not telegram.CHAT["id"]:
@@ -463,6 +526,7 @@ def run():
         return
     publish_due(cfg, state)
     remind(cfg, state)
+    ask_for_stats(cfg, state)
     while len(drafts_with(state, "pending")) < cfg["draft_buffer"]:
         new_draft(cfg, state)
     save_state(state)

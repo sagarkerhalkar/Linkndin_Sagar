@@ -25,15 +25,31 @@ Make it go viral (add your own ideas, don't just summarise):
 - Pick the angle people are debating right now, and take a clear position.
 - Give real value people want to save: a framework, 3 lessons, a before/after, a checklist or a mini case study.
 - Use pattern breaks: one-line paragraphs, a short list, a punchy one-sentence conclusion.
-- Speak to a big audience (engineers, managers, founders, students) without jargon walls.
+- AUDIENCE: a GLOBAL audience of business owners, founders, CEOs, CTOs, CIOs and other CXOs, plus HR leaders
+  and recruiters. Write at boardroom level: business impact, risk, cost, speed, talent, strategy and leadership
+  decisions, not tool tutorials. Use global examples (US, Europe, India, Asia), not only Indian ones.
+  A CEO should finish reading and think "this person understands technology AND business".
+- Premium, not ordinary: one sharp original insight, a memorable line people will quote, and a practical
+  "what leaders should do this quarter" takeaway.
 - End with a question that is easy and fun to answer, so comments come quickly.
-- 3-5 hashtags: 1-2 big (#AI #DevOps #Cloud) + 2-3 specific. No links in the post body (LinkedIn hides them).
+- 4-6 hashtags for maximum reach with leaders: 1-2 broad high-reach tags (#Leadership #AI #DigitalTransformation
+  #Innovation #FutureOfWork), 1-2 executive tags (#CTO #CIO #CEO #TechLeadership #HR #TalentStrategy when relevant),
+  and 1-2 topic tags (#DevOps #CloudComputing #AWS #Azure #GCP #Kubernetes #EdTech). No links in the post body
+  (LinkedIn hides them; put them in the first comment).
+- 100% ORIGINAL: never copy sentences from articles or other people's posts. Use sources only for facts, write
+  everything in your own words, and attribute facts ("according to AWS", "Gartner reports").
+- RESPECT: always write names respectfully. The Next Toppers founders/educators are "Digraj Sir",
+  "Shobhit Sir" and "Prashant Sir" (never just the first name). Refer to any other named person respectfully
+  with their full name and role (e.g. "Satya Nadella, CEO of Microsoft"); never mock or criticise a person.
 - Never invent facts, quotes, statistics or news. For news topics, only use facts you found
   with web search in the last ~14 days and keep the source URLs.
 - Avoid clichés: "In today's fast-paced world", "game-changer", "delve", "unlock", "I'm thrilled".
 
 What {name} has taught you from earlier feedback (follow this closely):
 {learnings}
+
+How his recent posts performed on LinkedIn (write more like the high performers):
+{performance}
 """
 
 POST_SCHEMA_HINT = """Return ONLY a JSON object inside <post_json></post_json> tags with keys:
@@ -124,7 +140,39 @@ def init(cfg):
 
 def _system():
     return STYLE_GUIDE.format(name=CFG["name"], title=CFG["title"], about_me=CFG.get("about_me", ""),
-                              learnings=_learnings())
+                              learnings=_learnings(), performance=CFG.get("_performance", "(no data yet)"))
+
+
+def respectful(text):
+    """Always 'Digraj Sir', 'Shobhit Sir', 'Prashant Sir' (any spelling of the first name, with or without surname)."""
+    names = {"Digraj": r"Digraj(?:\s+Singh)?(?:\s+Rajput)?", "Shobhit": r"Sho?bhit(?:\s+Nirwan)?",
+             "Prashant": r"Prashant(?:\s+Kirad)?"}
+    for first, pat in names.items():
+        text = re.sub(rf"\b(?P<n>{pat})\b(?:\s+Sir\b)?", lambda m: m.group("n") + " Sir", text)
+    return text
+
+
+STATS_SCHEMA = {"type": "object", "properties": {
+    "impressions": {"type": "integer"}, "reactions": {"type": "integer"}, "comments": {"type": "integer"},
+    "reposts": {"type": "integer"}}, "required": ["impressions", "reactions", "comments", "reposts"],
+    "additionalProperties": False}
+
+
+def read_stats(text="", image_path=None):
+    """Numbers from his message or a screenshot of LinkedIn post analytics (-1 if not shown)."""
+    prompt = ("Extract LinkedIn post stats (impressions/views, reactions/likes, comments, reposts) from "
+              + (f"the screenshot file {image_path} (use the Read tool)" if image_path else "this message")
+              + f". Message: {text!r}. Use -1 for anything not shown. Reply with only JSON.")
+    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and image_path:
+        env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+        r = subprocess.run(["claude", "-p", "--output-format", "json", "--tools", "Read", "--allowedTools", "Read",
+                            "--max-turns", "4"], input=prompt + "\nSchema: " + json.dumps(STATS_SCHEMA),
+                           capture_output=True, text=True, timeout=300, env=env)
+        out = json.loads(r.stdout).get("result", "")
+    else:
+        out = _call("You extract numbers precisely.", [{"role": "user", "content": prompt}], max_tokens=1000,
+                    effort="low", output_format={"type": "json_schema", "schema": STATS_SCHEMA})
+    return json.loads(re.search(r"\{.*\}", out, re.S).group(0))
 
 
 def write_post(topic, recent_subjects, approved_examples, today, change_request=None, previous=None):
@@ -150,6 +198,9 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
     for k in ("subject", "headline", "subline", "text"):
         if not data.get(k):
             raise ValueError(f"Claude's draft is missing {k}")
+    for k in ("text", "headline", "subline"):
+        data[k] = respectful(data[k])
+    data["points"] = [respectful(p) for p in data.get("points", [])]
     data.setdefault("sources", [])
     data.setdefault("points", [])
     data.setdefault("viral_tip", "")
@@ -164,7 +215,7 @@ COMMAND_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "action": {"type": "string", "enum": ["approve", "post_now", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
+                    "action": {"type": "string", "enum": ["approve", "post_now", "stats", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
                     "ids": {"type": "array", "items": {"type": "integer"}},
                     "instructions": {"type": "string"},
                     "count": {"type": "integer"},
@@ -207,6 +258,8 @@ Convert it to actions on the drafts above.
   start_offset=0; "next 3 din roz 3 post" -> count=3, days=3, start_offset=0 (1 if he says from tomorrow / kal se).
   For other actions set count=0 (except new), days=0, start_offset=0.
 - image: also when he says the photo is wrong / not him ("ye main nahi hu", "not me", "photo galat hai").
+- stats: he reports how a published post performed (likes, comments, impressions/views, reposts),
+  e.g. "stats 3: 2500 views 40 likes 6 comments"; ids = that post; instructions = the message.
 - list: show the queue. help: show commands. chat: anything else (instructions = short friendly reply in his language).
 Drafts may be referred to by number ("1", "#1", "pehla", "dusra" = order in the waiting list) or by
 the first word of the subject. Map them to the draft ids shown.

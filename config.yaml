@@ -55,7 +55,7 @@ topics:
     news: true
   - key: nexttoppers
     tag: "NEXT TOPPERS"
-    brief: "A post about Next Toppers and its educators Digraj Singh Rajput, Shobhit Nirwan and Prashant Kirad: their impact on students, what tech/edtech leaders can learn from them, appreciation. Mention their names so Sagar can tag them. Sagar works at Next Toppers as IT Manager, so he can speak as part of the team (e.g. the tech behind learning for lakhs of students), but never invent facts or numbers."
+    brief: "A post about Next Toppers and its educators Digraj Sir (Digraj Singh Rajput), Shobhit Sir (Shobhit Nirwan) and Prashant Sir (Prashant Kirad): their impact on students, what tech/edtech leaders can learn from them, appreciation. Always write 'Digraj Sir', 'Shobhit Sir' and 'Prashant Sir' (respect). Mention them so Sagar can tag them. Sagar works at Next Toppers as IT Manager, so he can speak as part of the team (e.g. the tech behind learning for lakhs of students), but never invent facts or numbers."
     news: true
 
 # Extra context about you and Next Toppers that the writer should know (edit freely)
@@ -65,4 +65,4 @@ about_me: >
   practical, experienced, forward-looking.
 nexttoppers_note: >
   Next Toppers is an education platform/YouTube channel for school students. Sagar is its
-  IT Manager and works with the educators Digraj, Shobhit and Prashant.
+  IT Manager and works with its founders and educators Digraj Sir, Shobhit Sir and Prashant Sir (always add 'Sir').

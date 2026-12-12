@@ -3,7 +3,7 @@ big clear headline, 3 numbered takeaways, clean footer. Like posts from top Link
 import random
 from pathlib import Path
 
-from PIL import Image, ImageDraw, ImageFont, ImageOps
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
 ROOT = Path(__file__).resolve().parent.parent
 FONTS = ROOT / "assets" / "fonts"
@@ -13,7 +13,7 @@ M = 84  # margin
 THEMES = {
     "light": dict(bg=(248, 249, 252), card=(255, 255, 255), text=(15, 23, 42), sub=(71, 85, 105),
                   muted=(148, 163, 184), line=(226, 232, 240)),
-    "dark": dict(bg=(11, 17, 32), card=(17, 25, 45), text=(241, 245, 249), sub=(203, 213, 225),
+    "dark": dict(bg=(9, 13, 26), card=(20, 28, 50), text=(241, 245, 249), sub=(203, 213, 225),
                  muted=(100, 116, 139), line=(39, 52, 78)),
 }
 ACCENTS = {
@@ -91,14 +91,29 @@ def make_leader_card(out_path, topic_key, tag, headline, points, name, title, ph
                      subline=""):
     t = THEMES[theme]
     acc = ACCENTS.get(topic_key, (37, 99, 235))
+    mix = lambda a, b, k: tuple(int(x * k + y * (1 - k)) for x, y in zip(a, b))
+    # background: soft diagonal gradient + accent glows + faint dot grid
     img = Image.new("RGB", (W, H), t["bg"])
+    g = Image.linear_gradient("L").rotate(-35, expand=False).resize((W, H))
+    img = Image.composite(Image.new("RGB", (W, H), mix(acc, t["bg"], 0.10)), img, g)
+    glow = Image.new("L", (W, H), 0)
+    gd = ImageDraw.Draw(glow)
+    gd.ellipse([W - 420, -320, W + 380, 420], fill=150)
+    gd.ellipse([-380, H - 360, 340, H + 300], fill=90)
+    img = Image.composite(Image.new("RGB", (W, H), mix(acc, t["bg"], 0.35)), img, glow.filter(ImageFilter.GaussianBlur(120)))
     d = ImageDraw.Draw(img)
-    # accent bar on the left edge + soft corner shape for a premium feel
-    d.rectangle([0, 0, 14, H], fill=acc)
-    for i in range(3):
-        r = 260 + i * 120
-        col = tuple(int(c * 0.08 + b * 0.92) for c, b in zip(acc, t["bg"]))
-        d.ellipse([W - r // 2, -r // 2 - 60, W + r, r - 60], outline=col, width=3)
+    dot = mix(acc, t["bg"], 0.18)
+    for x in range(W - 300, W - 40, 26):
+        for y0 in range(H - 330, H - 160, 26):
+            d.ellipse([x - 2, y0 - 2, x + 2, y0 + 2], fill=dot)
+    # content card with shadow
+    card = [44, 270, W - 44, H - 150]
+    sh = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(sh).rounded_rectangle([card[0] + 6, card[1] + 14, card[2] + 6, card[3] + 14], radius=36, fill=70)
+    img = Image.composite(Image.new("RGB", (W, H), (0, 0, 0)), img, sh.filter(ImageFilter.GaussianBlur(22)))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle(card, radius=36, fill=t["card"])
+    d.rounded_rectangle([card[0], card[1], card[0] + 12, card[3]], radius=6, fill=acc)
 
     # header: avatar + name + title
     av = 156
@@ -119,7 +134,7 @@ def make_leader_card(out_path, topic_key, tag, headline, points, name, title, ph
     h_tag, h_head = 50 + 40, len(hlines) * int(hs * 1.2)
     h_pts = 34 + 3 + 44 + sum(len(pl) * int(ps * 1.35) + 26 for _, pl, ps in pts)
     h_quote = (30 + len(qlines) * int(qs * 1.4) + 40) if qlines else 0
-    top, bottom = y + av + 50, H - 140
+    top, bottom = 300, H - 180
     y = top + max(0, (bottom - top - (h_tag + h_head + h_pts + h_quote)) // 2)
 
     tw = d.textlength(tag, font=tf)
@@ -134,7 +149,8 @@ def make_leader_card(out_path, topic_key, tag, headline, points, name, title, ph
     d.line([M, y, W - M, y], fill=t["line"], width=3)
     y += 44
     for n, (pf, plines, ps) in enumerate(pts, 1):
-        d.text((M, y - 4), f"{n:02d}", font=F("Bold", 44), fill=acc)
+        d.rounded_rectangle([M, y - 2, M + 72, y + 56], radius=16, fill=mix(acc, t["card"], 0.14))
+        d.text((M + 36, y + 27), f"{n:02d}", font=F("Bold", 32), fill=acc, anchor="mm")
         for l in plines:
             d.text((M + 110, y), l, font=pf, fill=t["text"])
             y += int(ps * 1.35)
@@ -142,7 +158,7 @@ def make_leader_card(out_path, topic_key, tag, headline, points, name, title, ph
     if qlines:
         y += 30
         qh = len(qlines) * int(qs * 1.4) + 28
-        d.rounded_rectangle([M, y, W - M, y + qh], radius=18, fill=t["card"])
+        d.rounded_rectangle([M, y, W - M, y + qh], radius=18, fill=mix(acc, t["card"], 0.07))
         d.rectangle([M, y, M + 8, y + qh], fill=acc)
         yy = y + 14
         for l in qlines:
@@ -150,8 +166,7 @@ def make_leader_card(out_path, topic_key, tag, headline, points, name, title, ph
             yy += int(qs * 1.4)
 
     # footer
-    fy = H - 118
-    d.line([M, fy, W - M, fy], fill=t["line"], width=3)
+    fy = H - 122
     d.text((M, fy + 34), "Repost if this was useful", font=F("Medium", 28), fill=t["muted"])
     ft = f"Follow {name.split()[0]} for more"
     fw = d.textlength(ft, font=F("SemiBold", 28))

@@ -63,7 +63,8 @@ def render(cfg, d, extra="", state=None, new_photo=False):
         # clean thought-leader card: your face from your sharpest headshot + headline + 3 takeaways
         if new_photo or "photo_seed" not in d:
             d["photo_seed"] = __import__("random").randint(0, 10**6)
-            d["theme"] = "dark" if d.get("theme", "dark") == "light" else "light"
+            d["theme"] = ("dark" if d.get("theme") == "light" else "light") if d.get("theme") else \
+                ("dark" if d["id"] % 2 else "light")
         if state is not None:
             d["photo"] = photos.best_headshot(cfg, state, avoid={d.get("photo")} if new_photo else set())
         path = IMAGES_DIR / f"post-{d['id']}-{d['photo_seed']}.jpg"
@@ -367,6 +368,30 @@ def process_telegram(cfg, state):
             telegram.send_text(f"⚠️ Error: {e}")
 
 
+def replace_posted(cfg, state):
+    """Delete + repost published posts listed in state['repost_queue'] with the new image (only when he asked)."""
+    queue = state.get("repost_queue") or []
+    while queue:
+        i = queue[0]
+        d = find_draft(state, i)
+        if d and d["status"] == "posted" and d.get("posted_urn"):
+            try:
+                d.pop("photo_seed", None)
+                render(cfg, d, state=state)
+                linkedin.delete_post(d["posted_urn"])
+                urn = linkedin.create_post(d["text"], ROOT / d["image"], f"{cfg['name']} - {d['subject']}")
+                d["old_urns"] = d.get("old_urns", []) + [d["posted_urn"]]
+                d["posted_urn"], d["posted_at"] = urn, now_local(cfg).isoformat(timespec="minutes")
+                telegram.send_text(f"♻️ Reposted #{i} {d['subject']} with the new image:\n"
+                                   f"https://www.linkedin.com/feed/update/{urn}/")
+            except Exception as e:
+                traceback.print_exc()
+                telegram.send_text(f"⚠️ Repost #{i} failed: {e}")
+        queue.pop(0)
+        state["repost_queue"] = queue
+        save_state(state)
+
+
 def publish_due(cfg, state, only=None):
     now = now_local(cfg)
     key = (now.date().isoformat(), now.strftime("%H:%M"))
@@ -425,6 +450,7 @@ def run():
             save_state(state)
             send_draft(d, note="🖼️ New post image (your real photo, wording same)\n\n"
                        + (f"✅ Already approved for {nice_date(d['scheduled_date'])} {slot_of(cfg, d)[1]}\n\n" if d["status"] == "approved" else ""))
+    replace_posted(cfg, state)
     process_telegram(cfg, state)
     if not telegram.CHAT["id"]:
         print("Waiting for you to send 'hi' to the Telegram bot.")

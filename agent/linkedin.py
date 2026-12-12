@@ -71,3 +71,11 @@ def create_post(text, image_path, alt_text):
     if r.status_code >= 400:
         raise RuntimeError(f"LinkedIn error {r.status_code}: {r.text[:500]}")
     return r.headers.get("x-restli-id", "")
+
+
+def delete_post(urn):
+    """Delete one of your posts (used only when you ask to replace a published post)."""
+    from urllib.parse import quote
+    r = requests.delete(f"{BASE}/posts/{quote(urn, safe='')}", headers=_headers(json_body=False), timeout=30)
+    if r.status_code not in (200, 204, 404):
+        raise RuntimeError(f"LinkedIn delete error {r.status_code}: {r.text[:300]}")

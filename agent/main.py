@@ -201,6 +201,11 @@ def remind(cfg, state):
 
 
 def run():
+    import os
+    missing = [k for k in ("ANTHROPIC_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID") if not os.environ.get(k)]
+    if missing:
+        print("Setup not finished, skipping run. Missing secrets:", ", ".join(missing))
+        return
     cfg = load_config()
     writer.init(cfg)
     state = load_state()

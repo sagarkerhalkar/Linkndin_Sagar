@@ -72,10 +72,9 @@
       "subline": "Git as the source of truth makes your system knowable again.",
       "text": "The most expensive question in operations is: \"What is actually running in production?\"\n\nI have seen teams lose hours to it. Someone hotfixed a deployment by hand. Someone else changed a config map during an incident. Nobody wrote it down.\n\nThis is the problem ArgoCD solves well.\n\nIt treats Git as the single source of truth. The cluster is continuously compared with what the repository says it should be. If the two drift apart, ArgoCD shows the difference. It can also correct it automatically.\n\nHere is how teams commonly use it:\n\n→ Application manifests live in Git, reviewed like any other code\n→ ArgoCD syncs each environment from its own folder or branch\n→ Rollback is a git revert, not a late-night scramble\n→ Every change has an author, a reason and a history\n\nThe real value is not the tooling. It is the discipline.\n\nWhen deployments go through pull requests, production stops depending on one person's memory. Audits get easier. New engineers become productive sooner. Incidents are calmer because the state of the system is knowable.\n\nMy advice: start with one non-critical service. Turn on drift detection before auto-sync. Let the team build trust in the process first.\n\nGood platforms do not make engineers faster by adding more tools. They make the system easier to reason about.\n\nHow does your team handle drift between Git and production today?\n\n#DevOps #ArgoCD #GitOps #Kubernetes #PlatformEngineering",
       "sources": [],
-      "image": "data/images/post-3-495105.jpg",
+      "image": "data/images/post-3-939817.jpg",
       "style": "circle",
-      "photo": "assets/photos/photo-020.jpg",
-      "photo_seed": 495105,
+      "photo": "assets/photos/photo-002.jpg",
       "points": [
         "Git is the source of truth",
         "Rollback is a git revert",
@@ -84,8 +83,13 @@
       "viral_tip": "Post Tuesday-Thursday, 8-10 AM IST. Pehle comment mein ek real drift incident share karo aur Argo CD community ya platform engineers ko tag karo.",
       "scene": "speaking on a conference stage in front of a large engineering audience, dark blazer over an open-collar shirt, mid-gesture with one hand raised, confident and warm expression, soft stage lighting with a blurred screen behind",
       "scheduled_time": "16:54",
-      "posted_urn": "urn:li:share:7537477598398898176",
-      "posted_at": "2026-12-12T16:54+05:30"
+      "posted_urn": "urn:li:share:7537495960818511872",
+      "posted_at": "2026-12-12T18:07+05:30",
+      "photo_seed": 939817,
+      "theme": "dark",
+      "old_urns": [
+        "urn:li:share:7537477598398898176"
+      ]
     },
     {
       "id": 4,
@@ -101,12 +105,21 @@
       "scene": "leading a whiteboard session with a small engineering team in a bright meeting room, smart casual blazer, open posture, warm and attentive expression",
       "text": "The fastest way to make an outage worse is to ask, \"Who did this?\"\n\nPeople stop sharing details. Logs get explained away. The real cause stays hidden until it happens again.\n\nJohn Allspaw wrote about this at Etsy years ago in his piece on blameless postmortems and just culture. The idea is simple. Engineers make reasonable decisions with the information they had. If the system let one person take production down, the system needs fixing.\n\nBlameless doesn't mean accountless. I see it as the opposite.\n\nOwnership means the person closest to the incident helps lead the fix. They explain what they saw, what they expected, and what surprised them. Nobody has to defend themselves.\n\nThis is also why I like DORA metrics, when they're used well:\n\n→ Deployment frequency and lead time show how easily we ship.\n→ Change failure rate and time to restore show how safely we recover.\n\nThey're a mirror for the team, not a scorecard for managers. The moment they become individual targets, people start gaming them.\n\nPlatform engineering follows the same logic. Good paved roads make the safe path the easy path. Developers shouldn't need heroics to deploy well.\n\nFrom my DevOps work, one lesson keeps coming back. Culture is what happens at 2 a.m. when something breaks and someone has to decide whether to speak up.\n\nWhat's one change your team made after an incident that you're still glad about?\n\n#DevOps #PlatformEngineering #DORA #EngineeringLeadership #DeveloperExperience",
       "sources": [],
-      "photo": "assets/photos/photo-017.jpg",
-      "photo_seed": 196354,
-      "image": "data/images/post-4-196354.jpg",
+      "photo": "assets/photos/photo-002.jpg",
+      "image": "data/images/post-4-933412.jpg",
       "scheduled_time": "16:54",
-      "posted_urn": "urn:li:share:7537477527217364992",
-      "posted_at": "2026-12-12T16:54+05:30"
+      "posted_urn": "urn:li:share:7537495982041612288",
+      "posted_at": "2026-12-12T18:08+05:30",
+      "photo_seed": 933412,
+      "theme": "light",
+      "points": [
+        "Blame hides the real cause.",
+        "Blameless still means ownership.",
+        "Make the safe path easy."
+      ],
+      "old_urns": [
+        "urn:li:share:7537477527217364992"
+      ]
     },
     {
       "id": 5,
@@ -128,13 +141,17 @@
       "scene": "standing at a podium on a conference stage with a softly lit audience behind, dark blazer and open-collar shirt, mid-sentence, gesturing with one hand, confident and approachable",
       "text": "Microservices did not fail Prime Video. Using them for the wrong job did.\n\nIn 2023, the Prime Video team published how they rebuilt their audio and video quality monitoring tool. They moved it from distributed microservices into a single process. Infrastructure cost dropped by about 90%, and scaling got easier.\n\nThe internet argued about it for weeks. I think the useful part was missed.\n\nThe lesson is not \"go back to monoliths\". It is that architecture is a cost and reliability decision, not a fashion choice.\n\nIn their case, the workload passed large amounts of data between components. Every hop added orchestration cost and network overhead. Keeping it in one process removed that.\n\nHere is the checklist I use before approving a design:\n\n→ What does one request cost us, end to end?\n→ How much data moves between components, and why?\n→ Does a team own each boundary, or is it just a diagram?\n→ Could a simpler design meet the same goal?\n\nI have seen teams split a system into twenty services before they had twenty engineers. The result was more pipelines, more dashboards and slower incidents.\n\nGood architecture is not the most modern one. It is the one your team can run, afford and explain at 2 a.m.\n\nSimple is not a step backwards. Often it is the senior decision.\n\nWhat is one system you simplified that made everything better?\n\n#SoftwareArchitecture #Cloud #Microservices #CloudCost #EngineeringLeadership",
       "sources": [],
-      "photo": "assets/photos/photo-013.jpg",
-      "photo_seed": 73189,
-      "image": "data/images/post-5-73189.jpg",
+      "photo": "assets/photos/photo-002.jpg",
+      "image": "data/images/post-5-899270.jpg",
       "style": "portrait_left",
       "scheduled_time": "16:59",
-      "posted_urn": "urn:li:share:7537478628847153153",
-      "posted_at": "2026-12-12T16:59+05:30"
+      "posted_urn": "urn:li:share:7537495993995579392",
+      "posted_at": "2026-12-12T18:08+05:30",
+      "photo_seed": 899270,
+      "theme": "dark",
+      "old_urns": [
+        "urn:li:share:7537478628847153153"
+      ]
     },
     {
       "id": 6,
@@ -161,11 +178,15 @@
         "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-124275/"
       ],
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 671859,
-      "image": "data/images/post-6-671859.jpg",
+      "image": "data/images/post-6-23761.jpg",
       "scheduled_time": "16:59",
-      "posted_urn": "urn:li:share:7537478856870432768",
-      "posted_at": "2026-12-12T16:59+05:30"
+      "posted_urn": "urn:li:share:7537496004472856576",
+      "posted_at": "2026-12-12T18:08+05:30",
+      "photo_seed": 23761,
+      "theme": "light",
+      "old_urns": [
+        "urn:li:share:7537478856870432768"
+      ]
     },
     {
       "id": 7,
@@ -187,12 +208,16 @@
       "scene": "Casual-professional portrait in a bright modern studio-style workspace with monitors softly blurred behind, smart navy shirt with no blazer, relaxed half-smile, leaning on a desk with a laptop beside him",
       "text": "I work in IT. But some of the best product lessons I have learned came from watching teachers.\n\nAt Next Toppers, I get to work alongside Digraj Singh Rajput, Shobhit Nirwan and Prashant Kirad.\n\nMy job is the technology behind the learning: platforms, reliability, access. Their job is harder. They have to make a student feel \"I can do this\".\n\nThree things I have learned from them:\n\n1. Clarity is a form of respect. They take a hard idea and make it simple without making it shallow. Good engineers do the same with systems.\n\n2. Consistency builds trust. Students show up because the teacher shows up. Uptime is the same promise in a different form.\n\n3. The user is not a metric. Behind every view or login is a student with an exam, a doubt and a worry.\n\nIt is easy for tech and edtech leaders to think the product is the platform. I see it differently now.\n\nThe platform is the road. The teacher is the reason someone starts the journey.\n\nOur role is to remove friction so a good explanation reaches a student without a buffer, a crash or a confusing screen.\n\nThank you, Digraj, Shobhit and Prashant, for the standard you set for the whole team.\n\nWho was the one teacher whose way of explaining stayed with you long after school?\n\n#EdTech #Education #Leadership #AI #NextToppers",
       "sources": [],
-      "photo": "assets/photos/photo-003.jpg",
-      "photo_seed": 202696,
-      "image": "data/images/post-7-202696.jpg",
+      "photo": "assets/photos/photo-002.jpg",
+      "image": "data/images/post-7-748631.jpg",
       "scheduled_time": "17:01",
-      "posted_urn": "urn:li:share:7537479165890076675",
-      "posted_at": "2026-12-12T17:01+05:30"
+      "posted_urn": "urn:li:share:7537496016367976448",
+      "posted_at": "2026-12-12T18:08+05:30",
+      "photo_seed": 748631,
+      "theme": "dark",
+      "old_urns": [
+        "urn:li:share:7537479165890076675"
+      ]
     },
     {
       "id": 8,
@@ -244,12 +269,16 @@
         "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/",
         "https://tecadmin.net/aws-reinvent-2026-announcements/"
       ],
-      "photo": "assets/photos/photo-013.jpg",
-      "photo_seed": 30189,
-      "image": "data/images/post-9-30189.jpg",
+      "photo": "assets/photos/photo-002.jpg",
+      "image": "data/images/post-9-630435.jpg",
       "scheduled_time": "17:23",
-      "posted_urn": "urn:li:share:7537484793781907456",
-      "posted_at": "2026-12-12T17:23+05:30"
+      "posted_urn": "urn:li:share:7537496029374513152",
+      "posted_at": "2026-12-12T18:08+05:30",
+      "photo_seed": 630435,
+      "theme": "dark",
+      "old_urns": [
+        "urn:li:share:7537484793781907456"
+      ]
     },
     {
       "id": 10,
@@ -412,5 +441,6 @@
       "reason": "This file is already a finished LinkedIn post graphic, not a raw photo. It has the headline, bullet points, footer text and a dark background baked in, so cutting out the person would leave text and background artifacts, and the existing cutout has rough edges around the head and shoulders. The man himself is suitable: one person, glasses with eyes visible, a clear face, a smart-casual polo and a natural smile. The pose is relaxed rather than confident, and the logo on the polo is a minor issue. An original, unprocessed photo should be used instead."
     }
   },
-  "leader_cards_v1": true
+  "leader_cards_v1": true,
+  "repost_queue": []
 }

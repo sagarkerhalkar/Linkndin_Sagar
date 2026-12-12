@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569493,
-  "next_id": 17,
-  "topic_index": 16,
+  "telegram_offset": 83569494,
+  "next_id": 18,
+  "topic_index": 17,
   "drafts": [
     {
       "id": 1,
@@ -393,9 +393,9 @@
       "id": 14,
       "topic": "nexttoppers",
       "tag": "NEXT TOPPERS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T19:02+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-15",
       "feedback": [],
       "subject": "Invisible technology classroom",
       "headline": "The best technology is invisible to students",
@@ -414,7 +414,8 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 189293,
       "theme": "light",
-      "image": "data/images/post-14-189293.jpg"
+      "image": "data/images/post-14-189293.jpg",
+      "scheduled_time": "15:00"
     },
     {
       "id": 15,
@@ -473,6 +474,31 @@
       "photo_seed": 717644,
       "theme": "light",
       "image": "data/images/post-16-717644.jpg"
+    },
+    {
+      "id": 17,
+      "topic": "devops_tools",
+      "tag": "DEVOPS TOOLS",
+      "status": "pending",
+      "created": "2026-12-12T19:04+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "OpenTofu licence risk",
+      "headline": "Your license is an architecture decision",
+      "subline": "OpenTofu shows why leaders should review the legal terms of their infrastructure tools.",
+      "points": [
+        "Know your tool dependencies",
+        "Check licence terms yearly",
+        "Keep exit options open"
+      ],
+      "viral_tip": "Post Tuesday or Wednesday, 8-9 AM IST, to catch both Europe and the US. Tag 2-3 CTO or platform friends. In the first comment, ask: 'Terraform, OpenTofu or Pulumi: what does your team use?'",
+      "scene": "Walking through a bright modern co-working space with a whiteboard of architecture sketches behind him, charcoal blazer over a crisp white shirt, holding a notebook, relaxed and thoughtful smile",
+      "text": "Your infrastructure code has a licence. Does your board know?\n\nIn August 2023, HashiCorp moved Terraform from an open-source licence to the Business Source License.\n\nMost teams kept working as usual. Nothing broke that day.\n\nBut the Linux Foundation backed a community fork, now called OpenTofu. Many engineering leaders had to ask a question they had never asked before: what exactly are we depending on?\n\nTerraform and OpenTofu solve the same core problem. You describe your cloud in code, review it like software, and apply it the same way every time. That replaces console clicking and tribal knowledge.\n\nThe tool is not the lesson. The dependency is.\n\nThe infrastructure layer touches every environment, every region and every release. Changing it later is slow and expensive.\n\nSo I now treat licence terms and governance like I treat uptime and security: as part of the design.\n\nWhat leaders can do this quarter:\n\n→ List the tools your production depends on\n→ Note who owns each one, and under what terms\n→ Ask your team what a 6-month migration would take\n\nYou do not need to switch anything. You just need to know that you could.\n\nOpen options are cheap to keep and very expensive to rebuild.\n\nWhich tool in your stack would be hardest to replace today?\n\n#DevOps #OpenTofu #Terraform #CTO #TechLeadership #CloudComputing",
+      "sources": [],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 80104,
+      "theme": "dark",
+      "image": "data/images/post-17-80104.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -505,7 +531,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 4,
+      "approved": 5,
       "rejected": 3
     }
   },

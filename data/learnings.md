@@ -4,7 +4,7 @@
 - Favor topics on engineering culture, accountability, and ownership, framed with a leadership voice.
 - Technical lessons from real production experience, framed as leadership takeaways, work well.
 - Strongest approved examples: "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity" (posted immediately).
-- Other approved examples: "Blameless postmortems ownership"; "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson".
+- Other approved examples: "Blameless postmortems ownership"; "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson"; "Invisible technology classroom".
 - Rejected topics: "Astra cost per task", "Platform product mindset", and "Kubernetes upgrade debt" (no reasons given). Don't infer a cause; avoid repeating these angles unless he asks.
 - Image choice matters: he often asks for a different photo (e.g., Bedrock agent guardrails, GitOps with ArgoCD, Drift production truth, Monolith Prime Video lesson, OpenTelemetry Collector lesson). No specific direction given, so vary visuals and avoid repeating the same scene style.
 - Avoid the conference-stage podium speaker scene (dark blazer, open-collar shirt, gesturing mid-sentence, softly lit audience); it was rejected.

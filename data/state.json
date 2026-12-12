@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569501,
+  "telegram_offset": 83569507,
   "next_id": 18,
   "topic_index": 17,
   "drafts": [
@@ -295,7 +295,7 @@
       "id": 10,
       "topic": "devops_tools",
       "tag": "DEVOPS TOOLS",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-12T17:23+05:30",
       "scheduled_date": null,
       "feedback": [
@@ -590,7 +590,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 6,
-      "rejected": 4
+      "rejected": 5
     }
   },
   "next_photo": 24,

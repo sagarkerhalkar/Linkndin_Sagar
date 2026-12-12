@@ -12,7 +12,7 @@
   - monitoring/observability (e.g., Prometheus cardinality memory)
   - infrastructure security (e.g., GPU driver trust boundary, Nitro sandboxes pod isolation)
   - CI/CD supply-chain security (e.g., pinning GitHub Actions)
-  - IaC/Terraform (e.g., saved plan)
+  - IaC/Terraform (e.g., saved plan; "Terraform saved plan" was rejected, no reason given)
   - Kubernetes packaging/config (e.g., Helm versus Kustomize)
   - autoscaling/capacity (e.g., scheduled autoscaling)
   - storage/tiering (e.g., flash tiering, wear-based NVMe replacement)
@@ -23,9 +23,8 @@
 - Next Toppers posts: avoid earlier framings ("I work in technology", "lessons from teachers", "invisible technology").
 - Founders (Digraj Sir, Shobhit Sir, Prashant Sir): mention respectfully, only if it truly fits. Names are not required.
 - Strongest approved examples: "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity" (posted immediately).
-- Other approved examples: "OpenTofu licence risk"; "Blameless postmortems ownership"; "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson"; "Invisible technology classroom".
-- Rejected topics: "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt", "Calendar laptop refresh" (no reasons given). Don't infer a cause; avoid repeating unless he asks.
-- Image change requests: change only the image, keep the post wording identical.
-- Images: he often asks for a different photo with no direction, so vary visuals and avoid repeating the same scene style.
+- Other approved examples: "OpenTofu licence risk"; "Blameless postmortems ownership"; "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson".
+- Rejected topics: "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt", "Calendar laptop refresh", "Terraform saved plan" (no reasons given). Don't infer a cause; avoid repeating unless he asks.
+- Images: change only the image when asked, keep the post wording identical. He often asks for a different photo with no direction, so vary visuals and avoid repeating the same scene style.
 - Avoid the conference-stage podium speaker scene (dark blazer, open-collar shirt, gesturing mid-sentence, softly lit audience); rejected.
 - Avoid the seated standing-desk office scene (two dashboard monitors, rolled-up sleeves, light blue shirt, half-smile over laptop); replaced.

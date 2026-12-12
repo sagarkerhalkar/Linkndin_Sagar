@@ -33,7 +33,7 @@ def _fit_lines(draw, text, bold, max_w, start_size, max_lines):
     while size > 30:
         f = _font(bold, size)
         for width in range(40, 8, -1):
-            lines = textwrap.wrap(text, width)
+            lines = textwrap.wrap(text, width, break_on_hyphens=False)
             if all(draw.textlength(l, font=f) <= max_w for l in lines):
                 break
         if len(lines) <= max_lines:

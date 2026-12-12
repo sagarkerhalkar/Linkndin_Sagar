@@ -14,7 +14,11 @@ You can approve from your phone anytime; approved posts queue up, one per day.
 
 | You send | What happens |
 |---|---|
+| Buttons under each draft | ✅ Approve · 🚀 Post now · 🖼️ Change photo · ✏️ Edit text · 🗑️ Reject |
 | `approve 1` | Draft #1 posts at the next free 3 PM slot |
+| `post now 1` / `abhi post karo 1` | Posts draft #1 on LinkedIn immediately |
+| `5 draft do` | Makes 5 new drafts (up to 10) |
+| `aaj 5 post bhejo` / `next 3 din roz 3 post` | More posts per day, spread 10 AM to 9 PM |
 | `approve 1 3` / `approve all` | Several approved, scheduled on following days |
 | `approve devops` | Approve by the first word of the subject |
 | `change 2 thoda short karo, AWS ka example daalo` | Rewrites draft #2 and sends it again |
@@ -27,7 +31,11 @@ You can approve from your phone anytime; approved posts queue up, one per day.
 3. At 3 PM IST the approved post for today goes live and you get the link on Telegram.
 4. At 12 PM IST you get a reminder if nothing is approved for today.
 
+**Post image:** a creator-style graphic: the post's headline and 3 key points next to your real photo (cut out of the original, face never changed). Claude rates every photo you send once and mostly uses your best ones.
+
 **Your photos:** send as many photos as you like to the bot; all are kept. Each post uses one of them (rotating, never the same one twice in a row), cut out and placed on a professional studio background with light and colour fixed. Your face is never changed or generated. Photos you approve come up more often; photos you reject or change come up less. `image 2` / `photo badlo 2` / `ye main nahi hu` gives draft #2 a different photo and look, with the same wording.
+
+**Viral mode:** every post is written with a strong hook, a clear point of view, saveable value and an easy question for comments, and each draft comes with a short tip on how to boost it.
 
 **Learning mode:** every approve, change and reject updates `data/learnings.md` (your style
 memory), and your last approved posts are used as examples. The more feedback you give, the

@@ -39,6 +39,23 @@ def send_photo(path, caption=""):
     r.raise_for_status()
 
 
+def send_buttons(text, rows):
+    """rows = [[(label, callback_data), ...], ...] shown as tap buttons under the message."""
+    import json
+    kb = {"inline_keyboard": [[{"text": l, "callback_data": c} for l, c in row] for row in rows]}
+    parts = [text[i:i + 4000] for i in range(0, len(text), 4000)] or [""]
+    for p in parts[:-1]:
+        send_text(p)
+    r = requests.post(_url("sendMessage"), data={"chat_id": chat_id(), "text": parts[-1],
+                                                 "disable_web_page_preview": "true",
+                                                 "reply_markup": json.dumps(kb)}, timeout=30)
+    r.raise_for_status()
+
+
+def answer_button(callback_id, text=""):
+    requests.post(_url("answerCallbackQuery"), data={"callback_query_id": callback_id, "text": text[:190]}, timeout=30)
+
+
 def download_photo(message, out_path):
     """Save the largest version of a photo the user sent."""
     if message.get("photo"):

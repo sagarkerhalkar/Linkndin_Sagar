@@ -9,12 +9,13 @@ import os
 import sys
 import traceback
 
-from . import aiphoto, hfphoto, image, linkedin, photos, studio, telegram, writer
+from . import aiphoto, creator, hfphoto, image, linkedin, photos, studio, telegram, writer
 from .common import (IMAGES_DIR, ROOT, drafts_with, find_draft, load_config, load_state, next_free_slot, plan_days, slot_of,
                      nice_date, now_local, past_time, save_state)
 
 HELP = """🤖 LinkedIn agent commands (English / Hinglish dono chalega):
 
+post now 1 / abhi post karo 1 → turant LinkedIn pe
 approve 1            → post #1 approve (next free slot; default roz 3 PM)
 approve 1 3          → multiple approve, ek-ek din schedule
 approve devops       → subject ke first word se
@@ -38,8 +39,12 @@ def draft_caption(d):
 def send_draft(d, note=""):
     telegram.send_photo(ROOT / d["image"], draft_caption(d))
     src = ("\n\nSources:\n" + "\n".join(d["sources"])) if d.get("sources") else ""
-    telegram.send_text(f"{note}Draft #{d['id']} · {d['subject']}\n\n{d['text']}{src}\n\n"
-                       f"👉 Reply: approve {d['id']}  |  change {d['id']} <kya badalna hai>  |  reject {d['id']}")
+    if d.get("viral_tip"):
+        src += f"\n\n🚀 Viral tip: {d['viral_tip']}"
+    i = d["id"]
+    telegram.send_buttons(f"{note}Draft #{i} · {d['subject']}\n\n{d['text']}{src}",
+                          [[("✅ Approve", f"approve:{i}"), ("🚀 Post now", f"post_now:{i}")],
+                           [("🖼️ Change photo", f"image:{i}"), ("✏️ Edit text", f"edit:{i}"), ("🗑️ Reject", f"reject:{i}")]])
 
 
 def render(cfg, d, extra="", state=None, new_photo=False):
@@ -47,11 +52,26 @@ def render(cfg, d, extra="", state=None, new_photo=False):
     old = d.get("image")
     if old and (ROOT / old).exists():
         (ROOT / old).unlink()  # keep the repo small
+    if state is not None:
+        photos.ensure_rated(state, photos.all_photos(cfg), writer.rate_photo)
     if state is not None and (new_photo or not d.get("photo") or not (ROOT / d["photo"]).exists()):
         avoid = set(photos.recent_used(state)) | ({d["photo"]} if d.get("photo") else set())
         d["photo"] = photos.pick(cfg, state, avoid=avoid)
     photo = ROOT / (d.get("photo") or cfg["photo"])
-    mode = cfg.get("photo_mode", "studio")
+    mode = cfg.get("photo_mode", "creator")
+    if photo.exists() and mode == "creator":
+        # post graphic: headline + key points + your REAL photo (face never changed)
+        if new_photo or "photo_seed" not in d:
+            d["photo_seed"] = __import__("random").randint(0, 10**6)
+        path = IMAGES_DIR / f"post-{d['id']}-{d['photo_seed']}.jpg"
+        try:
+            points = d.get("points") or [d.get("subline", "")]
+            creator.make_creator_card(path, d["topic"], d["tag"], d["headline"], points, cfg["name"], cfg["title"],
+                                      photo, seed=d["photo_seed"], framing=[0.6, 0.5, 0.7][d["photo_seed"] % 3])
+            d["image"] = str(path.relative_to(ROOT))
+            return
+        except Exception:
+            traceback.print_exc()
     if photo.exists() and mode == "studio":
         # your REAL photo on a professional background; your face is never changed
         if new_photo or "photo_seed" not in d:
@@ -130,7 +150,7 @@ def change_image(cfg, state, d, instructions):
     photos.feedback(state, d.get("photo"), "rejected")  # he didn't like this photo
     writer.update_learnings(f"He asked for a different photo/image on the post '{d['subject']}'. Old scene: "
                             f"{d.get('scene', '')}. His wish: {instructions or 'none'}")
-    if cfg.get("photo_mode", "studio") != "studio":
+    if cfg.get("photo_mode", "creator") == "ai":
         d.update(writer.new_image_text(d["text"], d["headline"], instructions))
     render(cfg, d, extra=instructions, state=state, new_photo=True)
     save_state(state)
@@ -166,6 +186,18 @@ def reschedule_all(cfg, state):
         assign_slot(cfg, state, d)
 
 
+def handle_button(cfg, state, cb):
+    act, _, sid = cb.get("data", "").partition(":")
+    telegram.answer_button(cb["id"], "👍")
+    if act == "edit":
+        state["awaiting_edit"] = int(sid)
+        save_state(state)
+        telegram.send_text(f"✏️ Draft #{sid} me kya change karna hai? Bas likh do (e.g. 'thoda short karo, AWS example daalo').")
+        return
+    do_actions(cfg, state, [{"action": act, "ids": [int(sid)], "instructions": "", "count": 0, "days": 0,
+                             "start_offset": 0}], "")
+
+
 def handle_message(cfg, state, msg):
     saved = photos.add_photo(state, lambda path: telegram.download_photo(msg, path))
     if saved:
@@ -180,10 +212,20 @@ def handle_message(cfg, state, msg):
         telegram.send_text(HELP)
         return
     telegram.send_text("👍 Samajh raha hoon...")
+    if state.get("awaiting_edit"):
+        i = state.pop("awaiting_edit")
+        save_state(state)
+        do_actions(cfg, state, [{"action": "change", "ids": [i], "instructions": text, "count": 0, "days": 0,
+                                 "start_offset": 0}], text)
+        return
     pend = drafts_with(state, "pending")
     sched = drafts_with(state, "approved")
     last = max((d["id"] for d in pend + sched), default=None)
     actions = writer.parse_command(text, pend, sched, last)
+    do_actions(cfg, state, actions, text)
+
+
+def do_actions(cfg, state, actions, text):
     for a in actions:
         act, ids, ins = a["action"], a["ids"], a["instructions"]
         if act == "approve":
@@ -197,6 +239,19 @@ def handle_message(cfg, state, msg):
                     photos.feedback(state, d.get("photo"), "approved")
                     writer.update_learnings(f"He approved this post (good example of what he likes): {d['subject']}")
             telegram.send_text("✅ Approved:\n" + "\n".join(done) if done else "Koi pending draft nahi mila. 'list' bhejo.")
+        elif act == "post_now":
+            for i in ids:
+                d = find_draft(state, i)
+                if d and d["status"] in ("pending", "approved"):
+                    if d["status"] == "pending":
+                        photos.feedback(state, d.get("photo"), "approved")
+                        writer.update_learnings(f"He approved and posted immediately (strong example of what he likes): {d['subject']}")
+                    d["status"] = "approved"
+                    now = now_local(cfg)
+                    d["scheduled_date"], d["scheduled_time"] = now.date().isoformat(), now.strftime("%H:%M")
+                    save_state(state)
+                    telegram.send_text(f"🚀 #{i} abhi LinkedIn pe daal raha hoon...")
+                    publish_due(cfg, state, only=d)
         elif act == "change":
             for i in ids:
                 d = find_draft(state, i)
@@ -223,8 +278,10 @@ def handle_message(cfg, state, msg):
                     d["status"], d["scheduled_date"], d["scheduled_time"] = "pending", None, None
             telegram.send_text(queue_text(state))
         elif act == "new":
-            telegram.send_text("🧠 Naya draft bana raha hoon...")
-            new_draft(cfg, state, ins)
+            n = max(1, min(a.get("count") or 1, 10))
+            telegram.send_text(f"🧠 {n} naya draft bana raha hoon... (har ek ~1-2 min)")
+            for _ in range(n):
+                new_draft(cfg, state, ins)
         elif act == "schedule":
             count, days = max(1, min(a.get("count") or 1, 10)), max(1, min(a.get("days") or 1, 30))
             plan = plan_days(cfg, state, count, days, max(0, a.get("start_offset") or 0))
@@ -255,6 +312,15 @@ def process_telegram(cfg, state):
     for upd in telegram.get_updates(state["telegram_offset"]):
         state["telegram_offset"] = upd["update_id"] + 1
         save_state(state)
+        cb = upd.get("callback_query")
+        if cb:
+            if telegram.CHAT["id"] and str(cb["from"]["id"]) == telegram.CHAT["id"]:
+                try:
+                    handle_button(cfg, state, cb)
+                except Exception as e:
+                    traceback.print_exc()
+                    telegram.send_text(f"⚠️ Error: {e}")
+            continue
         msg = upd.get("message") or upd.get("edited_message")
         if not msg or msg["chat"].get("type") != "private":
             continue
@@ -275,11 +341,12 @@ def process_telegram(cfg, state):
             telegram.send_text(f"⚠️ Error: {e}")
 
 
-def publish_due(cfg, state):
+def publish_due(cfg, state, only=None):
     now = now_local(cfg)
     key = (now.date().isoformat(), now.strftime("%H:%M"))
-    due = sorted((d for d in drafts_with(state, "approved") if d.get("scheduled_date") and slot_of(cfg, d) <= key),
-                 key=lambda d: slot_of(cfg, d))
+    due = [only] if only else sorted(
+        (d for d in drafts_with(state, "approved") if d.get("scheduled_date") and slot_of(cfg, d) <= key),
+        key=lambda d: slot_of(cfg, d))
     for d in due[:1]:  # one post per run; the next one goes a few seconds later
         try:
             urn = linkedin.create_post(d["text"], ROOT / d["image"], f"{cfg['name']} - {d['subject']}")
@@ -320,15 +387,18 @@ def run():
     writer.init(cfg)
     state = load_state()
     telegram.CHAT["id"] = os.environ.get("TELEGRAM_CHAT_ID", "").strip() or str(state.get("telegram_chat_id") or "")
-    process_telegram(cfg, state)
-    if telegram.CHAT["id"] and not state.get("studio_photos_v1"):
+    if telegram.CHAT["id"] and not state.get("creator_cards_v1"):
         # one-time: replace the wrong AI photos with your real photo on a professional background
-        state["studio_photos_v1"] = True
+        state["creator_cards_v1"] = True
         save_state(state)
+        telegram.send_text("🔧 Upgrade: aapki sab photos check kar raha hoon (best photos chunne ke liye) aur drafts ki "
+                           "nayi post images bana raha hoon. 5-10 min lagenge, phir sab bhejta hoon.")
         for d in drafts_with(state, "pending", "approved"):
             render(cfg, d, state=state, new_photo=True)
             save_state(state)
-            telegram.send_photo(ROOT / d["image"], f"🖼️ #{d['id']} · {d['subject']}: your REAL photo now (wording same)")
+            send_draft(d, note="🖼️ New post image (your real photo, wording same)\n\n"
+                       + (f"✅ Already approved for {nice_date(d['scheduled_date'])} {slot_of(cfg, d)[1]}\n\n" if d["status"] == "approved" else ""))
+    process_telegram(cfg, state)
     if not telegram.CHAT["id"]:
         print("Waiting for you to send 'hi' to the Telegram bot.")
         return

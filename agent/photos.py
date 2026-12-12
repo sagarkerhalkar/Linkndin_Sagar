@@ -28,7 +28,22 @@ def add_photo(state, download):
 
 def _score(state, f):
     s = state.get("photo_scores", {}).get(f, {})
-    return max(0.15, 1 + s.get("approved", 0) * 0.5 - s.get("rejected", 0) * 0.4)
+    fb = max(0.15, 1 + s.get("approved", 0) * 0.5 - s.get("rejected", 0) * 0.4)
+    q = state.get("photo_quality", {}).get(f, {}).get("score", 6)
+    return fb * (q / 10) ** 3  # best-rated photos come up much more often
+
+
+def ensure_rated(state, files, rate, log=print):
+    """Ask Claude once per photo how good it is for a professional post (cached)."""
+    pq = state.setdefault("photo_quality", {})
+    for f in files:
+        if f not in pq:
+            try:
+                score, reason = rate(str(ROOT / f))
+            except Exception as e:
+                log(f"rating {f} failed: {e}")
+                score, reason = 6, "not rated"
+            pq[f] = {"score": score, "reason": reason}
 
 
 def pick(cfg, state, avoid=()):
@@ -37,7 +52,8 @@ def pick(cfg, state, avoid=()):
     files = all_photos(cfg)
     if not files:
         return None
-    choices = [f for f in files if f not in avoid] or files
+    good = [f for f in files if state.get("photo_quality", {}).get(f, {}).get("score", 6) >= 5] or files
+    choices = [f for f in good if f not in avoid] or good
     return random.choices(choices, weights=[_score(state, f) for f in choices])[0]
 
 

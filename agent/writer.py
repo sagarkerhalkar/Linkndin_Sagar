@@ -18,6 +18,16 @@ Write the way respected big-company CEOs and senior tech leaders post on LinkedI
 - Confident, warm, humble. First person. Sounds like a real experienced leader, not AI.
 - 150-250 words. Use "→" or short numbered points at most once per post.
 - End with a thoughtful question to invite comments, then 3-5 relevant hashtags.
+
+Make it go viral (add your own ideas, don't just summarise):
+- The first 2 lines decide everything (LinkedIn cuts after ~210 characters): open with a bold, specific,
+  slightly contrarian or surprising statement, a striking number, or a short personal moment.
+- Pick the angle people are debating right now, and take a clear position.
+- Give real value people want to save: a framework, 3 lessons, a before/after, a checklist or a mini case study.
+- Use pattern breaks: one-line paragraphs, a short list, a punchy one-sentence conclusion.
+- Speak to a big audience (engineers, managers, founders, students) without jargon walls.
+- End with a question that is easy and fun to answer, so comments come quickly.
+- 3-5 hashtags: 1-2 big (#AI #DevOps #Cloud) + 2-3 specific. No links in the post body (LinkedIn hides them).
 - Never invent facts, quotes, statistics or news. For news topics, only use facts you found
   with web search in the last ~14 days and keep the source URLs.
 - Avoid clichés: "In today's fast-paced world", "game-changer", "delve", "unlock", "I'm thrilled".
@@ -30,6 +40,9 @@ POST_SCHEMA_HINT = """Return ONLY a JSON object inside <post_json></post_json> t
 "subject": 2-5 word subject; its FIRST word must be unique and meaningful (used for approval commands),
 "headline": image headline, max 8 words, punchy,
 "subline": image sub-line, max 14 words,
+"points": list of exactly 3 very short key takeaways for the image (max 6 words each),
+"viral_tip": one or two short lines for Sagar (Hinglish ok): best time/way to boost this post, e.g. who to tag
+  or what to reply in the first comment,
 "scene": one sentence describing a professional photo scene of Sagar that fits this post (setting, attire, pose,
   mood), e.g. "standing in a modern glass-walled office with city skyline behind, navy suit, arms crossed, smiling".
   Vary it from post to post (office, conference stage, data centre, team meeting, podium, studio portrait, etc.),
@@ -138,6 +151,8 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
         if not data.get(k):
             raise ValueError(f"Claude's draft is missing {k}")
     data.setdefault("sources", [])
+    data.setdefault("points", [])
+    data.setdefault("viral_tip", "")
     return data
 
 
@@ -149,7 +164,7 @@ COMMAND_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "action": {"type": "string", "enum": ["approve", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
+                    "action": {"type": "string", "enum": ["approve", "post_now", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
                     "ids": {"type": "array", "items": {"type": "integer"}},
                     "instructions": {"type": "string"},
                     "count": {"type": "integer"},
@@ -179,15 +194,18 @@ The user sent this Telegram message (English, Hindi or Hinglish):
 
 Convert it to actions on the drafts above.
 - approve: publish these drafts (they will be scheduled one per day). "approve all"/"sab approve" = all pending.
+- post_now: publish these drafts on LinkedIn RIGHT NOW ("post now", "abhi post karo", "turant daalo 2").
+  This also counts as his approval.
 - change: rewrite the post WORDING of these drafts; put exactly what he wants changed in instructions.
 - image: he wants only the image/photo/picture/design changed and the post wording kept exactly the same
   (e.g. "image change karo 2", "photo badlo", "change pic of 1"); instructions = any wish for the image.
 - reject: discard these drafts. unschedule: move an approved draft back to waiting.
 - new: he wants a post now ("i want post", "post chahiye", "post do", "ek post banao", "new"); create a fresh
-  draft; instructions = any topic he asked for (empty if none).
+  draft; instructions = any topic he asked for (empty if none); count = how many drafts he wants
+  ("2 draft do" -> 2, "10 post chahiye" -> 10, default 1).
 - schedule: he wants a different number of posts per day, e.g. "aaj 5 post bhejo" -> count=5, days=1,
   start_offset=0; "next 3 din roz 3 post" -> count=3, days=3, start_offset=0 (1 if he says from tomorrow / kal se).
-  For every other action set count=0, days=0, start_offset=0.
+  For other actions set count=0 (except new), days=0, start_offset=0.
 - image: also when he says the photo is wrong / not him ("ye main nahi hu", "not me", "photo galat hai").
 - list: show the queue. help: show commands. chat: anything else (instructions = short friendly reply in his language).
 Drafts may be referred to by number ("1", "#1", "pehla", "dusra" = order in the waiting list) or by
@@ -235,3 +253,35 @@ pose, mood), different from typical office shots used before. Wishes from the au
                  [{"role": "user", "content": prompt}], max_tokens=2000, effort="low",
                  output_format={"type": "json_schema", "schema": IMAGE_SCHEMA})
     return json.loads(text)
+
+
+RATE_SCHEMA = {"type": "object", "properties": {"score": {"type": "integer"}, "reason": {"type": "string"}},
+               "required": ["score", "reason"], "additionalProperties": False}
+
+
+def rate_photo(path):
+    """1-10: how good this photo of Sagar is for a professional LinkedIn post (face clear, attire, light)."""
+    prompt = (f"Look at the image file {path} (use the Read tool). It is a photo of Sagar that will be cut out and "
+              "placed on a professional LinkedIn post graphic. Score 1-10 how suitable it is: clear, well-lit, "
+              "reasonably large face, eyes visible (no sunglasses), formal or smart-casual attire, not a wedding "
+              "costume, natural confident pose, one person. Return JSON {score, reason}.")
+    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+        prompt += "\nReply with only the JSON object."
+        r = subprocess.run(["claude", "-p", "--output-format", "json", "--tools", "Read", "--allowedTools", "Read",
+                            "--max-turns", "4"], input=prompt, capture_output=True, text=True, timeout=300,
+                           env=env, cwd=str(LEARNINGS_FILE.parent.parent))
+        text = json.loads(r.stdout).get("result", "")
+    else:
+        import base64
+        import anthropic
+        data = base64.b64encode(open(path, "rb").read()).decode()
+        resp = anthropic.Anthropic().messages.create(
+            model=CFG["model"], max_tokens=1000, output_config={"format": {"type": "json_schema", "schema": RATE_SCHEMA}},
+            messages=[{"role": "user", "content": [
+                {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": data}},
+                {"type": "text", "text": prompt.replace(f"Look at the image file {path} (use the Read tool). It", "This")}]}])
+        text = "".join(b.text for b in resp.content if b.type == "text")
+    m = re.search(r"\{.*\}", text, re.S)
+    out = json.loads(m.group(0))
+    return max(1, min(10, int(out["score"]))), out.get("reason", "")

@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569491,
-  "next_id": 15,
-  "topic_index": 14,
+  "telegram_offset": 83569493,
+  "next_id": 17,
+  "topic_index": 16,
   "drafts": [
     {
       "id": 1,
@@ -312,7 +312,7 @@
       "id": 11,
       "topic": "devops_culture",
       "tag": "DEVOPS CULTURE",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-12T18:57+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -365,7 +365,7 @@
       "id": 13,
       "topic": "devops_news",
       "tag": "DEVOPS NEWS",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-12T18:59+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -415,6 +415,64 @@
       "photo_seed": 189293,
       "theme": "light",
       "image": "data/images/post-14-189293.jpg"
+    },
+    {
+      "id": 15,
+      "topic": "ai_it_news",
+      "tag": "AI & TECH",
+      "status": "pending",
+      "created": "2026-12-12T19:03+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Agent security acquisition",
+      "headline": "Agents are employees now. Govern them like it.",
+      "subline": "F5's $700M Zenity deal shows AI agent governance is becoming a core budget line.",
+      "points": [
+        "Inventory every AI agent",
+        "Give each agent an owner",
+        "Set permissions before scaling"
+      ],
+      "viral_tip": "Post Tuesday-Thursday morning IST (8-10 AM). Pehle comment me F5 ka source link daalo, aur CISOs/CIOs ko tag karke poochho: 'Aapke org me kitne agents hain?'",
+      "scene": "standing in a bright modern glass-walled meeting room with a whiteboard of architecture diagrams behind, charcoal blazer over a white shirt, holding a tablet, relaxed confident smile",
+      "text": "Your company probably has more AI agents than you think.\n\nAnd probably fewer people who know what each one can access.\n\nOn December 3, F5 announced it will acquire Zenity, an AI agent security company, for about $700 million. Most reports put the price at that figure. The deal is expected to close in F5's second fiscal quarter of 2027.\n\nWhat caught my eye is the pattern. According to reports, this is F5's third AI security acquisition in 15 months.\n\nF5 also cites a Cloud Security Alliance survey: 47% of organizations reported an AI agent security incident in the past year.\n\nI cannot verify that number myself. But it matches what I hear from teams.\n\nAgents are not just another app. They read data, call tools and take actions, often with someone's credentials.\n\nThat makes them closer to new employees than new software.\n\nYou would never hire 50 people without knowing their names, roles and access.\n\nWhat I would do this quarter:\n\n→ List every agent running in the company, including the ones teams built on their own\n→ Assign one named human owner to each\n→ Give each agent the least access it needs\n→ Decide in advance who can switch it off\n\nSpeed will get agents into production. Governance will decide whether they stay there.\n\nThe winners will not have the most agents. They will have the most trusted ones.\n\nIf you could ask your team one question about your AI agents tomorrow, what would it be?\n\n#AI #AIAgents #CTO #CIO #TechLeadership #CyberSecurity",
+      "sources": [
+        "https://geekwire.com/2026/seattles-f5-to-buy-ai-agent-security-startup-zenity-for-700m-as-it-raises-revenue-outlook",
+        "https://cyberscoop.com/f5-to-acquire-zenity-ai-agent-security/",
+        "https://www.f5.com/zenity",
+        "https://futurumgroup.com/insights/f5-buys-zenity-to-take-ai-agent-security-past-the-proxy/"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 957078,
+      "theme": "dark",
+      "image": "data/images/post-15-957078.jpg"
+    },
+    {
+      "id": 16,
+      "topic": "cloud",
+      "tag": "CLOUD",
+      "status": "pending",
+      "created": "2026-12-12T19:03+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Aurora branching agents",
+      "headline": "Never let an agent touch production",
+      "subline": "The quiet re:Invent launch that matters most for teams adopting AI agents.",
+      "points": [
+        "Agents need safe sandboxes",
+        "Branch data, mask secrets",
+        "Least privilege for every agent"
+      ],
+      "viral_tip": "Post Tue-Thu, 8-9 AM IST ya 9 AM ET. First comment mein InfoWorld article ka link daalo aur 2-3 CTO/DBA connections ko tag karke poochho: 'Aapki team agents ko kaunsa data dikhati hai?'",
+      "scene": "Standing beside a server rack in a bright modern data centre aisle, charcoal blazer over a plain shirt, holding a tablet, calm confident smile",
+      "text": "The best AI agent safety feature is not a smarter model. It is a copy of your database that does not matter.\n\nOne re:Invent 2026 launch got less attention than the model news, and I think it deserves more.\n\nAccording to InfoWorld's review, AWS added database branching to Aurora. Agents can work on isolated, masked copies of production data. The same review also points to AWS IAM for Agents, which gives each agent verifiable, least-privilege credentials.\n\nIt is one review, so I would read AWS's own documentation before planning around it. But the direction is right.\n\nFor years, engineers have had a simple rule: never test on production.\n\nNow we are giving autonomous software the keys, and the rule is easy to forget.\n\nAn agent does not get tired or hesitate. It can make a wrong decision a thousand times before lunch.\n\nSo the question for leaders is changing. It is no longer \"How capable is our agent?\"\n\nIt is \"What is the worst thing it can touch?\"\n\nWhat I would ask this quarter:\n\n→ Which agents can read production data today?\n→ Is sensitive data masked before an agent sees it?\n→ Does every agent have its own identity, or a shared admin key?\n→ Can we revoke access in minutes?\n\nTrust in AI will not come from better demos. It will come from smaller blast radius.\n\nGive your agents room to experiment. Just not on the real thing.\n\nWhich data would you never let an AI agent see, even a masked copy?\n\n#AWS #AI #CTO #CloudComputing #TechLeadership #DigitalTransformation",
+      "sources": [
+        "https://www.infoworld.com/article/4257786/aws-reinvent-2026-had-ai-galore-but-genuine-disruption-was-missing.html",
+        "https://itwire.com/business-it-news/data/aws-re-invent-2026-wrap-ai-agents-get-a-home-a-budget-a-rulebook-and-a-security-guard"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 717644,
+      "theme": "light",
+      "image": "data/images/post-16-717644.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -448,7 +506,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 4,
-      "rejected": 1
+      "rejected": 3
     }
   },
   "next_photo": 24,

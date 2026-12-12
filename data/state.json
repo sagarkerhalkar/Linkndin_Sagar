@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569483,
-  "next_id": 10,
-  "topic_index": 9,
+  "telegram_offset": 83569484,
+  "next_id": 11,
+  "topic_index": 10,
   "drafts": [
     {
       "id": 1,
@@ -212,9 +212,9 @@
       "id": 9,
       "topic": "cloud",
       "tag": "CLOUD",
-      "status": "pending",
+      "status": "posted",
       "created": "2026-12-12T17:01+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-12",
       "feedback": [],
       "subject": "Athena DuckDB simplicity",
       "headline": "Not every query needs a big cluster",
@@ -233,7 +233,34 @@
       ],
       "photo": "assets/photos/photo-013.jpg",
       "photo_seed": 30189,
-      "image": "data/images/post-9-30189.jpg"
+      "image": "data/images/post-9-30189.jpg",
+      "scheduled_time": "17:23",
+      "posted_urn": "urn:li:share:7537484793781907456",
+      "posted_at": "2026-12-12T17:23+05:30"
+    },
+    {
+      "id": 10,
+      "topic": "devops_tools",
+      "tag": "DEVOPS TOOLS",
+      "status": "pending",
+      "created": "2026-12-12T17:23+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "OpenTelemetry Collector lesson",
+      "headline": "Your observability bill is a design choice",
+      "subline": "The OpenTelemetry Collector lets you control telemetry before it reaches any vendor.",
+      "points": [
+        "Instrument once, switch backends",
+        "Filter noise at the Collector",
+        "Own your telemetry pipeline"
+      ],
+      "viral_tip": "Post Tuesday-Thursday subah 8-9 AM IST. Pehle comment mein apna Collector config tip ya processor example daalo, aur 2-3 SRE/platform engineer friends ko tag karo.",
+      "scene": "Seated at a standing desk in a bright modern engineering office, two monitors showing dashboards behind him, rolled-up sleeves, light blue shirt, relaxed half-smile while reviewing a laptop",
+      "text": "Most teams do not have an observability problem. They have a telemetry routing problem.\n\nI see the same pattern often. Every service ships logs, metrics and traces straight to one vendor, using that vendor's agent.\n\nIt works well, until the bill arrives. Or until someone wants to change tools.\n\nThen the real cost appears: every service has to be re-instrumented.\n\nThis is why I like OpenTelemetry, and especially the Collector.\n\nThe SDKs give you one standard way to instrument your code. The Collector sits in the middle and gives you control over what happens next.\n\nIn practice, teams use it to:\n\n→ Drop noisy health-check traces before they cost money\n→ Remove sensitive fields before data leaves your network\n→ Sample traces so errors and slow requests are kept\n→ Send the same data to two backends during a migration\n\nNone of this needs a change in application code. It is a config change in one place.\n\nThe lesson goes beyond tooling.\n\nWhen you own the pipeline, the vendor becomes a choice you can revisit. When you do not, it becomes a dependency you defend.\n\nGood leaders keep their options open before they need them.\n\nInstrument once. Decide later.\n\nIf you could filter out one type of telemetry noise today, what would it be?\n\n#OpenTelemetry #DevOps #Observability #PlatformEngineering #SRE",
+      "sources": [],
+      "photo": "assets/photos/photo-021.jpg",
+      "photo_seed": 807420,
+      "image": "data/images/post-10-807420.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -258,7 +285,7 @@
       "rejected": 1
     },
     "assets/photos/photo-013.jpg": {
-      "approved": 1,
+      "approved": 2,
       "rejected": 0
     },
     "assets/photos/photo-003.jpg": {

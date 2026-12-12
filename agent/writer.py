@@ -285,3 +285,15 @@ def rate_photo(path):
     m = re.search(r"\{.*\}", text, re.S)
     out = json.loads(m.group(0))
     return max(1, min(10, int(out["score"]))), out.get("reason", "")
+
+
+POINTS_SCHEMA = {"type": "object", "properties": {"points": {"type": "array", "items": {"type": "string"}}},
+                 "required": ["points"], "additionalProperties": False}
+
+
+def make_points(post_text):
+    """3 very short takeaways (max 6 words each) for the post image."""
+    text = _call("You write very short, punchy takeaways for LinkedIn post images.",
+                 [{"role": "user", "content": f"Post:\n\n{post_text}\n\nGive exactly 3 key takeaways, max 6 words each."}],
+                 max_tokens=1000, effort="low", output_format={"type": "json_schema", "schema": POINTS_SCHEMA})
+    return json.loads(text)["points"][:3]

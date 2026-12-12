@@ -30,7 +30,7 @@ def _font(bold, size):
 
 def _fit_lines(draw, text, bold, max_w, start_size, max_lines):
     size = start_size
-    while size > 30:
+    while size >= 24:
         f = _font(bold, size)
         for width in range(40, 8, -1):
             lines = textwrap.wrap(text, width, break_on_hyphens=False)
@@ -39,7 +39,9 @@ def _fit_lines(draw, text, bold, max_w, start_size, max_lines):
         if len(lines) <= max_lines:
             return f, lines, size
         size -= 6
-    return f, lines[:max_lines], size
+    lines = lines[:max_lines]
+    lines[-1] = lines[-1].rstrip('.,;: ') + '…'
+    return f, lines, size
 
 
 STYLES = ["portrait", "portrait_left", "circle"]

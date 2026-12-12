@@ -65,6 +65,11 @@ def render(cfg, d, extra="", state=None, new_photo=False):
             d["photo_seed"] = __import__("random").randint(0, 10**6)
         path = IMAGES_DIR / f"post-{d['id']}-{d['photo_seed']}.jpg"
         try:
+            if not d.get("points"):
+                try:
+                    d["points"] = writer.make_points(d["text"])
+                except Exception:
+                    traceback.print_exc()
             points = d.get("points") or [d.get("subline", "")]
             creator.make_creator_card(path, d["topic"], d["tag"], d["headline"], points, cfg["name"], cfg["title"],
                                       photo, seed=d["photo_seed"], framing=[0.6, 0.5, 0.7][d["photo_seed"] % 3])

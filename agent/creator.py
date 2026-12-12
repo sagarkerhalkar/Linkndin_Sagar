@@ -83,7 +83,7 @@ def make_creator_card(out_path, topic_key, tag, headline, points, name, title, p
     # key points with check badges
     pf = _font(False, 34)
     for pt in points[:3]:
-        _, plines, ps = _fit_lines(d, pt, False, 470, 34, 2)
+        _, plines, ps = _fit_lines(d, pt, False, 470, 34, 3)
         d.ellipse([60, y + 4, 96, y + 40], fill=accent + (255,))
         d.text((78, y + 22), "✓", font=_font(True, 26), fill="white", anchor="mm")
         for l in plines:

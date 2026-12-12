@@ -33,7 +33,7 @@ Write the way respected big-company CEOs and senior tech leaders post on LinkedI
   teams and businesses. Add a concrete example, number or real company case when possible.
 - Confident, warm, humble. First person. Sounds like a real experienced leader, not AI.
 - 150-250 words. Use "→" or short numbered points at most once per post.
-- End with a thoughtful question to invite comments, then 3-5 relevant hashtags.
+- Finish with the ending style given below, then the hashtag block.
 
 Make it go viral (add your own ideas, don't just summarise):
 - The first 2 lines decide everything (LinkedIn cuts after ~210 characters): open with a bold, specific,
@@ -46,11 +46,18 @@ Make it go viral (add your own ideas, don't just summarise):
   decisions, not tool tutorials. Use global examples (US, Europe, India, Asia), not only Indian ones.
   A CEO should finish reading and think "this person understands technology AND business".
 - Premium, not ordinary: one sharp original insight and a memorable line people will quote.
-- End with a question that is easy and fun to answer, so comments come quickly.
-- 4-6 hashtags for maximum reach with leaders: 1-2 broad high-reach tags (#Leadership #AI #DigitalTransformation
-  #Innovation #FutureOfWork), 1-2 executive tags (#CTO #CIO #CEO #TechLeadership #HR #TalentStrategy when relevant),
-  and 1-2 topic tags (#DevOps #CloudComputing #AWS #Azure #GCP #Kubernetes #EdTech). No links in the post body
-  (LinkedIn hides them; put them in the first comment).
+- HASHTAGS: 8-12 hashtags on the last line for GLOBAL reach: 3-4 very high-volume global tags (#Technology
+  #Innovation #Leadership #AI #ArtificialIntelligence #DigitalTransformation #FutureOfWork #Business #Tech),
+  2-3 executive/career tags (#CTO #CIO #CEO #TechLeadership #ITLeadership #CXO #Management #HR), and 3-5 specific
+  topic tags that people in that niche follow worldwide (#DevOps #CloudComputing #AWS #Azure #GCP #Kubernetes
+  #Networking #CyberSecurity #DataCenter #ITInfrastructure #SRE #Linux #EdTech #GenerativeAI ...). No links in the
+  post body (LinkedIn hides them; put them in the first comment).
+- HOOK MAGIC: the first line must be impossible to scroll past and different every time: a surprising fact from
+  the news, a bold honest admission, a tension between two things, a vivid number. Never the same hook type twice
+  in a row, and never open with a clock time or a late-night support-message scene.
+- NO INVENTED MOMENTS: don't make up specific personal incidents (exact times, quotes from colleagues, parents or
+  teachers, specific outages at Next Toppers) unless they come from his own idea or learnings. Use real news,
+  real public facts, his known role, and his honest opinion instead.
 - 100% ORIGINAL: never copy sentences from articles or other people's posts. Use sources only for facts, write
   everything in your own words, and attribute facts ("according to AWS", "Gartner reports").
 - RESPECT: always write names respectfully. The Next Toppers founders/educators are "Digraj Sir",
@@ -229,6 +236,30 @@ FORMATS = [
 ]
 
 
+GLOBAL_TAGS = ["#Technology", "#Innovation", "#Leadership", "#AI", "#DigitalTransformation", "#FutureOfWork",
+               "#TechLeadership", "#CTO", "#CIO", "#ITLeadership"]
+TOPIC_TAGS = {
+    "it_hardware": ["#ITInfrastructure", "#DataCenter", "#Hardware"], "networking": ["#Networking", "#CyberSecurity", "#ITInfrastructure"],
+    "cloud": ["#CloudComputing", "#AWS", "#Azure"], "cloud_infra": ["#CloudComputing", "#CloudInfrastructure", "#FinOps"],
+    "devops_tools": ["#DevOps", "#Kubernetes", "#PlatformEngineering"], "devops_practice": ["#DevOps", "#SRE", "#CICD"],
+    "onprem_infra": ["#ITInfrastructure", "#DataCenter", "#HybridCloud"], "ai_infra": ["#GenerativeAI", "#MLOps", "#GPU"],
+    "security_infra": ["#CyberSecurity", "#InfoSec", "#ZeroTrust"], "software_dev": ["#SoftwareEngineering", "#Programming", "#Developers"],
+    "devops_news": ["#DevOps", "#TechNews", "#CloudComputing"], "nexttoppers": ["#EdTech", "#Education", "#NextToppers"],
+}
+
+
+def ensure_hashtags(text, topic_key, minimum=8):
+    """Make sure the post has at least 8 hashtags (global + niche) for reach."""
+    have = re.findall(r"#\w+", text)
+    low = {h.lower() for h in have}
+    extra = [t for t in TOPIC_TAGS.get(topic_key, []) + GLOBAL_TAGS if t.lower() not in low]
+    need = max(0, minimum - len(have))
+    if not need:
+        return text
+    add = " ".join(extra[:need])
+    return text.rstrip() + ("\n\n" if not have else " ") + add
+
+
 ENDINGS = [
     "End with a specific question about the reader's own setup or experience.",
     "End with a plain statement of where he stands now. No question.",
@@ -250,7 +281,7 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
                      "7 days in this area (a release, an outage, a price change, a vulnerability, research, a launch). "
                      "Name it, put the source URL in sources, and give his own take on it. If nothing real is found, "
                      "use a specific moment from his own work instead. Never write generic evergreen advice.")
-    parts.append(random.choice(ENDINGS) + f" Use {random.choice([2, 3, 3, 4, 5])} hashtags.")
+    parts.append(random.choice(ENDINGS) + f" Use {random.choice([8, 9, 10, 11, 12])} hashtags (global + niche mix).")
     if fmt:
         fmt_text = fmt["how"] if isinstance(fmt, dict) else fmt
         parts.append(f"Post format for this one (must follow, including its length): {fmt_text}.")
@@ -283,6 +314,7 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
             raise ValueError(f"Claude's draft is missing {k}")
     for k in ("text", "headline", "subline"):
         data[k] = respectful(data[k])
+    data["text"] = ensure_hashtags(data["text"], topic.get("key", ""))
     data["points"] = [respectful(p) for p in data.get("points", [])]
     data.setdefault("sources", [])
     data.setdefault("points", [])
@@ -303,7 +335,7 @@ def editor_check(text, recent_texts):
               "\n\nNEW DRAFT:\n\n" + text +
               "\n\nScore the NEW DRAFT 1-10 for freshness. Score low if it repeats the recent posts' template: same "
               "kind of hook (one-line provocative statement then short lines), same rhythm, same 'I used to... now I' "
-              "arc, same ending, generic evergreen advice, a lecturing/teaching tone, or marketing tone. Score high only "
+              "arc, same ending, opening with a clock time or a late-night support message, invented-sounding personal incidents, generic evergreen advice, a lecturing/teaching tone, or marketing tone. Score high only "
               "if it reads like a different person on a different day: new shape, new rhythm, concrete news or a "
               "real moment, a personal view. In 'fix' give 2-3 concrete instructions to make it fresh.")
     text_out = _call("You are a sharp, honest LinkedIn ghost-writing editor for senior tech people.",

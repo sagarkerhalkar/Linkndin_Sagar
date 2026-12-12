@@ -648,6 +648,12 @@ def run():
             save_state(state)
             send_draft(d, note="🖼️ New post image (your real photo, wording same)\n\n"
                        + (f"✅ Already approved for {nice_date(d['scheduled_date'])} {slot_of(cfg, d)[1]}\n\n" if d["status"] == "approved" else ""))
+    if not state.get("hashtags_v2"):  # he asked for more, global hashtags: top up open drafts (wording unchanged)
+        state["hashtags_v2"] = True
+        for d in drafts_with(state, "pending", "approved"):
+            d["text"] = writer.ensure_hashtags(d["text"], d.get("topic", ""))
+        save_state(state)
+        telegram.send_text("#️⃣ Sab pending/approved drafts me ab 8+ hashtags hain (global + niche). Wording same hai.")
     cfg["_performance"] = performance_summary(state)
     writer.init(cfg)
     replace_posted(cfg, state)

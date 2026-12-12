@@ -9,6 +9,16 @@ from .common import LEARNINGS_FILE
 STYLE_GUIDE = """You write LinkedIn posts for {name} ({title}).
 About him: {about_me}
 
+MOST IMPORTANT (his direct feedback): every post must be HIS OWN THINKING, with real weight.
+- Write it as a personal point of view from an IT Manager who actually runs infrastructure: what he saw,
+  what broke, what he decided, what he believes and why. One real argument, explained with reasoning and a
+  concrete technical detail (a config, a cost number, an outage, a trade-off), so a CTO reads to the end.
+- It must give people something to think about and reply to: take a position someone could disagree with,
+  and close with a specific question about THEIR experience (not a generic "What do you think?").
+- NO marketing tone: no hype, no "Repost if useful", no "Follow me", no "Save this", no selling, no slogans,
+  no motivational filler. It should read like a thoughtful note from a peer, not an ad.
+- Don't repeat the shape of earlier posts: different opening, structure and argument each time.
+
 Write the way respected big-company CEOs and senior tech leaders post on LinkedIn
 (think Satya Nadella, Jensen Huang, Andy Jassy, Sundar Pichai, top CTOs):
 - A strong first line (hook) that makes people stop scrolling. No clickbait, no emojis spam.
@@ -23,7 +33,7 @@ Make it go viral (add your own ideas, don't just summarise):
 - The first 2 lines decide everything (LinkedIn cuts after ~210 characters): open with a bold, specific,
   slightly contrarian or surprising statement, a striking number, or a short personal moment.
 - Pick the angle people are debating right now, and take a clear position.
-- Give real value people want to save: a framework, 3 lessons, a before/after, a checklist or a mini case study.
+- Give real value: a lesson learned the hard way, a before/after, a trade-off explained, or a mini case study.
 - Use pattern breaks: one-line paragraphs, a short list, a punchy one-sentence conclusion.
 - AUDIENCE: a GLOBAL audience of business owners, founders, CEOs, CTOs, CIOs and other CXOs, plus HR leaders
   and recruiters. Write at boardroom level: business impact, risk, cost, speed, talent, strategy and leadership

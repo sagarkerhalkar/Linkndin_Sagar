@@ -462,6 +462,9 @@ def rewrite_requested(cfg, state):
     items = json.loads(req.read_text())
     req.unlink()
     save_state(state)
+    if len(items) > 1:
+        telegram.send_text(f"✍️ {len(items)} drafts naye style me dobara likh raha hoon (aapki apni soch, real weight, "
+                           "no marketing). Har draft approval ke liye aayega; approve kiye bina kuch post nahi hoga.")
     for it in items:
         d = find_draft(state, it["id"])
         if d and d["status"] in ("approved", "pending"):

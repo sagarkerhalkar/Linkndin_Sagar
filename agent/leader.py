@@ -167,12 +167,7 @@ def make_leader_card(out_path, topic_key, tag, headline, points, name, title, ph
             d.text((M + 40, yy), l, font=qf, fill=t["sub"])
             yy += int(qs * 1.4)
 
-    # footer
-    fy = H - 122
-    d.text((M, fy + 34), "Repost if this was useful", font=F("Medium", 28), fill=t["muted"])
-    ft = f"Follow {name.split()[0]} for more"
-    fw = d.textlength(ft, font=F("SemiBold", 28))
-    d.text((W - M - fw, fy + 34), ft, font=F("SemiBold", 28), fill=acc)
+    # no footer: no "repost/follow" call-to-action, so the image reads as his own note, not an ad
     Path(out_path).parent.mkdir(parents=True, exist_ok=True)
     img.save(out_path, quality=95)
     return out_path

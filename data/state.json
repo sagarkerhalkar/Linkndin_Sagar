@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569510,
+  "telegram_offset": 83569511,
   "next_id": 18,
   "topic_index": 17,
   "drafts": [
@@ -422,9 +422,9 @@
       "id": 14,
       "topic": "nexttoppers",
       "tag": "NEXT TOPPERS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T19:02+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-13",
       "feedback": [
         "Rewrite this Next Toppers post completely with a NEW angle, different from the earlier Next Toppers posts (no 'I work in technology', no 'lessons from teachers', no 'invisible technology' framing). New angle: the hands-on IT infrastructure behind a fast-growing ed-tech company - e.g. how we keep live classes and exam-day traffic spikes running (network redundancy, cloud + on-prem mix, monitoring, failover), with 2-3 concrete technical lessons a CXO can use. Mention Digraj Sir, Shobhit Sir and Prashant Sir respectfully only if natural. New subject, new headline, new opening line.",
         "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
@@ -589,7 +589,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 7,
+      "approved": 8,
       "rejected": 5
     }
   },

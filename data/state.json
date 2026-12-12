@@ -7,28 +7,33 @@
       "id": 1,
       "topic": "ai_it_news",
       "tag": "AI & TECH",
-      "status": "approved",
+      "status": "pending",
       "created": "2026-12-12T16:19+05:30",
-      "scheduled_date": "2026-12-13",
-      "feedback": [],
-      "subject": "Pull request security agents",
-      "headline": "Security review is moving into the pull request",
-      "subline": "AI reviewers can now flag and block risky code before it merges.",
-      "text": "Security is moving to where the code is written.\n\nThis week, Anthropic released Claude Security in beta as a GitHub Action. It reviews each pull request for vulnerabilities, suggests fixes you can commit, and can block a merge.\n\nThe feature itself is useful. The bigger point is where it sits.\n\nFor years, security review happened late. A scan before release, a ticket in a queue, a conversation nobody wanted to have on a Friday.\n\nWhen the check runs inside the pull request, it becomes part of how engineers normally work. That is how DevOps changed testing and deployment, and security is following the same path.\n\nFrom my DevOps experience, I'd keep three things in mind:\n\n→ Treat AI findings as a strong first reviewer, not the final authority.\n→ Decide in advance which severities may block a merge, so teams don't just learn to ignore the tool.\n→ Keep humans accountable for the decision to ship.\n\nThe teams that benefit most won't be the ones with the most AI tools. They'll be the ones with clear guardrails and good engineering habits.\n\nThis is still a beta, and I'd pilot it on one repository before rolling it out widely.\n\nWhere does your team run security checks today: at the pull request, or closer to release?\n\n#AI #DevOps #DevSecOps #SoftwareEngineering #Leadership",
+      "scheduled_date": null,
+      "feedback": [
+        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience."
+      ],
+      "subject": "Hardware quote repricing risk",
+      "headline": "A signed server quote is no longer a price",
+      "subline": "Memory costs are repricing hardware orders after contracts are signed. Plan for it.",
+      "text": "I used to treat a signed hardware quote as a fixed price. I no longer do.\n\nAccording to TrendForce, citing Financial Times reporting, Dell, HPE, Lenovo and Supermicro have been raising prices on some GPU server orders, by up to 45% for some customers. They have reportedly done it even on deals agreed months earlier.\n\nThe reported cause is memory. DRAM and high-bandwidth memory capacity is being pulled towards AI accelerators, so everything that needs RAM gets more expensive.\n\nHPE's CEO said the company has changed its quoting terms, so existing orders can be repriced if component costs rise between quotation and shipment. He expects elevated memory and storage prices to last into 2027.\n\nI run infrastructure for a growing ed-tech company, so this changes how I plan. My view is that the price on a purchase order is now a forecast, not a commitment, unless the contract says otherwise.\n\nWhat I would do differently:\n\n→ Read the repricing and shipment-date clauses before the technical specs\n→ Size servers for the next 12 months of load, not 36 months of hope\n→ Keep burst capacity in cloud, so a delayed or costlier rack does not block a launch\n\nThe cheapest server is no longer the one with the lowest quote. It is the one you can still afford to buy on delivery day.\n\nIf you bought hardware this year, did the final invoice match the quote?\n\n#CTO #CIO #TechLeadership #Infrastructure #CloudComputing #DigitalTransformation",
       "sources": [
-        "https://www.buildfastwithai.com/blogs/ai-weekly-recap-week-06-december-2026"
+        "https://trendforce.com/news/2026/11/23/news-ai-server-prices-reportedly-rise-up-to-45-as-dell-hpe-and-others-raise-prices-after-deals",
+        "https://www.trendforce.com/research/download/RP261130FX"
       ],
       "image": "data/images/post-1-400459.jpg",
       "style": "portrait_left",
       "photo": "assets/photos/photo-002.jpg",
       "theme": "dark",
       "points": [
-        "Security now lives in the pull request",
-        "AI reviews first; humans decide shipping",
-        "Set blocking rules before rollout"
+        "Quotes can now be repriced",
+        "Memory drives server cost",
+        "Buy by need, not by hope"
       ],
       "photo_seed": 400459,
-      "scheduled_time": "15:00"
+      "scheduled_time": "15:00",
+      "viral_tip": "Post Tue-Thu morning IST (8-10 AM) so US/EU leaders see it. In the first comment, add the TrendForce link and ask procurement/finance leaders how their last server PO went. Reply to every early comment.",
+      "scene": "Standing in a data centre aisle between server racks, dark navy jacket over a plain shirt, holding a tablet, looking at the racks with a calm, thoughtful expression"
     },
     {
       "id": 2,
@@ -287,21 +292,23 @@
       "id": 10,
       "topic": "devops_tools",
       "tag": "DEVOPS TOOLS",
-      "status": "approved",
+      "status": "pending",
       "created": "2026-12-12T17:23+05:30",
-      "scheduled_date": "2026-12-12",
-      "feedback": [],
-      "subject": "OpenTelemetry Collector lesson",
-      "headline": "Your observability bill is a design choice",
-      "subline": "The OpenTelemetry Collector lets you control telemetry before it reaches any vendor.",
-      "points": [
-        "Instrument once, switch backends",
-        "Filter noise at the Collector",
-        "Own your telemetry pipeline"
+      "scheduled_date": null,
+      "feedback": [
+        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience."
       ],
-      "viral_tip": "Post Tuesday-Thursday subah 8-9 AM IST. Pehle comment mein apna Collector config tip ya processor example daalo, aur 2-3 SRE/platform engineer friends ko tag karo.",
-      "scene": "Seated at a standing desk in a bright modern engineering office, two monitors showing dashboards behind him, rolled-up sleeves, light blue shirt, relaxed half-smile while reviewing a laptop",
-      "text": "Most teams do not have an observability problem. They have a telemetry routing problem.\n\nI see the same pattern often. Every service ships logs, metrics and traces straight to one vendor, using that vendor's agent.\n\nIt works well, until the bill arrives. Or until someone wants to change tools.\n\nThen the real cost appears: every service has to be re-instrumented.\n\nThis is why I like OpenTelemetry, and especially the Collector.\n\nThe SDKs give you one standard way to instrument your code. The Collector sits in the middle and gives you control over what happens next.\n\nIn practice, teams use it to:\n\n→ Drop noisy health-check traces before they cost money\n→ Remove sensitive fields before data leaves your network\n→ Sample traces so errors and slow requests are kept\n→ Send the same data to two backends during a migration\n\nNone of this needs a change in application code. It is a config change in one place.\n\nThe lesson goes beyond tooling.\n\nWhen you own the pipeline, the vendor becomes a choice you can revisit. When you do not, it becomes a dependency you defend.\n\nGood leaders keep their options open before they need them.\n\nInstrument once. Decide later.\n\nIf you could filter out one type of telemetry noise today, what would it be?\n\n#OpenTelemetry #DevOps #Observability #PlatformEngineering #SRE",
+      "subject": "Cardinality Prometheus memory",
+      "headline": "One label took down our monitoring",
+      "subline": "Metrics cost is decided by label design, not by the tool you choose.",
+      "points": [
+        "Every label multiplies series",
+        "Cap cardinality at scrape time",
+        "Review labels like schema changes"
+      ],
+      "viral_tip": "Post Tuesday-Thursday subah 8-10 IST. First comment mein apna sample_limit / metric_relabel_configs snippet daalo aur 2-3 SRE/platform leaders ko tag karo jo Prometheus chalate hain.",
+      "scene": "Walking through a data centre aisle with server racks and blue LED lighting, charcoal sweater over a collared shirt, holding a tablet, looking thoughtfully at the racks",
+      "text": "The most dangerous line in our monitoring setup was a single label.\n\nI have seen Prometheus fall over more than once. It was never traffic that did it. It was a well-meaning change that added a label like user_id, or a raw URL path with an ID in it, to a metric.\n\nHere is why that hurts. Prometheus creates one time series for every unique combination of label values.\n\nA metric with 50 endpoints, 5 status codes and 20 pods is 5,000 series. Add a label with 10,000 distinct values and you have 50 million. Every active series sits in memory, so the server runs out of RAM and restarts. Then you lose your dashboards at the exact moment you need them.\n\nMy view: cardinality is a design decision, not a tuning problem. Bigger machines only delay the failure.\n\nWhat I now insist on:\n\n→ sample_limit on every scrape job, so one bad service fails alone\n→ metric_relabel_configs that drop labels holding IDs\n→ Per-user or per-request detail goes into traces and logs, not metrics\n→ A label change is reviewed like a database schema change\n\nThe business point is simple. Observability bills and outages both come from the same place: nobody owned the shape of the data.\n\nWhat is the worst label you have ever seen added to a metric, and how did you find it?\n\n#Prometheus #DevOps #SRE #Observability #CTO #TechLeadership",
       "sources": [],
       "photo": "assets/photos/photo-002.jpg",
       "image": "data/images/post-10-44689.jpg",
@@ -341,22 +348,26 @@
       "id": 12,
       "topic": "infra_softdev",
       "tag": "IT INFRASTRUCTURE",
-      "status": "approved",
+      "status": "pending",
       "created": "2026-12-12T18:58+05:30",
-      "scheduled_date": "2026-12-14",
-      "feedback": [],
-      "subject": "Knight deployment speed lesson",
-      "headline": "AI writes faster. Production hasn't changed.",
-      "subline": "Faster code needs safer releases. Speed without rollback is just risk.",
-      "points": [
-        "Code speed is no longer the limit",
-        "Release safety is now the moat",
-        "Rehearse rollback every quarter"
+      "scheduled_date": null,
+      "feedback": [
+        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience."
       ],
-      "viral_tip": "Post Tuesday or Wednesday, 8-9 AM IST. Pehle comment me Knight Capital ka SEC report context daalo, aur 2-3 CTO/DevOps connections ko tag karke unka rollback horror story pucho.",
-      "scene": "Walking through a modern data centre aisle with server racks and cool blue lighting, charcoal jacket over a plain shirt, tablet in hand, calm focused expression",
-      "text": "In 2012, one missed server cost a company $440 million in 45 minutes.\n\nKnight Capital, a major US trading firm, deployed new software to 7 of its 8 servers. The eighth still ran old code, which was triggered by the new release.\n\nAccording to the SEC's findings, the firm sent millions of unintended orders into the market. The company never recovered its independence.\n\nI think about this story often now, because AI is making code cheaper to write every month.\n\nBut writing code was never the only risk. Releasing it is.\n\nWhen teams ship twice as fast, they also create twice as many chances for a mismatch, a missed flag or a missing rollback.\n\nSo the question for leaders is changing. It is no longer \"How fast can we build?\"\n\nIt is \"How safely can we undo?\"\n\nWhat I would ask my team this quarter:\n\n→ Can we roll back any production change in under 10 minutes?\n→ Do we know which version runs on every server, right now?\n→ Have we rehearsed a failed release, or only a successful one?\n→ Who has the authority to stop a deployment?\n\nAI can raise your speed. Only discipline can raise your ceiling.\n\nFast teams impress. Recoverable teams survive.\n\nWhat is the most useful rollback or release rule your team follows today?\n\n#TechLeadership #DevOps #CTO #AI #DigitalTransformation #SoftwareEngineering",
-      "sources": [],
+      "subject": "GPU driver trust boundary",
+      "headline": "Your GPU driver is your weakest wall",
+      "subline": "A container is not a security boundary when the driver runs in the kernel.",
+      "points": [
+        "GPU drivers run in the kernel",
+        "Containers share that attack surface",
+        "Inventory driver versions like firmware"
+      ],
+      "viral_tip": "Post Tue-Thu morning IST. First comment mein NHN Cloud source link daalo aur CTO/security friends ko tag karke poochho: GPU nodes ka driver patch cycle kitna hai?",
+      "scene": "standing in a quiet data centre aisle between server racks, charcoal blazer over a plain shirt, holding a tablet, thoughtful look toward the racks",
+      "text": "We patch our web servers every month. Our GPU nodes get patched when someone remembers.\n\nThat gap is what I thought about when I read the NHN Cloud incident this week.\n\nAccording to a BigGo Finance report, NHN Cloud says attackers entered its Gwangju AI data centre on 29 November through a flaw in Nvidia GPU drivers. They planted malware in a container environment, and the intrusion then reached the hypervisor. The driver version and CVE have not been disclosed. How the attackers moved from the container to the hypervisor is still under investigation.\n\nI will not guess at the rest. But the lesson is already clear to me.\n\nA GPU driver is kernel-level code, and every container on that node shares it. So a container on a GPU host is a weaker wall than most teams assume. Isolation there depends on a large, fast-moving binary that we treat as a plain dependency.\n\nMy position: GPU nodes are the most privileged machines in the fleet, and usually the least patched. Nobody wants to reboot a node in the middle of a training run.\n\nWhat I would do this quarter:\n\n→ Record the exact driver and CUDA version on every GPU node\n→ Never mix workloads from different trust levels on one node\n→ Put a patch window in the schedule, and treat it like a firmware update\n\nSpeed of GPU delivery has pushed security off the plan.\n\nHow often do you patch GPU drivers in production, and who makes the call to interrupt a job for it?\n\n#CTO #CIO #CyberSecurity #AIInfrastructure #DevOps #TechLeadership",
+      "sources": [
+        "https://finance.biggo.com/news/0b63e2d5-56de-4c37-8558-2b709a8297b5"
+      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 684489,
       "theme": "light",
@@ -399,19 +410,20 @@
       "created": "2026-12-12T19:02+05:30",
       "scheduled_date": null,
       "feedback": [
-        "Rewrite this Next Toppers post completely with a NEW angle, different from the earlier Next Toppers posts (no 'I work in technology', no 'lessons from teachers', no 'invisible technology' framing). New angle: the hands-on IT infrastructure behind a fast-growing ed-tech company - e.g. how we keep live classes and exam-day traffic spikes running (network redundancy, cloud + on-prem mix, monitoring, failover), with 2-3 concrete technical lessons a CXO can use. Mention Digraj Sir, Shobhit Sir and Prashant Sir respectfully only if natural. New subject, new headline, new opening line."
+        "Rewrite this Next Toppers post completely with a NEW angle, different from the earlier Next Toppers posts (no 'I work in technology', no 'lessons from teachers', no 'invisible technology' framing). New angle: the hands-on IT infrastructure behind a fast-growing ed-tech company - e.g. how we keep live classes and exam-day traffic spikes running (network redundancy, cloud + on-prem mix, monitoring, failover), with 2-3 concrete technical lessons a CXO can use. Mention Digraj Sir, Shobhit Sir and Prashant Sir respectfully only if natural. New subject, new headline, new opening line.",
+        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience."
       ],
-      "subject": "Exam-day failover checklist",
-      "headline": "Exam week is your real load test",
-      "subline": "Three resilience rules every CXO can ask their IT team this quarter",
+      "subject": "Calendar autoscaling opinion",
+      "headline": "Autoscaling is a bet you can't predict",
+      "subline": "Exam traffic sits on a calendar, so capacity should be scheduled, not discovered.",
       "points": [
-        "Backup path for every live stream",
-        "Pre-warm before the spike",
-        "Alert on students, not servers"
+        "Schedule capacity before exams",
+        "Cache video segments at the edge",
+        "Alert on playback, not CPU"
       ],
-      "viral_tip": "Post Tuesday or Wednesday, 8:30-9:30 AM IST. In the first comment, ask CTO and EdTech friends to share their one failover rule. Reply to every comment within the first hour.",
-      "scene": "Standing in a quiet data-centre aisle with server racks and soft blue lighting behind, charcoal blazer over a plain shirt, holding a tablet, calm and confident look",
-      "text": "A live class has no retry button.\n\nIf a student's video fails the night before an exam, they don't file a ticket. They leave.\n\nThat is why I treat exam season as our real load test. The traffic is predictable, and the stakes are high.\n\nThree rules I use as IT Manager at Next Toppers:\n\n1. Every live stream needs a second path.\nThe encoder, the internet link and the ingest endpoint should each have a backup. Two internet providers on different routes are cheap. One failed link in the middle of Digraj Sir's, Shobhit Sir's or Prashant Sir's class is not.\n\n2. Pre-warm before the spike.\nAutoscaling reacts after demand arrives. Exams are on a calendar, so scale up before the load comes. Put heavy video on a CDN, and keep your origin servers for what only they can do.\n\n3. Monitor the student's experience, not the server.\nCPU at 40% means little if the video buffers on a 4G phone. Track playback start time, buffering rate and login success. Alert on those.\n\nThe lesson for CXOs: resilience is a business decision, not an infrastructure one.\n\nAsk your team this quarter:\n\"If our busiest hour arrived tomorrow, which single failure would hurt us most, and have we practised it?\"\n\nRehearsed failure is cheap. Surprised failure is expensive.\n\nWhat is the one failover you test before your busiest day?\n\n#EdTech #DevOps #CTO #CloudComputing #TechLeadership #DigitalTransformation",
+      "viral_tip": "Post Tue-Thu, 8-9 AM IST. In the first comment, add the HLS segment and origin shield detail and tag a DevOps friend. Reply to the first 5 comments within an hour.",
+      "scene": "Standing at a window in a quiet server-room corridor, charcoal sweater over a collared shirt, holding a tablet showing a graph, looking thoughtfully at the racks, calm focused mood",
+      "text": "Autoscaling is a bet that you cannot predict your traffic.\n\nFor an exam calendar, I think that is the wrong bet.\n\nWhen Digraj Sir, Shobhit Sir or Prashant Sir schedule a live class before an exam, we know the date weeks ahead. So I stopped treating that load as a surprise to react to. I treat it as an appointment.\n\nReactive scaling has a built-in delay. Metrics lag. New nodes need to boot, pull images and pass health checks. During that gap, thousands of students join at the same minute, and some of them see a spinner.\n\nWhat I prefer instead:\n\n→ Raise the minimum capacity on a schedule, before the class, not after the CPU graph moves\n→ Serve video as short HLS segments from a CDN with an origin shield, so a surge hits the cache and not our servers\n→ Keep autoscaling as a safety net for the unexpected, not the main plan\n\nThe trade-off is real. You pay for capacity that may sit partly idle for an hour. I accept that, because an hour of extra compute costs far less than a student leaving before an exam.\n\nAnd I alert on playback start time and buffering rate, because a server at 40% CPU can still be failing a student on a 4G phone.\n\nPredictable load deserves a plan, not a reaction.\n\nHow does your team handle traffic you can see coming: scheduled capacity, pure autoscaling, or something in between?\n\n#DevOps #CloudComputing #CTO #TechLeadership #EdTech #SRE",
       "sources": [],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 189293,
@@ -426,23 +438,22 @@
       "status": "pending",
       "created": "2026-12-12T19:03+05:30",
       "scheduled_date": null,
-      "feedback": [],
-      "subject": "Agent security acquisition",
-      "headline": "Agents are employees now. Govern them like it.",
-      "subline": "F5's $700M Zenity deal shows AI agent governance is becoming a core budget line.",
-      "points": [
-        "Inventory every AI agent",
-        "Give each agent an owner",
-        "Set permissions before scaling"
+      "feedback": [
+        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience."
       ],
-      "viral_tip": "Post Tuesday-Thursday morning IST (8-10 AM). Pehle comment me F5 ka source link daalo, aur CISOs/CIOs ko tag karke poochho: 'Aapke org me kitne agents hain?'",
-      "scene": "standing in a bright modern glass-walled meeting room with a whiteboard of architecture diagrams behind, charcoal blazer over a white shirt, holding a tablet, relaxed confident smile",
-      "text": "Your company probably has more AI agents than you think.\n\nAnd probably fewer people who know what each one can access.\n\nOn December 3, F5 announced it will acquire Zenity, an AI agent security company, for about $700 million. Most reports put the price at that figure. The deal is expected to close in F5's second fiscal quarter of 2027.\n\nWhat caught my eye is the pattern. According to reports, this is F5's third AI security acquisition in 15 months.\n\nF5 also cites a Cloud Security Alliance survey: 47% of organizations reported an AI agent security incident in the past year.\n\nI cannot verify that number myself. But it matches what I hear from teams.\n\nAgents are not just another app. They read data, call tools and take actions, often with someone's credentials.\n\nThat makes them closer to new employees than new software.\n\nYou would never hire 50 people without knowing their names, roles and access.\n\nWhat I would do this quarter:\n\n→ List every agent running in the company, including the ones teams built on their own\n→ Assign one named human owner to each\n→ Give each agent the least access it needs\n→ Decide in advance who can switch it off\n\nSpeed will get agents into production. Governance will decide whether they stay there.\n\nThe winners will not have the most agents. They will have the most trusted ones.\n\nIf you could ask your team one question about your AI agents tomorrow, what would it be?\n\n#AI #AIAgents #CTO #CIO #TechLeadership #CyberSecurity",
+      "subject": "Flash tiering decision",
+      "headline": "Stop buying NVMe for data nobody reads",
+      "subline": "Enterprise SSD prices are still rising. Tiering is now a budget decision.",
+      "points": [
+        "Enterprise SSD is the tight one",
+        "Measure hot data first",
+        "Tier before you buy"
+      ],
+      "viral_tip": "Post karne ke 1 ghante baad first comment mein TrendForce ka source link daalo. Comments mein jo bhi apna hot-data % bataye, usko reply karo. Subah 8-9 AM IST ya shaam 6-7 PM IST best rahega.",
+      "scene": "Walking through a bright, tidy server room aisle with racks on both sides, holding a tablet, charcoal knit sweater, relaxed and thoughtful expression, shallow depth of field",
+      "text": "Most of the NVMe we buy holds data nobody has read in 90 days.\n\nI think that is the most expensive habit in infrastructure right now.\n\nAccording to TrendForce's Q4 2026 outlook, NAND contract prices are expected to rise 15-20% quarter over quarter. It also expects enterprise SSD price growth to accelerate in Q4, as AI inference buildouts take most of the supply. These are forecasts, not guarantees, but the direction is hard to ignore.\n\nWhen flash was cheap, I could be lazy. Put everything on NVMe, stop arguing about tiers, move on.\n\nThat trade-off has changed.\n\nHere is what I would do before approving any storage purchase:\n\n1. Measure access, not capacity. Look at how many bytes were actually read in the last 30 and 90 days. On many systems the hot set is a small fraction of what is provisioned.\n\n2. Separate latency-bound from throughput-bound. Databases and live-session state need NVMe. Recordings, backups, logs and old artefacts rarely do. Object storage or large HDD pools are fine for them.\n\n3. Cost the refresh in 2027 terms, not last year's price list.\n\nThe risk is not that you pay more. It is that you pay more for capacity you never needed, then lock it in for five years.\n\nMy view: the next storage saving will come from a lifecycle policy, not a better vendor discount.\n\nWhat share of your NVMe do you think has not been read in 90 days, and has anyone actually measured it?\n\n#CTO #CIO #TechLeadership #DataCenter #CloudComputing #Infrastructure",
       "sources": [
-        "https://geekwire.com/2026/seattles-f5-to-buy-ai-agent-security-startup-zenity-for-700m-as-it-raises-revenue-outlook",
-        "https://cyberscoop.com/f5-to-acquire-zenity-ai-agent-security/",
-        "https://www.f5.com/zenity",
-        "https://futurumgroup.com/insights/f5-buys-zenity-to-take-ai-agent-security-past-the-proxy/"
+        "https://iconnect007.com/article/151792/ai-server-demand-drives-4q26-memory-price-increases-consumer-pressure-persists/151789/design"
       ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 957078,
@@ -456,21 +467,23 @@
       "status": "pending",
       "created": "2026-12-12T19:03+05:30",
       "scheduled_date": null,
-      "feedback": [],
-      "subject": "Aurora branching agents",
-      "headline": "Never let an agent touch production",
-      "subline": "The quiet re:Invent launch that matters most for teams adopting AI agents.",
-      "points": [
-        "Agents need safe sandboxes",
-        "Branch data, mask secrets",
-        "Least privilege for every agent"
+      "feedback": [
+        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience."
       ],
-      "viral_tip": "Post Tue-Thu, 8-9 AM IST ya 9 AM ET. First comment mein InfoWorld article ka link daalo aur 2-3 CTO/DBA connections ko tag karke poochho: 'Aapki team agents ko kaunsa data dikhati hai?'",
-      "scene": "Standing beside a server rack in a bright modern data centre aisle, charcoal blazer over a plain shirt, holding a tablet, calm confident smile",
-      "text": "The best AI agent safety feature is not a smarter model. It is a copy of your database that does not matter.\n\nOne re:Invent 2026 launch got less attention than the model news, and I think it deserves more.\n\nAccording to InfoWorld's review, AWS added database branching to Aurora. Agents can work on isolated, masked copies of production data. The same review also points to AWS IAM for Agents, which gives each agent verifiable, least-privilege credentials.\n\nIt is one review, so I would read AWS's own documentation before planning around it. But the direction is right.\n\nFor years, engineers have had a simple rule: never test on production.\n\nNow we are giving autonomous software the keys, and the rule is easy to forget.\n\nAn agent does not get tired or hesitate. It can make a wrong decision a thousand times before lunch.\n\nSo the question for leaders is changing. It is no longer \"How capable is our agent?\"\n\nIt is \"What is the worst thing it can touch?\"\n\nWhat I would ask this quarter:\n\n→ Which agents can read production data today?\n→ Is sensitive data masked before an agent sees it?\n→ Does every agent have its own identity, or a shared admin key?\n→ Can we revoke access in minutes?\n\nTrust in AI will not come from better demos. It will come from smaller blast radius.\n\nGive your agents room to experiment. Just not on the real thing.\n\nWhich data would you never let an AI agent see, even a masked copy?\n\n#AWS #AI #CTO #CloudComputing #TechLeadership #DigitalTransformation",
+      "subject": "Graviton migration bottleneck",
+      "headline": "Graviton5 is fast. Your pipeline is the limit.",
+      "subline": "The real cost of moving to Arm is in CI, not compute.",
+      "points": [
+        "Multi-arch builds first",
+        "Benchmark your own workload",
+        "Migrate one service at a time"
+      ],
+      "viral_tip": "Pehle 1 ghante mein comments ka reply do. First comment mein AWS ka X9g announcement link daalo aur CTO/DevOps friends ko tag karo jo Graviton use karte hain. Best time: Tue-Thu subah 8-10 IST.",
+      "scene": "Standing in a bright server-room corridor of a modern data centre, navy blazer over a plain shirt, holding a tablet and looking at a rack of equipment, calm and focused",
+      "text": "Most teams don't avoid Graviton because of the chip. They avoid it because of their build pipeline.\n\nAWS launched EC2 X9g and X9gd instances on December 1, powered by Graviton5. AWS says they deliver up to 25% better compute performance than the Graviton4-based X8g. Coverage of the re:Invent keynote also says Graviton is now used by more than 98% of AWS's top 1,000 EC2 customers.\n\nThose are AWS's numbers. I would not budget around them until I had run my own workload.\n\nBut here is my view after running mixed infrastructure for years: the instance is the easy part. The hard part is that every container image, every native dependency and every CI runner quietly assumes x86.\n\nThe first real step is not changing the instance type. It is building both architectures in the same pipeline, for example `docker buildx build --platform linux/amd64,linux/arm64`, and seeing what fails.\n\nThings that usually surface:\n\n→ A base image with no arm64 tag\n→ A Python wheel that compiles from source and slows the build\n→ A vendor agent that ships only for x86\n\nNone of these is hard. But each one is a small decision that someone has to own.\n\nSo I treat Graviton as a pipeline project that happens to save money, not a cost project that happens to touch the pipeline.\n\nThe saving is real only if you can move back as easily as you moved forward.\n\nWhat was the one dependency that blocked your Arm migration, or made you stay on x86?\n\n#AWS #Graviton #DevOps #CloudComputing #CTO #TechLeadership",
       "sources": [
-        "https://www.infoworld.com/article/4257786/aws-reinvent-2026-had-ai-galore-but-genuine-disruption-was-missing.html",
-        "https://itwire.com/business-it-news/data/aws-re-invent-2026-wrap-ai-agents-get-a-home-a-budget-a-rulebook-and-a-security-guard"
+        "https://www.itpro.com/it-infrastructure/live/aws-re-invent-2026-all-the-news-updates-and-announcements-from-the-day-one-keynote",
+        "https://infoq.com/news/2026/12/aws-reinvent-2026-highlights/"
       ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 717644,
@@ -481,21 +494,23 @@
       "id": 17,
       "topic": "devops_tools",
       "tag": "DEVOPS TOOLS",
-      "status": "approved",
+      "status": "pending",
       "created": "2026-12-12T19:04+05:30",
-      "scheduled_date": "2026-12-15",
-      "feedback": [],
-      "subject": "OpenTofu licence risk",
-      "headline": "Your license is an architecture decision",
-      "subline": "OpenTofu shows why leaders should review the legal terms of their infrastructure tools.",
-      "points": [
-        "Know your tool dependencies",
-        "Check licence terms yearly",
-        "Keep exit options open"
+      "scheduled_date": null,
+      "feedback": [
+        "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience."
       ],
-      "viral_tip": "Post Tuesday or Wednesday, 8-9 AM IST, to catch both Europe and the US. Tag 2-3 CTO or platform friends. In the first comment, ask: 'Terraform, OpenTofu or Pulumi: what does your team use?'",
-      "scene": "Walking through a bright modern co-working space with a whiteboard of architecture sketches behind him, charcoal blazer over a crisp white shirt, holding a notebook, relaxed and thoughtful smile",
-      "text": "Your infrastructure code has a licence. Does your board know?\n\nIn August 2023, HashiCorp moved Terraform from an open-source licence to the Business Source License.\n\nMost teams kept working as usual. Nothing broke that day.\n\nBut the Linux Foundation backed a community fork, now called OpenTofu. Many engineering leaders had to ask a question they had never asked before: what exactly are we depending on?\n\nTerraform and OpenTofu solve the same core problem. You describe your cloud in code, review it like software, and apply it the same way every time. That replaces console clicking and tribal knowledge.\n\nThe tool is not the lesson. The dependency is.\n\nThe infrastructure layer touches every environment, every region and every release. Changing it later is slow and expensive.\n\nSo I now treat licence terms and governance like I treat uptime and security: as part of the design.\n\nWhat leaders can do this quarter:\n\n→ List the tools your production depends on\n→ Note who owns each one, and under what terms\n→ Ask your team what a 6-month migration would take\n\nYou do not need to switch anything. You just need to know that you could.\n\nOpen options are cheap to keep and very expensive to rebuild.\n\nWhich tool in your stack would be hardest to replace today?\n\n#DevOps #OpenTofu #Terraform #CTO #TechLeadership #CloudComputing",
+      "subject": "Pinning GitHub Actions",
+      "headline": "Your CI pipeline is your most trusted stranger",
+      "subline": "A version tag is not a promise. A commit SHA is.",
+      "points": [
+        "Pin actions to commit SHA",
+        "Use OIDC, not stored keys",
+        "Default token to read-only"
+      ],
+      "viral_tip": "Post Tue-Thu morning IST. First comment mein tj-actions incident ka GitHub advisory link daalo aur 2-3 DevOps/security leaders ko tag karo.",
+      "scene": "Standing beside a glass wall with a whiteboard of pipeline diagrams in a bright modern engineering office, charcoal jacket over a plain shirt, holding a notebook, calm and thoughtful expression",
+      "text": "Most of our CI pipelines trust a stranger's tag more than they trust our own engineers.\n\nThat is how I read a typical GitHub Actions workflow now.\n\nA line like `uses: some-org/some-action@v4` looks harmless. But a tag is just a pointer, and the owner can move it. In March 2025, the widely used tj-actions/changed-files action was compromised. Tags were repointed to malicious code that tried to expose CI secrets in build logs. Thousands of repositories pulled it without changing a single line of their own.\n\nI don't think the lesson is \"avoid open source actions\". I think it is that CI is the most privileged place in the company, and we treat it like a convenience.\n\nThree changes I now insist on:\n\n1. Pin third-party actions to a full commit SHA, and let Dependabot propose updates so a human reviews each change.\n2. Replace long-lived cloud keys in secrets with OIDC, so the job gets a short-lived role only when it runs.\n3. Set `permissions: contents: read` at the top, and grant more only to the job that needs it.\n\nThe trade-off is real. Pinning adds review work every week, and some engineers see it as noise.\n\nBut a pipeline that can deploy to production should be reviewed like production.\n\nHow many third-party actions does your main deployment workflow trust today, and could you name who owns each one?\n\n#DevOps #GitHubActions #CyberSecurity #CTO #TechLeadership #SupplyChainSecurity",
       "sources": [],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 80104,

@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569480,
-  "next_id": 9,
-  "topic_index": 8,
+  "telegram_offset": 83569481,
+  "next_id": 10,
+  "topic_index": 9,
   "drafts": [
     {
       "id": 1,
@@ -159,9 +159,9 @@
       "id": 7,
       "topic": "nexttoppers",
       "tag": "NEXT TOPPERS",
-      "status": "pending",
+      "status": "posted",
       "created": "2026-12-12T17:00+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-12",
       "feedback": [],
       "subject": "Educators Next Toppers",
       "headline": "The best platform is still a great teacher",
@@ -177,7 +177,10 @@
       "sources": [],
       "photo": "assets/photos/photo-003.jpg",
       "photo_seed": 202696,
-      "image": "data/images/post-7-202696.jpg"
+      "image": "data/images/post-7-202696.jpg",
+      "scheduled_time": "17:01",
+      "posted_urn": "urn:li:share:7537479165890076675",
+      "posted_at": "2026-12-12T17:01+05:30"
     },
     {
       "id": 8,
@@ -204,6 +207,33 @@
       "photo": "assets/photos/photo-018.jpg",
       "photo_seed": 609333,
       "image": "data/images/post-8-609333.jpg"
+    },
+    {
+      "id": 9,
+      "topic": "cloud",
+      "tag": "CLOUD",
+      "status": "pending",
+      "created": "2026-12-12T17:01+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Athena DuckDB simplicity",
+      "headline": "Not every query needs a big cluster",
+      "subline": "AWS is putting DuckDB inside Athena. Simple engines are winning again.",
+      "points": [
+        "Up to 2x faster, claimed",
+        "Up to 50% lower cost, claimed",
+        "Benchmark on your own data"
+      ],
+      "viral_tip": "Post Tue-Thu, 8-10 AM IST. First comment mein apna ek real query-cost example daalo aur data engineers ko tag karo.",
+      "scene": "Seated at a standing desk in a bright open-plan office, charcoal sweater over a collared shirt, laptop showing a cost dashboard, looking at the screen with a thoughtful half-smile",
+      "text": "The most interesting re:Invent announcement for me was not an agent. It was a small database engine.\n\nAWS announced Amazon Athena powered by DuckDB. AWS says queries on large datasets can run up to 2x faster and cost up to 50% less than Athena engine version 3.\n\nThese are AWS's own claims. I would test them on my own data before believing them.\n\nBut the direction matters.\n\nDuckDB became popular because it does one thing well. It runs analytical queries in a single process, with no cluster to babysit. Now a hyperscaler is building it into a managed service.\n\nThat connects to a lesson I keep learning: many teams pay for scale they never use.\n\nBefore you move a workload to the new engine, I would ask:\n\n→ What does one query cost us today?\n→ How much of our data is truly \"big\"?\n→ Which dashboards are slow because of the engine, and which because of the data model?\n→ Who will notice if it gets faster?\n\nBenchmarks on a vendor slide are a starting point. Your own worst-case query is the real test.\n\nIn a week full of AI headlines, I think this is the quiet one. Better engines reduce cost without any change to how teams work.\n\nThe best cloud upgrades often do not ask you to rebuild anything.\n\nWhat is one workload you are paying for at big scale, but which could run on something much simpler?\n\n#AWS #Cloud #DataEngineering #CloudCost #reInvent",
+      "sources": [
+        "https://www.infoq.com/news/2026/12/aws-reinvent-2026-highlights/",
+        "https://tecadmin.net/aws-reinvent-2026-announcements/"
+      ],
+      "photo": "assets/photos/photo-013.jpg",
+      "photo_seed": 30189,
+      "image": "data/images/post-9-30189.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -232,7 +262,7 @@
       "rejected": 0
     },
     "assets/photos/photo-003.jpg": {
-      "approved": 1,
+      "approved": 2,
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {

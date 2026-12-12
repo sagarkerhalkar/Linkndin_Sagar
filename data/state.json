@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569516,
-  "next_id": 22,
-  "topic_index": 21,
+  "telegram_offset": 83569519,
+  "next_id": 24,
+  "topic_index": 23,
   "drafts": [
     {
       "id": 1,
@@ -563,9 +563,9 @@
       "id": 18,
       "topic": "devops_tools",
       "tag": "DEVOPS TOOLS",
-      "status": "pending",
+      "status": "posted",
       "created": "2026-12-12T19:36+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-12",
       "feedback": [],
       "subject": "Argo self-heal observations",
       "headline": "ArgoCD never forgets what Git said",
@@ -587,7 +587,10 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 57027,
       "theme": "light",
-      "image": "data/images/post-18-57027.jpg"
+      "image": "data/images/post-18-57027.jpg",
+      "scheduled_time": "19:38",
+      "posted_urn": "urn:li:share:7537518830181502976",
+      "posted_at": "2026-12-12T19:38+05:30"
     },
     {
       "id": 19,
@@ -626,7 +629,7 @@
       "id": 20,
       "topic": "cloud_infra",
       "tag": "CLOUD INFRASTRUCTURE",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-12T19:37+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -681,6 +684,72 @@
       "photo_seed": 629387,
       "theme": "dark",
       "image": "data/images/post-21-629387.jpg"
+    },
+    {
+      "id": 22,
+      "topic": "ai_infra",
+      "tag": "AI INFRASTRUCTURE",
+      "status": "pending",
+      "created": "2026-12-12T19:39+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Rental GPU call",
+      "headline": "I stopped chasing the GPU quote",
+      "subline": "A vendor call changed which number I ask for first.",
+      "statement": "A GPU quote tells you the price of the hardware. Utilisation tells you the price of the answer.",
+      "big_number": "$8.08",
+      "big_number_label": "B200 rental per GPU-hour, up from $4.40",
+      "points": [
+        "Ask utilisation, not hourly rate",
+        "Rental prices doubled in months",
+        "Measure cost per answer"
+      ],
+      "viral_tip": "Pehle comment mein Tomasz Tunguz ka post link daalo (links body mein nahi). Subah 8-9 baje IST post karo aur CTO/FinOps log tag karo. Jo bhi GPU rent ya own kar raha hai, unke comments ka jaldi reply do.",
+      "scene": "Seated at a glass-walled meeting room table on a video call with a vendor, navy blazer, notepad and laptop open, thoughtful and calm expression",
+      "text": "Last week I sat through a vendor call about reserving GPU capacity for inference.\n\nThe deck was good. The hourly rate was the first slide, and the whole call kept circling it.\n\nI kept thinking about a number I had read from Tomasz Tunguz. He reports that B200 rental prices roughly doubled in six months, from $4.40 to $8.08 per GPU-hour, even as model prices fell.\n\nSo I asked a different question: \"What utilisation do your customers actually run at?\"\n\nThere was a pause. Then a polite, vague answer.\n\nI felt a bit uncomfortable, because I realised we don't track that number well ourselves. We watch the bill. We barely watch how many seconds a GPU sits idle between requests.\n\nWhat I do now before any hosting decision, cloud or on-prem:\n\n→ I measure cost per answer, not cost per hour.\n→ I check batching and queue depth first.\n→ I treat a reservation as a bet on my own traffic, not on the vendor's price.\n\nI might be wrong, but I think an idle GPU is the most expensive line item nobody reviews.\n\nWhen you last looked, what was your real GPU utilisation, and did the number surprise you?\n\n#AI #CTO #CloudComputing #MLOps #TechLeadership #FinOps",
+      "sources": [
+        "https://tomtunguz.com/how-gpu-prices-double-while-ai-gets-cheaper/",
+        "https://www.informationweek.com/it-infrastructure/how-cost-per-token-is-changing-ai-infrastructure-decisions"
+      ],
+      "format": "personal story",
+      "image_style": "photo",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 465720,
+      "theme": "light",
+      "image": "data/images/post-22-465720.jpg"
+    },
+    {
+      "id": 23,
+      "topic": "security_infra",
+      "tag": "IT SECURITY",
+      "status": "pending",
+      "created": "2026-12-12T19:39+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Agent identity badge",
+      "headline": "Every AI agent now needs its own identity",
+      "subline": "AWS put IAM for agents in preview at re:Invent. Here is how I'd test it.",
+      "statement": "A shared service account was bad enough for humans. Giving it to a dozen AI agents would be a different kind of mistake.",
+      "big_number": "",
+      "big_number_label": "",
+      "points": [
+        "One identity per agent",
+        "Per-agent audit trail",
+        "Still in preview"
+      ],
+      "viral_tip": "Post Tue-Thu morning IST (8-9 am). In the first comment, link the AWS re:Invent announcements page and ask security/IAM folks how they handle agent credentials today.",
+      "scene": "Standing at a bright co-working space whiteboard covered in simple architecture boxes, charcoal sweater over open-collar shirt, marker in hand, calm thoughtful smile",
+      "text": "Last week at re:Invent, AWS put \"IAM for agents\" in preview. The small print is what caught my attention.\n\nWhat it is, in two lines: each AI agent gets its own verifiable identity, built on the access policies a company already has. Its actions can then be traced per agent, and CloudTrail agent identity is announced alongside it for that logging.\n\nHere is how I would use it in my setup.\n\nToday, if someone on my team wires an agent to a ticket system or a cloud account, the easy path is a shared service account or a long-lived key. It works on day one. Six months later nobody can say which agent changed what.\n\nSo my first test would be narrow:\n\n→ one read-only agent that summarises alerts\n→ its own identity, with no write permissions at all\n→ a quarterly review of what it actually touched, not what it was allowed to touch\n\nI would not give it production write access until the audit trail has proven itself in a real incident review.\n\nMy honest doubt: the announcement is in preview, and I could not find clear detail on how it behaves with identities that sit outside AWS, such as our SaaS tools and on-prem systems. An agent's identity is only as useful as the places that recognise it.\n\nI might be wrong, but I think agent identity will become the audit question of 2027, the way MFA was for 2019.\n\nIf you already run AI agents against real systems: do they have their own credentials today, or are they borrowing a human's or a shared account?\n\n#AI #CloudSecurity #IAM #CTO #AWS #DevOps",
+      "sources": [
+        "https://builder.aws.com/content/3N1dLP0Cyf0JjYuzZPd9QKobt37/reinvent-2026-aws-just-gave-ai-agents-an-id-badge-and-it-changes-everything",
+        "https://www.eweek.com/news/aws-reinvent-2026-launches-availability/"
+      ],
+      "format": "new thing + how I'd use it",
+      "image_style": "terminal",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 448901,
+      "theme": "dark",
+      "image": "data/images/post-23-448901.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -713,8 +782,8 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 10,
-      "rejected": 8
+      "approved": 11,
+      "rejected": 9
     }
   },
   "next_photo": 24,
@@ -827,5 +896,5 @@
     ]
   },
   "paused": false,
-  "format_index": 11
+  "format_index": 13
 }

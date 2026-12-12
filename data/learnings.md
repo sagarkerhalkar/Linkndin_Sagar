@@ -1,6 +1,6 @@
 # What Sagar likes (learned from feedback)
 
-- Write in Sagar's own first-person voice as an IT Manager running real infrastructure: one clear opinion, real reasoning, and one concrete technical detail (config, cost, outage, trade-off) that invites replies.
+- Write in Sagar's first-person voice as an IT Manager running real infrastructure: one clear opinion, real reasoning, and one concrete technical detail (config, cost, outage, trade-off) that invites replies.
 - Share his own experience, knowledge, or something new coming and how he uses it. Humble peer voice, not teaching. Never use "lesson", "teach", or "leaders should".
 - Tone: professional and confident, like big-company CEOs and tech leaders. No marketing tone, no hype hooks, no "repost/follow/save" lines.
 - End with a specific question about the reader's own experience.
@@ -13,7 +13,7 @@
   - infrastructure security (e.g., GPU driver trust boundary, Nitro sandboxes pod isolation)
   - CI/CD supply-chain security (e.g., pinning GitHub Actions)
   - IaC/Terraform
-  - Kubernetes packaging/config (e.g., Helm versus Kustomize)
+  - Kubernetes packaging/config/GitOps (e.g., Helm versus Kustomize, Argo self-heal)
   - autoscaling/capacity (e.g., scheduled autoscaling)
   - storage/tiering (e.g., flash tiering)
   - cloud migration/compute/pricing (e.g., Graviton, Azure regional price rise)
@@ -22,8 +22,8 @@
 - Next Toppers posts: keep them simple and human, ideally a real moment from running IT for live classes.
 - Next Toppers posts: avoid earlier framings ("I work in technology", "lessons from teachers", "invisible technology").
 - Founders (Digraj Sir, Shobhit Sir, Prashant Sir): mention respectfully, only if it truly fits. Names are not required.
-- Strongest approved examples: "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity" (posted immediately); "Nitro sandboxes pod isolation"; "Segment spinner thinking"; "Azure regional price rise"; "Helm versus Kustomize".
+- Strongest approved examples: "Argo self-heal observations" (posted immediately); "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity" (posted immediately); "Nitro sandboxes pod isolation"; "Segment spinner thinking"; "Azure regional price rise"; "Helm versus Kustomize".
 - Other approved examples: "OpenTofu licence risk"; "Blameless postmortems ownership"; "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson".
-- Rejected topics (no reasons given; don't infer a cause; avoid repeating unless he asks): "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt", "Calendar laptop refresh", "Terraform saved plan", "Wear-based NVMe replacement", "Hypervisor exit is restore".
+- Rejected topics (no reasons given; don't infer a cause; avoid repeating unless he asks): "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt", "Calendar laptop refresh", "Terraform saved plan", "Wear-based NVMe replacement", "Hypervisor exit is restore", "Egress bill prediction".
 - Images: change only the image when asked and keep the post wording identical. He often asks for a different photo with no direction, so vary visuals and avoid repeating the same scene style.
 - Avoid these rejected or replaced image scenes: conference-stage podium speaker (dark blazer, gesturing, lit audience); seated standing-desk office (two dashboard monitors, rolled-up sleeves, light blue shirt); server-room aisle (racks behind, dark casual jacket, holding a tablet).

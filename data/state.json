@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569548,
-  "next_id": 31,
-  "topic_index": 30,
+  "telegram_offset": 83569550,
+  "next_id": 32,
+  "topic_index": 31,
   "drafts": [
     {
       "id": 1,
@@ -382,7 +382,7 @@
       "photo": "assets/photos/photo-002.jpg",
       "theme": "dark",
       "image": "data/images/post-12-579566.jpg",
-      "scheduled_time": "21:00",
+      "scheduled_time": "20:01",
       "statement": "A shared kernel was always the weak wall in container security. Moving that wall into hardware is the right question to ask.",
       "big_number": "1.6 Tbps",
       "big_number_label": "Nitro v7 network bandwidth, 4x Nitro v6",
@@ -424,7 +424,7 @@
       "tag": "NEXT TOPPERS",
       "status": "approved",
       "created": "2026-12-12T19:02+05:30",
-      "scheduled_date": "2026-12-18",
+      "scheduled_date": "2026-12-14",
       "feedback": [
         "Rewrite this Next Toppers post completely with a NEW angle, different from the earlier Next Toppers posts (no 'I work in technology', no 'lessons from teachers', no 'invisible technology' framing). New angle: the hands-on IT infrastructure behind a fast-growing ed-tech company - e.g. how we keep live classes and exam-day traffic spikes running (network redundancy, cloud + on-prem mix, monitoring, failover), with 2-3 concrete technical lessons a CXO can use. Mention Digraj Sir, Shobhit Sir and Prashant Sir respectfully only if natural. New subject, new headline, new opening line.",
         "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
@@ -446,7 +446,7 @@
       "photo": "assets/photos/photo-002.jpg",
       "theme": "light",
       "image": "data/images/post-14-950733.jpg",
-      "scheduled_time": "15:00",
+      "scheduled_time": "10:00",
       "statement": "A backup you have never restored is just a second copy of your uncertainty.",
       "big_number": "",
       "big_number_label": "",
@@ -495,7 +495,7 @@
       "tag": "CLOUD",
       "status": "approved",
       "created": "2026-12-12T19:03+05:30",
-      "scheduled_date": "2026-12-14",
+      "scheduled_date": "2026-12-12",
       "feedback": [
         "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
         "Rewrite this post from scratch in the required NEW format. It is Sagar sharing his own experience, knowledge or a new thing that is coming and how he uses it. Not teaching: never use the words lesson, teach, or 'leaders should'. Humble peer voice, real technical detail, a clear opinion people can reply to. Completely new opening line. No marketing, no repost/follow lines."
@@ -524,7 +524,7 @@
       "format": "open question",
       "image_style": "quote",
       "photo_seed": 932371,
-      "scheduled_time": "15:00"
+      "scheduled_time": "21:31"
     },
     {
       "id": 17,
@@ -532,7 +532,7 @@
       "tag": "DEVOPS TOOLS",
       "status": "approved",
       "created": "2026-12-12T19:04+05:30",
-      "scheduled_date": "2026-12-15",
+      "scheduled_date": "2026-12-13",
       "feedback": [
         "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
         "Rewrite this post from scratch in the required NEW format. It is Sagar sharing his own experience, knowledge or a new thing that is coming and how he uses it. Not teaching: never use the words lesson, teach, or 'leaders should'. Humble peer voice, real technical detail, a clear opinion people can reply to. Completely new opening line. No marketing, no repost/follow lines."
@@ -552,7 +552,7 @@
       "photo": "assets/photos/photo-002.jpg",
       "theme": "light",
       "image": "data/images/post-17-350696.jpg",
-      "scheduled_time": "15:00",
+      "scheduled_time": "10:00",
       "statement": "Helm is better at shipping software to strangers. Kustomize is better at running software you own.",
       "big_number": "2 tools",
       "big_number_label": "run side by side on one service for a quarter",
@@ -662,7 +662,7 @@
       "tag": "DEVOPS",
       "status": "approved",
       "created": "2026-12-12T19:38+05:30",
-      "scheduled_date": "2026-12-16",
+      "scheduled_date": "2026-12-13",
       "feedback": [],
       "subject": "Rollback rehearsal",
       "headline": "Untested rollbacks are just hopes",
@@ -685,7 +685,7 @@
       "photo_seed": 629387,
       "theme": "dark",
       "image": "data/images/post-21-629387.jpg",
-      "scheduled_time": "15:00"
+      "scheduled_time": "15:30"
     },
     {
       "id": 22,
@@ -791,7 +791,7 @@
       "tag": "TECH NEWS",
       "status": "approved",
       "created": "2026-12-12T19:41+05:30",
-      "scheduled_date": "2026-12-19",
+      "scheduled_date": "2026-12-14",
       "feedback": [
         "Rewrite from scratch in the required NEW format. He said posts still feel like the same template. Make this one genuinely fresh: build it on something real and new from the last 7 days (use web search, cite the source) or a specific moment from his own work, and give his personal take. Different shape, rhythm and ending from his recent posts. Sharing, not teaching; no 'lesson'; no marketing."
       ],
@@ -816,7 +816,7 @@
       "theme": "light",
       "image": "data/images/post-25-528090.jpg",
       "photo_seed": 528090,
-      "scheduled_time": "15:00"
+      "scheduled_time": "15:30"
     },
     {
       "id": 26,
@@ -824,7 +824,7 @@
       "tag": "IT HARDWARE",
       "status": "approved",
       "created": "2026-12-12T19:41+05:30",
-      "scheduled_date": "2026-12-17",
+      "scheduled_date": "2026-12-13",
       "feedback": [
         "Rewrite from scratch in the required NEW format. He said posts still feel like the same template. Make this one genuinely fresh: build it on something real and new from the last 7 days (use web search, cite the source) or a specific moment from his own work, and give his personal take. Different shape, rhythm and ending from his recent posts. Sharing, not teaching; no 'lesson'; no marketing."
       ],
@@ -850,7 +850,7 @@
       "photo": "assets/photos/photo-002.jpg",
       "theme": "dark",
       "image": null,
-      "scheduled_time": "15:00",
+      "scheduled_time": "21:00",
       "photo_seed": 788934
     },
     {
@@ -859,7 +859,7 @@
       "tag": "NETWORKING",
       "status": "approved",
       "created": "2026-12-12T19:42+05:30",
-      "scheduled_date": "2026-12-13",
+      "scheduled_date": "2026-12-12",
       "feedback": [],
       "subject": "Mesh versus wired campus",
       "headline": "Wi-Fi mesh lost. Wired backhaul won.",
@@ -882,7 +882,7 @@
       "photo_seed": 337204,
       "theme": "dark",
       "image": "data/images/post-27-337204.jpg",
-      "scheduled_time": "15:00"
+      "scheduled_time": "20:46"
     },
     {
       "id": 28,
@@ -890,7 +890,7 @@
       "tag": "NEXT TOPPERS",
       "status": "approved",
       "created": "2026-12-12T19:48+05:30",
-      "scheduled_date": "2026-12-20",
+      "scheduled_date": "2026-12-14",
       "feedback": [],
       "subject": "Aftermath traffic doubts",
       "headline": "The busiest minutes come after class",
@@ -913,15 +913,15 @@
       "photo_seed": 638666,
       "theme": "light",
       "image": "data/images/post-28-638666.jpg",
-      "scheduled_time": "15:00"
+      "scheduled_time": "21:00"
     },
     {
       "id": 29,
       "topic": "it_hardware",
       "tag": "IT HARDWARE",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T19:49+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-15",
       "feedback": [],
       "subject": "Struck memory line",
       "headline": "I struck out 'cheaper next quarter'",
@@ -947,7 +947,8 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 976553,
       "theme": "dark",
-      "image": "data/images/post-29-976553.jpg"
+      "image": "data/images/post-29-976553.jpg",
+      "scheduled_time": "10:00"
     },
     {
       "id": 30,
@@ -978,6 +979,40 @@
       "photo_seed": 551357,
       "theme": "light",
       "image": "data/images/post-30-551357.jpg"
+    },
+    {
+      "id": 31,
+      "topic": "cloud",
+      "tag": "CLOUD",
+      "status": "pending",
+      "created": "2026-12-12T19:52+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Gateway hard stop outage",
+      "headline": "A budget cap is also an outage",
+      "subline": "AWS Bedrock Gateway limits spend before the model call. I'm weighing the trade.",
+      "statement": "A hard spending limit doesn't remove the risk. It trades a cost incident for an availability incident.",
+      "big_number": "",
+      "big_number_label": "",
+      "points": [
+        "Limits enforced before model call",
+        "Cost problem becomes availability problem",
+        "Warn first, block second"
+      ],
+      "viral_tip": "Post Tue-Thu morning IST (8:30-9:30). Reply to the first comment with your tool setup. Tag a FinOps or platform lead who runs LLM tools in production.",
+      "scene": "Standing at a window-side high table in a bright co-working lounge, charcoal knit sweater, laptop open to a cost chart, looking thoughtfully at the screen, warm daylight",
+      "text": "A spending cap that works perfectly is still an outage. I can't stop thinking about that.\n\nAWS has put Bedrock Gateway into gated preview. Per AWS, you can set dollar limits per user, group or IAM role, and a request is stopped before it reaches the model once the limit is hit.\n\nThe same preview includes smart routing. AWS claims 40-50% lower inference cost from it. I'm treating that as their number, not mine.\n\nHere is where it would sit in my setup. Our internal LLM tools, such as reply drafting and feedback summaries, each have their own key and a usage alert. An alert tells me about the money after it has gone.\n\nSo I like the idea of a limit that acts before the call. I'd give each tool its own IAM role and a daily cap of about three times a normal day. That is tight enough to catch a runaway loop and loose enough not to trip on a busy day.\n\nMy doubt is the failure mode. If a cap cuts a tool off during a live class, a teacher feels it before finance does. The sources I read don't say whether a limit can warn at 80% before it blocks. They don't say how a tool should degrade either.\n\nUntil I know that, I see a hard stop as a design decision for the tool, not a setting for finance.\n\nI've requested access, and I'm not moving anything to it yet.\n\n#AWS #FinOps",
+      "sources": [
+        "https://www.itpro.com/artificial-intelligence/generative-ai/aws-eyes-ai-cost-savings-with-new-cost-controls-and-smart-model-routing-in-amazon-bedrock",
+        "https://dev.classmethod.jp/en/articles/amazon-bedrock-gateway-smart-routing-gated-preview/",
+        "https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs"
+      ],
+      "format": "new thing + how I'd use it",
+      "image_style": "terminal",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 179025,
+      "theme": "dark",
+      "image": "data/images/post-31-179025.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -1010,7 +1045,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 18,
+      "approved": 19,
       "rejected": 11
     }
   },
@@ -1119,10 +1154,26 @@
   "leader_cards_v2": true,
   "day_slots": {
     "2026-12-12": [
-      "19:07",
+      "20:01",
+      "20:46",
+      "21:31"
+    ],
+    "2026-12-13": [
+      "10:00",
+      "15:30",
+      "21:00"
+    ],
+    "2026-12-14": [
+      "10:00",
+      "15:30",
+      "21:00"
+    ],
+    "2026-12-15": [
+      "10:00",
+      "15:30",
       "21:00"
     ]
   },
   "paused": false,
-  "format_index": 24
+  "format_index": 25
 }

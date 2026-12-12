@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569442,
+  "telegram_offset": 83569443,
   "next_id": 4,
   "topic_index": 3,
   "drafts": [
@@ -72,5 +72,6 @@
       "approved": 0,
       "rejected": 1
     }
-  }
+  },
+  "next_photo": 2
 }

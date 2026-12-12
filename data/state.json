@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569494,
+  "telegram_offset": 83569495,
   "next_id": 18,
   "topic_index": 17,
   "drafts": [
@@ -481,9 +481,9 @@
       "id": 17,
       "topic": "devops_tools",
       "tag": "DEVOPS TOOLS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T19:04+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-15",
       "feedback": [],
       "subject": "OpenTofu licence risk",
       "headline": "Your license is an architecture decision",
@@ -500,7 +500,8 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 80104,
       "theme": "dark",
-      "image": "data/images/post-17-80104.jpg"
+      "image": "data/images/post-17-80104.jpg",
+      "scheduled_time": "15:00"
     }
   ],
   "last_reminder_date": null,
@@ -533,7 +534,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 5,
+      "approved": 6,
       "rejected": 3
     }
   },

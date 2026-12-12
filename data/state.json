@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569473,
+  "telegram_offset": 83569475,
   "next_id": 6,
   "topic_index": 5,
   "drafts": [
@@ -115,9 +115,10 @@
       "scene": "standing at a podium on a conference stage with a softly lit audience behind, dark blazer and open-collar shirt, mid-sentence, gesturing with one hand, confident and approachable",
       "text": "Microservices did not fail Prime Video. Using them for the wrong job did.\n\nIn 2023, the Prime Video team published how they rebuilt their audio and video quality monitoring tool. They moved it from distributed microservices into a single process. Infrastructure cost dropped by about 90%, and scaling got easier.\n\nThe internet argued about it for weeks. I think the useful part was missed.\n\nThe lesson is not \"go back to monoliths\". It is that architecture is a cost and reliability decision, not a fashion choice.\n\nIn their case, the workload passed large amounts of data between components. Every hop added orchestration cost and network overhead. Keeping it in one process removed that.\n\nHere is the checklist I use before approving a design:\n\n→ What does one request cost us, end to end?\n→ How much data moves between components, and why?\n→ Does a team own each boundary, or is it just a diagram?\n→ Could a simpler design meet the same goal?\n\nI have seen teams split a system into twenty services before they had twenty engineers. The result was more pipelines, more dashboards and slower incidents.\n\nGood architecture is not the most modern one. It is the one your team can run, afford and explain at 2 a.m.\n\nSimple is not a step backwards. Often it is the senior decision.\n\nWhat is one system you simplified that made everything better?\n\n#SoftwareArchitecture #Cloud #Microservices #CloudCost #EngineeringLeadership",
       "sources": [],
-      "photo": "assets/photos/photo-021.jpg",
-      "photo_seed": 650761,
-      "image": "data/images/post-5-650761.jpg"
+      "photo": "assets/photos/photo-013.jpg",
+      "photo_seed": 73189,
+      "image": "data/images/post-5-73189.jpg",
+      "style": "portrait_left"
     }
   ],
   "last_reminder_date": null,
@@ -136,9 +137,13 @@
     "assets/photos/photo-020.jpg": {
       "approved": 1,
       "rejected": 0
+    },
+    "assets/photos/photo-021.jpg": {
+      "approved": 0,
+      "rejected": 1
     }
   },
-  "next_photo": 22,
+  "next_photo": 23,
   "creator_cards_v1": true,
   "photo_quality": {
     "assets/photos/photo-000.jpg": {

@@ -859,7 +859,7 @@
       "id": 27,
       "topic": "networking",
       "tag": "NETWORKING",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-12T19:42+05:30",
       "scheduled_date": "2026-12-12",
       "feedback": [],
@@ -884,7 +884,9 @@
       "photo_seed": 337204,
       "theme": "dark",
       "image": "data/images/post-27-337204.jpg",
-      "scheduled_time": "20:46"
+      "scheduled_time": "20:46",
+      "posted_urn": "urn:li:share:7537535749278203904",
+      "posted_at": "2026-12-12T20:46+05:30"
     },
     {
       "id": 28,

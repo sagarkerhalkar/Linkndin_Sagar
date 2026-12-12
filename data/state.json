@@ -395,24 +395,24 @@
       "id": 14,
       "topic": "nexttoppers",
       "tag": "NEXT TOPPERS",
-      "status": "approved",
+      "status": "pending",
       "created": "2026-12-12T19:02+05:30",
-      "scheduled_date": "2026-12-15",
-      "feedback": [],
-      "subject": "Invisible technology classroom",
-      "headline": "The best technology is invisible to students",
-      "subline": "What I learn from Digraj Sir, Shobhit Sir and Prashant Sir about building for learners.",
+      "scheduled_date": null,
+      "feedback": [
+        "Rewrite this Next Toppers post completely with a NEW angle, different from the earlier Next Toppers posts (no 'I work in technology', no 'lessons from teachers', no 'invisible technology' framing). New angle: the hands-on IT infrastructure behind a fast-growing ed-tech company - e.g. how we keep live classes and exam-day traffic spikes running (network redundancy, cloud + on-prem mix, monitoring, failover), with 2-3 concrete technical lessons a CXO can use. Mention Digraj Sir, Shobhit Sir and Prashant Sir respectfully only if natural. New subject, new headline, new opening line."
+      ],
+      "subject": "Exam-day failover checklist",
+      "headline": "Exam week is your real load test",
+      "subline": "Three resilience rules every CXO can ask their IT team this quarter",
       "points": [
-        "Teacher is the product",
-        "Tech removes friction, not adds",
-        "Design for the anxious student"
+        "Backup path for every live stream",
+        "Pre-warm before the spike",
+        "Alert on students, not servers"
       ],
-      "viral_tip": "Post ke turant baad Digraj Sir, Shobhit Sir aur Prashant Sir ko tag karo aur first comment me team ka ek photo ya thank-you note daalo. Pehle 60 minutes me comments ka reply do.",
-      "scene": "Casual-smart team huddle in a bright creative studio with camera and lights softly blurred behind, Sagar in a charcoal blazer and white shirt, leaning on a table, listening and smiling warmly",
-      "text": "I work in technology. But the most important lesson I have learned at Next Toppers did not come from an engineer.\n\nIt came from watching how Digraj Sir, Shobhit Sir and Prashant Sir teach.\n\nA student opens a video the night before an exam. They are tired and worried, and they do not care about our architecture.\n\nThey only care about one thing: \"Will I understand this?\"\n\nThat changed how I think about my job as IT Manager.\n\nIn edtech, the teacher is the product. Technology is the delivery system.\n\nOur role is to make sure nothing stands between a student and a good explanation:\n\n→ The video plays without buffering\n→ The page loads on an average phone and a weak network\n→ The student never has to learn our system before learning the subject\n\nThe best compliment for our work is that nobody notices it.\n\nI think many tech leaders, in any industry, miss this. We measure features shipped. Our users measure whether they felt helped.\n\nDigraj Sir, Shobhit Sir and Prashant Sir started as individual educators who earned trust one lesson at a time. That trust is the real asset, and every deployment either protects it or spends it.\n\nWhat leaders can do this quarter: sit through one real customer journey, at the user's worst moment, on the user's device.\n\nGreat technology serves a great teacher. It never competes with one.\n\nThank you, Digraj Sir, Shobhit Sir and Prashant Sir, for the standard you set for all of us.\n\nWhich teacher or mentor shaped how you work today?\n\n#EdTech #Leadership #TechLeadership #DigitalTransformation #CTO #FutureOfWork",
-      "sources": [
-        "https://7knetwork.com/next-toppers-net-worth/"
-      ],
+      "viral_tip": "Post Tuesday or Wednesday, 8:30-9:30 AM IST. In the first comment, ask CTO and EdTech friends to share their one failover rule. Reply to every comment within the first hour.",
+      "scene": "Standing in a quiet data-centre aisle with server racks and soft blue lighting behind, charcoal blazer over a plain shirt, holding a tablet, calm and confident look",
+      "text": "A live class has no retry button.\n\nIf a student's video fails the night before an exam, they don't file a ticket. They leave.\n\nThat is why I treat exam season as our real load test. The traffic is predictable, and the stakes are high.\n\nThree rules I use as IT Manager at Next Toppers:\n\n1. Every live stream needs a second path.\nThe encoder, the internet link and the ingest endpoint should each have a backup. Two internet providers on different routes are cheap. One failed link in the middle of Digraj Sir's, Shobhit Sir's or Prashant Sir's class is not.\n\n2. Pre-warm before the spike.\nAutoscaling reacts after demand arrives. Exams are on a calendar, so scale up before the load comes. Put heavy video on a CDN, and keep your origin servers for what only they can do.\n\n3. Monitor the student's experience, not the server.\nCPU at 40% means little if the video buffers on a 4G phone. Track playback start time, buffering rate and login success. Alert on those.\n\nThe lesson for CXOs: resilience is a business decision, not an infrastructure one.\n\nAsk your team this quarter:\n\"If our busiest hour arrived tomorrow, which single failure would hurt us most, and have we practised it?\"\n\nRehearsed failure is cheap. Surprised failure is expensive.\n\nWhat is the one failover you test before your busiest day?\n\n#EdTech #DevOps #CTO #CloudComputing #TechLeadership #DigitalTransformation",
+      "sources": [],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 189293,
       "theme": "light",

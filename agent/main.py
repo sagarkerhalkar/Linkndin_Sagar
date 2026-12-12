@@ -9,7 +9,7 @@ import os
 import sys
 import traceback
 
-from . import aiphoto, hfphoto, image, linkedin, telegram, writer
+from . import aiphoto, hfphoto, image, linkedin, photos, telegram, writer
 from .common import (IMAGES_DIR, ROOT, drafts_with, find_draft, load_config, load_state, next_free_date,
                      nice_date, now_local, past_time, save_state)
 
@@ -20,12 +20,13 @@ approve 1 3          → multiple approve, ek-ek din schedule
 approve devops       → subject ke first word se
 approve all          → sab approve
 change 2 thoda short karo, AWS example add karo   (wording change)
-image 2              → sirf image/photo design change, wording same rahegi
+image 2 / photo badlo 2 → sirf photo change (dusri photo + naya look), wording same
+📷 Kai photos bhejo  → har post me alag photo use hogi
 reject 3             → draft hatao
 post chahiye / i want post / new  → turant naya post (new kubernetes pe post)
 list                 → queue dekho
 unschedule 4         → approved post wapas draft me
-📷 Photo bhejo       → aapki photo update ho jayegi"""
+"""
 
 
 def draft_caption(d):
@@ -39,9 +40,12 @@ def send_draft(d, note=""):
                        f"👉 Reply: approve {d['id']}  |  change {d['id']} <kya badalna hai>  |  reject {d['id']}")
 
 
-def render(cfg, d, extra=""):
-    """Post picture: an AI-made professional photo of you (Gemini), or the designed card as a fallback."""
-    photo = ROOT / cfg["photo"]
+def render(cfg, d, extra="", state=None, new_photo=False):
+    """Post picture: an AI-made professional photo of you, or the designed card as a fallback."""
+    if state is not None and (new_photo or not d.get("photo") or not (ROOT / d["photo"]).exists()):
+        avoid = set(photos.recent_used(state)) | ({d["photo"]} if d.get("photo") else set())
+        d["photo"] = photos.pick(cfg, state, avoid=avoid)
+    photo = ROOT / (d.get("photo") or cfg["photo"])
     scene = d.get("scene") or "modern corporate office with city skyline, confident smile"
     if extra:
         scene += ", " + extra
@@ -81,7 +85,7 @@ def new_draft(cfg, state, topic_hint=""):
     d = {"id": state["next_id"], "topic": topic["key"], "tag": topic["tag"], "status": "pending",
          "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data}
     state["next_id"] += 1
-    render(cfg, d)
+    render(cfg, d, state=state)
     state["drafts"].append(d)
     save_state(state)
     send_draft(d)
@@ -97,7 +101,7 @@ def change_draft(cfg, state, d, instructions):
     d["feedback"].append(instructions)
     d["status"] = "pending"
     d["scheduled_date"] = None
-    render(cfg, d)
+    render(cfg, d, state=state)
     save_state(state)
     send_draft(d, note="✏️ Updated as you asked.\n\n")
     writer.update_learnings(f"He asked to change a draft about '{d['subject']}': {instructions}")
@@ -107,8 +111,11 @@ def change_image(cfg, state, d, instructions):
     """New image design + headline; the post wording stays exactly the same."""
     cur = d.get("style", image.STYLES[0])
     d["style"] = image.STYLES[(image.STYLES.index(cur) + 1) % len(image.STYLES)] if cur in image.STYLES else image.STYLES[0]
+    photos.feedback(state, d.get("photo"), "rejected")  # he didn't like this photo
+    writer.update_learnings(f"He asked for a different photo/image on the post '{d['subject']}'. Old scene: "
+                            f"{d.get('scene', '')}. His wish: {instructions or 'none'}")
     d.update(writer.new_image_text(d["text"], d["headline"], instructions))
-    render(cfg, d, extra=instructions)
+    render(cfg, d, extra=instructions, state=state, new_photo=True)
     save_state(state)
     status = f"approved for {nice_date(d['scheduled_date'])}" if d["status"] == "approved" else "waiting for approval"
     telegram.send_photo(ROOT / d["image"], f"🖼️ New image for #{d['id']} · {d['subject']} (post wording unchanged, {status})")
@@ -125,14 +132,11 @@ def queue_text(state):
 
 
 def handle_message(cfg, state, msg):
-    if telegram.download_photo(msg, ROOT / cfg["photo"]):
-        telegram.send_text("✅ Photo saved. Ab se har post ke liye isi photo se aapki professional photo banegi. "
-                           "Pending drafts update kar raha hoon...")
-        for d in drafts_with(state, "pending", "approved"):
-            render(cfg, d)
+    saved = photos.add_photo(state, lambda path: telegram.download_photo(msg, path))
+    if saved:
         save_state(state)
-        if drafts_with(state, "pending"):
-            telegram.send_photo(ROOT / drafts_with(state, "pending")[0]["image"], "Preview with your photo")
+        telegram.send_text(f"✅ Photo saved ({len(photos.all_photos(cfg))} photos). Har naye post me inme se alag photo "
+                           f"lekar professional photo banaunga.")
         return
     text = (msg.get("text") or msg.get("caption") or "").strip()
     if not text:
@@ -142,7 +146,8 @@ def handle_message(cfg, state, msg):
         return
     pend = drafts_with(state, "pending")
     sched = drafts_with(state, "approved")
-    actions = writer.parse_command(text, pend, sched)
+    last = max((d["id"] for d in pend + sched), default=None)
+    actions = writer.parse_command(text, pend, sched, last)
     for a in actions:
         act, ids, ins = a["action"], a["ids"], a["instructions"]
         if act == "approve":
@@ -153,6 +158,7 @@ def handle_message(cfg, state, msg):
                     d["status"] = "approved"
                     d["scheduled_date"] = next_free_date(cfg, state)
                     done.append(f"#{d['id']} {d['subject']} → {nice_date(d['scheduled_date'])} 3 PM")
+                    photos.feedback(state, d.get("photo"), "approved")
                     writer.update_learnings(f"He approved this post (good example of what he likes): {d['subject']}")
             telegram.send_text("✅ Approved:\n" + "\n".join(done) if done else "Koi pending draft nahi mila. 'list' bhejo.")
         elif act == "change":
@@ -171,6 +177,7 @@ def handle_message(cfg, state, msg):
                 d = find_draft(state, i)
                 if d and d["status"] in ("pending", "approved"):
                     d["status"] = "rejected"
+                    photos.feedback(state, d.get("photo"), "rejected")
                     writer.update_learnings(f"He rejected a post about '{d['subject']}'. Reason (if any): {ins or 'none given'}")
             telegram.send_text(f"🗑️ Rejected: {', '.join('#' + str(i) for i in ids)}")
         elif act == "unschedule":
@@ -264,7 +271,7 @@ def run():
         state["ai_photos_v1"] = True
         save_state(state)
         for d in drafts_with(state, "pending", "approved"):
-            render(cfg, d)
+            render(cfg, d, state=state)
             save_state(state)
             telegram.send_photo(ROOT / d["image"], f"🖼️ New AI photo for #{d['id']} · {d['subject']} (wording same)")
     if not telegram.CHAT["id"]:

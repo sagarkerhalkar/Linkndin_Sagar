@@ -1,0 +1,53 @@
+"""Your photo library: every photo you send is kept; each post picks one (rotating, learning from feedback)."""
+import random
+from pathlib import Path
+
+from .common import ROOT
+
+PHOTO_DIR = ROOT / "assets" / "photos"
+
+
+def all_photos(cfg):
+    PHOTO_DIR.mkdir(parents=True, exist_ok=True)
+    legacy = ROOT / cfg["photo"]
+    if legacy.exists():  # photo sent before the library existed
+        legacy.rename(PHOTO_DIR / "photo-000.jpg")
+    return sorted(str(p.relative_to(ROOT)) for p in PHOTO_DIR.glob("*.jpg"))
+
+
+def add_photo(state, download):
+    """download(path) saves the image; returns the new file path (relative) or None."""
+    PHOTO_DIR.mkdir(parents=True, exist_ok=True)
+    n = state.get("next_photo", 1)
+    path = PHOTO_DIR / f"photo-{n:03d}.jpg"
+    if not download(path):
+        return None
+    state["next_photo"] = n + 1
+    return str(path.relative_to(ROOT))
+
+
+def _score(state, f):
+    s = state.get("photo_scores", {}).get(f, {})
+    return max(0.15, 1 + s.get("approved", 0) * 0.5 - s.get("rejected", 0) * 0.4)
+
+
+def pick(cfg, state, avoid=()):
+    """Weighted random: photos you approved more often come up more, disliked ones less; never repeats
+    the photos in `avoid` (the last ones used) when there's a choice."""
+    files = all_photos(cfg)
+    if not files:
+        return None
+    choices = [f for f in files if f not in avoid] or files
+    return random.choices(choices, weights=[_score(state, f) for f in choices])[0]
+
+
+def recent_used(state, n=2):
+    used = [d.get("photo") for d in state["drafts"] if d.get("photo")]
+    return used[-n:]
+
+
+def feedback(state, f, kind):
+    if not f:
+        return
+    sc = state.setdefault("photo_scores", {}).setdefault(f, {"approved": 0, "rejected": 0})
+    sc[kind] += 1

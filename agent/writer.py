@@ -163,7 +163,7 @@ COMMAND_SCHEMA = {
 }
 
 
-def parse_command(message, pending, scheduled):
+def parse_command(message, pending, scheduled, last_id=None):
     """Turn a free-text (English/Hindi/Hinglish) Telegram message into actions."""
     lines = ["Drafts waiting for approval (in this order):"]
     lines += [f"#{d['id']} subject: {d['subject']}" for d in pending] or ["(none)"]
@@ -184,7 +184,8 @@ Convert it to actions on the drafts above.
   draft; instructions = any topic he asked for (empty if none).
 - list: show the queue. help: show commands. chat: anything else (instructions = short friendly reply in his language).
 Drafts may be referred to by number ("1", "#1", "pehla", "dusra" = order in the waiting list) or by
-the first word of the subject. Map them to the draft ids shown."""
+the first word of the subject. Map them to the draft ids shown.
+If he says change/image/approve without saying which draft, use the latest draft #{last_id}."""
     text = _call("You map chat messages to commands. Be precise; never guess ids that weren't referred to.",
                  [{"role": "user", "content": prompt}], max_tokens=2000, effort="low",
                  output_format={"type": "json_schema", "schema": COMMAND_SCHEMA})

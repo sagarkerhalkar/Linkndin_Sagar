@@ -1,0 +1,219 @@
+"""One run of the agent. GitHub Actions runs this every 15 minutes.
+
+1. Read your Telegram replies (approve / change / reject / new / list, Hinglish OK).
+2. Keep a few drafts waiting for your approval (post text + image sent to Telegram).
+3. At 3 PM IST, publish the post approved for today to LinkedIn.
+Nothing is ever posted without your approval.
+"""
+import sys
+import traceback
+
+from . import image, linkedin, telegram, writer
+from .common import (IMAGES_DIR, ROOT, drafts_with, find_draft, load_config, load_state, next_free_date,
+                     nice_date, now_local, past_time, save_state)
+
+HELP = """🤖 LinkedIn agent commands (English / Hinglish dono chalega):
+
+approve 1            → post #1 approve (next free day, 3 PM pe jayega)
+approve 1 3          → multiple approve, ek-ek din schedule
+approve devops       → subject ke first word se
+approve all          → sab approve
+change 2 thoda short karo, AWS example add karo
+reject 3             → draft hatao
+new                  → naya draft banao (new kubernetes pe post)
+list                 → queue dekho
+unschedule 4         → approved post wapas draft me
+📷 Photo bhejo       → aapki photo update ho jayegi"""
+
+
+def draft_caption(d):
+    return f"📝 Draft #{d['id']} · {d['subject']}"
+
+
+def send_draft(d, note=""):
+    telegram.send_photo(ROOT / d["image"], draft_caption(d))
+    src = ("\n\nSources:\n" + "\n".join(d["sources"])) if d.get("sources") else ""
+    telegram.send_text(f"{note}Draft #{d['id']} · {d['subject']}\n\n{d['text']}{src}\n\n"
+                       f"👉 Reply: approve {d['id']}  |  change {d['id']} <kya badalna hai>  |  reject {d['id']}")
+
+
+def render(cfg, d):
+    path = IMAGES_DIR / f"post-{d['id']}.jpg"
+    image.make_image(path, d["topic"], d["tag"], d["headline"], d["subline"], cfg["name"], cfg["title"],
+                     ROOT / cfg["photo"])
+    d["image"] = str(path.relative_to(ROOT))
+
+
+def build_context(state):
+    recent = [d["subject"] for d in state["drafts"][-20:]]
+    approved = [d["text"] for d in drafts_with(state, "approved", "posted")][-3:]
+    return recent, approved
+
+
+def new_draft(cfg, state, topic_hint=""):
+    topics = cfg["topics"]
+    topic = dict(topics[state["topic_index"] % len(topics)])
+    state["topic_index"] += 1
+    if topic_hint:
+        topic["brief"] = f"{topic_hint} (user's request)"
+    recent, approved = build_context(state)
+    data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat())
+    d = {"id": state["next_id"], "topic": topic["key"], "tag": topic["tag"], "status": "pending",
+         "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data}
+    state["next_id"] += 1
+    render(cfg, d)
+    state["drafts"].append(d)
+    save_state(state)
+    send_draft(d)
+    return d
+
+
+def change_draft(cfg, state, d, instructions):
+    topic = next((t for t in cfg["topics"] if t["key"] == d["topic"]), cfg["topics"][0])
+    recent, approved = build_context(state)
+    data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
+                             change_request=instructions, previous=d["text"])
+    d.update(data)
+    d["feedback"].append(instructions)
+    d["status"] = "pending"
+    d["scheduled_date"] = None
+    render(cfg, d)
+    save_state(state)
+    send_draft(d, note="✏️ Updated as you asked.\n\n")
+    writer.update_learnings(f"He asked to change a draft about '{d['subject']}': {instructions}")
+
+
+def queue_text(state):
+    pend = drafts_with(state, "pending")
+    sched = sorted(drafts_with(state, "approved"), key=lambda d: d["scheduled_date"])
+    lines = ["📋 Waiting for approval:"]
+    lines += [f"  #{d['id']} {d['subject']}" for d in pend] or ["  (none)"]
+    lines.append("📅 Scheduled (3 PM):")
+    lines += [f"  {nice_date(d['scheduled_date'])}: #{d['id']} {d['subject']}" for d in sched] or ["  (none)"]
+    return "\n".join(lines)
+
+
+def handle_message(cfg, state, msg):
+    if telegram.download_photo(msg, ROOT / cfg["photo"]):
+        telegram.send_text("✅ Photo saved. Ab se har post image me yahi photo hogi. Pending drafts update kar raha hoon...")
+        for d in drafts_with(state, "pending", "approved"):
+            render(cfg, d)
+        if drafts_with(state, "pending"):
+            telegram.send_photo(ROOT / drafts_with(state, "pending")[0]["image"], "Preview with your photo")
+        return
+    text = (msg.get("text") or msg.get("caption") or "").strip()
+    if not text:
+        return
+    if text.lower() in ("/start", "/help", "help"):
+        telegram.send_text(HELP)
+        return
+    pend = drafts_with(state, "pending")
+    sched = drafts_with(state, "approved")
+    actions = writer.parse_command(text, pend, sched)
+    for a in actions:
+        act, ids, ins = a["action"], a["ids"], a["instructions"]
+        if act == "approve":
+            done = []
+            for i in ids:
+                d = find_draft(state, i)
+                if d and d["status"] == "pending":
+                    d["status"] = "approved"
+                    d["scheduled_date"] = next_free_date(cfg, state)
+                    done.append(f"#{d['id']} {d['subject']} → {nice_date(d['scheduled_date'])} 3 PM")
+                    writer.update_learnings(f"He approved this post (good example of what he likes): {d['subject']}")
+            telegram.send_text("✅ Approved:\n" + "\n".join(done) if done else "Koi pending draft nahi mila. 'list' bhejo.")
+        elif act == "change":
+            for i in ids:
+                d = find_draft(state, i)
+                if d and d["status"] in ("pending", "approved"):
+                    telegram.send_text(f"✏️ Draft #{i} change kar raha hoon...")
+                    change_draft(cfg, state, d, ins or text)
+        elif act == "reject":
+            for i in ids:
+                d = find_draft(state, i)
+                if d and d["status"] in ("pending", "approved"):
+                    d["status"] = "rejected"
+                    writer.update_learnings(f"He rejected a post about '{d['subject']}'. Reason (if any): {ins or 'none given'}")
+            telegram.send_text(f"🗑️ Rejected: {', '.join('#' + str(i) for i in ids)}")
+        elif act == "unschedule":
+            for i in ids:
+                d = find_draft(state, i)
+                if d and d["status"] == "approved":
+                    d["status"], d["scheduled_date"] = "pending", None
+            telegram.send_text(queue_text(state))
+        elif act == "new":
+            telegram.send_text("🧠 Naya draft bana raha hoon...")
+            new_draft(cfg, state, ins)
+        elif act == "list":
+            telegram.send_text(queue_text(state))
+        elif act == "help":
+            telegram.send_text(HELP)
+        else:
+            telegram.send_text(ins or HELP)
+        save_state(state)
+
+
+def process_telegram(cfg, state):
+    allowed = str(telegram.chat_id())
+    for upd in telegram.get_updates(state["telegram_offset"]):
+        state["telegram_offset"] = upd["update_id"] + 1
+        save_state(state)
+        msg = upd.get("message") or upd.get("edited_message")
+        if not msg or str(msg["chat"]["id"]) != allowed:
+            continue  # ignore anyone else who finds the bot
+        try:
+            handle_message(cfg, state, msg)
+        except Exception as e:  # keep going; tell the user
+            traceback.print_exc()
+            telegram.send_text(f"⚠️ Error: {e}")
+
+
+def publish_due(cfg, state):
+    if not past_time(cfg, cfg["post_time"]):
+        return
+    today = now_local(cfg).date().isoformat()
+    for d in drafts_with(state, "approved"):
+        if d["scheduled_date"] and d["scheduled_date"] <= today:
+            try:
+                urn = linkedin.create_post(d["text"], ROOT / d["image"], f"{d['headline']} - {cfg['name']}")
+                d["status"], d["posted_urn"] = "posted", urn
+                d["posted_at"] = now_local(cfg).isoformat(timespec="minutes")
+                save_state(state)
+                link = f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
+                telegram.send_text(f"🚀 Posted on LinkedIn: #{d['id']} {d['subject']}\n{link}")
+            except Exception as e:
+                traceback.print_exc()
+                telegram.send_text(f"⚠️ LinkedIn post #{d['id']} failed: {e}\nToken expire ho gaya ho to naya token secret me daalo.")
+            break  # one post per day
+
+
+def remind(cfg, state):
+    today = now_local(cfg).date().isoformat()
+    if state.get("last_reminder_date") == today or not past_time(cfg, cfg["reminder_time"]) or past_time(cfg, cfg["post_time"]):
+        return
+    if any(d["scheduled_date"] == today for d in drafts_with(state, "approved", "posted")):
+        return
+    state["last_reminder_date"] = today
+    save_state(state)
+    if drafts_with(state, "pending"):
+        telegram.send_text("⏰ Aaj 3 PM ke liye koi post approve nahi hua.\n\n" + queue_text(state) +
+                           "\n\nReply 'approve <number>' to post today.")
+
+
+def run():
+    cfg = load_config()
+    writer.init(cfg)
+    state = load_state()
+    process_telegram(cfg, state)
+    publish_due(cfg, state)
+    remind(cfg, state)
+    while len(drafts_with(state, "pending")) < cfg["draft_buffer"]:
+        new_draft(cfg, state)
+    save_state(state)
+
+
+if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "draft":
+        cfg = load_config(); writer.init(cfg); st = load_state(); new_draft(cfg, st)
+    else:
+        run()

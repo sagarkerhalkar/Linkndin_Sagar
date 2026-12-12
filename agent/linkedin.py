@@ -1,0 +1,73 @@
+"""Posts text + image to your LinkedIn profile with the official API (scope: w_member_social)."""
+import os
+
+import requests
+
+from .common import env
+
+BASE = "https://api.linkedin.com/rest"
+
+
+def _headers(json_body=True):
+    h = {
+        "Authorization": f"Bearer {env('LINKEDIN_ACCESS_TOKEN')}",
+        "LinkedIn-Version": os.environ.get("LINKEDIN_VERSION", "202608"),
+        "X-Restli-Protocol-Version": "2.0.0",
+    }
+    if json_body:
+        h["Content-Type"] = "application/json"
+    return h
+
+
+def person_urn():
+    urn = os.environ.get("LINKEDIN_PERSON_URN", "").strip()
+    if urn:
+        return urn
+    r = requests.get("https://api.linkedin.com/v2/userinfo",
+                     headers={"Authorization": f"Bearer {env('LINKEDIN_ACCESS_TOKEN')}"}, timeout=30)
+    r.raise_for_status()
+    return f"urn:li:person:{r.json()['sub']}"
+
+
+def upload_image(owner, path):
+    r = requests.post(f"{BASE}/images?action=initializeUpload", headers=_headers(),
+                      json={"initializeUploadRequest": {"owner": owner}}, timeout=30)
+    r.raise_for_status()
+    value = r.json()["value"]
+    with open(path, "rb") as f:
+        up = requests.put(value["uploadUrl"], data=f.read(),
+                          headers={"Authorization": f"Bearer {env('LINKEDIN_ACCESS_TOKEN')}"}, timeout=120)
+    up.raise_for_status()
+    return value["image"]
+
+
+def _commentary(text):
+    """Escape LinkedIn 'little text' markup characters, but keep #hashtags clickable."""
+    out = []
+    for i, ch in enumerate(text):
+        nxt = text[i + 1] if i + 1 < len(text) else ""
+        if ch == "#" and (nxt.isalnum() or nxt == "_"):
+            out.append(ch)
+        elif ch in "\\|{}@[]()<>#*_~":
+            out.append("\\" + ch)
+        else:
+            out.append(ch)
+    return "".join(out)
+
+
+def create_post(text, image_path, alt_text):
+    author = person_urn()
+    image_urn = upload_image(author, image_path)
+    body = {
+        "author": author,
+        "commentary": _commentary(text),
+        "visibility": "PUBLIC",
+        "distribution": {"feedDistribution": "MAIN_FEED", "targetEntities": [], "thirdPartyDistributionChannels": []},
+        "content": {"media": {"altText": alt_text[:4000], "id": image_urn}},
+        "lifecycleState": "PUBLISHED",
+        "isReshareDisabledByAuthor": False,
+    }
+    r = requests.post(f"{BASE}/posts", headers=_headers(), json=body, timeout=60)
+    if r.status_code >= 400:
+        raise RuntimeError(f"LinkedIn error {r.status_code}: {r.text[:500]}")
+    return r.headers.get("x-restli-id", "")

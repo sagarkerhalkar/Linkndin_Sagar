@@ -1,0 +1,52 @@
+# ---- Your profile (shown on every image) ----
+name: "Sagar Kerhalkar"
+title: "DevOps & Cloud Engineer"      # change to your exact job title
+photo: "assets/photo.jpg"            # send your photo to the Telegram bot, or put it here
+
+# ---- Schedule ----
+timezone: "Asia/Kolkata"
+post_time: "15:00"                   # 3 PM IST, every day
+draft_buffer: 3                      # how many drafts waiting for approval at a time
+reminder_time: "12:00"               # ping on Telegram if nothing is approved for today
+
+# ---- Claude ----
+model: "claude-opus-5-5"
+
+# ---- Topic rotation (one per draft, in this order, then repeats) ----
+topics:
+  - key: ai_it_news
+    tag: "AI & TECH"
+    brief: "Latest important development in AI or the IT industry this week (models, chips, enterprise AI adoption, AI in engineering)."
+    news: true
+  - key: cloud
+    tag: "CLOUD"
+    brief: "A recent launch, change or trend on AWS, Azure or Google Cloud. Rotate between the three providers; compare them when useful."
+    news: true
+  - key: devops_tools
+    tag: "DEVOPS TOOLS"
+    brief: "A DevOps tool (new or established): what problem it solves, how teams actually use it, a concrete example (Kubernetes, Terraform/OpenTofu, ArgoCD, GitHub Actions, Backstage, OpenTelemetry, Crossplane, etc.)."
+    news: false
+  - key: devops_culture
+    tag: "DEVOPS CULTURE"
+    brief: "DevOps culture and leadership: ownership, blameless postmortems, platform engineering, DORA metrics, developer experience. Use a real-world example."
+    news: false
+  - key: infra_softdev
+    tag: "IT INFRASTRUCTURE"
+    brief: "IT infrastructure or software development: architecture, reliability, cost, security, AI-assisted development, real examples from well-known companies."
+    news: false
+  - key: devops_news
+    tag: "DEVOPS NEWS"
+    brief: "Recent DevOps news or innovation (CNCF projects, new releases, industry reports, security incidents and their lessons)."
+    news: true
+  - key: nexttoppers
+    tag: "NEXT TOPPERS"
+    brief: "A post about Next Toppers and its educators Digraj Singh Rajput, Shobhit Nirwan and Prashant Kirad: their impact on students, what tech/edtech leaders can learn from them, appreciation. Mention their names so Sagar can tag them. Never invent facts, numbers or claims of affiliation."
+    news: true
+
+# Extra context about you and Next Toppers that the writer should know (edit freely)
+about_me: >
+  Sagar is a DevOps and cloud professional in India. He wants to be seen as a thoughtful
+  technology leader: practical, experienced, forward-looking.
+nexttoppers_note: >
+  Next Toppers is an education platform/YouTube channel for school students. Sagar admires
+  the educators Digraj, Shobhit and Prashant.

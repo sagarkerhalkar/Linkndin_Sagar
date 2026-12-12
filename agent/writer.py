@@ -1,0 +1,170 @@
+"""Uses Claude to write posts, parse Telegram replies and learn from feedback."""
+import json
+import re
+
+import anthropic
+
+from .common import LEARNINGS_FILE
+
+client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
+
+STYLE_GUIDE = """You write LinkedIn posts for {name} ({title}).
+About him: {about_me}
+
+Write the way respected big-company CEOs and senior tech leaders post on LinkedIn
+(think Satya Nadella, Jensen Huang, Andy Jassy, Sundar Pichai, top CTOs):
+- A strong first line (hook) that makes people stop scrolling. No clickbait, no emojis spam.
+- Short paragraphs, 1-2 lines each, lots of white space.
+- One clear insight or point of view, not a news summary. Say why it matters for engineers,
+  teams and businesses. Add a concrete example, number or real company case when possible.
+- Confident, warm, humble. First person. Sounds like a real experienced leader, not AI.
+- 150-250 words. Use "→" or short numbered points at most once per post.
+- End with a thoughtful question to invite comments, then 3-5 relevant hashtags.
+- Never invent facts, quotes, statistics or news. For news topics, only use facts you found
+  with web search in the last ~14 days and keep the source URLs.
+- Avoid clichés: "In today's fast-paced world", "game-changer", "delve", "unlock", "I'm thrilled".
+
+What {name} has taught you from earlier feedback (follow this closely):
+{learnings}
+"""
+
+POST_SCHEMA_HINT = """Return ONLY a JSON object inside <post_json></post_json> tags with keys:
+"subject": 2-5 word subject; its FIRST word must be unique and meaningful (used for approval commands),
+"headline": image headline, max 8 words, punchy,
+"subline": image sub-line, max 14 words,
+"text": the full LinkedIn post (with hashtags at the end),
+"sources": list of source URLs used (empty list if none)."""
+
+
+def _learnings():
+    return LEARNINGS_FILE.read_text(encoding="utf-8") if LEARNINGS_FILE.exists() else ""
+
+
+def _call(system, messages, tools=None, max_tokens=16000, effort="high", output_format=None):
+    kwargs = dict(
+        model=CFG["model"],
+        max_tokens=max_tokens,
+        system=system,
+        messages=messages,
+        thinking={"type": "adaptive"},
+        output_config={"effort": effort, **({"format": output_format} if output_format else {})},
+        betas=["server-side-fallback-2026-07-01"],
+        fallbacks="default",
+    )
+    if tools:
+        kwargs["tools"] = tools
+    resp = client.beta.messages.create(**kwargs)
+    for _ in range(5):  # resume server-side tool loops
+        if resp.stop_reason != "pause_turn":
+            break
+        messages = messages + [{"role": "assistant", "content": resp.content}]
+        kwargs["messages"] = messages
+        resp = client.beta.messages.create(**kwargs)
+    if resp.stop_reason == "refusal":
+        raise RuntimeError("Claude declined this request")
+    return "".join(b.text for b in resp.content if b.type == "text")
+
+
+CFG = {}
+
+
+def init(cfg):
+    CFG.clear()
+    CFG.update(cfg)
+
+
+def _system():
+    return STYLE_GUIDE.format(name=CFG["name"], title=CFG["title"], about_me=CFG.get("about_me", ""),
+                              learnings=_learnings())
+
+
+def write_post(topic, recent_subjects, approved_examples, today, change_request=None, previous=None):
+    parts = [f"Today is {today}. Write one LinkedIn post.",
+             f"Topic area: {topic['brief']}"]
+    if topic["key"] == "nexttoppers":
+        parts.append(f"Context: {CFG.get('nexttoppers_note', '')}")
+    if topic.get("news"):
+        parts.append("Use web search first to find a real, recent story (last 14 days) and build the post around it.")
+    if recent_subjects:
+        parts.append("Do not repeat these recent subjects: " + "; ".join(recent_subjects))
+    if approved_examples:
+        parts.append("Posts he approved before (match this quality and voice, don't copy):\n\n" +
+                     "\n\n---\n\n".join(approved_examples))
+    if previous and change_request:
+        parts.append("He asked to change this draft:\n\n" + previous +
+                     f"\n\nHis change request (may be Hinglish): {change_request}\nRewrite it accordingly.")
+    parts.append(POST_SCHEMA_HINT)
+    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 6}]
+    text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}], tools=tools)
+    m = re.search(r"<post_json>(.*?)</post_json>", text, re.S)
+    data = json.loads(m.group(1) if m else text[text.find("{"): text.rfind("}") + 1])
+    for k in ("subject", "headline", "subline", "text"):
+        if not data.get(k):
+            raise ValueError(f"Claude's draft is missing {k}")
+    data.setdefault("sources", [])
+    return data
+
+
+COMMAND_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "actions": {
+            "type": "array",
+            "items": {
+                "type": "object",
+                "properties": {
+                    "action": {"type": "string", "enum": ["approve", "change", "reject", "unschedule", "new", "list", "help", "chat"]},
+                    "ids": {"type": "array", "items": {"type": "integer"}},
+                    "instructions": {"type": "string"},
+                },
+                "required": ["action", "ids", "instructions"],
+                "additionalProperties": False,
+            },
+        }
+    },
+    "required": ["actions"],
+    "additionalProperties": False,
+}
+
+
+def parse_command(message, pending, scheduled):
+    """Turn a free-text (English/Hindi/Hinglish) Telegram message into actions."""
+    lines = ["Drafts waiting for approval (in this order):"]
+    lines += [f"#{d['id']} subject: {d['subject']}" for d in pending] or ["(none)"]
+    lines += ["Approved & scheduled:"]
+    lines += [f"#{d['id']} subject: {d['subject']} on {d['scheduled_date']}" for d in scheduled] or ["(none)"]
+    prompt = "\n".join(lines) + f"""
+
+The user sent this Telegram message (English, Hindi or Hinglish):
+\"\"\"{message}\"\"\"
+
+Convert it to actions on the drafts above.
+- approve: publish these drafts (they will be scheduled one per day). "approve all"/"sab approve" = all pending.
+- change: rewrite these drafts; put exactly what he wants changed in instructions.
+- reject: discard these drafts. unschedule: move an approved draft back to waiting.
+- new: create a fresh draft; instructions = any topic he asked for.
+- list: show the queue. help: show commands. chat: anything else (instructions = short friendly reply in his language).
+Drafts may be referred to by number ("1", "#1", "pehla", "dusra" = order in the waiting list) or by
+the first word of the subject. Map them to the draft ids shown."""
+    text = _call("You map chat messages to commands. Be precise; never guess ids that weren't referred to.",
+                 [{"role": "user", "content": prompt}], max_tokens=2000, effort="low",
+                 output_format={"type": "json_schema", "schema": COMMAND_SCHEMA})
+    return json.loads(text)["actions"]
+
+
+def update_learnings(event):
+    """Learning mode: fold one piece of feedback into the learnings file."""
+    current = _learnings()
+    prompt = f"""Here is the current list of Sagar's posting preferences:
+
+{current}
+
+New signal: {event}
+
+Rewrite the list in Markdown: keep the title line, max 25 short bullet points, merge duplicates,
+put the most important first, keep only durable preferences (style, tone, length, topics, things to avoid).
+Return only the Markdown."""
+    new = _call("You maintain a concise style memory for a LinkedIn writer.",
+                [{"role": "user", "content": prompt}], max_tokens=3000, effort="low")
+    if new.strip().startswith("#"):
+        LEARNINGS_FILE.write_text(new.strip() + "\n", encoding="utf-8")

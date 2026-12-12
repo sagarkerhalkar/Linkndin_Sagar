@@ -1,0 +1,50 @@
+"""Minimal Telegram Bot API client (no extra library needed)."""
+import requests
+
+from .common import env
+
+API = "https://api.telegram.org/bot{token}/{method}"
+
+
+def _url(method):
+    return API.format(token=env("TELEGRAM_BOT_TOKEN"), method=method)
+
+
+def chat_id():
+    return env("TELEGRAM_CHAT_ID")
+
+
+def get_updates(offset):
+    r = requests.get(_url("getUpdates"), params={"offset": offset, "timeout": 0}, timeout=30)
+    r.raise_for_status()
+    return r.json()["result"]
+
+
+def send_text(text):
+    for i in range(0, len(text), 4000):  # Telegram limit is 4096 chars
+        r = requests.post(_url("sendMessage"), data={"chat_id": chat_id(), "text": text[i:i + 4000],
+                                                     "disable_web_page_preview": "true"}, timeout=30)
+        r.raise_for_status()
+
+
+def send_photo(path, caption=""):
+    with open(path, "rb") as f:
+        r = requests.post(_url("sendPhoto"), data={"chat_id": chat_id(), "caption": caption[:1000]},
+                          files={"photo": f}, timeout=60)
+    r.raise_for_status()
+
+
+def download_photo(message, out_path):
+    """Save the largest version of a photo the user sent."""
+    if message.get("photo"):
+        file_id = message["photo"][-1]["file_id"]
+    elif message.get("document", {}).get("mime_type", "").startswith("image/"):
+        file_id = message["document"]["file_id"]
+    else:
+        return False
+    info = requests.get(_url("getFile"), params={"file_id": file_id}, timeout=30).json()["result"]
+    data = requests.get(f"https://api.telegram.org/file/bot{env('TELEGRAM_BOT_TOKEN')}/{info['file_path']}", timeout=60)
+    data.raise_for_status()
+    with open(out_path, "wb") as f:
+        f.write(data.content)
+    return True

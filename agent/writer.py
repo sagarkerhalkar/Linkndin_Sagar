@@ -30,6 +30,9 @@ POST_SCHEMA_HINT = """Return ONLY a JSON object inside <post_json></post_json> t
 "subject": 2-5 word subject; its FIRST word must be unique and meaningful (used for approval commands),
 "headline": image headline, max 8 words, punchy,
 "subline": image sub-line, max 14 words,
+"scene": one sentence describing a professional photo scene of Sagar that fits this post (setting, attire, pose,
+  mood), e.g. "standing in a modern glass-walled office with city skyline behind, navy suit, arms crossed, smiling".
+  Vary it from post to post (office, conference stage, data centre, team meeting, podium, studio portrait, etc.),
 "text": the full LinkedIn post (with hashtags at the end),
 "sources": list of source URLs used (empty list if none)."""
 
@@ -177,7 +180,8 @@ Convert it to actions on the drafts above.
 - image: he wants only the image/photo/picture/design changed and the post wording kept exactly the same
   (e.g. "image change karo 2", "photo badlo", "change pic of 1"); instructions = any wish for the image.
 - reject: discard these drafts. unschedule: move an approved draft back to waiting.
-- new: create a fresh draft; instructions = any topic he asked for.
+- new: he wants a post now ("i want post", "post chahiye", "post do", "ek post banao", "new"); create a fresh
+  draft; instructions = any topic he asked for (empty if none).
 - list: show the queue. help: show commands. chat: anything else (instructions = short friendly reply in his language).
 Drafts may be referred to by number ("1", "#1", "pehla", "dusra" = order in the waiting list) or by
 the first word of the subject. Map them to the draft ids shown."""
@@ -207,8 +211,8 @@ Return only the Markdown."""
 
 IMAGE_SCHEMA = {
     "type": "object",
-    "properties": {"headline": {"type": "string"}, "subline": {"type": "string"}},
-    "required": ["headline", "subline"],
+    "properties": {"headline": {"type": "string"}, "subline": {"type": "string"}, "scene": {"type": "string"}},
+    "required": ["headline", "subline", "scene"],
     "additionalProperties": False,
 }
 
@@ -217,7 +221,8 @@ def new_image_text(post_text, old_headline, instructions=""):
     """Fresh headline + sub-line for the image only. The post wording is not touched."""
     prompt = f"""LinkedIn post:\n\n{post_text}\n\nThe current image headline is: "{old_headline}".
 Write a NEW, different image headline (max 8 words, punchy, CEO-style) and sub-line (max 14 words)
-for this same post. Wishes from the author (may be Hinglish, may be empty): {instructions}"""
+for this same post, and a NEW professional photo scene of the author for it (one sentence: setting, attire,
+pose, mood), different from typical office shots used before. Wishes from the author (may be Hinglish, may be empty): {instructions}"""
     text = _call("You write short, striking headlines for professional LinkedIn post images.",
                  [{"role": "user", "content": prompt}], max_tokens=2000, effort="low",
                  output_format={"type": "json_schema", "schema": IMAGE_SCHEMA})

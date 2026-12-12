@@ -4,7 +4,7 @@ Every day this agent writes a professional, CEO-style LinkedIn post with a brand
 includes your photo, sends it to you on **Telegram for approval**, and posts it on LinkedIn at
 **3 PM IST**. Nothing goes to LinkedIn unless you approve it.
 
-It runs on **GitHub Actions** (every 15 minutes), so your laptop does not need to be on.
+It runs on **GitHub Actions** and stays online all day (each run listens for 40 minutes, then starts the next), so your laptop does not need to be on and the bot answers within seconds.
 You can approve from your phone anytime; approved posts queue up, one per day.
 
 ## How it works
@@ -20,12 +20,14 @@ You can approve from your phone anytime; approved posts queue up, one per day.
 | `change 2 thoda short karo, AWS ka example daalo` | Rewrites draft #2 and sends it again |
 | `image 2` / `photo badlo 2` | New image design and headline for #2; the post wording stays exactly the same |
 | `reject 3` | Drops draft #3 |
-| `new` / `new kubernetes 1.35 pe post` | Makes a new draft now |
+| `post chahiye` / `i want post` / `new kubernetes pe post` | Makes a new draft within a few minutes |
 | `list` | Shows waiting and scheduled posts |
 | *(send a photo)* | Becomes your photo on all images |
 
 3. At 3 PM IST the approved post for today goes live and you get the link on Telegram.
 4. At 12 PM IST you get a reminder if nothing is approved for today.
+
+**AI photo:** from the one photo you sent, each post gets a new professional CEO-style photo of you, made with free Hugging Face models (PuLID-FLUX, InstantID, PhotoMaker). If they are busy, the post uses your real photo in a designed card; send `image N` to try again. A free `HF_TOKEN` secret (huggingface.co → Settings → Access Tokens → Read) gives more free GPU time.
 
 **Learning mode:** every approve, change and reject updates `data/learnings.md` (your style
 memory), and your last approved posts are used as examples. The more feedback you give, the
@@ -74,6 +76,7 @@ Repo → **Settings** → **Secrets and variables** → **Actions** → **New re
 3. Send your professional photo to the bot. Drafts start arriving within ~15 minutes.
 
 ## Notes
+- **Keep this repo public:** public repos get unlimited free GitHub Actions minutes; the always-online bot would use up a private repo's free minutes in a few days.
 - **Public vs private repo:** this repo stores your drafts, photo and schedule in `data/` and `assets/`.
   If you make the repo private, GitHub's free plan gives 2,000 Action minutes/month, so change the cron in
   `.github/workflows/agent.yml` to `*/30 * * * *` to stay inside the free limit.

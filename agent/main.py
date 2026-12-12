@@ -5,10 +5,11 @@
 3. At 3 PM IST, publish the post approved for today to LinkedIn.
 Nothing is ever posted without your approval.
 """
+import os
 import sys
 import traceback
 
-from . import image, linkedin, telegram, writer
+from . import aiphoto, hfphoto, image, linkedin, telegram, writer
 from .common import (IMAGES_DIR, ROOT, drafts_with, find_draft, load_config, load_state, next_free_date,
                      nice_date, now_local, past_time, save_state)
 
@@ -21,7 +22,7 @@ approve all          → sab approve
 change 2 thoda short karo, AWS example add karo   (wording change)
 image 2              → sirf image/photo design change, wording same rahegi
 reject 3             → draft hatao
-new                  → naya draft banao (new kubernetes pe post)
+post chahiye / i want post / new  → turant naya post (new kubernetes pe post)
 list                 → queue dekho
 unschedule 4         → approved post wapas draft me
 📷 Photo bhejo       → aapki photo update ho jayegi"""
@@ -38,10 +39,28 @@ def send_draft(d, note=""):
                        f"👉 Reply: approve {d['id']}  |  change {d['id']} <kya badalna hai>  |  reject {d['id']}")
 
 
-def render(cfg, d):
+def render(cfg, d, extra=""):
+    """Post picture: an AI-made professional photo of you (Gemini), or the designed card as a fallback."""
+    photo = ROOT / cfg["photo"]
+    scene = d.get("scene") or "modern corporate office with city skyline, confident smile"
+    if extra:
+        scene += ", " + extra
+    if photo.exists() and cfg.get("ai_photo", True):
+        path = IMAGES_DIR / f"post-{d['id']}-ai.jpg"
+        try:
+            if aiphoto.enabled():  # optional paid Gemini, only if GEMINI_API_KEY is set
+                aiphoto.make_ai_photo(photo, scene, path, model=cfg.get("gemini_image_model", "gemini-3.1-flash-image"))
+            else:  # free Hugging Face
+                hfphoto.make_ai_photo(photo, scene, path)
+            d["image"] = str(path.relative_to(ROOT))
+            return
+        except Exception as e:
+            traceback.print_exc()
+            telegram.send_text(f"⚠️ AI photo for #{d['id']} didn't work this time (free service busy). "
+                               f"Using your real photo design instead. Send 'image {d['id']}' later to try again.")
     path = IMAGES_DIR / f"post-{d['id']}.jpg"
     image.make_image(path, d["topic"], d["tag"], d["headline"], d["subline"], cfg["name"], cfg["title"],
-                     ROOT / cfg["photo"], style=d.get("style", image.STYLES[0]))
+                     photo, style=d.get("style", image.STYLES[0]))
     d["image"] = str(path.relative_to(ROOT))
 
 
@@ -89,7 +108,7 @@ def change_image(cfg, state, d, instructions):
     cur = d.get("style", image.STYLES[0])
     d["style"] = image.STYLES[(image.STYLES.index(cur) + 1) % len(image.STYLES)] if cur in image.STYLES else image.STYLES[0]
     d.update(writer.new_image_text(d["text"], d["headline"], instructions))
-    render(cfg, d)
+    render(cfg, d, extra=instructions)
     save_state(state)
     status = f"approved for {nice_date(d['scheduled_date'])}" if d["status"] == "approved" else "waiting for approval"
     telegram.send_photo(ROOT / d["image"], f"🖼️ New image for #{d['id']} · {d['subject']} (post wording unchanged, {status})")
@@ -107,9 +126,11 @@ def queue_text(state):
 
 def handle_message(cfg, state, msg):
     if telegram.download_photo(msg, ROOT / cfg["photo"]):
-        telegram.send_text("✅ Photo saved. Ab se har post image me yahi photo hogi. Pending drafts update kar raha hoon...")
+        telegram.send_text("✅ Photo saved. Ab se har post ke liye isi photo se aapki professional photo banegi. "
+                           "Pending drafts update kar raha hoon...")
         for d in drafts_with(state, "pending", "approved"):
             render(cfg, d)
+        save_state(state)
         if drafts_with(state, "pending"):
             telegram.send_photo(ROOT / drafts_with(state, "pending")[0]["image"], "Preview with your photo")
         return
@@ -227,7 +248,6 @@ def remind(cfg, state):
 
 
 def run():
-    import os
     missing = [k for k in ("TELEGRAM_BOT_TOKEN",) if not os.environ.get(k)]
     if not (os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")):
         missing.append("CLAUDE_CODE_OAUTH_TOKEN")
@@ -239,6 +259,14 @@ def run():
     state = load_state()
     telegram.CHAT["id"] = os.environ.get("TELEGRAM_CHAT_ID", "").strip() or str(state.get("telegram_chat_id") or "")
     process_telegram(cfg, state)
+    if telegram.CHAT["id"] and cfg.get("ai_photo", True) and not state.get("ai_photos_v1"):
+        # one-time: give drafts made before the AI-photo feature a professional AI photo
+        state["ai_photos_v1"] = True
+        save_state(state)
+        for d in drafts_with(state, "pending", "approved"):
+            render(cfg, d)
+            save_state(state)
+            telegram.send_photo(ROOT / d["image"], f"🖼️ New AI photo for #{d['id']} · {d['subject']} (wording same)")
     if not telegram.CHAT["id"]:
         print("Waiting for you to send 'hi' to the Telegram bot.")
         return
@@ -249,8 +277,41 @@ def run():
     save_state(state)
 
 
+def git_save(msg="agent: update state [skip ci]"):
+    """Commit + push state right away (used while listening), so nothing is lost between runs."""
+    import subprocess
+    if not os.environ.get("GITHUB_ACTIONS"):
+        return
+    sh = lambda *c: subprocess.run(c, cwd=ROOT, capture_output=True, text=True)
+    sh("git", "add", "-A", "data", "assets")
+    if sh("git", "diff", "--cached", "--quiet").returncode == 0:
+        return
+    sh("git", "commit", "-m", msg)
+    for _ in range(3):
+        if sh("git", "push").returncode == 0:
+            return
+        sh("git", "pull", "--rebase", "-X", "ours")
+
+
+def listen(minutes):
+    """Stay online for `minutes`, answering Telegram within seconds (so 'post chahiye' works fast)."""
+    import time
+    end = time.time() + minutes * 60
+    run()
+    git_save()
+    while time.time() < end:
+        time.sleep(10)
+        try:
+            run()
+        except Exception:
+            traceback.print_exc()
+        git_save()
+
+
 if __name__ == "__main__":
-    if len(sys.argv) > 1 and sys.argv[1] == "draft":
+    if len(sys.argv) > 2 and sys.argv[1] == "listen":
+        listen(float(sys.argv[2]))
+    elif len(sys.argv) > 1 and sys.argv[1] == "draft":
         cfg = load_config(); writer.init(cfg); st = load_state(); new_draft(cfg, st)
     else:
         run()

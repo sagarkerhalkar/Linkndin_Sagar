@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569466,
+  "telegram_offset": 83569467,
   "next_id": 5,
   "topic_index": 4,
   "drafts": [
@@ -66,9 +66,9 @@
       "id": 4,
       "topic": "devops_culture",
       "tag": "DEVOPS CULTURE",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T16:39+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-13",
       "feedback": [],
       "subject": "Blameless postmortems ownership",
       "headline": "Blame slows teams. Ownership speeds them.",
@@ -78,7 +78,8 @@
       "sources": [],
       "photo": "assets/photos/photo-006.jpg",
       "photo_seed": 241006,
-      "image": "data/images/post-4-241006.jpg"
+      "image": "data/images/post-4-241006.jpg",
+      "scheduled_time": "15:00"
     }
   ],
   "last_reminder_date": null,
@@ -89,6 +90,10 @@
     "assets/photos/photo-000.jpg": {
       "approved": 0,
       "rejected": 1
+    },
+    "assets/photos/photo-006.jpg": {
+      "approved": 1,
+      "rejected": 0
     }
   },
   "next_photo": 22

@@ -171,12 +171,21 @@ def handle_message(cfg, state, msg):
 
 
 def process_telegram(cfg, state):
-    allowed = str(telegram.chat_id())
     for upd in telegram.get_updates(state["telegram_offset"]):
         state["telegram_offset"] = upd["update_id"] + 1
         save_state(state)
         msg = upd.get("message") or upd.get("edited_message")
-        if not msg or str(msg["chat"]["id"]) != allowed:
+        if not msg or msg["chat"].get("type") != "private":
+            continue
+        if not telegram.CHAT["id"]:
+            # First person to message the bot becomes its owner (that's you). Locked after that.
+            telegram.CHAT["id"] = str(msg["chat"]["id"])
+            state["telegram_chat_id"] = telegram.CHAT["id"]
+            save_state(state)
+            telegram.send_text("👋 Namaste! Main aapka LinkedIn agent hoon. Ab se sirf aapke messages sunuunga.\n"
+                               "Apni professional photo bhejo, phir 3 drafts aa jayenge.\n\n" + HELP)
+            continue
+        if str(msg["chat"]["id"]) != telegram.CHAT["id"]:
             continue  # ignore anyone else who finds the bot
         try:
             handle_message(cfg, state, msg)
@@ -219,14 +228,18 @@ def remind(cfg, state):
 
 def run():
     import os
-    missing = [k for k in ("ANTHROPIC_API_KEY", "TELEGRAM_BOT_TOKEN", "TELEGRAM_CHAT_ID") if not os.environ.get(k)]
+    missing = [k for k in ("ANTHROPIC_API_KEY", "TELEGRAM_BOT_TOKEN") if not os.environ.get(k)]
     if missing:
         print("Setup not finished, skipping run. Missing secrets:", ", ".join(missing))
         return
     cfg = load_config()
     writer.init(cfg)
     state = load_state()
+    telegram.CHAT["id"] = os.environ.get("TELEGRAM_CHAT_ID", "").strip() or str(state.get("telegram_chat_id") or "")
     process_telegram(cfg, state)
+    if not telegram.CHAT["id"]:
+        print("Waiting for you to send 'hi' to the Telegram bot.")
+        return
     publish_due(cfg, state)
     remind(cfg, state)
     while len(drafts_with(state, "pending")) < cfg["draft_buffer"]:

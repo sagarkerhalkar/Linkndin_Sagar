@@ -36,40 +36,36 @@ DevOps tools, DevOps culture, IT infrastructure & software development, DevOps n
 innovation, Next Toppers (Digraj, Shobhit, Prashant). News posts use live web search and list
 their sources so you can check them before approving.
 
-## One-time setup (about 20 minutes)
+## One-time setup (only 3 keys, no coding)
 
-### 1. Claude API key
-Create a key at https://platform.claude.com (Settings → API keys). Each draft costs roughly
-a few US cents to ~$0.30 with web search.
+### Key 1: Claude API key
+1. Open https://platform.claude.com and sign in.
+2. Go to **API Keys** → **Create Key** → copy it.
 
-### 2. Telegram bot
-1. In Telegram, open **@BotFather** → `/newbot` → copy the **bot token**.
-2. Send `hi` to your new bot.
-3. On your laptop: `pip install requests` then `python tools/telegram_chat_id.py <BOT_TOKEN>` → copy the **chat id**.
-Only messages from this chat id are accepted.
+### Key 2: Telegram bot token
+1. In Telegram, search **@BotFather** → open it → send `/newbot`.
+2. Give any name, then a username ending in `bot` (e.g. `sagar_linkedin_bot`).
+3. BotFather sends a long token → copy it.
 
-### 3. LinkedIn token
-1. Go to https://www.linkedin.com/developers/apps → **Create app** (it needs a LinkedIn Company Page; you can create a simple one for yourself).
-2. In **Products**, add **Share on LinkedIn** and **Sign In with LinkedIn using OpenID Connect**.
-3. In **Auth**, add redirect URL `http://localhost:8765/callback`. Copy Client ID and Client Secret.
-4. On your laptop: `python tools/linkedin_auth.py <CLIENT_ID> <CLIENT_SECRET>` → log in → copy the token and person URN it prints.
-The token lasts about **60 days**; run step 4 again and update the secret when the bot tells you posting failed.
+### Key 3: LinkedIn access token
+1. Open https://www.linkedin.com/developers/apps → **Create app** (needs a LinkedIn Page; you can use Next Toppers' page or create one).
+2. Open the app → **Products** → request **Share on LinkedIn** and **Sign In with LinkedIn using OpenID Connect**.
+3. Open https://www.linkedin.com/developers/tools/oauth/token-generator → pick your app → tick **openid**, **profile**, **w_member_social** → **Request access token** → log in → copy the token.
+The token lasts about 60 days. The bot tells you on Telegram when it needs a new one; repeat step 3.
 
-### 4. GitHub secrets
-Repo → **Settings → Secrets and variables → Actions → New repository secret**:
+### Put the 3 keys in GitHub
+Repo → **Settings** → **Secrets and variables** → **Actions** → **New repository secret**, three times:
 
-| Secret | Value |
+| Name | Value |
 |---|---|
-| `ANTHROPIC_API_KEY` | from step 1 |
-| `TELEGRAM_BOT_TOKEN` | from step 2 |
-| `TELEGRAM_CHAT_ID` | from step 2 |
-| `LINKEDIN_ACCESS_TOKEN` | from step 3 |
-| `LINKEDIN_PERSON_URN` | from step 3 |
+| `ANTHROPIC_API_KEY` | Key 1 |
+| `TELEGRAM_BOT_TOKEN` | Key 2 |
+| `LINKEDIN_ACCESS_TOKEN` | Key 3 |
 
-### 5. Start
-- Edit `config.yaml`: your exact job title, `about_me`, and the Next Toppers note.
-- **Actions** tab → enable workflows → **LinkedIn agent** → **Run workflow**.
-- Send your professional photo to the bot on Telegram.
+### Start
+1. Repo → **Actions** → **LinkedIn agent** → **Run workflow**.
+2. In Telegram, open your bot and send `hi`. (The first person to message the bot becomes its only owner.)
+3. Send your professional photo to the bot. Drafts start arriving within ~15 minutes.
 
 ## Notes
 - **Public vs private repo:** this repo stores your drafts, photo and schedule in `data/` and `assets/`.
@@ -77,4 +73,5 @@ Repo → **Settings → Secrets and variables → Actions → New repository sec
   `.github/workflows/agent.yml` to `*/30 * * * *` to stay inside the free limit.
 - Tagging people (e.g. @Digraj) needs their LinkedIn IDs, which the API can't look up. The post mentions them
   by name; you can add tags by editing the post on LinkedIn after it goes live.
+- Your LinkedIn profile ID and Telegram chat are detected automatically (optional secrets `LINKEDIN_PERSON_URN`, `TELEGRAM_CHAT_ID` override them).
 - Run locally: `pip install -r requirements.txt`, set the same environment variables, then `python -m agent.main`.

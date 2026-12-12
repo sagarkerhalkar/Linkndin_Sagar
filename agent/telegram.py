@@ -10,8 +10,13 @@ def _url(method):
     return API.format(token=env("TELEGRAM_BOT_TOKEN"), method=method)
 
 
+CHAT = {"id": ""}  # filled from TELEGRAM_CHAT_ID secret, or from the first person who messages the bot
+
+
 def chat_id():
-    return env("TELEGRAM_CHAT_ID")
+    if not CHAT["id"]:
+        raise RuntimeError("Telegram chat not known yet: send 'hi' to your bot")
+    return CHAT["id"]
 
 
 def get_updates(offset):

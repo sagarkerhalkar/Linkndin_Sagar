@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569487,
-  "next_id": 12,
-  "topic_index": 11,
+  "telegram_offset": 83569489,
+  "next_id": 13,
+  "topic_index": 12,
   "drafts": [
     {
       "id": 1,
@@ -223,7 +223,7 @@
       "id": 8,
       "topic": "ai_it_news",
       "tag": "AI & TECH",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-12T17:00+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -333,6 +333,31 @@
       "photo_seed": 865755,
       "theme": "dark",
       "image": "data/images/post-11-865755.jpg"
+    },
+    {
+      "id": 12,
+      "topic": "infra_softdev",
+      "tag": "IT INFRASTRUCTURE",
+      "status": "pending",
+      "created": "2026-12-12T18:58+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Knight deployment speed lesson",
+      "headline": "AI writes faster. Production hasn't changed.",
+      "subline": "Faster code needs safer releases. Speed without rollback is just risk.",
+      "points": [
+        "Code speed is no longer the limit",
+        "Release safety is now the moat",
+        "Rehearse rollback every quarter"
+      ],
+      "viral_tip": "Post Tuesday or Wednesday, 8-9 AM IST. Pehle comment me Knight Capital ka SEC report context daalo, aur 2-3 CTO/DevOps connections ko tag karke unka rollback horror story pucho.",
+      "scene": "Walking through a modern data centre aisle with server racks and cool blue lighting, charcoal jacket over a plain shirt, tablet in hand, calm focused expression",
+      "text": "In 2012, one missed server cost a company $440 million in 45 minutes.\n\nKnight Capital, a major US trading firm, deployed new software to 7 of its 8 servers. The eighth still ran old code, which was triggered by the new release.\n\nAccording to the SEC's findings, the firm sent millions of unintended orders into the market. The company never recovered its independence.\n\nI think about this story often now, because AI is making code cheaper to write every month.\n\nBut writing code was never the only risk. Releasing it is.\n\nWhen teams ship twice as fast, they also create twice as many chances for a mismatch, a missed flag or a missing rollback.\n\nSo the question for leaders is changing. It is no longer \"How fast can we build?\"\n\nIt is \"How safely can we undo?\"\n\nWhat I would ask my team this quarter:\n\n→ Can we roll back any production change in under 10 minutes?\n→ Do we know which version runs on every server, right now?\n→ Have we rehearsed a failed release, or only a successful one?\n→ Who has the authority to stop a deployment?\n\nAI can raise your speed. Only discipline can raise your ceiling.\n\nFast teams impress. Recoverable teams survive.\n\nWhat is the most useful rollback or release rule your team follows today?\n\n#TechLeadership #DevOps #CTO #AI #DigitalTransformation #SoftwareEngineering",
+      "sources": [],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 684489,
+      "theme": "light",
+      "image": "data/images/post-12-684489.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -366,7 +391,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 2,
-      "rejected": 0
+      "rejected": 1
     }
   },
   "next_photo": 24,

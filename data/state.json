@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569490,
-  "next_id": 14,
-  "topic_index": 13,
+  "telegram_offset": 83569491,
+  "next_id": 15,
+  "topic_index": 14,
   "drafts": [
     {
       "id": 1,
@@ -339,9 +339,9 @@
       "id": 12,
       "topic": "infra_softdev",
       "tag": "IT INFRASTRUCTURE",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T18:58+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-14",
       "feedback": [],
       "subject": "Knight deployment speed lesson",
       "headline": "AI writes faster. Production hasn't changed.",
@@ -358,7 +358,8 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 684489,
       "theme": "light",
-      "image": "data/images/post-12-684489.jpg"
+      "image": "data/images/post-12-684489.jpg",
+      "scheduled_time": "15:00"
     },
     {
       "id": 13,
@@ -387,6 +388,33 @@
       "photo_seed": 645607,
       "theme": "dark",
       "image": "data/images/post-13-645607.jpg"
+    },
+    {
+      "id": 14,
+      "topic": "nexttoppers",
+      "tag": "NEXT TOPPERS",
+      "status": "pending",
+      "created": "2026-12-12T19:02+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Invisible technology classroom",
+      "headline": "The best technology is invisible to students",
+      "subline": "What I learn from Digraj Sir, Shobhit Sir and Prashant Sir about building for learners.",
+      "points": [
+        "Teacher is the product",
+        "Tech removes friction, not adds",
+        "Design for the anxious student"
+      ],
+      "viral_tip": "Post ke turant baad Digraj Sir, Shobhit Sir aur Prashant Sir ko tag karo aur first comment me team ka ek photo ya thank-you note daalo. Pehle 60 minutes me comments ka reply do.",
+      "scene": "Casual-smart team huddle in a bright creative studio with camera and lights softly blurred behind, Sagar in a charcoal blazer and white shirt, leaning on a table, listening and smiling warmly",
+      "text": "I work in technology. But the most important lesson I have learned at Next Toppers did not come from an engineer.\n\nIt came from watching how Digraj Sir, Shobhit Sir and Prashant Sir teach.\n\nA student opens a video the night before an exam. They are tired and worried, and they do not care about our architecture.\n\nThey only care about one thing: \"Will I understand this?\"\n\nThat changed how I think about my job as IT Manager.\n\nIn edtech, the teacher is the product. Technology is the delivery system.\n\nOur role is to make sure nothing stands between a student and a good explanation:\n\n→ The video plays without buffering\n→ The page loads on an average phone and a weak network\n→ The student never has to learn our system before learning the subject\n\nThe best compliment for our work is that nobody notices it.\n\nI think many tech leaders, in any industry, miss this. We measure features shipped. Our users measure whether they felt helped.\n\nDigraj Sir, Shobhit Sir and Prashant Sir started as individual educators who earned trust one lesson at a time. That trust is the real asset, and every deployment either protects it or spends it.\n\nWhat leaders can do this quarter: sit through one real customer journey, at the user's worst moment, on the user's device.\n\nGreat technology serves a great teacher. It never competes with one.\n\nThank you, Digraj Sir, Shobhit Sir and Prashant Sir, for the standard you set for all of us.\n\nWhich teacher or mentor shaped how you work today?\n\n#EdTech #Leadership #TechLeadership #DigitalTransformation #CTO #FutureOfWork",
+      "sources": [
+        "https://7knetwork.com/next-toppers-net-worth/"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 189293,
+      "theme": "light",
+      "image": "data/images/post-14-189293.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -419,7 +447,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 3,
+      "approved": 4,
       "rejected": 1
     }
   },

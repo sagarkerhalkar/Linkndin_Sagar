@@ -1,30 +1,30 @@
 # What Sagar likes (learned from feedback)
 
 - Write in Sagar's own first-person voice as an IT Manager who runs real infrastructure: one clear opinion, real reasoning, and one concrete technical detail (config, cost, outage, trade-off) that invites replies.
-- Format: share Sagar's own experience, knowledge, or something new coming and how he uses it. Humble peer voice, not teaching. Never use "lesson", "teach", or "leaders should".
+- Share his own experience, knowledge, or something new coming and how he uses it. Humble peer voice, not teaching. Never use "lesson", "teach", or "leaders should".
 - Tone: professional and confident, like big-company CEOs and tech leaders. No marketing tone, no hype hooks, no "repost/follow/save" lines.
 - End with a specific question about the reader's own experience.
 - Favor engineering culture, accountability, and ownership, framed with a leadership voice (without preaching).
 - Real production experience works best; keep takeaways personal, not instructional.
 - On rewrites, deliver a completely new subject, headline, opening line, and structure, not a light edit. Avoid reusing the structure of recent posts.
-- Full rewrites requested so far: "Flash tiering decision", "Graviton migration bottleneck", "Pinning GitHub Actions", "Calendar laptop refresh", "Terraform saved plan", "Nitro sandboxes pod isolation", "Segment spinner thinking", "Wear-based NVMe replacement", "Azure regional price rise", "Helm versus Kustomize".
+- Rewrites already done (don't repeat): "Flash tiering decision", "Graviton migration bottleneck", "Pinning GitHub Actions", "Calendar laptop refresh", "Terraform saved plan", "Nitro sandboxes pod isolation", "Segment spinner thinking", "Wear-based NVMe replacement", "Azure regional price rise", "Helm versus Kustomize".
 - Topics in play:
   - monitoring/observability (e.g., Prometheus cardinality memory)
   - infrastructure security (e.g., GPU driver trust boundary, Nitro sandboxes pod isolation)
   - CI/CD supply-chain security (e.g., pinning GitHub Actions)
-  - IaC/Terraform (e.g., saved plan; "Terraform saved plan" was rejected, no reason given)
+  - IaC/Terraform
   - Kubernetes packaging/config (e.g., Helm versus Kustomize)
   - autoscaling/capacity (e.g., scheduled autoscaling)
   - storage/tiering (e.g., flash tiering, wear-based NVMe replacement)
   - cloud migration/compute/pricing (e.g., Graviton, Azure regional price rise)
-  - device/laptop fleet refresh (note: "Calendar laptop refresh" was rejected, no reason given; don't infer a cause)
+  - device/laptop fleet refresh
 - Next Toppers angle: hands-on IT behind a fast-growing ed-tech company (live classes, exam-day traffic spikes, network redundancy, cloud + on-prem mix, monitoring, failover), with 2-3 concrete technical details a CXO can use.
 - Next Toppers posts: keep them simple and human, ideally a real moment from running IT for live classes.
 - Next Toppers posts: avoid earlier framings ("I work in technology", "lessons from teachers", "invisible technology").
 - Founders (Digraj Sir, Shobhit Sir, Prashant Sir): mention respectfully, only if it truly fits. Names are not required.
-- Strongest approved examples: "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity" (posted immediately).
+- Strongest approved examples: "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity" (posted immediately); "Nitro sandboxes pod isolation".
 - Other approved examples: "OpenTofu licence risk"; "Blameless postmortems ownership"; "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson".
-- Rejected topics: "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt", "Calendar laptop refresh", "Terraform saved plan" (no reasons given). Don't infer a cause; avoid repeating unless he asks.
-- Images: change only the image when asked, keep the post wording identical. He often asks for a different photo with no direction, so vary visuals and avoid repeating the same scene style.
+- Rejected topics (no reasons given; don't infer a cause; avoid repeating unless he asks): "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt", "Calendar laptop refresh", "Terraform saved plan".
+- Images: change only the image when asked and keep the post wording identical. He often asks for a different photo with no direction, so vary visuals and avoid repeating the same scene style.
 - Avoid the conference-stage podium speaker scene (dark blazer, open-collar shirt, gesturing mid-sentence, softly lit audience); rejected.
 - Avoid the seated standing-desk office scene (two dashboard monitors, rolled-up sleeves, light blue shirt, half-smile over laptop); replaced.

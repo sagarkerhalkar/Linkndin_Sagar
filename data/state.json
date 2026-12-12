@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569509,
+  "telegram_offset": 83569510,
   "next_id": 18,
   "topic_index": 17,
   "drafts": [
@@ -357,9 +357,9 @@
       "id": 12,
       "topic": "infra_softdev",
       "tag": "IT INFRASTRUCTURE",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T18:58+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-12",
       "feedback": [
         "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
         "Rewrite this post from scratch in the required NEW format. It is Sagar sharing his own experience, knowledge or a new thing that is coming and how he uses it. Not teaching: never use the words lesson, teach, or 'leaders should'. Humble peer voice, real technical detail, a clear opinion people can reply to. Completely new opening line. No marketing, no repost/follow lines."
@@ -382,7 +382,7 @@
       "photo": "assets/photos/photo-002.jpg",
       "theme": "dark",
       "image": "data/images/post-12-579566.jpg",
-      "scheduled_time": "15:00",
+      "scheduled_time": "21:00",
       "statement": "A shared kernel was always the weak wall in container security. Moving that wall into hardware is the right question to ask.",
       "big_number": "1.6 Tbps",
       "big_number_label": "Nitro v7 network bandwidth, 4x Nitro v6",
@@ -589,7 +589,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 6,
+      "approved": 7,
       "rejected": 5
     }
   },
@@ -702,6 +702,6 @@
       "21:00"
     ]
   },
-  "paused": true,
+  "paused": false,
   "format_index": 7
 }

@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569475,
-  "next_id": 6,
-  "topic_index": 5,
+  "telegram_offset": 83569477,
+  "next_id": 7,
+  "topic_index": 6,
   "drafts": [
     {
       "id": 1,
@@ -99,9 +99,9 @@
       "id": 5,
       "topic": "infra_softdev",
       "tag": "IT INFRASTRUCTURE",
-      "status": "pending",
+      "status": "posted",
       "created": "2026-12-12T16:55+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-12",
       "feedback": [],
       "subject": "Monolith Prime Video lesson",
       "headline": "Architecture is a cost decision",
@@ -118,7 +118,38 @@
       "photo": "assets/photos/photo-013.jpg",
       "photo_seed": 73189,
       "image": "data/images/post-5-73189.jpg",
-      "style": "portrait_left"
+      "style": "portrait_left",
+      "scheduled_time": "16:59",
+      "posted_urn": "urn:li:share:7537478628847153153",
+      "posted_at": "2026-12-12T16:59+05:30"
+    },
+    {
+      "id": 6,
+      "topic": "devops_news",
+      "tag": "DEVOPS NEWS",
+      "status": "pending",
+      "created": "2026-12-12T16:59+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Kubernetes CRD patch lesson",
+      "headline": "Your cluster's real risk is who can create CRDs",
+      "subline": "Two Kubernetes control-plane CVEs, patched December 8. Permissions matter as much as patches.",
+      "points": [
+        "Patch to 1.37.4 / 1.36.8 / 1.35.12",
+        "Audit who can create CRDs",
+        "Admission policy as interim shield"
+      ],
+      "viral_tip": "Post Tue-Thu, 8-9 AM IST. Pehle comment mein official Kubernetes advisory ka naam daalo aur Kubernetes/platform engineers ko tag karo.",
+      "scene": "standing beside a row of server racks in a modern data centre aisle, navy blazer over a plain shirt, holding a tablet, calm and focused",
+      "text": "A Kubernetes vulnerability that needs high privileges still deserves your attention this week.\n\nOn December 8, the Kubernetes Security Response Committee disclosed CVE-2026-124275 in kube-apiserver. It is rated High (CVSS 8.0). Depending on the binary and CPU architecture, a user who can create or update CustomResourceDefinitions could get code execution as the API server. Any build may crash.\n\nA second flaw, in the controller manager's garbage collector, was disclosed alongside it.\n\nThe fixes are in v1.37.4, v1.36.8 and v1.35.12.\n\nThe patch is the easy part. The better question is this: who in your organisation can create CRDs?\n\nIn many clusters I have seen, the answer is \"more people than anyone planned\". CRD rights are often handed out for convenience, during a tooling rollout, and never reviewed again.\n\nMy checklist for this week:\n\n→ Upgrade the control plane, and check managed providers' status first\n→ Review RBAC for CRD create and update rights\n→ Search audit logs for suspicious CRD changes\n→ If you cannot patch yet, apply the admission policy from the advisory\n\nNo exploitation in the wild has been confirmed as of this writing. That is the best time to act, not a reason to wait.\n\nSecurity is rarely one big hole. It is a small permission nobody remembered granting.\n\nWhen did your team last review who can change the shape of your cluster?\n\n#Kubernetes #DevOps #CloudSecurity #PlatformEngineering #CNCF",
+      "sources": [
+        "https://discuss.kubernetes.io/t/security-advisory-cve-2026-124275-kube-apiserver-remote-code-execution-via-data-race/35804",
+        "https://computingforgeeks.com/kubernetes-cve-2026-124275-126533-check-patch/",
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-124275/"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 671859,
+      "image": "data/images/post-6-671859.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -141,6 +172,10 @@
     "assets/photos/photo-021.jpg": {
       "approved": 0,
       "rejected": 1
+    },
+    "assets/photos/photo-013.jpg": {
+      "approved": 1,
+      "rejected": 0
     }
   },
   "next_photo": 23,
@@ -233,6 +268,10 @@
     "assets/photos/photo-021.jpg": {
       "score": 5,
       "reason": "One person in a smart-casual checked blazer and jeans, with a clear smile, visible eyes (clear glasses) and a confident pose. Weaknesses: it's a full-body shot, so the face is small. The ornate wedding-venue background is busy and the lighting is warm, which would make a clean cutout harder. The pose is a bit stiff, and a blurry object intrudes at the bottom. It's usable but not ideal."
+    },
+    "assets/photos/photo-022.jpg": {
+      "score": 3,
+      "reason": "The person is a good subject: a smart-casual checked blazer, clear eyes behind glasses, a confident smile, and he is alone in the frame. But this file is not a raw photo. It is an already-finished LinkedIn graphic with the headline, bullet points, name banner and a dark and orange background baked in. Cutting him out would leave a halo and edge artifacts, and the text would overlap the result. A clean original photo is needed."
     }
   }
 }

@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569514,
-  "next_id": 21,
-  "topic_index": 20,
+  "telegram_offset": 83569516,
+  "next_id": 22,
+  "topic_index": 21,
   "drafts": [
     {
       "id": 1,
@@ -593,7 +593,7 @@
       "id": 19,
       "topic": "onprem_infra",
       "tag": "ON-PREM INFRA",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-12T19:37+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -615,11 +615,12 @@
         "https://dev.to/ntctech/proxmox-vs-nutanix-vs-vmware-the-post-broadcom-constraints-no-one-explains-1j8p"
       ],
       "format": "changed my mind",
-      "image_style": "photo",
+      "image_style": "stat",
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 319232,
-      "theme": "dark",
-      "image": "data/images/post-19-319232.jpg"
+      "photo_seed": 554775,
+      "theme": "light",
+      "image": "data/images/post-19-554775.jpg",
+      "style": "portrait_left"
     },
     {
       "id": 20,
@@ -650,6 +651,36 @@
       "photo_seed": 241056,
       "theme": "light",
       "image": "data/images/post-20-241056.jpg"
+    },
+    {
+      "id": 21,
+      "topic": "devops_practice",
+      "tag": "DEVOPS",
+      "status": "pending",
+      "created": "2026-12-12T19:38+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Rollback rehearsal",
+      "headline": "Untested rollbacks are just hopes",
+      "subline": "A rollback you have never run is a theory, not a safety net.",
+      "statement": "A rollback you have never rehearsed is not a plan. It is a hope with a runbook.",
+      "big_number": "",
+      "big_number_label": "",
+      "points": [
+        "Rehearse rollbacks monthly",
+        "Time the revert, not the deploy",
+        "Staging drills expose hidden state"
+      ],
+      "viral_tip": "Post subah 8-9 baje IST. First comment mein poochho: 'Last rollback drill kab kiya tha?' DevOps aur SRE leaders ko tag karo.",
+      "scene": "Standing at a casual team stand-up beside a whiteboard with a deployment pipeline sketch, rolled-up sleeves, navy shirt, relaxed smile, bright modern office",
+      "text": "A rollback you have never rehearsed is not a plan. It is a hope with a runbook.\n\nWe once reverted a release in staging and found a database migration that could not be undone. Only a drill showed us.\n\nNow we time the revert, not the deploy.\n\nWhen did your team last actually run a rollback on purpose?\n\n#DevOps #SRE #TechLeadership #CTO #Leadership",
+      "sources": [],
+      "format": "short take",
+      "image_style": "quote",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 629387,
+      "theme": "dark",
+      "image": "data/images/post-21-629387.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -683,7 +714,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 10,
-      "rejected": 6
+      "rejected": 8
     }
   },
   "next_photo": 24,
@@ -796,5 +827,5 @@
     ]
   },
   "paused": false,
-  "format_index": 10
+  "format_index": 11
 }

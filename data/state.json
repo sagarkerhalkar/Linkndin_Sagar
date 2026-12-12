@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569513,
-  "next_id": 20,
-  "topic_index": 19,
+  "telegram_offset": 83569514,
+  "next_id": 21,
+  "topic_index": 20,
   "drafts": [
     {
       "id": 1,
@@ -529,9 +529,9 @@
       "id": 17,
       "topic": "devops_tools",
       "tag": "DEVOPS TOOLS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T19:04+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-15",
       "feedback": [
         "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
         "Rewrite this post from scratch in the required NEW format. It is Sagar sharing his own experience, knowledge or a new thing that is coming and how he uses it. Not teaching: never use the words lesson, teach, or 'leaders should'. Humble peer voice, real technical detail, a clear opinion people can reply to. Completely new opening line. No marketing, no repost/follow lines."
@@ -620,6 +620,36 @@
       "photo_seed": 319232,
       "theme": "dark",
       "image": "data/images/post-19-319232.jpg"
+    },
+    {
+      "id": 20,
+      "topic": "cloud_infra",
+      "tag": "CLOUD INFRASTRUCTURE",
+      "status": "pending",
+      "created": "2026-12-12T19:37+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Egress bill prediction",
+      "headline": "The network bill will outgrow compute",
+      "subline": "My 2027 cloud prediction: data movement, not instances, becomes the line item CFOs question.",
+      "statement": "In two years, nobody will ask how many instances you run. They will ask how far your data travels.",
+      "big_number": "$0.01/GB",
+      "big_number_label": "typical AWS cross-AZ charge, each direction",
+      "points": [
+        "Data movement becomes the cost",
+        "AI pipelines multiply traffic",
+        "Design for data locality"
+      ],
+      "viral_tip": "Post Tue-Thu morning IST (8-10 am) for the US/EU overlap. In the first comment, ask people to share the surprising line on their own bill: NAT, cross-AZ or cross-region. Reply to every comment in the first hour.",
+      "scene": "Standing beside a large window in a bright, modern co-working space, charcoal sweater over a collared shirt, holding a tablet, looking thoughtfully at the camera with a calm smile",
+      "text": "My prediction for the next 18 months: the cloud line item that surprises CFOs will not be compute. It will be data movement.\n\nHere is my reasoning.\n\nCompute keeps getting cheaper per unit. Graviton, committed discounts and better autoscaling all help. Moving bytes has barely changed. Cross-AZ traffic on AWS is still billed at around $0.01/GB in each direction. NAT gateways charge for every GB that passes through them.\n\nNow add what teams are building. Retrieval pipelines, vector stores, model gateways, cross-region replicas for resilience. Every one of them makes data travel more.\n\nI might be wrong, but I think we are designing for availability and for AI faster than we are designing for locality.\n\nWhat I'm doing about it now:\n\n→ Turning on VPC Flow Logs with the AZ and flow direction fields, so I can see who talks to whom, not only how much.\n→ Using S3 and DynamoDB gateway endpoints so that traffic stops going through NAT.\n→ Setting trafficDistribution: PreferClose on chatty Kubernetes services, so calls stay in the same zone when they can.\n→ Asking one new question in design reviews: where does this data live, and who reads it?\n\nThe trade-off is real. Keeping traffic in one zone gives up some resilience, and I don't want to lose that on the critical path.\n\nBut I would rather make that choice on purpose than discover it on an invoice.\n\nWhich line on your cloud bill surprised you most: NAT, cross-AZ, cross-region or egress to the internet?\n\n#CloudComputing #FinOps #AWS #CTO #TechLeadership #DigitalTransformation",
+      "sources": [],
+      "format": "prediction",
+      "image_style": "stat",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 241056,
+      "theme": "light",
+      "image": "data/images/post-20-241056.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -652,7 +682,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 9,
+      "approved": 10,
       "rejected": 6
     }
   },
@@ -766,5 +796,5 @@
     ]
   },
   "paused": false,
-  "format_index": 9
+  "format_index": 10
 }

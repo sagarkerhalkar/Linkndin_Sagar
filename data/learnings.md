@@ -22,7 +22,7 @@
 - Next Toppers posts: keep them simple and human, ideally a real moment from running IT for live classes.
 - Next Toppers posts: avoid earlier framings ("I work in technology", "lessons from teachers", "invisible technology").
 - Founders (Digraj Sir, Shobhit Sir, Prashant Sir): mention respectfully, only if it truly fits. Names are not required.
-- Strongest approved examples: "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity" (posted immediately); "Nitro sandboxes pod isolation"; "Segment spinner thinking"; "Azure regional price rise".
+- Strongest approved examples: "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity" (posted immediately); "Nitro sandboxes pod isolation"; "Segment spinner thinking"; "Azure regional price rise"; "Helm versus Kustomize".
 - Other approved examples: "OpenTofu licence risk"; "Blameless postmortems ownership"; "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson".
 - Rejected topics (no reasons given; don't infer a cause; avoid repeating unless he asks): "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt", "Calendar laptop refresh", "Terraform saved plan", "Wear-based NVMe replacement".
 - Images: change only the image when asked and keep the post wording identical. He often asks for a different photo with no direction, so vary visuals and avoid repeating the same scene style.

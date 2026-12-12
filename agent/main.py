@@ -9,7 +9,7 @@ import os
 import sys
 import traceback
 
-from . import aiphoto, creator, hfphoto, image, linkedin, photos, studio, telegram, writer
+from . import aiphoto, creator, hfphoto, image, leader, linkedin, photos, studio, telegram, writer
 from .common import (IMAGES_DIR, ROOT, drafts_with, find_draft, load_config, load_state, next_free_slot, plan_days, slot_of,
                      nice_date, now_local, past_time, save_state)
 
@@ -58,7 +58,27 @@ def render(cfg, d, extra="", state=None, new_photo=False):
         avoid = set(photos.recent_used(state)) | ({d["photo"]} if d.get("photo") else set())
         d["photo"] = photos.pick(cfg, state, avoid=avoid)
     photo = ROOT / (d.get("photo") or cfg["photo"])
-    mode = cfg.get("photo_mode", "creator")
+    mode = cfg.get("photo_mode", "leader")
+    if mode == "leader":
+        # clean thought-leader card: your face from your sharpest headshot + headline + 3 takeaways
+        if new_photo or "photo_seed" not in d:
+            d["photo_seed"] = __import__("random").randint(0, 10**6)
+            d["theme"] = "dark" if d.get("theme", "dark") == "light" else "light"
+        if state is not None:
+            d["photo"] = photos.best_headshot(cfg, state, avoid={d.get("photo")} if new_photo else set())
+        path = IMAGES_DIR / f"post-{d['id']}-{d['photo_seed']}.jpg"
+        if not d.get("points"):
+            try:
+                d["points"] = writer.make_points(d["text"])
+            except Exception:
+                traceback.print_exc()
+        theme = cfg.get("card_theme", "auto")
+        theme = d.get("theme", "light") if theme == "auto" else theme
+        leader.make_leader_card(path, d["topic"], d["tag"], d["headline"], d.get("points") or [], cfg["name"],
+                                cfg["title"], ROOT / d["photo"] if d.get("photo") else None, theme=theme,
+                                subline=d.get("subline", ""))
+        d["image"] = str(path.relative_to(ROOT))
+        return
     if photo.exists() and mode == "creator":
         # post graphic: headline + key points + your REAL photo (face never changed)
         if new_photo or "photo_seed" not in d:
@@ -159,9 +179,10 @@ def change_image(cfg, state, d, instructions):
         d.update(writer.new_image_text(d["text"], d["headline"], instructions))
     render(cfg, d, extra=instructions, state=state, new_photo=True)
     save_state(state)
-    if len(photos.all_photos(cfg)) < 2:
-        telegram.send_text("ℹ️ Mere paas abhi aapki sirf 1 photo hai, isliye sirf background/frame badal sakta hoon. "
-                           "Aur 3-5 achhi photos bhejo (clear face, achhi light) — phir har baar alag photo aayegi.")
+    if len(photos.headshots(cfg, state)) < 2:
+        telegram.send_text("ℹ️ Aapki sirf 1 photo itni clear hai ki post me sharp dikhe, isliye design/colour badla hai. "
+                           "2-3 aur clear close-up photos bhejo (chehra paas se, achhi light, plain background) — "
+                           "phir 'change photo' pe photo bhi badlegi.")
     status = (f"approved for {nice_date(d['scheduled_date'])} {slot_of(cfg, d)[1]}" if d["status"] == "approved"
               else "waiting for approval")
     telegram.send_photo(ROOT / d["image"], f"🖼️ New image for #{d['id']} · {d['subject']} (post wording unchanged, {status})")
@@ -392,14 +413,15 @@ def run():
     writer.init(cfg)
     state = load_state()
     telegram.CHAT["id"] = os.environ.get("TELEGRAM_CHAT_ID", "").strip() or str(state.get("telegram_chat_id") or "")
-    if telegram.CHAT["id"] and not state.get("creator_cards_v1"):
+    if telegram.CHAT["id"] and not state.get("leader_cards_v1"):
         # one-time: replace the wrong AI photos with your real photo on a professional background
-        state["creator_cards_v1"] = True
+        state["leader_cards_v1"] = True
         save_state(state)
-        telegram.send_text("🔧 Upgrade: aapki sab photos check kar raha hoon (best photos chunne ke liye) aur drafts ki "
-                           "nayi post images bana raha hoon. 5-10 min lagenge, phir sab bhejta hoon.")
+        telegram.send_text("🔧 Naya premium post design aa gaya (sharp, clean, aapki clear photo ke saath). "
+                           "Sab pending drafts nayi image ke saath bhej raha hoon...")
         for d in drafts_with(state, "pending", "approved"):
-            render(cfg, d, state=state, new_photo=True)
+            d.pop("photo_seed", None)
+            render(cfg, d, state=state)
             save_state(state)
             send_draft(d, note="🖼️ New post image (your real photo, wording same)\n\n"
                        + (f"✅ Already approved for {nice_date(d['scheduled_date'])} {slot_of(cfg, d)[1]}\n\n" if d["status"] == "approved" else ""))

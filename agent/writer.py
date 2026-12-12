@@ -263,7 +263,7 @@ def rate_photo(path):
     """1-10: how good this photo of Sagar is for a professional LinkedIn post (face clear, attire, light)."""
     prompt = (f"Look at the image file {path} (use the Read tool). It is a photo of Sagar that will be cut out and "
               "placed on a professional LinkedIn post graphic. Score 1-10 how suitable it is: clear, well-lit, "
-              "reasonably large face, eyes visible (no sunglasses), formal or smart-casual attire, not a wedding "
+              "large sharp face (it will be used as a close-up profile photo), eyes visible (no sunglasses), formal or smart-casual attire, not a wedding "
               "costume, natural confident pose, one person. Return JSON {score, reason}.")
     if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
         env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}

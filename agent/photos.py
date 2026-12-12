@@ -67,3 +67,19 @@ def feedback(state, f, kind):
         return
     sc = state.setdefault("photo_scores", {}).setdefault(f, {"approved": 0, "rejected": 0})
     sc[kind] += 1
+
+
+def headshots(cfg, state, min_score=7):
+    """Photos sharp/close enough to use as your face on the post (rated by Claude)."""
+    q = state.get("photo_quality", {})
+    return [f for f in all_photos(cfg) if q.get(f, {}).get("score", 0) >= min_score]
+
+
+def best_headshot(cfg, state, avoid=()):
+    good = headshots(cfg, state)
+    if not good:  # fall back to the highest-rated photo
+        q = state.get("photo_quality", {})
+        files = all_photos(cfg)
+        return max(files, key=lambda f: q.get(f, {}).get("score", 0)) if files else None
+    choices = [f for f in good if f not in avoid] or good
+    return random.choices(choices, weights=[_score(state, f) for f in choices])[0]

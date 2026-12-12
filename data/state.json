@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569486,
-  "next_id": 11,
-  "topic_index": 10,
+  "telegram_offset": 83569487,
+  "next_id": 12,
+  "topic_index": 11,
   "drafts": [
     {
       "id": 1,
@@ -284,9 +284,9 @@
       "id": 10,
       "topic": "devops_tools",
       "tag": "DEVOPS TOOLS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T17:23+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-12",
       "feedback": [],
       "subject": "OpenTelemetry Collector lesson",
       "headline": "Your observability bill is a design choice",
@@ -304,7 +304,35 @@
       "image": "data/images/post-10-44689.jpg",
       "style": "portrait_left",
       "theme": "dark",
-      "photo_seed": 44689
+      "photo_seed": 44689,
+      "scheduled_time": "21:00"
+    },
+    {
+      "id": 11,
+      "topic": "devops_culture",
+      "tag": "DEVOPS CULTURE",
+      "status": "pending",
+      "created": "2026-12-12T18:57+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Platform product mindset",
+      "headline": "Your platform team has customers",
+      "subline": "Treat internal developers like users, and delivery speed follows.",
+      "points": [
+        "Platform is a product",
+        "Measure friction, not output",
+        "Speed without stability fails"
+      ],
+      "viral_tip": "Post Tuesday ya Wednesday subah 8-9 AM IST. Pehle comment me DORA ka official report link daalo aur 3-4 CTO/engineering head ko tag karke unka experience pucho.",
+      "scene": "Standing at a whiteboard in a bright team workspace, sketching a delivery pipeline with two engineers listening, smart casual navy jacket, calm and curious expression",
+      "text": "Most platform engineering teams fail for a simple reason. They build a platform, but nobody asked who it was for.\n\nI have seen this more than once. A team spends a year on a polished internal portal. Developers still raise tickets and ask in chat how to deploy.\n\nThe tools were fine. The product thinking was missing.\n\nThe DORA research from Google Cloud has long tracked four delivery measures: deployment frequency, lead time for changes, change failure rate and time to recover. Its 2024 report also found that higher AI adoption was linked to lower delivery stability. Speed alone does not make a team healthy.\n\nHere is the test I would use this quarter:\n\n1. Ask ten developers for their biggest daily friction. Do not guess.\n2. Time one new hire from laptop to first production deploy.\n3. Pick one DORA metric and share it openly, with no blame attached.\n4. Retire one tool nobody chooses willingly.\n\nA platform is not a mandate. It is the path developers pick because it is the easiest one.\n\nIf your engineers work around your platform, they are giving you feedback.\n\nFor CEOs and CTOs, this is a cost and talent question. Friction drives slow releases and attrition of your best people.\n\nGood platforms do not control engineers. They give them their time back.\n\nWhat is the one thing that slows your team down the most on a normal Tuesday?\n\n#PlatformEngineering #DevOps #DORA #TechLeadership #CTO #DeveloperExperience",
+      "sources": [
+        "https://dora.dev/research/2024/dora-report/"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 865755,
+      "theme": "dark",
+      "image": "data/images/post-11-865755.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -337,7 +365,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 1,
+      "approved": 2,
       "rejected": 0
     }
   },

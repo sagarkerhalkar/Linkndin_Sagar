@@ -18,6 +18,12 @@ MOST IMPORTANT (his direct feedback): every post must be HIS OWN THINKING, with 
 - NO marketing tone: no hype, no "Repost if useful", no "Follow me", no "Save this", no selling, no slogans,
   no motivational filler. It should read like a thoughtful note from a peer, not an ad.
 - Don't repeat the shape of earlier posts: different opening, structure and argument each time.
+- HE SHARES, HE DOESN'T TEACH: he is sharing his own experience, knowledge and new things that are coming and
+  how he uses them. Never write "lesson", "lessons", "teach", "what leaders must learn", "here's what CXOs should
+  do", "takeaway for leaders" or any lecturing tone. Humble peer voice: "what I saw", "what I'm trying",
+  "where I've landed", "I might be wrong, but".
+- Names: posts don't always need to name people. For Next Toppers posts keep it simple; mention Digraj Sir,
+  Shobhit Sir or Prashant Sir only when it really fits the story, and always respectfully.
 
 Write the way respected big-company CEOs and senior tech leaders post on LinkedIn
 (think Satya Nadella, Jensen Huang, Andy Jassy, Sundar Pichai, top CTOs):
@@ -33,14 +39,13 @@ Make it go viral (add your own ideas, don't just summarise):
 - The first 2 lines decide everything (LinkedIn cuts after ~210 characters): open with a bold, specific,
   slightly contrarian or surprising statement, a striking number, or a short personal moment.
 - Pick the angle people are debating right now, and take a clear position.
-- Give real value: a lesson learned the hard way, a before/after, a trade-off explained, or a mini case study.
+- Give real value: something he found out the hard way, a before/after, a trade-off explained, or a mini case study.
 - Use pattern breaks: one-line paragraphs, a short list, a punchy one-sentence conclusion.
 - AUDIENCE: a GLOBAL audience of business owners, founders, CEOs, CTOs, CIOs and other CXOs, plus HR leaders
   and recruiters. Write at boardroom level: business impact, risk, cost, speed, talent, strategy and leadership
   decisions, not tool tutorials. Use global examples (US, Europe, India, Asia), not only Indian ones.
   A CEO should finish reading and think "this person understands technology AND business".
-- Premium, not ordinary: one sharp original insight, a memorable line people will quote, and a practical
-  "what leaders should do this quarter" takeaway.
+- Premium, not ordinary: one sharp original insight and a memorable line people will quote.
 - End with a question that is easy and fun to answer, so comments come quickly.
 - 4-6 hashtags for maximum reach with leaders: 1-2 broad high-reach tags (#Leadership #AI #DigitalTransformation
   #Innovation #FutureOfWork), 1-2 executive tags (#CTO #CIO #CEO #TechLeadership #HR #TalentStrategy when relevant),
@@ -66,7 +71,10 @@ POST_SCHEMA_HINT = """Return ONLY a JSON object inside <post_json></post_json> t
 "subject": 2-5 word subject; its FIRST word must be unique and meaningful (used for approval commands),
 "headline": image headline, max 8 words, punchy,
 "subline": image sub-line, max 14 words,
-"points": list of exactly 3 very short key takeaways for the image (max 6 words each),
+"statement": the single most quotable line of the post, max 22 words (used as a big-quote image),
+"big_number": one real number from the post with its unit, max 8 characters (e.g. "40%", "$3.2M", "11 ms"), or "",
+"big_number_label": what that number is, max 10 words, or "",
+"points": list of exactly 3 very short key points for the image (max 6 words each),
 "viral_tip": one or two short lines for Sagar (Hinglish ok): best time/way to boost this post, e.g. who to tag
   or what to reply in the first comment,
 "scene": one sentence describing a professional photo scene of Sagar that fits this post (setting, attire, pose,
@@ -185,17 +193,36 @@ def read_stats(text="", image_path=None):
     return json.loads(re.search(r"\{.*\}", out, re.S).group(0))
 
 
+# Formats seen on posts of top global tech leaders and creators. Each has its own length and image design.
 FORMATS = [
-    "a short real story (an outage, a migration, a hardware failure) told in 5-6 lines, then the lesson",
-    "a striking number or statistic as the first line, then what it means",
-    "myth vs reality: 3 common myths and the truth",
-    "a practical step-by-step checklist (5 steps) a team can apply this week",
-    "a clear comparison (A vs B: when to choose which), with a simple decision rule",
-    "a contrarian opinion that challenges common advice, backed by evidence",
-    "a 'what I would tell a new CTO/CIO' advice list",
-    "a mini case study of a well-known company (what they did, result, takeaway)",
-    "a prediction for the next 12-24 months with 3 reasons",
-    "a question-led post: open with a sharp question, answer it in 3 points",
+    {"name": "short take", "image": "quote",
+     "how": "a short, punchy take of 40-80 words: one sharp opinion in 3-5 short lines, no list, no headings"},
+    {"name": "personal story", "image": "photo",
+     "how": "a real first-person moment from his work (an outage night, a vendor call, a migration weekend) told "
+            "like a story in 120-200 words: what happened, what he felt, what he now does differently"},
+    {"name": "new thing + how I'd use it", "image": "terminal",
+     "how": "something new that just came out (tool, release, hardware, cloud service). What it is in 2 lines, then "
+            "how he would actually use it in his setup, and one honest doubt he still has"},
+    {"name": "one number", "image": "stat",
+     "how": "built around ONE real number (cost, latency, uptime, price change) as the first line, then 3-5 short "
+            "lines on what that number made him think or change"},
+    {"name": "behind the scenes", "image": "terminal",
+     "how": "show part of his real setup: the stack, a config choice, a monitoring rule or a network layout, and "
+            "why he chose it over the alternative. Specific and technical"},
+    {"name": "open question", "image": "quote",
+     "how": "open with a genuine question he is still thinking about, share where he currently stands and why, "
+            "and ask readers how they handle it. 80-150 words"},
+    {"name": "this vs that", "image": "leader",
+     "how": "an honest comparison from his own use (e.g. on-prem vs cloud for a workload, two tools he tried), "
+            "with where each one won for him"},
+    {"name": "observations", "image": "leader",
+     "how": "4-5 short observations from the last few weeks of his work, one line each, then one line on what "
+            "connects them"},
+    {"name": "changed my mind", "image": "photo",
+     "how": "something he believed a year ago and no longer believes, what changed his mind, and where he is now"},
+    {"name": "prediction", "image": "stat",
+     "how": "one specific prediction for the next 12-24 months in his area, with his reasons and what he is "
+            "already doing about it"},
 ]
 
 
@@ -204,7 +231,8 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
     parts = [f"Today is {today}. Write one LinkedIn post.",
              f"Topic area: {topic['brief']}"]
     if fmt:
-        parts.append(f"Post format for this one (must follow): {fmt}.")
+        fmt_text = fmt["how"] if isinstance(fmt, dict) else fmt
+        parts.append(f"Post format for this one (must follow, including its length): {fmt_text}.")
     if recent_openings:
         parts.append("VARIETY IS CRITICAL. He complained that posts feel the same. Here are the first lines of his "
                      "recent posts. Your post must use a completely different subject, angle, opening style, sentence "
@@ -249,7 +277,7 @@ COMMAND_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "action": {"type": "string", "enum": ["approve", "post_now", "stats", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
+                    "action": {"type": "string", "enum": ["approve", "pause", "resume", "post_now", "stats", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
                     "ids": {"type": "array", "items": {"type": "integer"}},
                     "instructions": {"type": "string"},
                     "count": {"type": "integer"},
@@ -284,6 +312,7 @@ Convert it to actions on the drafts above.
 - change: rewrite the post WORDING of these drafts; put exactly what he wants changed in instructions.
 - image: he wants only the image/photo/picture/design changed and the post wording kept exactly the same
   (e.g. "image change karo 2", "photo badlo", "change pic of 1"); instructions = any wish for the image.
+- pause: stop all posting ("posting band karo", "stop posting"). resume: start posting again ("resume", "posting chalu karo").
 - reject: discard these drafts. unschedule: move an approved draft back to waiting.
 - new: he wants a post now ("i want post", "post chahiye", "post do", "ek post banao", "new"); create a fresh
   draft; instructions = any topic he asked for (empty if none); count = how many drafts he wants

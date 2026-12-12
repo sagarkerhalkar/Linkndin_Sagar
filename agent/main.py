@@ -9,7 +9,7 @@ import os
 import sys
 import traceback
 
-from . import aiphoto, creator, hfphoto, image, leader, linkedin, photos, studio, telegram, writer
+from . import aiphoto, creator, hfphoto, image, leader, linkedin, photos, studio, telegram, templates, writer
 from .common import (IMAGES_DIR, ROOT, drafts_with, find_draft, load_config, load_state, next_free_slot, plan_days, slot_of,
                      nice_date, now_local, past_time, save_state)
 
@@ -76,6 +76,28 @@ def render(cfg, d, extra="", state=None, new_photo=False):
                 traceback.print_exc()
         theme = cfg.get("card_theme", "auto")
         theme = d.get("theme", "light") if theme == "auto" else theme
+        style = d.get("image_style", "leader")
+        ph = ROOT / d["photo"] if d.get("photo") else None
+        if style == "stat" and not d.get("big_number"):
+            style = "quote"
+        if style != "leader":
+            try:
+                if style == "quote":
+                    templates.quote_card(path, d["topic"], d.get("statement") or d["headline"], cfg["name"],
+                                         cfg["title"], ph, dark=theme == "dark")
+                elif style == "photo":
+                    templates.photo_card(path, d["topic"], d["headline"], d.get("subline", ""), cfg["name"],
+                                         cfg["title"], ph)
+                elif style == "stat":
+                    templates.stat_card(path, d["topic"], d["big_number"], d.get("big_number_label") or d["headline"],
+                                        d.get("subline", ""), cfg["name"], cfg["title"], ph)
+                elif style == "terminal":
+                    templates.terminal_card(path, d["topic"], d["headline"], d.get("points") or [], cfg["name"],
+                                            cfg["title"], ph)
+                d["image"] = str(path.relative_to(ROOT))
+                return
+            except Exception:
+                traceback.print_exc()  # fall back to the leader card
         leader.make_leader_card(path, d["topic"], d["tag"], d["headline"], d.get("points") or [], cfg["name"],
                                 cfg["title"], ROOT / d["photo"] if d.get("photo") else None, theme=theme,
                                 subline=d.get("subline", ""))
@@ -152,6 +174,15 @@ def too_similar(data, state):
     return False
 
 
+def next_format(state):
+    i = state.get("format_index", 0)
+    state["format_index"] = i + 1
+    return writer.FORMATS[i % len(writer.FORMATS)]
+
+
+IMAGE_STYLES = ["leader", "quote", "photo", "stat", "terminal"]
+
+
 def new_draft(cfg, state, topic_hint=""):
     topics = cfg["topics"]
     topic = dict(topics[state["topic_index"] % len(topics)])
@@ -160,17 +191,17 @@ def new_draft(cfg, state, topic_hint=""):
         topic["brief"] = f"{topic_hint} (user's request)"
     recent, approved = build_context(state)
     openings = [d["text"].splitlines()[0][:140] for d in state["drafts"][-15:] if d.get("text")]
-    fmt = writer.FORMATS[state.get("format_index", 0) % len(writer.FORMATS)]
-    state["format_index"] = state.get("format_index", 0) + 1
+    approved = []  # old approved posts all had one shape; don't copy it
+    fmt = next_format(state)
     data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
                              recent_openings=openings, fmt=fmt)
     if too_similar(data, state):  # one retry with a stronger nudge
-        fmt = writer.FORMATS[state["format_index"] % len(writer.FORMATS)]
-        state["format_index"] += 1
+        fmt = next_format(state)
         data = writer.write_post(topic, recent + [data["subject"]], approved, now_local(cfg).date().isoformat(),
                                  recent_openings=openings + [data["text"].splitlines()[0][:140]], fmt=fmt)
     d = {"id": state["next_id"], "topic": topic["key"], "tag": topic["tag"], "status": "pending",
-         "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data}
+         "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data,
+         "format": fmt["name"], "image_style": fmt["image"]}
     state["next_id"] += 1
     render(cfg, d, state=state)
     state["drafts"].append(d)
@@ -179,12 +210,18 @@ def new_draft(cfg, state, topic_hint=""):
     return d
 
 
-def change_draft(cfg, state, d, instructions):
+def change_draft(cfg, state, d, instructions, new_format=False):
     topic = next((t for t in cfg["topics"] if t["key"] == d["topic"]), cfg["topics"][0])
     recent, approved = build_context(state)
-    data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
-                             change_request=instructions, previous=d["text"])
+    fmt = next_format(state) if new_format else None
+    openings = [x["text"].splitlines()[0][:140] for x in state["drafts"][-15:] if x.get("text") and x is not d]
+    data = writer.write_post(topic, recent, [], now_local(cfg).date().isoformat(),
+                             change_request=instructions, previous=d["text"], fmt=fmt,
+                             recent_openings=openings if new_format else None)
     d.update(data)
+    if fmt:
+        d["format"], d["image_style"] = fmt["name"], fmt["image"]
+        d.pop("photo_seed", None)
     d["feedback"].append(instructions)
     d["status"] = "pending"
     d["scheduled_date"] = None
@@ -199,6 +236,9 @@ def change_image(cfg, state, d, instructions):
     cur = d.get("style", image.STYLES[0])
     d["style"] = image.STYLES[(image.STYLES.index(cur) + 1) % len(image.STYLES)] if cur in image.STYLES else image.STYLES[0]
     photos.feedback(state, d.get("photo"), "rejected")  # he didn't like this photo
+    cur_style = d.get("image_style", "leader")
+    d["image_style"] = IMAGE_STYLES[(IMAGE_STYLES.index(cur_style) + 1) % len(IMAGE_STYLES)] \
+        if cur_style in IMAGE_STYLES else "quote"
     writer.update_learnings(f"He asked for a different photo/image on the post '{d['subject']}'. Old scene: "
                             f"{d.get('scene', '')}. His wish: {instructions or 'none'}")
     if cfg.get("photo_mode", "creator") == "ai":
@@ -345,7 +385,16 @@ def do_actions(cfg, state, actions, text):
                     done.append(f"#{d['id']} {d['subject']} → {nice_date(d['scheduled_date'])} {d['scheduled_time']}")
                     photos.feedback(state, d.get("photo"), "approved")
                     writer.update_learnings(f"He approved this post (good example of what he likes): {d['subject']}")
+            if done and state.get("paused"):
+                state["paused"] = False  # he paused "till I approve"; approving starts posting again
+                done.append("▶️ Posting resumed.")
             telegram.send_text("✅ Approved:\n" + "\n".join(done) if done else "Koi pending draft nahi mila. 'list' bhejo.")
+        elif act == "pause":
+            state["paused"] = True
+            telegram.send_text("⏸️ Posting paused. Kuch bhi LinkedIn pe nahi jayega jab tak aap approve/'resume' nahi bolte.")
+        elif act == "resume":
+            state["paused"] = False
+            telegram.send_text("▶️ Posting resumed. Approved posts apne time pe jayenge.")
         elif act == "post_now":
             for i in ids:
                 d = find_draft(state, i)
@@ -461,15 +510,20 @@ def rewrite_requested(cfg, state):
         return
     items = json.loads(req.read_text())
     req.unlink()
+    if isinstance(items, dict):
+        if items.get("pause"):
+            state["paused"] = True
+            telegram.send_text("⏸️ Posting paused. Approve kiye bina kuch LinkedIn pe nahi jayega.")
+        items = items.get("rewrite", [])
     save_state(state)
     if len(items) > 1:
-        telegram.send_text(f"✍️ {len(items)} drafts naye style me dobara likh raha hoon (aapki apni soch, real weight, "
-                           "no marketing). Har draft approval ke liye aayega; approve kiye bina kuch post nahi hoga.")
+        telegram.send_text(f"✍️ {len(items)} drafts naye formats aur naye image designs ke saath dobara likh raha hoon (aapka apna experience, "
+                           "koi lecture/lesson nahi, no marketing). Har draft approval ke liye aayega; approve kiye bina kuch post nahi hoga.")
     for it in items:
         d = find_draft(state, it["id"])
         if d and d["status"] in ("approved", "pending"):
             try:
-                change_draft(cfg, state, d, it["instructions"])
+                change_draft(cfg, state, d, it["instructions"], new_format=True)
             except Exception as e:
                 traceback.print_exc()
                 telegram.send_text(f"⚠️ Rewrite #{it['id']} failed: {e}")
@@ -506,6 +560,8 @@ def replace_posted(cfg, state):
 
 
 def publish_due(cfg, state, only=None):
+    if state.get("paused") and not only:  # he paused posting; only an explicit "post now" goes out
+        return
     now = now_local(cfg)
     key = (now.date().isoformat(), now.strftime("%H:%M"))
     due = [only] if only else sorted(

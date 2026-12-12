@@ -31,11 +31,11 @@ gemini_image_model: "gemini-3.1-flash-image"   # or "gemini-3.1-flash-lite-image
 topics:
   - key: it_hardware
     tag: "IT HARDWARE"
-    brief: "IT hardware: servers, storage (NVMe, SAN/NAS), GPUs and AI accelerators, CPUs (Intel, AMD, ARM/Graviton), laptops and endpoint fleets, refresh cycles, hardware failures and what they teach. Hands-on and specific (specs, costs, real vendor examples)."
+    brief: "IT hardware: servers, storage (NVMe, SAN/NAS), GPUs and AI accelerators, CPUs (Intel, AMD, ARM/Graviton), laptops and endpoint fleets, refresh cycles, hardware failures he has seen. Hands-on and specific (specs, costs, real vendor examples)."
     news: true
   - key: networking
     tag: "NETWORKING"
-    brief: "Networking: DNS, BGP and big outages, SD-WAN, Wi-Fi 7, zero-trust networking, load balancers, CDNs, VPN vs ZTNA, network observability, latency. Explain how it actually works and what leaders should decide."
+    brief: "Networking: DNS, BGP and big outages, SD-WAN, Wi-Fi 7, zero-trust networking, load balancers, CDNs, VPN vs ZTNA, network observability, latency. Share how it actually works in his setup."
     news: true
   - key: cloud
     tag: "CLOUD"
@@ -63,7 +63,7 @@ topics:
     news: true
   - key: security_infra
     tag: "IT SECURITY"
-    brief: "Infrastructure and IT security: a recent vulnerability, ransomware or outage and its lessons, identity and access, patching, endpoint security, backup immutability."
+    brief: "Infrastructure and IT security: a recent vulnerability, ransomware or outage and what he changed after it, identity and access, patching, endpoint security, backup immutability."
     news: true
   - key: software_dev
     tag: "SOFTWARE DEVELOPMENT"
@@ -79,11 +79,11 @@ topics:
     news: false
   - key: networking
     tag: "NETWORKING"
-    brief: "Practical networking for growing companies: office/campus networks, segmentation, firewalls, monitoring, redundancy, a real outage story and its lessons."
+    brief: "Practical networking for growing companies: office/campus networks, segmentation, firewalls, monitoring, redundancy, a real outage story and what he changed."
     news: false
   - key: nexttoppers
     tag: "NEXT TOPPERS"
-    brief: "Next Toppers, but from a NEW angle every time (never the generic 'lessons from great teachers'): e.g. the IT/infra behind live classes for many students, scaling for exam-season traffic, how Digraj Sir, Shobhit Sir and Prashant Sir use technology, a specific achievement or milestone found by web search. Always write 'Digraj Sir', 'Shobhit Sir' and 'Prashant Sir'. Sagar works at Next Toppers as IT Manager. Never invent facts or numbers."
+    brief: "Next Toppers, but from a NEW angle every time (never the generic 'what great teachers taught me', never lecturing): e.g. the IT/infra behind live classes for many students, scaling for exam-season traffic, a day in the IT team, a specific achievement or milestone found by web search. Names are optional: keep it simple; only when a founder really fits, write 'Digraj Sir', 'Shobhit Sir' or 'Prashant Sir'. Sagar works at Next Toppers as IT Manager. Never invent facts or numbers."
     news: true
 
 # Extra context about you and Next Toppers that the writer should know (edit freely)

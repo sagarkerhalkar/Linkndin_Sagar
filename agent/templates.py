@@ -1,0 +1,172 @@
+"""Extra post image designs, so posts don't all look the same. All use his REAL face (no AI faces).
+quote    - one big statement in large type, small name tag
+photo    - his headshot large on top, headline underneath (personal posts)
+stat     - one huge number + what it means
+terminal - dark code-window look for DevOps / infra posts
+"""
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter, ImageOps
+
+from .leader import ACCENTS, F, _fit, face_avatar
+
+W, H = 1080, 1350
+M = 90
+
+
+def _mix(a, b, k):
+    return tuple(int(x * k + y * (1 - k)) for x, y in zip(a, b))
+
+
+def _name_tag(img, d, photo, name, title, x, y, fg, sub, ring, av=104):
+    if photo and Path(photo).exists():
+        d.ellipse([x - 4, y - 4, x + av + 4, y + av + 4], fill=ring)
+        face = face_avatar(photo, av)
+        img.paste(face, (x, y), face)
+        x += av + 26
+    d.text((x, y + 16), name, font=F("SemiBold", 36), fill=fg)
+    d.text((x, y + 62), title, font=F("Regular", 24), fill=sub)
+
+
+def _save(img, out):
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    img.save(out, quality=95)
+    return out
+
+
+def quote_card(out, topic, statement, name, title, photo, dark=True):
+    acc = ACCENTS.get(topic, (37, 99, 235))
+    bg = (12, 14, 22) if dark else (250, 247, 240)
+    fg = (245, 245, 245) if dark else (20, 20, 28)
+    img = Image.new("RGB", (W, H), bg)
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, 18, H], fill=acc)
+    d.text((M, 150), "“", font=F("Bold", 260), fill=acc)
+    f, lines, s = _fit(d, statement, "SemiBold", W - 2 * M, 84, 48, 7)
+    y = 430 + max(0, (560 - len(lines) * int(s * 1.25)) // 2)
+    for l in lines:
+        d.text((M, y), l, font=f, fill=fg)
+        y += int(s * 1.25)
+    d.line([M, H - 250, M + 120, H - 250], fill=acc, width=6)
+    _name_tag(img, d, photo, name, title, M, H - 200, fg, _mix(fg, bg, 0.6), acc)
+    return _save(img, out)
+
+
+def face_rect(photo, w, h):
+    """Rectangular crop around the face (head and shoulders), face never changed."""
+    im = ImageOps.exif_transpose(Image.open(photo)).convert("RGB")
+    box = None
+    try:
+        import cv2
+        import numpy as np
+        g = cv2.cvtColor(np.asarray(im), cv2.COLOR_RGB2GRAY)
+        det = cv2.CascadeClassifier(cv2.data.haarcascades + "haarcascade_frontalface_default.xml")
+        faces = det.detectMultiScale(g, 1.1, 5, minSize=(40, 40))
+        if len(faces):
+            x, y, fw, fh = max(faces, key=lambda f: f[2] * f[3])
+            bh = int(fh * 2.3)
+            bw = int(bh * w / h)
+            cx, cy = x + fw // 2, y + int(fh * 0.62)
+            box = [cx - bw // 2, cy - bh // 2, cx + bw // 2, cy + bh // 2]
+    except Exception:
+        pass
+    if box is None:
+        bw = min(im.width, int(im.height * w / h))
+        bh = int(bw * h / w)
+        box = [(im.width - bw) // 2, 0, (im.width + bw) // 2, bh]
+    pad = max(0, -box[0], -box[1], box[2] - im.width, box[3] - im.height)
+    if pad:
+        im = ImageOps.expand(im, pad, fill=im.getpixel((5, 5)))
+        box = [v + pad for v in box]
+    return im.crop(tuple(box)).resize((w, h), Image.LANCZOS)
+
+
+def photo_card(out, topic, headline, subline, name, title, photo):
+    acc = ACCENTS.get(topic, (37, 99, 235))
+    bg = (14, 17, 26)
+    img = Image.new("RGB", (W, H), bg)
+    glow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(glow).ellipse([W // 2 - 460, 20, W // 2 + 460, 820], fill=110)
+    img = Image.composite(Image.new("RGB", (W, H), _mix(acc, bg, 0.45)), img, glow.filter(ImageFilter.GaussianBlur(140)))
+    d = ImageDraw.Draw(img)
+    pw, ph_ = 560, 640
+    px, py = (W - pw) // 2, 90
+    if photo and Path(photo).exists():
+        d.rounded_rectangle([px - 8, py - 8, px + pw + 8, py + ph_ + 8], radius=44, fill=acc)
+        pic = face_rect(photo, pw, ph_)
+        mask = Image.new("L", (pw, ph_), 0)
+        ImageDraw.Draw(mask).rounded_rectangle([0, 0, pw, ph_], radius=38, fill=255)
+        img.paste(pic, (px, py), mask)
+    y = py + ph_ + 70
+    f, lines, s = _fit(d, headline, "Bold", W - 2 * M, 72, 48, 3)
+    for l in lines:
+        d.text((W // 2, y), l, font=f, fill=(250, 250, 250), anchor="mt")
+        y += int(s * 1.2)
+    if subline:
+        sf, sl, ss = _fit(d, subline, "Regular", W - 2 * M, 32, 26, 2)
+        y += 16
+        for l in sl:
+            d.text((W // 2, y), l, font=sf, fill=(190, 198, 212), anchor="mt")
+            y += int(ss * 1.4)
+    d.text((W // 2, H - 112), name, font=F("SemiBold", 32), fill=(250, 250, 250), anchor="mt")
+    d.text((W // 2, H - 66), title, font=F("Regular", 22), fill=(150, 160, 178), anchor="mt")
+    return _save(img, out)
+
+
+def stat_card(out, topic, number, label, subline, name, title, photo):
+    acc = ACCENTS.get(topic, (37, 99, 235))
+    bg = _mix(acc, (8, 10, 18), 0.22)
+    img = Image.new("RGB", (W, H), bg)
+    glow = Image.new("L", (W, H), 0)
+    ImageDraw.Draw(glow).ellipse([W // 2 - 520, 140, W // 2 + 520, 900], fill=120)
+    img = Image.composite(Image.new("RGB", (W, H), _mix(acc, bg, 0.5)), img, glow.filter(ImageFilter.GaussianBlur(160)))
+    d = ImageDraw.Draw(img)
+    nf, nl, ns = _fit(d, number, "Bold", W - 2 * M, 300, 120, 1)
+    d.text((W // 2, 470), nl[0], font=nf, fill=(255, 255, 255), anchor="mm")
+    lf, ll, ls = _fit(d, label, "SemiBold", W - 2 * M, 54, 36, 3)
+    y = 680
+    for l in ll:
+        d.text((W // 2, y), l, font=lf, fill=(255, 255, 255), anchor="mt")
+        y += int(ls * 1.25)
+    if subline:
+        sf, sl, ss = _fit(d, subline, "Regular", W - 2 * M - 60, 32, 26, 3)
+        y += 30
+        for l in sl:
+            d.text((W // 2, y), l, font=sf, fill=(205, 212, 225), anchor="mt")
+            y += int(ss * 1.4)
+    _name_tag(img, d, photo, name, title, M, H - 190, (255, 255, 255), (190, 198, 212), acc, av=96)
+    return _save(img, out)
+
+
+def terminal_card(out, topic, headline, points, name, title, photo):
+    acc = ACCENTS.get(topic, (34, 197, 94))
+    img = Image.new("RGB", (W, H), (17, 20, 28))
+    d = ImageDraw.Draw(img)
+    x0, x1 = 56, W - 56
+    x = x0 + 54
+    hf, hl, hs = _fit(d, headline, "Bold", x1 - x - 54, 76, 48, 4)
+    pts = [_fit(d, p, "Medium", x1 - x - 110, 42, 30, 2) for p in points[:3]]
+    body = 70 + 60 + len(hl) * int(hs * 1.22) + 50 + sum(len(pl) * int(ps * 1.4) + 30 for _, pl, ps in pts) + 50
+    top = max(90, (H - 230 - body) // 2)
+    win = [x0, top, x1, top + body]
+    d.rounded_rectangle(win, radius=24, fill=(30, 34, 44))
+    d.rounded_rectangle([win[0], win[1], win[2], win[1] + 70], radius=24, fill=(42, 47, 60))
+    d.rectangle([win[0], win[1] + 46, win[2], win[1] + 70], fill=(42, 47, 60))
+    for i, c in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
+        d.ellipse([win[0] + 32 + i * 40, win[1] + 24, win[0] + 54 + i * 40, win[1] + 46], fill=c)
+    d.text((W // 2, win[1] + 35), "~/infra-notes", font=F("Medium", 24), fill=(150, 156, 170), anchor="mm")
+    y = win[1] + 110
+    d.text((x, y), "# what I'm working on", font=F("Regular", 28), fill=(110, 118, 135))
+    y += 60
+    for l in hl:
+        d.text((x, y), l, font=hf, fill=(240, 244, 250))
+        y += int(hs * 1.22)
+    y += 50
+    for pf, pl, ps in pts:
+        d.text((x, y), "$", font=F("Bold", 40), fill=acc)
+        for l in pl:
+            d.text((x + 56, y), l, font=pf, fill=(205, 214, 228))
+            y += int(ps * 1.4)
+        y += 30
+    _name_tag(img, d, photo, name, title, M, H - 200, (240, 244, 250), (140, 150, 168), acc, av=100)
+    return _save(img, out)

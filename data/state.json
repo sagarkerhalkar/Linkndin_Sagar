@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569512,
-  "next_id": 19,
-  "topic_index": 18,
+  "telegram_offset": 83569513,
+  "next_id": 20,
+  "topic_index": 19,
   "drafts": [
     {
       "id": 1,
@@ -492,9 +492,9 @@
       "id": 16,
       "topic": "cloud",
       "tag": "CLOUD",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T19:03+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-14",
       "feedback": [
         "Rewrite this post completely in the NEW style: Sagar's own first-person thinking as an IT Manager who runs real infrastructure. One clear opinion with real reasoning and a concrete technical detail (config, cost, outage, trade-off) so it has weight and people want to reply. Different opening line and structure from today's posts. No marketing tone, no 'repost/follow/save' lines, no hype. End with a specific question about the reader's own experience.",
         "Rewrite this post from scratch in the required NEW format. It is Sagar sharing his own experience, knowledge or a new thing that is coming and how he uses it. Not teaching: never use the words lesson, teach, or 'leaders should'. Humble peer voice, real technical detail, a clear opinion people can reply to. Completely new opening line. No marketing, no repost/follow lines."
@@ -522,7 +522,8 @@
       "big_number_label": "Azure Ireland VM and storage increase from Feb 2027",
       "format": "open question",
       "image_style": "quote",
-      "photo_seed": 932371
+      "photo_seed": 932371,
+      "scheduled_time": "15:00"
     },
     {
       "id": 17,
@@ -587,6 +588,38 @@
       "photo_seed": 57027,
       "theme": "light",
       "image": "data/images/post-18-57027.jpg"
+    },
+    {
+      "id": 19,
+      "topic": "onprem_infra",
+      "tag": "ON-PREM INFRA",
+      "status": "pending",
+      "created": "2026-12-12T19:37+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Hypervisor exit is restore",
+      "headline": "Leaving VMware is a recovery project",
+      "subline": "I thought it was a licensing decision. The restore test said otherwise.",
+      "statement": "A hypervisor migration isn't finished when the VMs boot. It's finished when you've restored one you didn't plan to.",
+      "big_number": "2 nodes",
+      "big_number_label": "need a third witness vote for quorum",
+      "points": [
+        "Licence cost starts the project",
+        "Restore drills decide the platform",
+        "Witness placement is a design choice"
+      ],
+      "viral_tip": "Post Tue-Thu morning IST. In the first comment ask people which hypervisor they run and whether they've done a full restore drill on it. Reply to every answer in the first hour.",
+      "scene": "Standing in a server room aisle with racks behind, dark casual jacket over a plain shirt, holding a tablet, looking at the racks with a calm, focused expression",
+      "text": "A year ago I thought moving off VMware was a licensing exercise.\n\nCompare per-core costs, pick Proxmox or Nutanix, schedule the migration, done.\n\nI don't believe that anymore.\n\nWhat changed my mind was a restore test, not a price sheet. We moved a non-critical workload to a KVM-based cluster. The VMs booted fine, and the migration looked successful.\n\nThen we tried restoring one from backup onto a different host. It took far longer than I had assumed, because our backup jobs, retention rules and storage snapshots had all been tuned around the old platform without anyone writing that down.\n\nThe same thing happened with quorum. A two-node cluster needs a witness vote on every alternative I looked at, and where that witness lives decides what a network split does to you. Before this, I had never thought of it as a design choice.\n\nWhere I've landed, and I might be wrong:\n\n→ Treat the hypervisor as the easy part\n→ Treat backup, DR and storage as the real migration\n→ Don't call a platform ready until someone restores a VM they didn't expect to restore\n\nThe licence bill starts the project. The restore drill decides whether it succeeds.\n\nIf you've moved off VMware or are planning to, which part surprised you most: backup, storage, networking or skills?\n\n#DisasterRecovery #Virtualization #CTO #CIO #HybridCloud #TechLeadership",
+      "sources": [
+        "https://dev.to/ntctech/proxmox-vs-nutanix-vs-vmware-the-post-broadcom-constraints-no-one-explains-1j8p"
+      ],
+      "format": "changed my mind",
+      "image_style": "photo",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 319232,
+      "theme": "dark",
+      "image": "data/images/post-19-319232.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -619,7 +652,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 8,
+      "approved": 9,
       "rejected": 6
     }
   },
@@ -733,5 +766,5 @@
     ]
   },
   "paused": false,
-  "format_index": 8
+  "format_index": 9
 }

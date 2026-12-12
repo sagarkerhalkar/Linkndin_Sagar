@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569470,
-  "next_id": 5,
-  "topic_index": 4,
+  "telegram_offset": 83569473,
+  "next_id": 6,
+  "topic_index": 5,
   "drafts": [
     {
       "id": 1,
@@ -48,9 +48,9 @@
       "id": 3,
       "topic": "devops_tools",
       "tag": "DEVOPS TOOLS",
-      "status": "pending",
+      "status": "posted",
       "created": "2026-12-12T16:19+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-12",
       "feedback": [
         "Change my image"
       ],
@@ -69,7 +69,10 @@
         "Detect drift before auto-sync"
       ],
       "viral_tip": "Post Tuesday-Thursday, 8-10 AM IST. Pehle comment mein ek real drift incident share karo aur Argo CD community ya platform engineers ko tag karo.",
-      "scene": "speaking on a conference stage in front of a large engineering audience, dark blazer over an open-collar shirt, mid-gesture with one hand raised, confident and warm expression, soft stage lighting with a blurred screen behind"
+      "scene": "speaking on a conference stage in front of a large engineering audience, dark blazer over an open-collar shirt, mid-gesture with one hand raised, confident and warm expression, soft stage lighting with a blurred screen behind",
+      "scheduled_time": "16:54",
+      "posted_urn": "urn:li:share:7537477598398898176",
+      "posted_at": "2026-12-12T16:54+05:30"
     },
     {
       "id": 4,
@@ -91,6 +94,30 @@
       "scheduled_time": "16:54",
       "posted_urn": "urn:li:share:7537477527217364992",
       "posted_at": "2026-12-12T16:54+05:30"
+    },
+    {
+      "id": 5,
+      "topic": "infra_softdev",
+      "tag": "IT INFRASTRUCTURE",
+      "status": "pending",
+      "created": "2026-12-12T16:55+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Monolith Prime Video lesson",
+      "headline": "Architecture is a cost decision",
+      "subline": "Prime Video cut infrastructure cost by 90% by simplifying, not adding more.",
+      "points": [
+        "Fit architecture to workload",
+        "Measure cost per request",
+        "Simplify before you scale"
+      ],
+      "viral_tip": "Post Tuesday or Wednesday, 8-9 AM IST. Pehle comment mein apna ek example daalo (kab aapki team ne simple kiya). 3-4 engineering leaders ko tag karo aur pehle 1 ghante mein har comment ka reply do.",
+      "scene": "standing at a podium on a conference stage with a softly lit audience behind, dark blazer and open-collar shirt, mid-sentence, gesturing with one hand, confident and approachable",
+      "text": "Microservices did not fail Prime Video. Using them for the wrong job did.\n\nIn 2023, the Prime Video team published how they rebuilt their audio and video quality monitoring tool. They moved it from distributed microservices into a single process. Infrastructure cost dropped by about 90%, and scaling got easier.\n\nThe internet argued about it for weeks. I think the useful part was missed.\n\nThe lesson is not \"go back to monoliths\". It is that architecture is a cost and reliability decision, not a fashion choice.\n\nIn their case, the workload passed large amounts of data between components. Every hop added orchestration cost and network overhead. Keeping it in one process removed that.\n\nHere is the checklist I use before approving a design:\n\n→ What does one request cost us, end to end?\n→ How much data moves between components, and why?\n→ Does a team own each boundary, or is it just a diagram?\n→ Could a simpler design meet the same goal?\n\nI have seen teams split a system into twenty services before they had twenty engineers. The result was more pipelines, more dashboards and slower incidents.\n\nGood architecture is not the most modern one. It is the one your team can run, afford and explain at 2 a.m.\n\nSimple is not a step backwards. Often it is the senior decision.\n\nWhat is one system you simplified that made everything better?\n\n#SoftwareArchitecture #Cloud #Microservices #CloudCost #EngineeringLeadership",
+      "sources": [],
+      "photo": "assets/photos/photo-021.jpg",
+      "photo_seed": 650761,
+      "image": "data/images/post-5-650761.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -103,6 +130,10 @@
       "rejected": 1
     },
     "assets/photos/photo-006.jpg": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "assets/photos/photo-020.jpg": {
       "approved": 1,
       "rejected": 0
     }

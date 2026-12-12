@@ -10,6 +10,9 @@ draft_buffer: 3                      # how many drafts waiting for approval at a
 reminder_time: "12:00"               # ping on Telegram if nothing is approved for today
 
 # ---- Claude ----
+# With CLAUDE_CODE_OAUTH_TOKEN (your Claude subscription, no extra cost) Claude Code picks the model;
+# set claude_code_model (e.g. "opus" or "sonnet") to choose. "model" is used only with a paid ANTHROPIC_API_KEY.
+claude_code_model: ""
 model: "claude-opus-5-5"
 
 # ---- Topic rotation (one per draft, in this order, then repeats) ----

@@ -38,9 +38,15 @@ their sources so you can check them before approving.
 
 ## One-time setup (only 3 keys, no coding)
 
-### Key 1: Claude API key
-1. Open https://platform.claude.com and sign in.
-2. Go to **API Keys** → **Create Key** → copy it.
+### Key 1: Claude token (uses your Claude Pro/Max subscription, no extra cost)
+On a Windows laptop (one time, ~5 minutes):
+1. Press the **Windows key**, type `PowerShell`, press **Enter**.
+2. Paste this and press **Enter** (installs Claude Code):
+   `irm https://claude.ai/install.ps1 | iex`
+3. Close PowerShell, open it again, paste `claude setup-token` and press **Enter**.
+4. A browser opens → log in with your Claude account → click **Authorize**.
+5. PowerShell shows a long token starting with `sk-ant-oat` → select it and copy (right-click copies).
+The token is valid for 1 year. On Mac use Terminal and `curl -fsSL https://claude.ai/install.sh | bash` in step 2.
 
 ### Key 2: Telegram bot token
 1. In Telegram, search **@BotFather** → open it → send `/newbot`.
@@ -58,7 +64,7 @@ Repo → **Settings** → **Secrets and variables** → **Actions** → **New re
 
 | Name | Value |
 |---|---|
-| `ANTHROPIC_API_KEY` | Key 1 |
+| `CLAUDE_CODE_OAUTH_TOKEN` | Key 1 |
 | `TELEGRAM_BOT_TOKEN` | Key 2 |
 | `LINKEDIN_ACCESS_TOKEN` | Key 3 |
 
@@ -73,5 +79,6 @@ Repo → **Settings** → **Secrets and variables** → **Actions** → **New re
   `.github/workflows/agent.yml` to `*/30 * * * *` to stay inside the free limit.
 - Tagging people (e.g. @Digraj) needs their LinkedIn IDs, which the API can't look up. The post mentions them
   by name; you can add tags by editing the post on LinkedIn after it goes live.
+- Everything is free except your existing Claude subscription: GitHub Actions (public repo), Telegram and the LinkedIn API cost nothing. A paid `ANTHROPIC_API_KEY` also works instead of the subscription token, if you ever prefer it.
 - Your LinkedIn profile ID and Telegram chat are detected automatically (optional secrets `LINKEDIN_PERSON_URN`, `TELEGRAM_CHAT_ID` override them).
 - Run locally: `pip install -r requirements.txt`, set the same environment variables, then `python -m agent.main`.

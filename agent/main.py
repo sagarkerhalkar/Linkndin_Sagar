@@ -228,7 +228,9 @@ def remind(cfg, state):
 
 def run():
     import os
-    missing = [k for k in ("ANTHROPIC_API_KEY", "TELEGRAM_BOT_TOKEN") if not os.environ.get(k)]
+    missing = [k for k in ("TELEGRAM_BOT_TOKEN",) if not os.environ.get(k)]
+    if not (os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") or os.environ.get("ANTHROPIC_API_KEY")):
+        missing.append("CLAUDE_CODE_OAUTH_TOKEN")
     if missing:
         print("Setup not finished, skipping run. Missing secrets:", ", ".join(missing))
         return

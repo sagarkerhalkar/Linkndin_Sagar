@@ -1,12 +1,10 @@
 """Uses Claude to write posts, parse Telegram replies and learn from feedback."""
 import json
+import os
 import re
-
-import anthropic
+import subprocess
 
 from .common import LEARNINGS_FILE
-
-client = anthropic.Anthropic()  # reads ANTHROPIC_API_KEY
 
 STYLE_GUIDE = """You write LinkedIn posts for {name} ({title}).
 About him: {about_me}
@@ -41,6 +39,41 @@ def _learnings():
 
 
 def _call(system, messages, tools=None, max_tokens=16000, effort="high", output_format=None):
+    """Ask Claude. Uses your Claude subscription (CLAUDE_CODE_OAUTH_TOKEN) through Claude Code,
+    or a paid API key (ANTHROPIC_API_KEY) if that is what you set."""
+    if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
+        return _call_subscription(system, messages[-1]["content"], tools, output_format)
+    return _call_api(system, messages, tools, max_tokens, effort, output_format)
+
+
+def _call_subscription(system, prompt, tools, output_format):
+    allowed = "WebSearch,WebFetch" if tools else ""
+    if output_format:
+        prompt += "\n\nReply with only a JSON object matching this schema, nothing else:\n" + json.dumps(output_format["schema"])
+    cmd = ["claude", "-p", "--output-format", "json", "--system-prompt", system,
+           "--tools", allowed, "--max-turns", "15"]
+    if allowed:
+        cmd += ["--allowedTools", allowed]
+    if CFG.get("claude_code_model"):
+        cmd += ["--model", CFG["claude_code_model"]]
+    env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}  # make sure the subscription is used
+    r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600, env=env)
+    try:
+        out = json.loads(r.stdout)
+    except json.JSONDecodeError:
+        raise RuntimeError(f"Claude Code failed: {(r.stderr or r.stdout)[-500:]}")
+    if out.get("is_error"):
+        raise RuntimeError(f"Claude Code error: {str(out.get('result'))[-500:]}")
+    text = out.get("result", "")
+    if output_format:
+        m = re.search(r"\{.*\}", text, re.S)
+        text = m.group(0) if m else text
+    return text
+
+
+def _call_api(system, messages, tools, max_tokens, effort, output_format):
+    import anthropic
+    client = anthropic.Anthropic()
     kwargs = dict(
         model=CFG["model"],
         max_tokens=max_tokens,

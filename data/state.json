@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569468,
+  "telegram_offset": 83569469,
   "next_id": 5,
   "topic_index": 4,
   "drafts": [
@@ -51,16 +51,25 @@
       "status": "pending",
       "created": "2026-12-12T16:19+05:30",
       "scheduled_date": null,
-      "feedback": [],
-      "subject": "GitOps with ArgoCD",
-      "headline": "Your cluster should never surprise you",
-      "subline": "ArgoCD turns Git into the single source of truth for deployments.",
+      "feedback": [
+        "Change my image"
+      ],
+      "subject": "Drift production truth",
+      "headline": "What is actually running in production?",
+      "subline": "Git as the source of truth makes your system knowable again.",
       "text": "The most expensive question in operations is: \"What is actually running in production?\"\n\nI have seen teams lose hours to it. Someone hotfixed a deployment by hand. Someone else changed a config map during an incident. Nobody wrote it down.\n\nThis is the problem ArgoCD solves well.\n\nIt treats Git as the single source of truth. The cluster is continuously compared with what the repository says it should be. If the two drift apart, ArgoCD shows the difference. It can also correct it automatically.\n\nHere is how teams commonly use it:\n\n→ Application manifests live in Git, reviewed like any other code\n→ ArgoCD syncs each environment from its own folder or branch\n→ Rollback is a git revert, not a late-night scramble\n→ Every change has an author, a reason and a history\n\nThe real value is not the tooling. It is the discipline.\n\nWhen deployments go through pull requests, production stops depending on one person's memory. Audits get easier. New engineers become productive sooner. Incidents are calmer because the state of the system is knowable.\n\nMy advice: start with one non-critical service. Turn on drift detection before auto-sync. Let the team build trust in the process first.\n\nGood platforms do not make engineers faster by adding more tools. They make the system easier to reason about.\n\nHow does your team handle drift between Git and production today?\n\n#DevOps #ArgoCD #GitOps #Kubernetes #PlatformEngineering",
       "sources": [],
       "image": "data/images/post-3-495105.jpg",
       "style": "circle",
       "photo": "assets/photos/photo-020.jpg",
-      "photo_seed": 495105
+      "photo_seed": 495105,
+      "points": [
+        "Git is the source of truth",
+        "Rollback is a git revert",
+        "Detect drift before auto-sync"
+      ],
+      "viral_tip": "Post Tuesday-Thursday, 8-10 AM IST. Pehle comment mein ek real drift incident share karo aur Argo CD community ya platform engineers ko tag karo.",
+      "scene": "speaking on a conference stage in front of a large engineering audience, dark blazer over an open-collar shirt, mid-gesture with one hand raised, confident and warm expression, soft stage lighting with a blurred screen behind"
     },
     {
       "id": 4,
@@ -187,6 +196,5 @@
       "score": 5,
       "reason": "One person in a smart-casual checked blazer and jeans, with a clear smile, visible eyes (clear glasses) and a confident pose. Weaknesses: it's a full-body shot, so the face is small. The ornate wedding-venue background is busy and the lighting is warm, which would make a clean cutout harder. The pose is a bit stiff, and a blurry object intrudes at the bottom. It's usable but not ideal."
     }
-  },
-  "awaiting_edit": 3
+  }
 }

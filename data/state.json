@@ -18,10 +18,16 @@
       "sources": [
         "https://www.buildfastwithai.com/blogs/ai-weekly-recap-week-06-december-2026"
       ],
-      "image": "data/images/post-1-517740.jpg",
+      "image": "data/images/post-1-711178.jpg",
       "style": "portrait_left",
-      "photo": "assets/photos/photo-017.jpg",
-      "photo_seed": 517740
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 711178,
+      "theme": "light",
+      "points": [
+        "Security now lives in the pull request",
+        "AI reviews first; humans decide shipping",
+        "Set blocking rules before rollout"
+      ]
     },
     {
       "id": 2,
@@ -39,11 +45,17 @@
         "https://itwire.com/business-it-news/data/aws-re-invent-2026-wrap-ai-agents-get-a-home-a-budget-a-rulebook-and-a-security-guard",
         "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates"
       ],
-      "image": "data/images/post-2-785668.jpg",
+      "image": "data/images/post-2-772667.jpg",
       "style": "portrait_left",
-      "photo": "assets/photos/photo-003.jpg",
-      "photo_seed": 785668,
-      "scheduled_time": "15:00"
+      "photo": "assets/photos/photo-002.jpg",
+      "scheduled_time": "15:00",
+      "photo_seed": 772667,
+      "theme": "light",
+      "points": [
+        "Agents need budgets, not just models",
+        "Pilots skip auditors; production can't",
+        "Ask who pays, bounds, and's on call"
+      ]
     },
     {
       "id": 3,
@@ -204,9 +216,10 @@
       "sources": [
         "https://explainx.ai/blog/openai-gpt-6-3-astra-launch-pricing-benchmarks-december-2026"
       ],
-      "photo": "assets/photos/photo-018.jpg",
-      "photo_seed": 609333,
-      "image": "data/images/post-8-609333.jpg"
+      "photo": "assets/photos/photo-002.jpg",
+      "image": "data/images/post-8-966648.jpg",
+      "photo_seed": 966648,
+      "theme": "light"
     },
     {
       "id": 9,
@@ -258,10 +271,11 @@
       "scene": "Seated at a standing desk in a bright modern engineering office, two monitors showing dashboards behind him, rolled-up sleeves, light blue shirt, relaxed half-smile while reviewing a laptop",
       "text": "Most teams do not have an observability problem. They have a telemetry routing problem.\n\nI see the same pattern often. Every service ships logs, metrics and traces straight to one vendor, using that vendor's agent.\n\nIt works well, until the bill arrives. Or until someone wants to change tools.\n\nThen the real cost appears: every service has to be re-instrumented.\n\nThis is why I like OpenTelemetry, and especially the Collector.\n\nThe SDKs give you one standard way to instrument your code. The Collector sits in the middle and gives you control over what happens next.\n\nIn practice, teams use it to:\n\n→ Drop noisy health-check traces before they cost money\n→ Remove sensitive fields before data leaves your network\n→ Sample traces so errors and slow requests are kept\n→ Send the same data to two backends during a migration\n\nNone of this needs a change in application code. It is a config change in one place.\n\nThe lesson goes beyond tooling.\n\nWhen you own the pipeline, the vendor becomes a choice you can revisit. When you do not, it becomes a dependency you defend.\n\nGood leaders keep their options open before they need them.\n\nInstrument once. Decide later.\n\nIf you could filter out one type of telemetry noise today, what would it be?\n\n#OpenTelemetry #DevOps #Observability #PlatformEngineering #SRE",
       "sources": [],
-      "photo": "assets/photos/photo-018.jpg",
-      "photo_seed": 675216,
-      "image": "data/images/post-10-675216.jpg",
-      "style": "portrait_left"
+      "photo": "assets/photos/photo-002.jpg",
+      "image": "data/images/post-10-500624.jpg",
+      "style": "portrait_left",
+      "photo_seed": 500624,
+      "theme": "light"
     }
   ],
   "last_reminder_date": null,
@@ -397,5 +411,6 @@
       "score": 3,
       "reason": "This file is already a finished LinkedIn post graphic, not a raw photo. It has the headline, bullet points, footer text and a dark background baked in, so cutting out the person would leave text and background artifacts, and the existing cutout has rough edges around the head and shoulders. The man himself is suitable: one person, glasses with eyes visible, a clear face, a smart-casual polo and a natural smile. The pose is relaxed rather than confident, and the logo on the polo is a minor issue. An original, unprocessed photo should be used instead."
     }
-  }
+  },
+  "leader_cards_v1": true
 }

@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569551,
-  "next_id": 33,
-  "topic_index": 32,
+  "telegram_offset": 83569552,
+  "next_id": 34,
+  "topic_index": 33,
   "drafts": [
     {
       "id": 1,
@@ -1052,6 +1052,40 @@
       "photo_seed": 770093,
       "theme": "light",
       "image": "data/images/post-32-770093.jpg"
+    },
+    {
+      "id": 33,
+      "topic": "onprem_infra",
+      "tag": "ON-PREM INFRA",
+      "status": "pending",
+      "created": "2026-12-13T08:29+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Noout console trust",
+      "headline": "A console that can set Ceph flags",
+      "subline": "Proxmox Datacenter Manager 1.2 made me doubt where my management layer sits.",
+      "statement": "A console that can set cluster flags for you is also a console that can set them wrong for everyone at once.",
+      "big_number": "2",
+      "big_number_label": "separate Proxmox clusters, deliberately not joined",
+      "points": [
+        "PDM 1.2 adds Ceph OSD flags",
+        "Two clusters, no shared fate",
+        "Read-only first, writes later"
+      ],
+      "viral_tip": "Pehle comment me PDM 1.2 press release ka link daalo. Proxmox, Ceph aur homelab/SRE community ke 2-3 logo ko tag karo jo multi-cluster chalate hain. Shaam ko post karo jab infra log scroll karte hain.",
+      "scene": "standing beside a small open network cabinet in a modest on-prem server room, rolled-up sleeves on a grey shirt, laptop in one hand, looking thoughtfully at the switch lights, calm mood",
+      "text": "The line in the Proxmox Datacenter Manager 1.2 notes that made me stop was the one about setting and clearing Ceph OSD flags from the console, because that is the exact button I have always wanted and the exact button I am not sure I want anyone to have.\n\nProxmox released 1.2 on 2 December, and most of the coverage is about guest consoles, bulk actions and nested folders for remotes. Those are fine. I can see the appeal when you look after a lot of nodes. But a console that can put a cluster into noout before a reboot is also a console that can leave it there, or set it on the wrong remote, and since it sits above every cluster you connect to it, one slip travels further than any single-cluster mistake ever could.\n\nThat is partly why we run two small three-node clusters instead of one big one, each with its own Ceph network and its own top-of-rack pair. I chose that to limit how far a bad change can reach, and a single pane of glass that writes to both feels like I would be quietly undoing some of that on purpose. The new NoAccess role looks like the right tool for scoping this, though I have not yet tested whether it really stops a write, as opposed to just hiding the button.\n\nSo for now my position is this: PDM gets read-only tokens, it stays off the path we need during an outage, and the Ceph flags stay a deliberate two-line command typed on the node itself until I have seen the permissions hold up under a real maintenance window.\n\n#Proxmox #Ceph #Virtualization #ITInfrastructure #DataCenter #DisasterRecovery #CloudRepatriation #DevOps #SRE #CTO #Technology",
+      "sources": [
+        "https://proxmox.com/en/about/company-details/press-releases/proxmox-datacenter-manager-1-2",
+        "https://linuxiac.com/proxmox-datacenter-manager-1-2-released-with-integrated-guest-consoles/",
+        "https://pdm.proxmox.com/docs/roadmap.html"
+      ],
+      "format": "behind the scenes",
+      "image_style": "terminal",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 196022,
+      "theme": "dark",
+      "image": "data/images/post-33-196022.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -1214,6 +1248,6 @@
     ]
   },
   "paused": false,
-  "format_index": 26,
+  "format_index": 27,
   "hashtags_v2": true
 }

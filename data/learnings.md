@@ -8,12 +8,12 @@
 - End with a specific question about the reader's own experience, but vary the ending's shape.
 - Favor engineering culture, accountability, and ownership, framed with a leadership voice (without preaching).
 - Real production experience works best. Keep takeaways personal, not instructional.
-- Strongest approved examples: "Struck memory line"; "Aftermath traffic doubts"; "Argo self-heal observations"; "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity"; "Nitro sandboxes pod isolation"; "Segment spinner thinking"; "Azure regional price rise"; "Helm versus Kustomize"; "Switches outlive servers"; "Mesh versus wired campus"; "Quote versus spot"; "Recording restore moment"; "Burnrate paging student joins"; "Gateway hard stop outage".
+- Strongest approved examples: "Struck memory line"; "Aftermath traffic doubts"; "Argo self-heal observations"; "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity"; "Nitro sandboxes pod isolation"; "Segment spinner thinking"; "Azure regional price rise"; "Helm versus Kustomize"; "Switches outlive servers"; "Mesh versus wired campus"; "Quote versus spot"; "Recording restore moment"; "Burnrate paging student joins"; "Gateway hard stop outage"; "Noout console trust".
 - Other approved examples: "Rollback rehearsal"; "OpenTofu licence risk"; "Blameless postmortems ownership"; "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson".
 - Rewrites already done (don't repeat): "Flash tiering decision", "Graviton migration bottleneck", "Pinning GitHub Actions", "Calendar laptop refresh", "Terraform saved plan", "Nitro sandboxes pod isolation", "Segment spinner thinking", "Wear-based NVMe replacement", "Azure regional price rise", "Helm versus Kustomize", "Recording restore moment", "Approved in six minutes", "Burnrate paging student joins", "Quote versus spot".
 - Topics in play:
   - monitoring/observability (Prometheus cardinality memory, burn-rate paging on student joins)
-  - infrastructure security (GPU driver trust boundary, Nitro sandboxes)
+  - infrastructure security (GPU driver trust boundary, Nitro sandboxes, console trust)
   - CI/CD supply-chain security (pinning GitHub Actions)
   - IaC/Terraform
   - Kubernetes packaging/config/GitOps (Helm vs Kustomize, Argo self-heal)

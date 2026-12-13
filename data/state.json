@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569552,
+  "telegram_offset": 83569553,
   "next_id": 34,
   "topic_index": 33,
   "drafts": [
@@ -1057,9 +1057,9 @@
       "id": 33,
       "topic": "onprem_infra",
       "tag": "ON-PREM INFRA",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-13T08:29+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-15",
       "feedback": [],
       "subject": "Noout console trust",
       "headline": "A console that can set Ceph flags",
@@ -1085,7 +1085,8 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 196022,
       "theme": "dark",
-      "image": "data/images/post-33-196022.jpg"
+      "image": "data/images/post-33-196022.jpg",
+      "scheduled_time": "21:00"
     }
   ],
   "last_reminder_date": null,
@@ -1118,7 +1119,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 20,
+      "approved": 21,
       "rejected": 11
     }
   },

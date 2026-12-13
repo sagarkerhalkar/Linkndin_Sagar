@@ -534,7 +534,7 @@
       "id": 17,
       "topic": "devops_tools",
       "tag": "DEVOPS TOOLS",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-12T19:04+05:30",
       "scheduled_date": "2026-12-13",
       "feedback": [
@@ -562,7 +562,9 @@
       "big_number_label": "run side by side on one service for a quarter",
       "format": "this vs that",
       "image_style": "leader",
-      "photo_seed": 350696
+      "photo_seed": 350696,
+      "posted_urn": "urn:li:share:7537735578314936320",
+      "posted_at": "2026-12-13T10:00+05:30"
     },
     {
       "id": 18,

@@ -8,7 +8,7 @@
 - End with a specific question about the reader's own experience, but vary the ending's shape.
 - Favor engineering culture, accountability, and ownership, framed with a leadership voice (without preaching).
 - Real production experience works best. Keep takeaways personal, not instructional.
-- Strongest approved examples: "Struck memory line"; "Aftermath traffic doubts"; "Argo self-heal observations"; "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity"; "Nitro sandboxes pod isolation"; "Segment spinner thinking"; "Azure regional price rise"; "Helm versus Kustomize"; "Switches outlive servers"; "Mesh versus wired campus"; "Quote versus spot"; "Recording restore moment"; "Burnrate paging student joins".
+- Strongest approved examples: "Struck memory line"; "Aftermath traffic doubts"; "Argo self-heal observations"; "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity"; "Nitro sandboxes pod isolation"; "Segment spinner thinking"; "Azure regional price rise"; "Helm versus Kustomize"; "Switches outlive servers"; "Mesh versus wired campus"; "Quote versus spot"; "Recording restore moment"; "Burnrate paging student joins"; "Gateway hard stop outage".
 - Other approved examples: "Rollback rehearsal"; "OpenTofu licence risk"; "Blameless postmortems ownership"; "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson".
 - Rewrites already done (don't repeat): "Flash tiering decision", "Graviton migration bottleneck", "Pinning GitHub Actions", "Calendar laptop refresh", "Terraform saved plan", "Nitro sandboxes pod isolation", "Segment spinner thinking", "Wear-based NVMe replacement", "Azure regional price rise", "Helm versus Kustomize", "Recording restore moment", "Approved in six minutes", "Burnrate paging student joins", "Quote versus spot".
 - Topics in play:
@@ -21,7 +21,7 @@
   - storage/tiering (flash tiering)
   - cloud migration/compute/pricing (Graviton, Azure regional price rise, quote vs spot)
   - device/laptop fleet refresh
-  - deployment safety/rollback (Rollback rehearsal)
+  - deployment safety/rollback (Rollback rehearsal, gateway outage)
   - network/hardware longevity (switches outlive servers, mesh vs wired campus)
 - Next Toppers angle: hands-on IT behind a fast-growing ed-tech company (live classes, exam-day traffic spikes, network redundancy, cloud + on-prem mix, monitoring, failover), with 2-3 concrete technical details a CXO can use.
 - Next Toppers posts: light, simple, human, ideally a real moment from running IT for live classes or something real and recent about Next Toppers or Indian ed-tech (cite source). No technical lecturing.

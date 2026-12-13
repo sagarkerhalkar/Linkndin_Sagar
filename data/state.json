@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569553,
-  "next_id": 34,
-  "topic_index": 33,
+  "telegram_offset": 83569554,
+  "next_id": 35,
+  "topic_index": 34,
   "drafts": [
     {
       "id": 1,
@@ -1089,6 +1089,36 @@
       "theme": "dark",
       "image": "data/images/post-33-196022.jpg",
       "scheduled_time": "21:00"
+    },
+    {
+      "id": 34,
+      "topic": "cloud_infra",
+      "tag": "CLOUD INFRASTRUCTURE",
+      "status": "pending",
+      "created": "2026-12-13T13:04+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Interconnect multicloud pilot",
+      "headline": "Managed link, same multi-cloud problem?",
+      "subline": "AWS Interconnect multicloud is generally available. The wiring was never the hard part.",
+      "statement": "Multi-cloud rarely fails on the cable. It fails when two identity models have to agree during an incident.",
+      "big_number": "",
+      "big_number_label": "",
+      "points": [
+        "Link is now managed",
+        "Identity and on-call stay doubled",
+        "One-month pilot decides it"
+      ],
+      "viral_tip": "Post a reply in the first comment with the IDC link. Tag 2-3 cloud architects you know and ask what their cross-cloud transfer bill looked like. Post on a weekday morning IST for the US and Europe overlap.",
+      "scene": "Standing at a whiteboard in a bright meeting room, sketching two cloud boxes joined by a single line, casual blazer, thoughtful expression, a colleague visible out of focus",
+      "text": "If the link between two clouds becomes a managed service, does multi-cloud finally make sense for a mid-sized company?\n\nAt re:Invent, AWS made Interconnect multicloud generally available, with Google Cloud, Azure and OCI, according to IDC's write-up on December 10. It was in preview a year ago.\n\nThe wiring was never my objection, because a company our size doesn't fail at multi-cloud on the cable, it fails during an incident, when two IAM models, two log pipelines and two on-call rotations have to agree on who can change what and where to look first.\n\nSo my decision is no second cloud for general workloads. I will run one pilot: a Postgres read replica feeding an analytics tool on another cloud, for a full month.\n\nIf the per-GB transfer charge and the extra identity setup stay small next to what the analytics gains, I will change my answer. If not, we stay on one.\n\nIf you have run a managed cross-cloud link in production, what did the data transfer line look like after the first full month?\n\n#CloudComputing #Multicloud #CTO #CloudInfrastructure #FinOps #Technology #Innovation #Leadership",
+      "sources": [],
+      "format": "open question",
+      "image_style": "quote",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 632892,
+      "theme": "light",
+      "image": "data/images/post-34-632892.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -1251,6 +1281,6 @@
     ]
   },
   "paused": false,
-  "format_index": 27,
+  "format_index": 28,
   "hashtags_v2": true
 }

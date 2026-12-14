@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 83569576,
-  "next_id": 41,
+  "telegram_offset": 83569577,
+  "next_id": 42,
   "topic_index": 36,
   "drafts": [
     {
@@ -1368,7 +1368,7 @@
       "photo_seed": 226793,
       "theme": "dark",
       "image": "data/images/post-39-226793.jpg",
-      "replaced_by": 40
+      "replaced_by": 41
     },
     {
       "id": 40,
@@ -1409,6 +1409,46 @@
       "photo_seed": 584330,
       "theme": "light",
       "image": "data/images/post-40-584330.jpg"
+    },
+    {
+      "id": 41,
+      "topic": "devops_tools",
+      "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 2",
+      "status": "pending",
+      "created": "2026-12-14T20:58+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Keycards files and permissions",
+      "headline": "Files, Navigation and Permissions Made Simple",
+      "subline": "Move, copy, find and protect files on a real Linux server.",
+      "statement": "\"Permission denied\" is a question, not a wall. Check who owns the file before you reach for chmod 777.",
+      "big_number": "640",
+      "big_number_label": "chmod value: owner read-write, group read, others none",
+      "points": [
+        "cp nginx.conf nginx.conf.bak",
+        "find /var/log -mtime +7",
+        "chown deploy:deploy /srv/app"
+      ],
+      "viral_tip": "Tuesday ya Wednesday subah 9-10 IST post karo. First comment mein khud likho: 'My ls -l output from the lab task' with a screenshot. Jo bhi 'done' likhe, unko 1 line ka specific reply do.",
+      "scene": "seated at a wooden workbench in a bright co-working space with a laptop showing a terminal, dark green polo shirt, leaning in and pointing at the screen while explaining, relaxed teaching mood",
+      "text": "Linux Shell Scripting from Zero | Day 2\n\nA server gives you no file explorer, no icons and no recycle bin, so when you type rm, the file is gone. That's why the first real skill I look for in anyone joining an infra team is moving around the filesystem calmly.\n\nDay 1 was about opening the terminal and running a first few commands. Today we get our bearings.\n\nI picture the filesystem as an office building. pwd tells you which room you're standing in, ls shows what's on the desks, and cd walks you to another room. Permissions work like keycards: there's one for the owner, one for the team (the group) and one for everyone else, and each card can allow read, write or execute.\n\npwd\ncd /var/log && ls -lh\nfind /var/log -name \"*.log\" -mtime +7\ncp nginx.conf nginx.conf.bak\nmv report.csv /srv/archive/\nchmod 640 app.env\nsudo chown deploy:deploy /srv/app\nrm -i old-backup.tar.gz\n\nRead chmod 640 as owner 6 (read + write), group 4 (read), others 0 (nothing). That's a sensible default for a file holding secrets.\n\nA few habits from my own work. Before I edit any config, I cp it to a .bak, so rolling back is one mv away. When I hit \"Permission denied\", I start asking why: ls -l shows who owns the file, and chown fixes it. chmod 777 makes the error disappear by hiding the problem and opening the door to everyone. And I always run find without -delete first, read the list, and only then add -delete.\n\nYour task for today: make a folder called lab, create three files with touch, move one into a subfolder, set one to 600, and check the result with ls -l.\n\nNext episode is your first bash script, with a shebang, variables, read, and the chmod +x that makes it actually run.\n\nFollow the series, and comment \"done\" once you've finished the task.\n\n#Linux #DevOps #LearnDevOps #ShellScripting #Bash #CloudComputing #SysAdmin #TechCareers #100DaysOfCode #SoftwareEngineering #ITInfrastructure",
+      "sources": [],
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "Linux Shell Scripting from Zero",
+        "ep": 2,
+        "total": 10,
+        "pos": 1
+      },
+      "reserved_slot": [
+        "2026-12-15",
+        "08:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 192404,
+      "theme": "dark",
+      "image": "data/images/post-41-192404.jpg"
     }
   ],
   "last_reminder_date": null,

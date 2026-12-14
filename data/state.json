@@ -1383,20 +1383,20 @@
       "created": "2026-12-14T20:57+05:30",
       "scheduled_date": null,
       "feedback": [],
-      "subject": "Keycard Linux files day2",
-      "headline": "Files, Navigation and Permissions",
-      "subline": "Move, copy, find and lock down files without deleting the wrong thing.",
+      "subject": "Directory x bit",
+      "headline": "On a directory, x means enter",
+      "subline": "Find exactly which directory blocks a Permission denied error.",
       "statement": "Linux has no Recycle Bin. Read the find output first, then add -delete.",
       "big_number": "640",
       "big_number_label": "Owner read-write, group read, others nothing",
       "points": [
-        "cd /var/log && ls -lh",
-        "find . -name '*.log'",
-        "chmod 640 app.env"
+        "chmod 644 demo",
+        "cat demo/notes.txt",
+        "namei -l /var/www/app"
       ],
       "viral_tip": "Post Tuesday 9-10 am IST. Day 2 pehle reject hua tha, isliye ye version naye angle (no Recycle Bin + keycard analogy) pe hai. First comment mein ek screenshot daalo of 'ls -l' output with 640 highlighted, and reply to every 'done' with a one-line follow-up question.",
       "scene": "Seated at a corner table in a bright co-working space, laptop open to a terminal, olive overshirt over a white tee, turned slightly to explain something to a junior beside him, relaxed and focused.",
-      "text": "Linux Shell Scripting from Zero | Day 2\n\nrm doesn't send anything to a Recycle Bin, because Linux doesn't have one. The file is gone, and the terminal won't ask twice unless you tell it to.\n\nThat's why I want you comfortable with files and folders before you write a single script. (Day 1 covered what the shell is and your first commands.)\n\nI picture the filesystem as an office building. pwd tells you which room you're standing in, cd walks you to another one, and ls shows what's on the desk. Permissions are the keycards: one for the owner, one for the team (group), one for everyone else. Read = 4, write = 2, execute = 1. So 640 means the owner can read and write, the group can read, and everyone else gets nothing.\n\nThese are the commands I run almost daily:\n\npwd\ncd /var/log && ls -lh\ncp nginx.conf nginx.conf.bak\nmv old-report.csv archive/\nfind . -name \"*.log\" -mtime +7\nfind . -name \"*.log\" -mtime +7 -delete\nchmod 640 app.env\nsudo chown deploy:deploy app.env\n\nA few habits I picked up running real servers:\n\nRun find without -delete first and actually read the list it prints. Only once it looks right do you add -delete, with the exact same pattern.\n\n\"Permission denied\" is never a reason to reach for chmod 777. That gives write access to every user on the box. Run ls -l, see who owns the file, and fix the ownership with chown.\n\nBefore you edit a config, cp it to .bak. If the change goes wrong, your rollback is a single mv.\n\nYour task for today: make a folder called practice, create three files in it with touch, copy one, rename one, list them with find, then set one to 600 and check it with ls -l.\n\nFollow the series and comment 'done' when you've finished. Day 3 is your first bash script, from the shebang line through chmod +x to watching it run.\n\n#Linux #DevOps #LearnDevOps #ShellScripting #Bash #CloudComputing #SysAdmin #TechCareers #SoftwareEngineering #100DaysOfCode",
+      "text": "Linux Shell Scripting · Day 2/10\n\nOn a directory, the x bit has nothing to do with running anything.\n\nIt means \"you may enter\". That one detail explains a whole family of confusing errors.\n\nTry it:\nmkdir demo && touch demo/notes.txt\nchmod 644 demo\nls demo → works, because r lets you list the names\ncat demo/notes.txt → Permission denied\n\nOn a directory: r = read the list of names, w = create, delete or rename entries, x = go inside and reach anything you already know the name of.\n\nSo \"Permission denied\" on a file you can clearly see is usually not about the file. Check every directory on the path:\nnamei -l /var/www/app/config.yaml\n\nIt prints owner and mode for each step from / down. The broken link is almost always a parent directory missing x for your user.\n\nIt's also why chmod 777 seems to \"fix\" things: it hides which bit was missing. The real fix is usually one bit on one directory, plus chown so the service user owns its files.\n\nDay 3: your first script, and why it won't run until you chmod +x it.\n\n#Linux #ShellScripting #Bash #SysAdmin #DevOps #LearnDevOps #CloudComputing #TechCareers #SoftwareEngineering",
       "sources": [],
       "format": "series",
       "image_style": "series",
@@ -1411,15 +1411,18 @@
         "08:00"
       ],
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 584330,
-      "theme": "light",
-      "image": "data/images/post-40-584330.jpg"
+      "theme": "dark",
+      "image": "data/images/post-40-990913.jpg",
+      "old_texts": [
+        "Linux Shell Scripting from Zero | Day 2\n\nrm doesn't send anything to a Recycle Bin, because Linux doesn't have one. The file is gone, and the terminal won't ask twice unless you tell it to.\n\nThat's why I want you comfortable with files and folders before you write a single script. (Day 1 covered what the shell is and your first commands.)\n\nI picture the filesystem as an office building. pwd tells you which room you're standing in, cd walks you to another one, and ls shows what's on the desk. Permissions are the keycards: one for the owner, one for the team (group), one for everyone else. Read = 4, write = 2, execute = 1. So 640 means the owner can read and write, the group can read, and everyone else gets nothing.\n\nThese are the commands I run almost daily:\n\npwd\ncd /var/log && ls -lh\ncp nginx.conf nginx.conf.bak\nmv old-report.csv archive/\nfind . -name \"*.log\" -mtime +7\nfind . -name \"*.log\" -mtime +7 -delete\nchmod 640 app.env\nsudo chown deploy:deploy app.env\n\nA few habits I picked up running real servers:\n\nRun find without -delete first and actually read the list it prints. Only once it looks right do you add -delete, with the exact same pattern.\n\n\"Permission denied\" is never a reason to reach for chmod 777. That gives write access to every user on the box. Run ls -l, see who owns the file, and fix the ownership with chown.\n\nBefore you edit a config, cp it to .bak. If the change goes wrong, your rollback is a single mv.\n\nYour task for today: make a folder called practice, create three files in it with touch, copy one, rename one, list them with find, then set one to 600 and check it with ls -l.\n\nFollow the series and comment 'done' when you've finished. Day 3 is your first bash script, from the shebang line through chmod +x to watching it run.\n\n#Linux #DevOps #LearnDevOps #ShellScripting #Bash #CloudComputing #SysAdmin #TechCareers #SoftwareEngineering #100DaysOfCode"
+      ],
+      "photo_seed": 990913
     },
     {
       "id": 41,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 2",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-14T20:58+05:30",
       "scheduled_date": null,
       "feedback": [],

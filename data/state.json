@@ -424,7 +424,7 @@
       "id": 14,
       "topic": "nexttoppers",
       "tag": "NEXT TOPPERS",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-12T19:02+05:30",
       "scheduled_date": "2026-12-14",
       "feedback": [
@@ -454,7 +454,9 @@
       "big_number_label": "",
       "format": "this vs that",
       "image_style": "leader",
-      "photo_seed": 950733
+      "photo_seed": 950733,
+      "posted_urn": "urn:li:share:7538097988196331520",
+      "posted_at": "2026-12-14T10:00+05:30"
     },
     {
       "id": 15,

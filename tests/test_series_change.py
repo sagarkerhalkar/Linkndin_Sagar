@@ -55,3 +55,33 @@ class SeriesChangeTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ApproveMessageTest(unittest.TestCase):
+    def test_approve_rejected_points_to_new_version(self):
+        cfg = load_config()
+        sent = []
+        saved = (telegram.send_text, telegram.send_buttons, telegram.send_photo, main.save_state)
+        telegram.send_text = lambda t, *a, **k: sent.append(t)
+        telegram.send_buttons = lambda t, *a, **k: sent.append(t)
+        telegram.send_photo = lambda *a, **k: None
+        main.save_state = lambda s: None
+        try:
+            old = {"id": 38, "status": "rejected", "subject": "Old", "replaced_by": 39, "feedback": []}
+            new = {"id": 39, "status": "pending", "subject": "New", "feedback": [], "text": "t", "image": None,
+                   "reserved_slot": ["2099-12-15", "08:00"],
+                   "series": {"name": "Linux Shell Scripting from Zero", "ep": 2, "total": 10, "pos": 1}}
+            state = {"drafts": [old, new]}
+            main.do_actions(cfg, state, [{"action": "approve", "ids": [38], "instructions": "", "count": 0, "days": 0,
+                                          "start_offset": 0, "date": "", "time": ""}], "")
+            self.assertTrue(any("approve 39" in m for m in sent))
+            saved_ul = writer.update_learnings
+            writer.update_learnings = lambda *a: None
+            main.photos.feedback = lambda *a, **k: None
+            main.do_actions(cfg, state, [{"action": "approve", "ids": [39], "instructions": "", "count": 0, "days": 0,
+                                          "start_offset": 0, "date": "", "time": ""}], "")
+            writer.update_learnings = saved_ul
+            self.assertEqual((new["scheduled_date"], new["scheduled_time"]), ("2099-12-15", "08:00"))
+            self.assertIn("Linux Shell Scripting Day 2", sent[-1])
+        finally:
+            telegram.send_text, telegram.send_buttons, telegram.send_photo, main.save_state = saved

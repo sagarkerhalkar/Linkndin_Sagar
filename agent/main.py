@@ -832,13 +832,33 @@ def do_actions(cfg, state, actions, text):
                             assign_slot(cfg, state, d)
                     else:
                         assign_slot(cfg, state, d)
-                    done.append(f"#{d['id']} {d['subject']} → {nice_date(d['scheduled_date'])} {d['scheduled_time']}")
+                    sr = d.get("series")
+                    label = f"{sr['name'].split(' from')[0]} Day {sr['ep']}" if sr else d["subject"]
+                    done.append(f"#{d['id']} {label} → {nice_date(d['scheduled_date'])} {d['scheduled_time']}")
                     photos.feedback(state, d.get("photo"), "approved")
                     writer.update_learnings(f"He approved this post (good example of what he likes): {d['subject']}")
             if done and state.get("paused"):
                 state["paused"] = False  # he paused "till I approve"; approving starts posting again
                 done.append("▶️ Posting resumed.")
-            telegram.send_text("✅ Approved:\n" + "\n".join(done) if done else "Koi pending draft nahi mila. 'list' bhejo.")
+            notes = []
+            for i in ids:  # explain clearly why something couldn't be approved
+                d = find_draft(state, i)
+                if not d or any(f"#{i} " in x for x in done):
+                    continue
+                if d["status"] == "approved":
+                    notes.append(f"✅ #{i} pehle se scheduled hai: {nice_date(d['scheduled_date'])} {d['scheduled_time']}")
+                elif d["status"] == "posted":
+                    notes.append(f"#{i} already LinkedIn pe post ho chuka hai.")
+                elif d["status"] == "rejected":
+                    nd = find_draft(state, d.get("replaced_by") or -1)
+                    if nd and nd["status"] == "pending":
+                        notes.append(f"#{i} purana version tha (reject hua). Naya version #{nd['id']} hai, "
+                                     f"usko approve karo: 'approve {nd['id']}'")
+                        send_draft(nd, note=f"👇 Ye #{i} ka naya version hai. ✅ Approve dabao.\n\n")
+                    else:
+                        notes.append(f"#{i} reject ho chuka hai. 'list' bhejo to pending drafts dikhaunga.")
+            msg = ("✅ Scheduled:\n" + "\n".join(done) if done else "") + ("\n\n" if done and notes else "") + "\n".join(notes)
+            telegram.send_text(msg or "Koi pending draft nahi mila. 'list' bhejo.")
         elif act == "series" and any(d.get("series") and d["status"] in ("pending", "approved") for d in state["drafts"]):
             d = next(d for d in state["drafts"] if d.get("series") and d["status"] in ("pending", "approved"))
             status = (f"✅ Already approved for {nice_date(d['scheduled_date'])} {d['scheduled_time']}"
@@ -922,6 +942,8 @@ def do_actions(cfg, state, actions, text):
                         nd = new_draft(cfg, state, d.get("topic") if ins else "")
                         if d.get("reserved_slot") and nd:
                             nd["reserved_slot"] = d["reserved_slot"]
+                    if nd:
+                        d["replaced_by"] = nd["id"]
                     if nd and state.get("today_draft") == i:
                         state["today_draft"] = nd["id"]
                     save_state(state)
@@ -1043,6 +1065,14 @@ def rewrite_requested(cfg, state):
                            + (f"Approve karo to {nice_date(slot[0])} {slot[1]} ko hi jayega.\n\n" if slot else "\n\n"))
             except Exception:
                 traceback.print_exc()
+        for old_id, new_id in items.get("replaced", []):
+            d = find_draft(state, old_id)
+            if d:
+                d["replaced_by"] = new_id
+        for it in items.get("resend", []):
+            d = find_draft(state, it["id"])
+            if d and d["status"] == "pending":
+                send_draft(d, note=it.get("note", ""))
         for it in items.get("change", []):
             d = find_draft(state, it["id"])
             if d and d["status"] in ("pending", "approved"):

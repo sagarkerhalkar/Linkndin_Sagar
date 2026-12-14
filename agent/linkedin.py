@@ -80,3 +80,24 @@ def delete_post(urn):
     r = requests.delete(f"{BASE}/posts/{quote(urn, safe='')}", headers=_headers(json_body=False), timeout=30)
     if r.status_code not in (200, 204, 404):
         raise RuntimeError(f"LinkedIn delete error {r.status_code}: {r.text[:300]}")
+
+
+def post_stats(urn):
+    """Try to read a post's numbers from LinkedIn (needs the r_member_postAnalytics permission).
+    Returns a dict, or raises PermissionError if this app isn't allowed to read analytics."""
+    from urllib.parse import quote
+    kind = "share" if ":share:" in urn else "ugc"
+    entity = f"({kind}:{quote(urn, safe='')})"
+    out = {}
+    for qt, key in (("IMPRESSION", "impressions"), ("REACTION", "reactions"), ("COMMENT", "comments"),
+                    ("RESHARE", "reposts"), ("MEMBERS_REACHED", "reached")):
+        r = requests.get(f"{BASE}/memberCreatorPostAnalytics?q=entity&entity={entity}&queryType={qt}"
+                         f"&aggregation=TOTAL", headers=_headers(json_body=False), timeout=30)
+        if r.status_code in (401, 403):
+            raise PermissionError(r.text[:200])
+        if r.status_code >= 400:
+            continue
+        els = r.json().get("elements") or []
+        if els:
+            out[key] = int(els[0].get("count", 0))
+    return out

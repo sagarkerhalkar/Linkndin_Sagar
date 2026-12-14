@@ -170,3 +170,41 @@ def terminal_card(out, topic, headline, points, name, title, photo):
         y += 30
     _name_tag(img, d, photo, name, title, M, H - 200, (240, 244, 250), (140, 150, 168), acc, av=100)
     return _save(img, out)
+
+
+def series_card(out, series_name, ep, total, headline, commands, name, title, photo):
+    """Learning-series episode: big DAY number, title, a small code block, progress bar."""
+    acc = (16, 185, 129) if "Linux" in series_name else (59, 130, 246)
+    bg = (11, 15, 25)
+    img = Image.new("RGB", (W, H), bg)
+    glow = Image.new("L", (W // 4, H // 4), 0)
+    ImageDraw.Draw(glow).ellipse([W // 4 - 140, -60, W // 4 + 60, 140], fill=140)
+    glow = glow.filter(ImageFilter.GaussianBlur(30)).resize((W, H))
+    img = Image.composite(Image.new("RGB", (W, H), _mix(acc, bg, 0.5)), img, glow)
+    d = ImageDraw.Draw(img)
+    d.text((M, 110), series_name.upper(), font=F("SemiBold", 30), fill=acc)
+    d.text((M, 150), f"DAY {ep:02d}", font=F("Bold", 170), fill=(255, 255, 255))
+    d.text((M + 8, 350), f"of {total}", font=F("Medium", 30), fill=(140, 150, 170))
+    # progress bar
+    d.rounded_rectangle([M, 410, W - M, 422], radius=6, fill=(38, 46, 64))
+    d.rounded_rectangle([M, 410, M + int((W - 2 * M) * ep / max(total, 1)), 422], radius=6, fill=acc)
+    f, lines, s = _fit(d, headline, "Bold", W - 2 * M, 70, 46, 3)
+    y = 480
+    for l in lines:
+        d.text((M, y), l, font=f, fill=(245, 247, 250))
+        y += int(s * 1.2)
+    y += 40
+    cmds = [c for c in commands[:3] if c]
+    if cmds:
+        box_h = 70 + len(cmds) * 64
+        d.rounded_rectangle([M, y, W - M, y + box_h], radius=20, fill=(24, 30, 44))
+        for i, c in enumerate([(255, 95, 86), (255, 189, 46), (39, 201, 63)]):
+            d.ellipse([M + 26 + i * 30, y + 22, M + 42 + i * 30, y + 38], fill=c)
+        yy = y + 62
+        for c in cmds:
+            cf, cl, cs = _fit(d, c, "Medium", W - 2 * M - 110, 34, 24, 1)
+            d.text((M + 34, yy), "$", font=F("Bold", 34), fill=acc)
+            d.text((M + 74, yy), cl[0], font=cf, fill=(214, 222, 235))
+            yy += 64
+    _name_tag(img, d, photo, name, title, M, H - 190, (245, 247, 250), (140, 150, 168), acc, av=96)
+    return _save(img, out)

@@ -83,7 +83,7 @@ topics:
     news: false
   - key: nexttoppers
     tag: "NEXT TOPPERS"
-    brief: "Next Toppers, but from a NEW angle every time (never the generic 'what great teachers taught me', never lecturing): e.g. the IT/infra behind live classes for many students, scaling for exam-season traffic, a day in the IT team, a specific achievement or milestone found by web search. Names are optional: keep it simple; only when a founder really fits, write 'Digraj Sir', 'Shobhit Sir' or 'Prashant Sir'. Sagar works at Next Toppers as IT Manager. Never invent facts or numbers."
+    brief: "Next Toppers, but from a NEW angle every time (never the generic 'what great teachers taught me', never lecturing): e.g. the IT/infra behind live classes for many students, scaling for exam-season traffic, a day in the IT team, a specific achievement, launch, result or milestone found by web search, ESPECIALLY from Next Toppers' own YouTube, Instagram and Facebook pages (recent videos, announcements, student results). Names are optional: keep it simple; only when a founder really fits, write 'Digraj Sir', 'Shobhit Sir' or 'Prashant Sir'. Sagar works at Next Toppers as IT Manager. Never invent facts or numbers."
     news: true
 
 # Extra context about you and Next Toppers that the writer should know (edit freely)
@@ -94,3 +94,52 @@ about_me: >
 nexttoppers_note: >
   Next Toppers is an education platform/YouTube channel for school students. Sagar is its
   IT Manager and works with its founders and educators Digraj Sir, Shobhit Sir and Prashant Sir (always add 'Sir').
+
+# Learning series (teaching is welcome here): one episode at a time, each builds on the last.
+series_every: 3   # every 3rd new draft is the next series episode
+series:
+  - {name: "Linux Shell Scripting from Zero", topics: [
+      "Why every DevOps/cloud engineer needs the shell: terminal, shell, bash vs zsh, your first commands",
+      "Files and navigation: ls, cd, pwd, cp, mv, rm, find, permissions (chmod/chown) explained simply",
+      "Your first bash script: shebang, variables, echo, read, running it with chmod +x",
+      "Conditions in bash: if/else, test [ ], file checks, exit codes and $?",
+      "Loops in bash: for, while, looping over files and lines, a real backup script",
+      "Functions, arguments ($1, $@), and making scripts reusable",
+      "Text superpowers: grep, sed, awk, cut, sort, uniq with real log examples",
+      "Pipes, redirection, stdin/stdout/stderr, xargs and tee",
+      "Scheduling and automation: cron, systemd timers, logging your scripts",
+      "Writing safe scripts: set -euo pipefail, quoting, shellcheck, a production-ready template"]}
+  - {name: "DevOps from Zero", topics: [
+      "What DevOps really is: culture + automation + measurement, the DevOps lifecycle and the roadmap.sh learning path",
+      "Git basics: repo, commit, branch, merge, rebase, and why distributed version control matters",
+      "GitHub vs GitLab vs Bitbucket: pull/merge requests, code review, branch protection, team workflows",
+      "Jira and Slack in DevOps teams: issues, sprints, boards, ChatOps and pipeline notifications",
+      "CI/CD explained: continuous integration, delivery vs deployment, a pipeline from commit to production",
+      "GitHub Actions: workflow file, jobs, steps, runners, secrets, a build-test-deploy pipeline",
+      "GitLab CI/CD: .gitlab-ci.yml, stages, runners, artifacts, environments",
+      "Jenkins: self-hosted automation server, Jenkinsfile, agents, plugins, when it still makes sense",
+      "CircleCI and Azure DevOps: managed pipelines for cloud and enterprise teams, how they compare",
+      "Containers vs virtual machines: why Docker changed everything",
+      "Docker basics: images, containers, Dockerfile line by line, build and run",
+      "Docker in practice: volumes, networks, docker compose, multi-stage builds, small secure images",
+      "Why Kubernetes: what it solves, cluster, nodes, control plane in plain words",
+      "Kubernetes core objects: Pod, Deployment, Service, ConfigMap, Secret with a YAML walkthrough",
+      "Kubernetes networking and storage: Service types, Ingress, PersistentVolumes, StatefulSets",
+      "Helm: charts, values.yaml, templates, install/upgrade/rollback",
+      "GitOps with Argo CD: desired state in Git, sync, drift detection, rollback",
+      "Infrastructure as Code: why it matters, declarative vs imperative",
+      "Terraform: providers, resources, state, plan/apply, modules",
+      "Pulumi: infrastructure with real programming languages, Terraform vs Pulumi",
+      "Ansible: inventory, playbooks, roles, idempotency",
+      "Puppet and Chef: agent-based configuration management, where they fit today vs Ansible",
+      "Observability 101: logs, metrics, traces, and why monitoring is not observability",
+      "Prometheus: scraping metrics, exporters, PromQL basics, alerting rules",
+      "Grafana: dashboards for metrics and logs, a first useful dashboard",
+      "Logging with the ELK stack and Grafana Loki: collect, search and analyse logs",
+      "Datadog: all-in-one monitoring, tracing and logs, when SaaS beats self-hosted",
+      "Secrets management with HashiCorp Vault: dynamic secrets, encryption, policies",
+      "Scanning for vulnerabilities: Trivy for containers, OWASP ZAP for web apps, Aqua Security",
+      "SonarQube: static code analysis for bugs, code smells and security issues in the pipeline",
+      "DevSecOps: putting Vault, Trivy, ZAP and SonarQube together in one secure pipeline",
+      "SRE basics: SLIs, SLOs, error budgets, incident response and postmortems",
+      "Your DevOps starter stack and roadmap: which tools in which order, a portfolio project, interview prep"]}

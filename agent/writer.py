@@ -346,6 +346,73 @@ def editor_check(text, recent_texts):
     return {"score": int(r.get("score", 10)), "fix": r.get("fix", "")}
 
 
+def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, today):
+    """One episode of his learning series. Here teaching IS the point (he asked for it)."""
+    parts = [
+        f"Today is {today}. Write episode {ep} of {total} of his LinkedIn learning series \"{series_name}\".",
+        f"This episode: {topic}.",
+        (f"Previous episode was: {prev_topic}. Link back in one short line." if prev_topic else
+         "This is episode 1: say in one line what the series is and who it is for."),
+        (f"Next episode will be: {next_topic}. Tease it in the last lines." if next_topic else
+         "This is the last episode: wrap up the series."),
+        "SERIES RULES (these override the 'no teaching' rule for this post only): this post DOES teach, for a "
+        "global audience of beginners, students, career-switchers and working engineers. Clear, friendly, "
+        "practical. Start with a strong hook that says why this matters in real jobs. Explain the concept in plain "
+        "words with a real-world analogy, then show real commands or a short code/YAML snippet (plain text, max 8 "
+        "lines, no markdown code fences), then 2-3 common mistakes or pro tips from his own work as an IT Manager. "
+        "Add a tiny practice task ('Try this today: ...'). 180-300 words. Start the post with the series label "
+        f"line exactly like: \"{series_name} | Day {ep}\". Ask people to follow the series and comment 'done' when "
+        "they finish the practice task. 8-12 hashtags with global reach (#DevOps #Linux #LearnDevOps #Kubernetes "
+        "#Docker #CloudComputing #100DaysOfCode #TechCareers #SoftwareEngineering ... as relevant).",
+        "For the image: headline = the episode title (max 7 words); points = exactly 3 short real commands or "
+        "keywords from the episode (max 32 characters each, e.g. 'chmod +x backup.sh', 'docker run -d nginx'); "
+        "subline = one sentence on what you will learn.",
+        POST_SCHEMA_HINT,
+    ]
+    text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}])
+    m = re.search(r"<post_json>(.*?)</post_json>", text, re.S)
+    data = json.loads(m.group(1) if m else text[text.find("{"): text.rfind("}") + 1])
+    for k in ("subject", "headline", "text"):
+        if not data.get(k):
+            raise ValueError(f"Claude's series draft is missing {k}")
+    data["text"] = ensure_hashtags(respectful(data["text"]), "devops_tools", minimum=8)
+    for k in ("sources", "points"):
+        data.setdefault(k, [])
+    data.setdefault("subline", "")
+    data.setdefault("viral_tip", "")
+    return data
+
+
+STRATEGY_SCHEMA = {
+    "type": "object",
+    "properties": {
+        "summary": {"type": "string"},
+        "do_more": {"type": "array", "items": {"type": "string"}},
+        "do_less": {"type": "array", "items": {"type": "string"}},
+        "best_topics": {"type": "array", "items": {"type": "string"}},
+        "best_formats": {"type": "array", "items": {"type": "string"}},
+    },
+    "required": ["summary", "do_more", "do_less", "best_topics", "best_formats"],
+    "additionalProperties": False,
+}
+
+
+def review_strategy(rows, topic_keys, format_names):
+    """Look at how his posts actually performed and decide what to do more / less of."""
+    prompt = ("Here are his published LinkedIn posts with their numbers (views = impressions):\n\n" +
+              "\n\n".join(rows) +
+              "\n\nAct as a LinkedIn growth strategist. Compare the posts: which topics, formats, image styles, "
+              "hooks, lengths, posting times and hashtag sets got the most views, reactions and especially "
+              "comments? Be concrete and honest; with little data, say what to test next. "
+              f"best_topics must be chosen from: {topic_keys}. best_formats from: {format_names}. "
+              "summary: 2-3 short sentences in simple Hinglish for him. do_more / do_less: 2-4 concrete rules each "
+              "for the writer.")
+    out = _call("You analyse LinkedIn post performance precisely and give practical rules.",
+                [{"role": "user", "content": prompt}], max_tokens=4000, effort="medium",
+                output_format={"type": "json_schema", "schema": STRATEGY_SCHEMA})
+    return json.loads(out[out.find("{"): out.rfind("}") + 1])
+
+
 COMMAND_SCHEMA = {
     "type": "object",
     "properties": {
@@ -354,7 +421,7 @@ COMMAND_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "action": {"type": "string", "enum": ["approve", "pause", "resume", "post_now", "stats", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
+                    "action": {"type": "string", "enum": ["approve", "pause", "resume", "series", "post_now", "stats", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
                     "ids": {"type": "array", "items": {"type": "integer"}},
                     "instructions": {"type": "string"},
                     "count": {"type": "integer"},
@@ -389,6 +456,8 @@ Convert it to actions on the drafts above.
 - change: rewrite the post WORDING of these drafts; put exactly what he wants changed in instructions.
 - image: he wants only the image/photo/picture/design changed and the post wording kept exactly the same
   (e.g. "image change karo 2", "photo badlo", "change pic of 1"); instructions = any wish for the image.
+- series: he wants the next episode(s) of his learning series (Linux shell scripting / DevOps from zero:
+  "series post do", "learning post", "devops seekhne wala post", "next episode"). count = how many.
 - pause: stop all posting ("posting band karo", "stop posting"). resume: start posting again ("resume", "posting chalu karo").
 - reject: discard these drafts. unschedule: move an approved draft back to waiting.
 - new: he wants a post now; if he gives his own idea/thought/topic ("idea: ...", "is pe post likho ..."), put

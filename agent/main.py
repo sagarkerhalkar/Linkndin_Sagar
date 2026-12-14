@@ -86,6 +86,12 @@ def render(cfg, d, extra="", state=None, new_photo=False):
             return
         if style == "none":
             style = d["image_style"] = "photo"
+        if style == "series" and d.get("series"):
+            sr = d["series"]
+            templates.series_card(path, sr["name"], sr["ep"], sr["total"], d["headline"], d.get("points") or [],
+                                  cfg["name"], cfg["title"], ph)
+            d["image"] = str(path.relative_to(ROOT))
+            return
         if style == "stat" and not d.get("big_number"):
             style = "quote"
         if style != "leader":
@@ -183,6 +189,11 @@ def too_similar(data, state):
 
 
 def next_format(state):
+    import random
+    best = (state.get("strategy") or {}).get("best_formats") or []
+    pool = [f for f in writer.FORMATS if f["name"] in best]
+    if pool and random.random() < 0.4:  # lean towards what performed best
+        return random.choice(pool)
     i = state.get("format_index", 0)
     state["format_index"] = i + 1
     return writer.FORMATS[i % len(writer.FORMATS)]
@@ -191,10 +202,56 @@ def next_format(state):
 IMAGE_STYLES = ["leader", "quote", "photo", "stat", "terminal"]
 
 
-def new_draft(cfg, state, topic_hint=""):
+def series_episodes(cfg):
+    return [(sr["name"], i + 1, len(sr["topics"]), t, sr["topics"][i - 1] if i else None,
+             sr["topics"][i + 1] if i + 1 < len(sr["topics"]) else None)
+            for sr in cfg.get("series", []) for i, t in enumerate(sr["topics"])]
+
+
+def series_draft(cfg, state):
+    eps = series_episodes(cfg)
+    pos = state.get("series_pos", 0)
+    if pos >= len(eps):
+        telegram.send_text("🎓 Learning series complete! Naya series chahiye to batao.")
+        return None
+    name, ep, total, topic, prev, nxt = eps[pos]
+    data = writer.write_series_post(name, ep, total, topic, prev, nxt, now_local(cfg).date().isoformat())
+    state["series_pos"] = pos + 1
+    d = {"id": state["next_id"], "topic": "devops_tools", "tag": f"{name.upper()} · DAY {ep}", "status": "pending",
+         "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data,
+         "format": "series", "image_style": "series", "series": {"name": name, "ep": ep, "total": total}}
+    state["next_id"] += 1
+    render(cfg, d, state=state)
+    state["drafts"].append(d)
+    save_state(state)
+    send_draft(d, note=f"🎓 Learning series: {name}, Day {ep}/{total}\n\n")
+    return d
+
+
+def pick_topic(cfg, state):
+    """Rotate through topics; half the time lean towards the topics that performed best."""
+    import random
     topics = cfg["topics"]
-    topic = dict(topics[state["topic_index"] % len(topics)])
+    best = (state.get("strategy") or {}).get("best_topics") or []
+    pool = [t for t in topics if t["key"] in best]
+    if pool and random.random() < 0.5:
+        return dict(random.choice(pool))
+    t = dict(topics[state["topic_index"] % len(topics)])
     state["topic_index"] += 1
+    return t
+
+
+def new_draft(cfg, state, topic_hint=""):
+    every = cfg.get("series_every", 0)
+    state["draft_counter"] = state.get("draft_counter", 0) + 1
+    if not topic_hint and every and state["draft_counter"] % every == 0:
+        try:
+            d = series_draft(cfg, state)
+            if d:
+                return d
+        except Exception:
+            traceback.print_exc()
+    topic = pick_topic(cfg, state)
     if topic_hint:
         topic["brief"] = f"{topic_hint} (user's request)"
     recent, approved = build_context(state)
@@ -346,12 +403,83 @@ def performance_summary(state):
                      for i, r, c, d in rows[:8])
 
 
+def collect_stats(cfg, state):
+    """Read numbers of recent posts straight from LinkedIn (if the app has analytics permission)."""
+    from datetime import datetime, timedelta
+    now = now_local(cfg)
+    blocked = state.get("stats_api_blocked_at")
+    if blocked and now - datetime.fromisoformat(blocked) < timedelta(days=7):
+        return
+    last = state.get("stats_checked_at")
+    if last and now - datetime.fromisoformat(last) < timedelta(hours=6):
+        return
+    state["stats_checked_at"] = now.isoformat(timespec="minutes")
+    for d in drafts_with(state, "posted"):
+        if not d.get("posted_urn") or not d.get("posted_at"):
+            continue
+        age = now - datetime.fromisoformat(d["posted_at"])
+        if age < timedelta(hours=12) or age > timedelta(days=21):
+            continue
+        try:
+            st = linkedin.post_stats(d["posted_urn"])
+        except PermissionError:
+            state["stats_api_blocked_at"] = now.isoformat(timespec="minutes")
+            print("LinkedIn analytics API not allowed for this app; using Telegram screenshots instead.")
+            break
+        except Exception:
+            traceback.print_exc()
+            continue
+        if st:
+            d["stats"] = st
+            d["stats_at"] = now.isoformat(timespec="minutes")
+            d["stats_source"] = "linkedin"
+    save_state(state)
+
+
+def stats_rows(state):
+    rows = []
+    for d in drafts_with(state, "posted"):
+        if d.get("stats"):
+            rows.append(f"#{d['id']} topic={d['topic']} format={d.get('format', '?')} image={d.get('image_style', '?')} "
+                        f"posted={d.get('posted_at', '?')} words={len(d['text'].split())} stats={d['stats']}\n"
+                        f"hook: {d['text'].splitlines()[0][:150]}\n"
+                        f"hashtags: {' '.join(w for w in d['text'].split() if w.startswith('#'))}")
+    return rows
+
+
+def update_strategy(cfg, state):
+    """When new numbers arrive, work out what's landing and steer the next drafts towards it."""
+    rows = stats_rows(state)
+    sig = len(rows), sum(len(str(d.get("stats"))) for d in drafts_with(state, "posted"))
+    if len(rows) < 3 or state.get("strategy_sig") == list(sig):
+        return
+    try:
+        st = writer.review_strategy(rows, [t["key"] for t in cfg["topics"]], [f["name"] for f in writer.FORMATS])
+    except Exception:
+        traceback.print_exc()
+        return
+    state["strategy"], state["strategy_sig"] = st, list(sig)
+    save_state(state)
+    telegram.send_text("📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\n" + st["summary"] +
+                       "\n\nAb se zyada: " + "; ".join(st["do_more"]) + "\nKam: " + "; ".join(st["do_less"]))
+
+
+def performance_text(state):
+    st = state.get("strategy")
+    base = performance_summary(state)
+    if st:
+        base += ("\n\nSTRATEGY from real numbers (follow it):\nDo more: " + "; ".join(st["do_more"]) +
+                 "\nDo less: " + "; ".join(st["do_less"]))
+    return base
+
+
 def ask_for_stats(cfg, state):
     """Two days after a post goes live, ask him for its numbers (LinkedIn doesn't share them with this app)."""
     from datetime import datetime
     now = now_local(cfg)
     for d in drafts_with(state, "posted"):
-        if d.get("stats") or d.get("stats_asked") or not d.get("posted_at"):
+        if d.get("stats") or d.get("stats_asked") or not d.get("posted_at") or \
+                (d.get("posted_urn") and not state.get("stats_api_blocked_at")):
             continue
         if (now - datetime.fromisoformat(d["posted_at"])).total_seconds() > 48 * 3600:
             d["stats_asked"] = True
@@ -416,6 +544,12 @@ def do_actions(cfg, state, actions, text):
                 state["paused"] = False  # he paused "till I approve"; approving starts posting again
                 done.append("▶️ Posting resumed.")
             telegram.send_text("✅ Approved:\n" + "\n".join(done) if done else "Koi pending draft nahi mila. 'list' bhejo.")
+        elif act == "series":
+            n = max(1, min(a.get("count") or 1, 5))
+            telegram.send_text(f"🎓 Learning series ke next {n} episode bana raha hoon...")
+            for _ in range(n):
+                if not series_draft(cfg, state):
+                    break
         elif act == "pause":
             state["paused"] = True
             telegram.send_text("⏸️ Posting paused. Kuch bhi LinkedIn pe nahi jayega jab tak aap approve/'resume' nahi bolte.")
@@ -541,6 +675,11 @@ def rewrite_requested(cfg, state):
         if items.get("pause"):
             state["paused"] = True
             telegram.send_text("⏸️ Posting paused. Approve kiye bina kuch LinkedIn pe nahi jayega.")
+        for _ in range(items.get("series", 0)):
+            try:
+                series_draft(cfg, state)
+            except Exception:
+                traceback.print_exc()
         items = items.get("rewrite", [])
     save_state(state)
     if len(items) > 1:
@@ -654,7 +793,9 @@ def run():
             d["text"] = writer.ensure_hashtags(d["text"], d.get("topic", ""))
         save_state(state)
         telegram.send_text("#️⃣ Sab pending/approved drafts me ab 8+ hashtags hain (global + niche). Wording same hai.")
-    cfg["_performance"] = performance_summary(state)
+    collect_stats(cfg, state)
+    update_strategy(cfg, state)
+    cfg["_performance"] = performance_text(state)
     writer.init(cfg)
     replace_posted(cfg, state)
     rewrite_requested(cfg, state)

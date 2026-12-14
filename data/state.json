@@ -249,7 +249,10 @@
       "old_urns": [
         "urn:li:share:7537479165890076675"
       ],
-      "stats_asked": true
+      "stats_asked": true,
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 8,

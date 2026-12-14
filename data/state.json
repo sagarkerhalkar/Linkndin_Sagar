@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 83569577,
-  "next_id": 42,
+  "telegram_offset": 83569578,
+  "next_id": 43,
   "topic_index": 36,
   "drafts": [
     {
@@ -1379,7 +1379,7 @@
       "id": 40,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 2",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-14T20:57+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -1416,7 +1416,8 @@
       "old_texts": [
         "Linux Shell Scripting from Zero | Day 2\n\nrm doesn't send anything to a Recycle Bin, because Linux doesn't have one. The file is gone, and the terminal won't ask twice unless you tell it to.\n\nThat's why I want you comfortable with files and folders before you write a single script. (Day 1 covered what the shell is and your first commands.)\n\nI picture the filesystem as an office building. pwd tells you which room you're standing in, cd walks you to another one, and ls shows what's on the desk. Permissions are the keycards: one for the owner, one for the team (group), one for everyone else. Read = 4, write = 2, execute = 1. So 640 means the owner can read and write, the group can read, and everyone else gets nothing.\n\nThese are the commands I run almost daily:\n\npwd\ncd /var/log && ls -lh\ncp nginx.conf nginx.conf.bak\nmv old-report.csv archive/\nfind . -name \"*.log\" -mtime +7\nfind . -name \"*.log\" -mtime +7 -delete\nchmod 640 app.env\nsudo chown deploy:deploy app.env\n\nA few habits I picked up running real servers:\n\nRun find without -delete first and actually read the list it prints. Only once it looks right do you add -delete, with the exact same pattern.\n\n\"Permission denied\" is never a reason to reach for chmod 777. That gives write access to every user on the box. Run ls -l, see who owns the file, and fix the ownership with chown.\n\nBefore you edit a config, cp it to .bak. If the change goes wrong, your rollback is a single mv.\n\nYour task for today: make a folder called practice, create three files in it with touch, copy one, rename one, list them with find, then set one to 600 and check it with ls -l.\n\nFollow the series and comment 'done' when you've finished. Day 3 is your first bash script, from the shebang line through chmod +x to watching it run.\n\n#Linux #DevOps #LearnDevOps #ShellScripting #Bash #CloudComputing #SysAdmin #TechCareers #SoftwareEngineering #100DaysOfCode"
       ],
-      "photo_seed": 990913
+      "photo_seed": 990913,
+      "replaced_by": 42
     },
     {
       "id": 41,
@@ -1457,6 +1458,47 @@
       "photo_seed": 192404,
       "theme": "dark",
       "image": "data/images/post-41-192404.jpg"
+    },
+    {
+      "id": 42,
+      "topic": "devops_tools",
+      "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 2",
+      "status": "pending",
+      "created": "2026-12-14T21:11+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Cronpath relative path trap",
+      "headline": "Files, Paths and the Wrong Directory",
+      "subline": "Diagnose 'No such file' errors by checking where a command really runs.",
+      "statement": "No such file means the path is wrong. Permission denied means the path is right and the user isn't allowed.",
+      "big_number": "",
+      "big_number_label": "",
+      "points": [
+        "realpath -m config/app.yaml",
+        "find /srv -name app.yaml -type f",
+        "cd /srv/app || exit 1"
+      ],
+      "viral_tip": "Tuesday ya Wednesday subah 9-10 am IST post karo. First comment me poochho: 'Cron, systemd ya CI, aapko yeh error pehli baar kahan mila?' Isse real replies aayenge.",
+      "scene": "Seated at a wooden desk in a quiet, book-lined co-working library, laptop open showing a terminal, olive overshirt over a white tee, leaning forward and pointing at the screen with a focused half-smile.",
+      "text": "Linux Shell Scripting · Day 2/10\nls shows config/app.yaml sitting right there, and cp still insists it doesn't exist:\n\ncp: cannot stat 'config/app.yaml': No such file or directory\n\nYou usually hit this the first time a command that worked by hand runs from cron, a systemd unit or a CI job. Nothing is wrong with the file. The job just started in a different directory than you assumed.\n\nStep 1: ask the job where it is, not your terminal. Put this before the cp:\npwd > /tmp/where.txt\nUnder cron it typically prints the user's home (/home/deploy, say) rather than /srv/app.\n\nStep 2: check what the relative path actually resolved to:\nrealpath -m config/app.yaml → /home/deploy/config/app.yaml\nThat's the wrong tree. The -m flag lets realpath resolve the path even though nothing exists there.\n\nStep 3: find where the file really lives:\nfind /srv -name app.yaml -type f → /srv/app/config/app.yaml\n\nRead the error wording carefully, because the two common ones point at different problems with different fixes. \"No such file or directory\" means the path is wrong. \"Permission denied\" means the path is right but the user isn't allowed, and ls -l on the file and its folder will show who owns them.\n\nThe fix is absolute paths, or an explicit cd that stops if it fails:\ncd /srv/app || exit 1\ncp -a config/app.yaml config/app.yaml.bak\n\nThe || exit 1 is easy to skip and shouldn't be. Without it, a failed cd leaves the job wherever it started, and the next mv or rm runs there instead.\n\nIn anything automated I never trust the current directory. I use full paths, or cd with || exit.\n\nDay 3: your first bash script, built around exactly that habit.\n\n#Linux #ShellScripting #Bash #SysAdmin #DevOps #LearnDevOps #CloudComputing #Automation #TechCareers #SoftwareEngineering",
+      "sources": [],
+      "series_style": "broken → fixed",
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "Linux Shell Scripting from Zero",
+        "ep": 2,
+        "total": 10,
+        "pos": 1
+      },
+      "reserved_slot": [
+        "2026-12-15",
+        "08:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 756119,
+      "theme": "light",
+      "image": "data/images/post-42-756119.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -1490,7 +1532,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 23,
-      "rejected": 19
+      "rejected": 20
     }
   },
   "next_photo": 24,
@@ -1637,5 +1679,8 @@
     "Redesign the post",
     "No #38 post ko dubara bano"
   ],
-  "learned_date": "2026-12-14"
+  "learned_date": "2026-12-14",
+  "series_style": {
+    "1": 3
+  }
 }

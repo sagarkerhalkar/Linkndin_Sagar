@@ -1,25 +1,24 @@
 # What Sagar likes (learned from feedback)
 
 - Write in Sagar's first-person voice as an IT Manager running real infrastructure: one clear opinion, real reasoning, and one concrete technical detail (config, cost, outage, trade-off) that invites replies.
-- Anchor every post in his own incident, number, or result. Include real numbers or outcomes; a strong angle without them feels unfinished.
+- Anchor every post in his own incident, number, or result. Real numbers or outcomes are needed; a strong angle without them feels unfinished. Flag vendor numbers as the vendor's claims.
+- Hooks need personal stake and urgency: contrarian, clear, grounded, and quick to the point. Avoid soft or abstract openers ("still deserves your attention", "I work in IT. But..."). Strong example: "Wasn't a model. It was a budget."
 - Generic or widely covered ideas (GitOps pitch, Allspaw/DORA, Prime Video monolith, CVE news) score low unless he adds a personal angle. On common news, lead with his own reframe (e.g., patching → "who can create CRDs") and back it with personal proof.
-- Hooks need a personal stake and real urgency: contrarian, clear, grounded. Avoid soft, common, or abstract openers ("still deserves your attention", "I work in IT. But...") that create no tension. Example of strong: "Wasn't a model. It was a budget."
-- Use a humble peer voice sharing his own experience. Never use "lesson", "teach", or "leaders should". Avoid generic takeaways with no real example.
-- Keep the tone professional and confident, like big-company tech leaders. No marketing tone, hype hooks, or "repost/follow/save" lines.
+- Use a humble peer voice sharing his own experience. Never use "lesson", "teach", or "leaders should". Avoid generic takeaways.
+- Tone: professional and confident, like big-company tech leaders. No marketing tone, hype hooks, or "repost/follow/save" lines.
 - One focused idea per post. Don't stack topics or name-drop frameworks.
-- Keep posts light and scannable, not dense. A short checklist (arrows work) adds value if it's personal, not instructional.
-- Build on something real from the last 7 days (cite the source) or a specific moment from his own work.
-- Niche topics need a story or visual hook to stop the scroll.
+- Keep posts light and scannable. A short checklist (arrows work) adds value if personal, not instructional. Practical questions usable on Monday morning score well.
+- Build on something real from the last 7 days (cite the source) or a specific moment from his own work. News older than 1-2 weeks lowers reach.
+- Niche topics (e.g., data/cloud cost) need a story or visual hook to stop the scroll.
 - End with a specific question about the reader's own experience, and vary the ending's shape.
 - Favor engineering culture, accountability, and ownership with a leadership voice, without preaching.
-- Hashtags should help global reach, not only local or tagging-style audiences. Thanking people by name helps their audiences but is not enough for reach.
-- Suit Indian audiences for visual and timing (avoid Saturday night).
+- Hashtags should help global reach, not only local or tagging-style audiences. Thanking people by name is not enough for reach.
+- Suit Indian audiences for visuals and timing (avoid Saturday night).
 - Rewrites must be genuinely fresh: new subject, headline, opening, structure, rhythm, ending. Don't repeat prior rewrites.
 - Already rewritten (don't repeat): Flash tiering decision, Graviton migration bottleneck, Pinning GitHub Actions, Terraform saved plan, Nitro sandboxes pod isolation, Segment spinner thinking, Wear-based NVMe replacement, Azure regional price rise, Helm versus Kustomize, Recording restore moment, Approved in six minutes, Burnrate paging student joins, Quote versus spot.
-- Strongest approved examples: Shell first day; Struck memory line; Aftermath traffic doubts; Argo self-heal; Educators Next Toppers (heartfelt, respectful of teachers; line "The platform is the road" was strong; needs a sharper hook, a real example, and global hashtags); Drift production truth; Kubernetes CRD patch; Athena DuckDB simplicity; Switches outlive servers; Mesh versus wired campus; Gateway hard stop outage; Noout console trust.
+- Strongest approved: Shell first day; Struck memory line; Aftermath traffic doubts; Argo self-heal; Educators Next Toppers (needs sharper hook, real example, global hashtags; "The platform is the road" was strong); Drift production truth; Kubernetes CRD patch; Athena DuckDB simplicity (sharpen hook and proof); Switches outlive servers; Mesh versus wired campus; Gateway hard stop outage; Noout console trust.
 - Other approved: Rollback rehearsal; OpenTofu licence risk; Blameless postmortems (needs numbers, narrower focus); Bedrock agent guardrails; OpenTelemetry Collector; Pull request security agents; Knight deployment speed.
 - Topics in play: observability; infrastructure security; AI agent guardrails and budgets; CI/CD supply chain; IaC; Kubernetes packaging and GitOps; autoscaling and capacity; storage tiering; cloud migration and pricing; deployment safety and rollback; network and hardware longevity.
-- Next Toppers angle: hands-on IT behind a fast-growing ed-tech (live classes, exam-day spikes, network redundancy, cloud + on-prem, monitoring, failover). Give 2-3 concrete details a CXO can use, ideally from a real recent moment (cite source). Keep it light and human, with no technical lecturing.
-- Next Toppers: avoid the framings "I work in technology", "lessons from teachers", and "invisible technology". Mention founders (Digraj Sir, Shobhit Sir, Prashant Sir) respectfully only if it truly fits.
+- Next Toppers angle: hands-on IT behind a fast-growing ed-tech (live classes, exam-day spikes, network redundancy, cloud + on-prem, monitoring, failover). Give 2-3 concrete details a CXO can use, ideally from a recent real moment (cite source). Light, human, no technical lecturing. Avoid "I work in technology", "lessons from teachers", "invisible technology". Mention founders (Digraj Sir, Shobhit Sir, Prashant Sir) respectfully only if it truly fits.
 - Rejected topics (avoid unless asked): Astra cost per task; Platform product mindset; Kubernetes upgrade debt; Calendar laptop refresh; Terraform saved plan; Wear-based NVMe replacement; Hypervisor exit is restore; Egress bill prediction; Rental GPU call; Agent identity badge.
-- Images: when asked, change only the image and keep the wording identical. With no direction, vary scenes. Avoid a conference-stage podium speaker, a seated standing-desk office (two monitors, rolled sleeves, light blue shirt), and a server-room aisle (dark jacket, holding tablet).
+- Images: when asked, change only the image and keep wording identical. With no direction, vary scenes. Avoid a conference-stage podium speaker, a seated standing-desk office (two monitors, rolled sleeves, light blue shirt), and a server-room aisle (dark jacket, holding tablet).

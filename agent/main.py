@@ -731,6 +731,8 @@ def do_actions(cfg, state, actions, text):
             done = []
             for i in ids:
                 d = find_draft(state, i)
+                if d and d["status"] == "approved" and a.get("date"):
+                    d["status"] = "pending"  # already approved, he wants a different date/time: move it
                 if d and d["status"] == "pending":
                     d["status"] = "approved"
                     if a.get("date"):  # "approve 3, 18 Dec ko post karo"
@@ -929,6 +931,11 @@ def rewrite_requested(cfg, state):
                 series_draft(cfg, state)
             except Exception:
                 traceback.print_exc()
+        for it in items.get("set_slot", []):
+            d = find_draft(state, it["id"])
+            if d and d["status"] == "approved":
+                d["scheduled_date"], d["scheduled_time"] = it["date"], it["time"]
+                telegram.send_text(f"📅 #{d['id']} {d['subject']} → {nice_date(it['date'])} {it['time']}")
         items = items.get("rewrite", [])
     save_state(state)
     if len(items) > 1:

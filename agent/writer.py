@@ -526,7 +526,10 @@ Convert it to actions on the drafts above.
 - series: he wants the next episode(s) of his learning series (Linux shell scripting / DevOps from zero:
   "series post do", "learning post", "devops seekhne wala post", "next episode"). count = how many.
 - approve with a date/time: "approve 3, 18 dec ko post karo", "kal post karna", "approve 2 friday 6 pm" -> approve
-  with date = YYYY-MM-DD (resolve using today's date above) and time = HH:MM 24h or "". Otherwise date="" time="".
+  with date = YYYY-MM-DD (resolve using today's date above) and time = HH:MM 24h ("morning 8am"/"subah 8 baje" ->
+  "08:00", "shaam 6" -> "18:00", "raat 9" -> "21:00") or "" if no time said. Also use approve+date/time when he
+  wants to MOVE an already approved post to another date/time ("#38 15 dec morning 8 am ko jayegi").
+  Otherwise date="" time="".
 - style_example: he pastes one of HIS OWN old LinkedIn posts ("my old post: ...", "ye mera purana post hai");
   instructions = the full post text exactly.
 - my_analysis: he wants an analysis of HIS OWN LinkedIn posts ("linkedin analysis", "meri post ka analysis",

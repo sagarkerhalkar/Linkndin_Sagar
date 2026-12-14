@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569566,
+  "telegram_offset": 83569568,
   "next_id": 39,
   "topic_index": 36,
   "drafts": [
@@ -1491,7 +1491,9 @@
   "his_messages": [
     "Next draft",
     "#38 goes on 15 dec not 14 dec",
-    "15 dec morning 8Am ko jayegi #38"
+    "15 dec morning 8Am ko jayegi #38",
+    "Yah wali post 15 December ko subah 8:00 baje jayegi",
+    "🎓 Learning series: Linux Shell Scripting from Zero, Day 2/10 · approve karo to Tue 15 Dec 11:00 ko jayega\n\nDraft #38 · Navigation Files Permissions\n\nLinux Shell Scripting from Zero | Day 2\n\nOne wrong rm command can delete a production folder in a second. There is no recycle bin in Linux.\n\nThat is why this day matters. Yesterday we opened the terminal (Day 1). Today we learn to move around safely.\n\nThink of Linux as a building. Folders are rooms, files are things inside, and permissions are the d"
   ],
   "learned_date": "2026-12-14"
 }

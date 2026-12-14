@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569555,
-  "next_id": 35,
+  "next_id": 36,
   "topic_index": 34,
   "drafts": [
     {
@@ -1134,6 +1134,41 @@
       "photo_seed": 632892,
       "theme": "light",
       "image": "data/images/post-34-632892.jpg"
+    },
+    {
+      "id": 35,
+      "topic": "devops_tools",
+      "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 1",
+      "status": "pending",
+      "created": "2026-12-14T19:27+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Shell first day",
+      "headline": "Why Every Engineer Needs the Shell",
+      "subline": "Terminal, shell, bash vs zsh and your first commands, explained simply.",
+      "statement": "Cloud consoles change every year. The shell has barely changed in decades, and every DevOps tool still ends up there.",
+      "big_number": "10",
+      "big_number_label": "episodes, from zero to real scripts",
+      "points": [
+        "echo $SHELL",
+        "whoami",
+        "pwd"
+      ],
+      "viral_tip": "Post subah 8-9 baje IST, aur pehle comment mein 'Day 2 kal aayega' likh do. Bootcamp groups aur students ko tag karo, 'done' comments ka reply jaldi do.",
+      "scene": "casual-smart portrait at a clean home-office desk with a laptop showing a dark terminal window, soft window light, smiling, plain navy shirt, relaxed mood",
+      "text": "Linux Shell Scripting from Zero | Day 1\n\nMost real infrastructure work I do ends at a blinking cursor on a black screen.\n\nThis 10-part series takes you from zero to writing real shell scripts. It is for students, career-switchers and working engineers who want to stop fearing the terminal.\n\nWhy it matters: cloud consoles change every year. The shell barely changes. Docker, Kubernetes, Terraform and CI pipelines all end up running commands.\n\nA simple analogy:\n\nTerminal = the phone screen. It is just the window.\nShell = the person on the other end who understands what you say and acts on it.\nbash vs zsh = two people speaking the same language with different accents. bash is the default on most Linux servers. zsh is the default on macOS. Almost everything you learn here works in both.\n\nYour first commands:\n\necho $SHELL\nwhoami\nhostname\npwd\ndate\necho \"Hello, DevOps\"\n\nTips from my own work:\n\n1. Learn bash first. The servers you SSH into will almost always have it.\n2. Read the whole line before pressing Enter, especially with sudo. The shell trusts you completely.\n3. Use Tab to autocomplete and the up arrow for history. It saves time and typos.\n\nTry this today: open a terminal, run these six commands, and note which shell you are using.\n\nFollow the series, and comment \"done\" when you finish the practice task.\n\nNext up, Day 2: files and navigation with ls, cd, pwd, cp, mv, rm, find, plus permissions (chmod/chown) explained simply.\n\n#DevOps #Linux #LearnDevOps #Bash #CloudComputing #Kubernetes #Docker #TechCareers #SoftwareEngineering #100DaysOfCode",
+      "sources": [],
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "Linux Shell Scripting from Zero",
+        "ep": 1,
+        "total": 10
+      },
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 391596,
+      "theme": "dark",
+      "image": "data/images/post-35-391596.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -1299,5 +1334,6 @@
   "format_index": 28,
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-14T19:10+05:30",
-  "stats_api_blocked_at": "2026-12-14T19:10+05:30"
+  "stats_api_blocked_at": "2026-12-14T19:10+05:30",
+  "series_pos": 1
 }

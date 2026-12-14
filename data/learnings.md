@@ -1,24 +1,25 @@
 # What Sagar likes (learned from feedback)
 
-- Write in Sagar's first-person voice as an IT Manager running real infrastructure: one clear opinion, real reasoning, and one concrete technical detail (config, cost, outage, trade-off) that invites replies.
-- Anchor every post in his own real incident, number, or result. Personal angle lifts reach; generic or widely covered ideas (GitOps pitch, Allspaw/DORA, Prime Video monolith story) score low on originality.
-- Include real numbers or outcomes; a strong angle without them feels unfinished (Bedrock guardrails, Drift production truth, blameless postmortems).
-- Hooks need a personal stake: contrarian and clear, but grounded, not abstract ("Wasn't a model. It was a budget", "Most expensive question in operations").
-- Humble peer voice sharing his own experience. Never use "lesson", "teach", or "leaders should".
-- Tone: professional and confident, like big-company tech leaders. No marketing tone, no hype hooks, no "repost/follow/save" lines.
+- Write in Sagar's first-person voice as an IT Manager running real infrastructure. Give one clear opinion, real reasoning, and one concrete technical detail (config, cost, outage, trade-off) that invites replies.
+- Anchor every post in his own incident, number, or result. Generic or widely covered ideas (GitOps pitch, Allspaw/DORA, Prime Video monolith, CVE news) score low on originality unless he adds a personal angle.
+- On common news, lead with his own reframe (e.g., patching → "who can create CRDs"). Back it with personal proof, not just a checklist.
+- Include real numbers or outcomes. A strong angle without them feels unfinished.
+- Hooks need a personal stake and real urgency: contrarian, clear, grounded. Avoid soft or abstract openers like "still deserves your attention" ("Wasn't a model. It was a budget").
+- Use a humble peer voice sharing his own experience. Never use "lesson", "teach", or "leaders should".
+- Keep the tone professional and confident, like big-company tech leaders. No marketing tone, hype hooks, or "repost/follow/save" lines.
 - One focused idea per post. Don't stack topics or name-drop frameworks.
-- Practical takeaways (e.g., a short checklist usable Monday morning) add value, but keep them personal, not instructional.
-- Build on something real from the last 7 days (cite the source) or a specific moment from his own work. Widely covered news needs a distinct personal angle.
-- Rewrites must be genuinely fresh: new subject, headline, opening, structure, rhythm, ending. Don't repeat prior rewrites.
+- A short, scannable checklist (arrows work) adds value if it's personal, not instructional.
+- Build on something real from the last 7 days (cite the source) or a specific moment from his own work.
+- Niche topics need a story or visual hook to stop the scroll.
 - Keep posts light and scannable, not dense. Suit Indian audiences for visual and timing (avoid Saturday night).
-- End with a specific question about the reader's own experience; vary the ending's shape.
+- End with a specific question about the reader's own experience, and vary the ending's shape.
 - Favor engineering culture, accountability, and ownership with a leadership voice, without preaching.
-- Strongest approved examples: "Shell first day"; "Struck memory line"; "Aftermath traffic doubts"; "Argo self-heal observations"; "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity"; "Nitro sandboxes pod isolation"; "Segment spinner thinking"; "Azure regional price rise"; "Helm versus Kustomize"; "Switches outlive servers"; "Mesh versus wired campus"; "Quote versus spot"; "Recording restore moment"; "Burnrate paging student joins"; "Gateway hard stop outage"; "Noout console trust".
-- Other approved: "Rollback rehearsal"; "OpenTofu licence risk"; "Blameless postmortems ownership" (needs numbers, narrower focus); "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson".
-- Already rewritten (don't repeat): "Flash tiering decision", "Graviton migration bottleneck", "Pinning GitHub Actions", "Calendar laptop refresh", "Terraform saved plan", "Nitro sandboxes pod isolation", "Segment spinner thinking", "Wear-based NVMe replacement", "Azure regional price rise", "Helm versus Kustomize", "Recording restore moment", "Approved in six minutes", "Burnrate paging student joins", "Quote versus spot".
-- Topics in play: monitoring/observability; infrastructure security (GPU driver trust boundary, Nitro, console trust); AI agent guardrails/budgets; CI/CD supply-chain security; IaC/Terraform; Kubernetes packaging/GitOps; autoscaling/capacity; storage/tiering; cloud migration/pricing; laptop fleet refresh; deployment safety/rollback; network/hardware longevity.
-- Next Toppers angle: hands-on IT behind a fast-growing ed-tech (live classes, exam-day spikes, network redundancy, cloud + on-prem, monitoring, failover) with 2-3 concrete details a CXO can use. Light, simple, human, ideally a real recent moment (cite source). No technical lecturing.
-- Next Toppers: avoid earlier framings ("I work in technology", "lessons from teachers", "invisible technology").
-- Founders (Digraj Sir, Shobhit Sir, Prashant Sir): mention respectfully only if it truly fits; names optional.
-- Rejected topics (avoid unless asked): "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt", "Calendar laptop refresh", "Terraform saved plan", "Wear-based NVMe replacement", "Hypervisor exit is restore", "Egress bill prediction", "Rental GPU call", "Agent identity badge".
-- Images: when asked, change only the image, keep wording identical. With no direction, vary scenes. Avoid: conference-stage podium speaker; seated standing-desk office (two monitors, rolled sleeves, light blue shirt); server-room aisle (dark jacket, holding tablet).
+- Rewrites must be genuinely fresh: new subject, headline, opening, structure, rhythm, ending. Don't repeat prior rewrites.
+- Already rewritten (don't repeat): Flash tiering decision, Graviton migration bottleneck, Pinning GitHub Actions, Terraform saved plan, Nitro sandboxes pod isolation, Segment spinner thinking, Wear-based NVMe replacement, Azure regional price rise, Helm versus Kustomize, Recording restore moment, Approved in six minutes, Burnrate paging student joins, Quote versus spot.
+- Strongest approved examples: Shell first day; Struck memory line; Aftermath traffic doubts; Argo self-heal; Educators Next Toppers; Drift production truth; Kubernetes CRD patch; Athena DuckDB simplicity; Switches outlive servers; Mesh versus wired campus; Gateway hard stop outage; Noout console trust.
+- Other approved: Rollback rehearsal; OpenTofu licence risk; Blameless postmortems (needs numbers, narrower focus); Bedrock agent guardrails; OpenTelemetry Collector; Pull request security agents; Knight deployment speed.
+- Topics in play: observability; infrastructure security; AI agent guardrails and budgets; CI/CD supply chain; IaC; Kubernetes packaging and GitOps; autoscaling and capacity; storage tiering; cloud migration and pricing; deployment safety and rollback; network and hardware longevity.
+- Next Toppers angle: hands-on IT behind a fast-growing ed-tech (live classes, exam-day spikes, network redundancy, cloud + on-prem, monitoring, failover). Give 2-3 concrete details a CXO can use, ideally from a real recent moment (cite source). Keep it light and human, with no technical lecturing.
+- Next Toppers: avoid the framings "I work in technology", "lessons from teachers", and "invisible technology". Mention founders (Digraj Sir, Shobhit Sir, Prashant Sir) respectfully only if it truly fits.
+- Rejected topics (avoid unless asked): Astra cost per task; Platform product mindset; Kubernetes upgrade debt; Calendar laptop refresh; Terraform saved plan; Wear-based NVMe replacement; Hypervisor exit is restore; Egress bill prediction; Rental GPU call; Agent identity badge.
+- Images: when asked, change only the image and keep the wording identical. With no direction, vary scenes. Avoid a conference-stage podium speaker, a seated standing-desk office (two monitors, rolled sleeves, light blue shirt), and a server-room aisle (dark jacket, holding tablet).

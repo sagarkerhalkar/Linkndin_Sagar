@@ -105,7 +105,10 @@
       "old_urns": [
         "urn:li:share:7537477598398898176"
       ],
-      "stats_asked": true
+      "stats_asked": true,
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 4,
@@ -609,7 +612,8 @@
       "image": "data/images/post-18-57027.jpg",
       "scheduled_time": "19:38",
       "posted_urn": "urn:li:share:7537518830181502976",
-      "posted_at": "2026-12-12T19:38+05:30"
+      "posted_at": "2026-12-12T19:38+05:30",
+      "stats_asked": true
     },
     {
       "id": 19,

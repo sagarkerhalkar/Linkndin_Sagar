@@ -1,0 +1,17 @@
+{
+ "set_text": [
+  {
+   "id": 40,
+   "text": "Linux Shell Scripting \u00b7 Day 2/10\n\nOn a directory, the x bit has nothing to do with running anything.\n\nIt means \"you may enter\". That one detail explains a whole family of confusing errors.\n\nTry it:\nmkdir demo && touch demo/notes.txt\nchmod 644 demo\nls demo \u2192 works, because r lets you list the names\ncat demo/notes.txt \u2192 Permission denied\n\nOn a directory: r = read the list of names, w = create, delete or rename entries, x = go inside and reach anything you already know the name of.\n\nSo \"Permission denied\" on a file you can clearly see is usually not about the file. Check every directory on the path:\nnamei -l /var/www/app/config.yaml\n\nIt prints owner and mode for each step from / down. The broken link is almost always a parent directory missing x for your user.\n\nIt's also why chmod 777 seems to \"fix\" things: it hides which bit was missing. The real fix is usually one bit on one directory, plus chown so the service user owns its files.\n\nDay 3: your first script, and why it won't run until you chmod +x it.\n\n#Linux #ShellScripting #Bash #SysAdmin #DevOps #LearnDevOps #CloudComputing #TechCareers #SoftwareEngineering",
+   "subject": "Directory x bit",
+   "headline": "On a directory, x means enter",
+   "subline": "Find exactly which directory blocks a Permission denied error.",
+   "points": [
+    "chmod 644 demo",
+    "cat demo/notes.txt",
+    "namei -l /var/www/app"
+   ]
+  }
+ ],
+ "rewrite": []
+}

@@ -215,24 +215,48 @@ def series_episodes(cfg):
             for sr in cfg.get("series", []) for i, t in enumerate(sr["topics"])]
 
 
-def series_draft(cfg, state):
+def series_draft(cfg, state, pos=None, slot=None):
     eps = series_episodes(cfg)
-    pos = state.get("series_pos", 0)
+    advance = pos is None
+    pos = state.get("series_pos", 0) if pos is None else pos
     if pos >= len(eps):
         telegram.send_text("🎓 Learning series complete! Naya series chahiye to batao.")
         return None
     name, ep, total, topic, prev, nxt = eps[pos]
     data = writer.write_series_post(name, ep, total, topic, prev, nxt, now_local(cfg).date().isoformat())
-    state["series_pos"] = pos + 1
+    if advance:
+        state["series_pos"] = pos + 1
     d = {"id": state["next_id"], "topic": "devops_tools", "tag": f"{name.upper()} · DAY {ep}", "status": "pending",
          "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data,
-         "format": "series", "image_style": "series", "series": {"name": name, "ep": ep, "total": total}}
+         "format": "series", "image_style": "series", "series": {"name": name, "ep": ep, "total": total, "pos": pos}}
+    if slot:
+        d["reserved_slot"] = list(slot)
     state["next_id"] += 1
     render(cfg, d, state=state)
     state["drafts"].append(d)
     save_state(state)
-    send_draft(d, note=f"🎓 Learning series: {name}, Day {ep}/{total}\n\n")
+    when = f" · approve karo to {nice_date(slot[0])} {slot[1]} ko jayega" if slot else ""
+    send_draft(d, note=f"🎓 Learning series: {name}, Day {ep}/{total}{when}\n\n")
     return d
+
+
+def ensure_next_series(cfg, state):
+    """Strict order: once an episode is posted, the next one is drafted for the next day (series_time)."""
+    from datetime import date, timedelta
+    sd = [d for d in state["drafts"] if d.get("series")]
+    if not sd or any(d["status"] in ("pending", "approved") for d in sd):
+        return
+    posted = [d for d in sd if d["status"] == "posted" and d.get("posted_at")]
+    if not posted:
+        return
+    last = max(posted, key=lambda d: d["series"].get("pos", d["series"]["ep"] - 1))
+    pos = last["series"].get("pos", state.get("series_pos", 1) - 1) + 1
+    if pos >= len(series_episodes(cfg)):
+        return
+    day = max(date.fromisoformat(last["posted_at"][:10]) + timedelta(days=1), now_local(cfg).date() + timedelta(days=1)
+              if now_local(cfg).strftime("%H:%M") >= cfg.get("series_time", "11:00") else now_local(cfg).date())
+    state["series_pos"] = pos + 1
+    series_draft(cfg, state, pos=pos, slot=(day.isoformat(), cfg.get("series_time", "11:00")))
 
 
 def pick_topic(cfg, state):
@@ -565,6 +589,23 @@ def nexttoppers_analysis(cfg, state, force=False):
     telegram.send_text(f"(GitHub: data/analysis/{out.name}. Next Toppers posts ab isi se seekh kar banenge.)")
 
 
+def daily_learning(cfg, state):
+    """Once a day: learn his style and wishes from what he wrote and decided."""
+    today = now_local(cfg).date().isoformat()
+    if state.get("learned_date") == today or not state.get("his_messages"):
+        return
+    state["learned_date"] = today
+    dec = [f"{d['status']}: {d['subject']} ({d.get('format', '?')}, {d['topic']})" for d in state["drafts"][-25:]
+           if d["status"] in ("approved", "posted", "rejected")]
+    try:
+        writer.update_learnings("Daily review. His recent Telegram messages (learn what he wants and how he talks; "
+                                "his tone and wishes): " + " | ".join(state["his_messages"][-30:]) +
+                                ". His recent decisions: " + "; ".join(dec))
+    except Exception:
+        traceback.print_exc()
+    save_state(state)
+
+
 def cleanup_old(cfg, state, days=7):
     """Keep the repo small: analysis files and images of posts older than 7 days are deleted."""
     from datetime import datetime, timedelta
@@ -668,6 +709,7 @@ def handle_message(cfg, state, msg):
         telegram.send_text(HELP)
         return
     telegram.send_text("👍 Samajh raha hoon...")
+    state["his_messages"] = (state.get("his_messages") or [])[-49:] + [text[:500]]
     if state.get("awaiting_edit"):
         i = state.pop("awaiting_edit")
         save_state(state)
@@ -691,7 +733,18 @@ def do_actions(cfg, state, actions, text):
                 d = find_draft(state, i)
                 if d and d["status"] == "pending":
                     d["status"] = "approved"
-                    assign_slot(cfg, state, d)
+                    if a.get("date"):  # "approve 3, 18 Dec ko post karo"
+                        taken = {slot_of(cfg, x) for x in drafts_with(state, "approved", "posted") if x is not d
+                                 and x.get("scheduled_date")}
+                        for t in [a.get("time") or cfg["post_time"], cfg["post_time"], "10:00", "12:00", "18:00", "21:00"]:
+                            if t and (a["date"], t) not in taken:
+                                d["scheduled_date"], d["scheduled_time"] = a["date"], t
+                                d.pop("reserved_slot", None)
+                                break
+                        else:
+                            assign_slot(cfg, state, d)
+                    else:
+                        assign_slot(cfg, state, d)
                     done.append(f"#{d['id']} {d['subject']} → {nice_date(d['scheduled_date'])} {d['scheduled_time']}")
                     photos.feedback(state, d.get("photo"), "approved")
                     writer.update_learnings(f"He approved this post (good example of what he likes): {d['subject']}")
@@ -699,12 +752,25 @@ def do_actions(cfg, state, actions, text):
                 state["paused"] = False  # he paused "till I approve"; approving starts posting again
                 done.append("▶️ Posting resumed.")
             telegram.send_text("✅ Approved:\n" + "\n".join(done) if done else "Koi pending draft nahi mila. 'list' bhejo.")
+        elif act == "series" and any(d.get("series") and d["status"] in ("pending", "approved") for d in state["drafts"]):
+            d = next(d for d in state["drafts"] if d.get("series") and d["status"] in ("pending", "approved"))
+            status = (f"✅ Already approved for {nice_date(d['scheduled_date'])} {d['scheduled_time']}"
+                      if d["status"] == "approved" else "Series order me ye agla episode hai")
+            send_draft(d, note=f"🎓 {status}\n\n")
         elif act == "series":
             n = max(1, min(a.get("count") or 1, 5))
             telegram.send_text(f"🎓 Learning series ke next {n} episode bana raha hoon...")
             for _ in range(n):
                 if not series_draft(cfg, state):
                     break
+        elif act == "style_example":
+            f = ROOT / "data" / "my_posts.md"
+            old = f.read_text() if f.exists() else "# His own past posts (style reference)\n"
+            parts = old.split("\n\n=====\n\n")
+            parts = parts[:1] + parts[1:][-9:] + [ins or text]
+            f.write_text("\n\n=====\n\n".join(parts))
+            writer.update_learnings("He shared one of his own old posts as a style reference: " + (ins or text)[:1200])
+            telegram.send_text("📚 Aapka purana post save kar liya. Aapki style seekh kar aage likhunga. Aur bhejo to aur achha.")
         elif act == "my_analysis":
             linkedin_analysis(cfg, state)
         elif act == "nt_analysis":
@@ -756,7 +822,24 @@ def do_actions(cfg, state, actions, text):
                     d["status"] = "rejected"
                     photos.feedback(state, d.get("photo"), "rejected")
                     writer.update_learnings(f"He rejected a post about '{d['subject']}'. Reason (if any): {ins or 'none given'}")
-            telegram.send_text(f"🗑️ Rejected: {', '.join('#' + str(i) for i in ids)}")
+            telegram.send_text(f"🗑️ Rejected: {', '.join('#' + str(i) for i in ids)}. Naya draft bana raha hoon...")
+            for i in ids[:3]:  # reject = give me a different draft for that day
+                d = find_draft(state, i)
+                if not d or d["status"] != "rejected":
+                    continue
+                try:
+                    if d.get("series"):
+                        nd = series_draft(cfg, state, pos=d["series"].get("pos", d["series"]["ep"] - 1),
+                                          slot=d.get("reserved_slot"))
+                    else:
+                        nd = new_draft(cfg, state, d.get("topic") if ins else "")
+                        if d.get("reserved_slot") and nd:
+                            nd["reserved_slot"] = d["reserved_slot"]
+                    if nd and state.get("today_draft") == i:
+                        state["today_draft"] = nd["id"]
+                    save_state(state)
+                except Exception:
+                    traceback.print_exc()
         elif act == "unschedule":
             for i in ids:
                 d = find_draft(state, i)
@@ -992,6 +1075,8 @@ def run():
     ask_for_stats(cfg, state)
     analyze_posts(cfg, state)
     nexttoppers_analysis(cfg, state)
+    ensure_next_series(cfg, state)
+    daily_learning(cfg, state)
     cleanup_old(cfg, state)
     while len(drafts_with(state, "pending")) < cfg["draft_buffer"]:
         new_draft(cfg, state)

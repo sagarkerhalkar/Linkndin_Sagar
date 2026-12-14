@@ -3,6 +3,7 @@ import json
 import os
 import re
 import subprocess
+from pathlib import Path
 
 from .common import LEARNINGS_FILE
 
@@ -299,6 +300,12 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
                          + CFG["_nt_insights"])
     if topic.get("news"):
         parts.append("Use web search first to find a real, recent story (last 14 days) and build the post around it.")
+    mp = Path(__file__).resolve().parent.parent / "data" / "my_posts.md"
+    if mp.exists():
+        own = mp.read_text().split("\n\n=====\n\n")[1:][-3:]
+        if own:
+            parts.append("Posts HE wrote himself (match his voice, vocabulary and rhythm; don't copy content):\n\n"
+                         + "\n\n---\n\n".join(o[:1200] for o in own))
     if recent_subjects:
         parts.append("Do not repeat these recent subjects: " + "; ".join(recent_subjects))
     if approved_examples:
@@ -475,14 +482,16 @@ COMMAND_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "action": {"type": "string", "enum": ["approve", "my_analysis", "nt_analysis", "clear_analysis", "pause", "resume", "series", "post_now", "stats", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
+                    "action": {"type": "string", "enum": ["approve", "style_example", "my_analysis", "nt_analysis", "clear_analysis", "pause", "resume", "series", "post_now", "stats", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
                     "ids": {"type": "array", "items": {"type": "integer"}},
                     "instructions": {"type": "string"},
                     "count": {"type": "integer"},
                     "days": {"type": "integer"},
                     "start_offset": {"type": "integer"},
+                    "date": {"type": "string"},
+                    "time": {"type": "string"},
                 },
-                "required": ["action", "ids", "instructions", "count", "days", "start_offset"],
+                "required": ["action", "ids", "instructions", "count", "days", "start_offset", "date", "time"],
                 "additionalProperties": False,
             },
         }
@@ -498,6 +507,10 @@ def parse_command(message, pending, scheduled, last_id=None):
     lines += [f"#{d['id']} subject: {d['subject']}" for d in pending] or ["(none)"]
     lines += ["Approved & scheduled:"]
     lines += [f"#{d['id']} subject: {d['subject']} on {d['scheduled_date']}" for d in scheduled] or ["(none)"]
+    import datetime as _dt
+    from zoneinfo import ZoneInfo
+    _t = _dt.datetime.now(ZoneInfo(CFG.get("timezone", "Asia/Kolkata"))).date()
+    lines.insert(0, f"Today is {_t.isoformat()} ({_t.strftime('%A')}).")
     prompt = "\n".join(lines) + f"""
 
 The user sent this Telegram message (English, Hindi or Hinglish):
@@ -512,6 +525,10 @@ Convert it to actions on the drafts above.
   (e.g. "image change karo 2", "photo badlo", "change pic of 1"); instructions = any wish for the image.
 - series: he wants the next episode(s) of his learning series (Linux shell scripting / DevOps from zero:
   "series post do", "learning post", "devops seekhne wala post", "next episode"). count = how many.
+- approve with a date/time: "approve 3, 18 dec ko post karo", "kal post karna", "approve 2 friday 6 pm" -> approve
+  with date = YYYY-MM-DD (resolve using today's date above) and time = HH:MM 24h or "". Otherwise date="" time="".
+- style_example: he pastes one of HIS OWN old LinkedIn posts ("my old post: ...", "ye mera purana post hai");
+  instructions = the full post text exactly.
 - my_analysis: he wants an analysis of HIS OWN LinkedIn posts ("linkedin analysis", "meri post ka analysis",
   "mere posts kaise chal rahe", "linkdin anlysis").
 - nt_analysis: he wants the analysis of Next Toppers' YouTube/Instagram/Facebook ("next toppers analysis do",

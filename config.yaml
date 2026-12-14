@@ -96,7 +96,8 @@ nexttoppers_note: >
   IT Manager and works with its founders and educators Digraj Sir, Shobhit Sir and Prashant Sir (always add 'Sir').
 
 # Learning series (teaching is welcome here): one episode at a time, each builds on the last.
-series_every: 3   # every 3rd new draft is the next series episode
+series_every: 0   # series runs on its own: one episode per day, in order
+series_time: "11:00"   # series episode posts at 11 AM IST (main post stays at 3 PM)
 series:
   - {name: "Linux Shell Scripting from Zero", topics: [
       "Why every DevOps/cloud engineer needs the shell: terminal, shell, bash vs zsh, your first commands",

@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569579,
+  "telegram_offset": 83569580,
   "next_id": 44,
   "topic_index": 36,
   "drafts": [
@@ -1505,9 +1505,9 @@
       "id": 43,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 2",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-14T21:13+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-15",
       "feedback": [],
       "subject": "Inode interview questions",
       "headline": "Files, Navigation and Permissions",
@@ -1533,14 +1533,11 @@
         "total": 10,
         "pos": 1
       },
-      "reserved_slot": [
-        "2026-12-15",
-        "08:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 726221,
       "theme": "dark",
-      "image": "data/images/post-43-726221.jpg"
+      "image": "data/images/post-43-726221.jpg",
+      "scheduled_time": "08:00"
     }
   ],
   "last_reminder_date": null,
@@ -1573,7 +1570,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 23,
+      "approved": 24,
       "rejected": 21
     }
   },

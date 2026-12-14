@@ -19,8 +19,9 @@
   - Day 2 (files, navigation, permissions) is done. Don't write any more permission-bit or chmod posts. Move on to the next day's topic.
   - Isolated "gotcha" tips (e.g. cron relative paths) were rejected. Tie each episode to the day's topic and a real moment from his work.
   - Each episode needs a sharp hook, clear real-world examples from his own work, and practical, correct commands he actually uses. Flat or generic basics get rejected.
+  - An interview-question framing for Linux fundamentals works well (Inode interview questions was approved).
 - Topics in play: observability; infrastructure security and access permissions; AI agent guardrails and budgets; CI/CD supply chain; IaC; Kubernetes packaging and GitOps; autoscaling; storage tiering; cloud migration and pricing; deployment safety and rollback; network and hardware longevity; Linux/shell fundamentals. Favor engineering culture, accountability, and ownership in a leadership voice.
-- Strong past posts: SLO / 9 pm outage, NAS unfinished upload, Shell first day, Aftermath traffic doubts, Drift production truth, Kubernetes CRD patch, Switches outlive servers, Helm vs Kustomize, Mesh vs wired, Navigation Files Permissions (Day 2 original). Also approved: OpenTofu licence risk, Bedrock agent guardrails, OpenTelemetry Collector, Pull request security agents, Knight deployment speed, Quote vs spot (strong hook, but weak rule and reach).
+- Strong past posts: SLO / 9 pm outage, NAS unfinished upload, Shell first day, Aftermath traffic doubts, Drift production truth, Kubernetes CRD patch, Switches outlive servers, Helm vs Kustomize, Mesh vs wired, Navigation Files Permissions (Day 2 original), Inode interview questions. Also approved: OpenTofu licence risk, Bedrock agent guardrails, OpenTelemetry Collector, Pull request security agents, Knight deployment speed, Quote vs spot (strong hook, but weak rule and reach).
 - Posts that need sharper hooks or proof:
   - Argo self-heal needs a tighter hook.
   - Athena DuckDB needs a sharper hook or proof.

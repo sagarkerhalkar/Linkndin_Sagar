@@ -436,7 +436,7 @@ COMMAND_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "action": {"type": "string", "enum": ["approve", "pause", "resume", "series", "post_now", "stats", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
+                    "action": {"type": "string", "enum": ["approve", "clear_analysis", "pause", "resume", "series", "post_now", "stats", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
                     "ids": {"type": "array", "items": {"type": "integer"}},
                     "instructions": {"type": "string"},
                     "count": {"type": "integer"},
@@ -473,6 +473,7 @@ Convert it to actions on the drafts above.
   (e.g. "image change karo 2", "photo badlo", "change pic of 1"); instructions = any wish for the image.
 - series: he wants the next episode(s) of his learning series (Linux shell scripting / DevOps from zero:
   "series post do", "learning post", "devops seekhne wala post", "next episode"). count = how many.
+- clear_analysis: delete the saved post analytics/analysis ("analytics delete karo", "analysis hatao").
 - pause: stop all posting ("posting band karo", "stop posting"). resume: start posting again ("resume", "posting chalu karo").
 - reject: discard these drafts. unschedule: move an approved draft back to waiting.
 - new: he wants a post now; if he gives his own idea/thought/topic ("idea: ...", "is pe post likho ..."), put

@@ -506,6 +506,23 @@ def performance_text(state):
     return base
 
 
+def cleanup_old(cfg, state, days=7):
+    """Keep the repo small: analysis files and images of posts older than 7 days are deleted."""
+    from datetime import datetime, timedelta
+    now = now_local(cfg)
+    for d in drafts_with(state, "posted"):
+        if not d.get("posted_at") or now - datetime.fromisoformat(d["posted_at"]) < timedelta(days=days):
+            continue
+        f = ROOT / "data" / "analysis" / f"post-{d['id']:03d}.md"
+        if f.exists():
+            f.unlink()
+        if d.get("image") and (ROOT / d["image"]).exists():
+            (ROOT / d["image"]).unlink()
+    for d in drafts_with(state, "rejected"):
+        if d.get("image") and (ROOT / d["image"]).exists():
+            (ROOT / d["image"]).unlink()
+
+
 def analyze_posts(cfg, state):
     """Analysis of every post (24h after posting, and again when its numbers arrive): saved in the GitHub repo
     under data/analysis/ and sent to him on Telegram."""
@@ -621,6 +638,11 @@ def do_actions(cfg, state, actions, text):
             for _ in range(n):
                 if not series_draft(cfg, state):
                     break
+        elif act == "clear_analysis":
+            import shutil
+            shutil.rmtree(ROOT / "data" / "analysis", ignore_errors=True)
+            telegram.send_text("🗑️ Saari post analysis GitHub se delete kar di. (Naye posts ki analysis aati rahegi, "
+                               "aur 7 din se purani apne aap delete hoti hai.)")
         elif act == "pause":
             state["paused"] = True
             telegram.send_text("⏸️ Posting paused. Kuch bhi LinkedIn pe nahi jayega jab tak aap approve/'resume' nahi bolte.")
@@ -895,6 +917,7 @@ def run():
     remind(cfg, state)
     ask_for_stats(cfg, state)
     analyze_posts(cfg, state)
+    cleanup_old(cfg, state)
     while len(drafts_with(state, "pending")) < cfg["draft_buffer"]:
         new_draft(cfg, state)
     save_state(state)

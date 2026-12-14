@@ -1,70 +1,58 @@
 # Next Toppers analysis 2026-12-14
 
-Next Toppers ke bare mein public data kaafi patla mila. Sirf ek video ke numbers mile, aur wo bhi search snippet se.
-Subscriber aur follower counts verify nahi hue, isliye maine koi number invent nahi kiya.
+Hinglish summary: Next Toppers ke YouTube aur Instagram ke live numbers mujhe public pages se nahi mil paaye. YouTube par 404 aaya aur Instagram par 429 aaya. Neeche sirf wahi likha hai jo verify hua, aur baaki par "unverified" likha hai.
 
 ## Snapshot
-- **Brand:** Next Toppers. Founders hain Digraj Singh Rajput Sir (CEO, Social Science), Prashant Kirad Sir (Science) aur Shobhit Nirwan Sir (Maths). Source: [The Quint BrandStudio](https://www.thequint.com/brandstudio/partner-next-toppers). Ye sponsored content hai, isliye claims company ke hain. Ek aur profile ke mutabiq company SPD Eduventures Pvt Ltd hai aur 2023 mein shuru hui. Ye profile unreliable SEO site se hai, isliye unverified hai.
-- **Channel structure:** The Quint ke mutabiq stream-wise channels hain (Humanities, Commerce, Science). Ek separate batch channel bhi hai, "Abhay Batch 2026-27" ([About page](https://www.youtube.com/channel/UCAyakwV86hoE13dOlJCcSXA/about)).
-- **Third-party tracker figures (SocialCounts, snapshot date unknown, possibly outdated):**
-  - Nexttoppers Clips: 154,813 subscribers.
-  - Next Toppers Outliers: 14,060 subscribers.
-  - Next Toppers - 11th Humanities: 22.3M total views.
-  - Nexttoppers vibe: about 100.5M total views.
-- **Main channel subscriber count:** Not verified.
-- **Instagram and Facebook:** Handles aur follower counts verify nahi hue. Instagram ne login wall dikhaya, aur maine login nahi kiya.
-- **Other public presences:** Telegram ([Class 10 official](https://t.me/s/nexttoppers10th)) aur Digraj Sir ka personal site, [digrajsinghrajput.com](https://digrajsinghrajput.com). Site 403 de rahi thi, isliye wo khul nahi paayi.
-- **Funding:** Koi credible named investor ya round nahi mila. Unverified.
+- **Company:** Next Toppers is an ed-tech app for school students, mainly CBSE Classes 9–10 in Maths, Science and Social Science. It later added Class 11–12 and CUET. It was founded in November 2023 by Digraj Singh Rajput (CEO), Prashant Kirad and Shobhit Nirwan, according to secondary sources. Sources: [ThePrint](https://theprint.in/ani-press-releases/digraj-singh-rajput-awarded-emerging-educator-of-digital-bharat-by-union-education-minister-dharmendra-pradhan-at-abp-smarted-conclave/2653918), [7knetwork](https://7knetwork.com/?p=268354).
+- **Company claims (sponsored press release, June 2025):** The release claims 1M+ learners, 1M+ downloads, and about 4.4★ on Google Play and 4.1★ on iOS from 60,000+ reviews. These are the company's own claims, not independently verified. Source: [Tribune](https://www.tribuneindia.com/news/business/digraj-singh-rajput-awarded-emerging-educator-of-digital-bharat-by-union-education-minister-dharmendra-pradhan-at-abp-smarted-conclave).
+- **YouTube:** The channels below came from third-party trackers. Counts may lag, and I couldn't confirm which channel is the main one.
+
+| Channel | Subscribers | Other stats |
+|---|---|---|
+| [Nexttoppers Clips](https://socialcounts.org/youtube-live-subscriber-count/UCemgezm2ihfQO7gEut7ePug) | 154,813 | 1,536 videos |
+| Next Toppers Outliers | 14,060 | 233 videos |
+| Nexttoppers vibe | not captured | 100.5M channel views, 1,461 videos |
+| Next Toppers – 11th Humanities | not captured | 22.3M channel views, 494 videos |
+| nexttoppers._adict | not captured | 88.4M channel views, 1,075 videos |
+
+  The tracker links I got for these channels are on [socialcounts.org](https://socialcounts.org/youtube-live-subscriber-count/UCRW9HytAezsd3DmFlqq0Ilw). I did not confirm which link matches which channel.
+- **Instagram and Facebook:** Not verified. Instagram returned a 429 error, and I found no public follower counts for either.
+- **Press and awards:** Digraj Sir received "Emerging Educator of Digital Bharat" at the ABP SmartEd Conclave (June 2025). He also received Excellence in Education at Times Power Icons'25 (March 2025). Source: [Tribune](https://www.tribuneindia.com/news/business/digraj-singh-rajput-of-next-toppers-honored-with-excellence-in-education-at-times-power-icons25).
 
 ## What is performing
-- **Abhay Batch 2027 Launch (live, 21 Nov 2026):** Search snapshot mein 1,750,558 views aur 73,481 likes dikhe ([video](https://www.youtube.com/live/4d4NTDLzcog)). Batch channel page par 597,943 views dikhe. Ye alag snapshot ya alag channel ho sakta hai. Maine dono numbers ko page se confirm nahi kiya.
-- **Parcham 2026 offline meetup, Delhi (Talkatora Stadium):** "Digraj Sir Shobhit Bhaiya Prashant Bhaiya Entry in Delhi Parcham" naam ka video hai ([link](https://www.youtube.com/watch?v=SCPi7_bUMPE)). Isके view count verify nahi hue. Telegram par BookMyShow ticketing aur "very limited seats" ka zikr tha.
-- **Other videos:** Indore event ka "Digraj Sir Coming LIVE in Indore!" ([link](https://m.youtube.com/watch?v=BIw4_Rrrd9w)) aur "Best SST Teacher for Class 9 & 10" ([link](https://www.youtube.com/watch?v=3TI4dU-nih8)). Dono ke views verify nahi hue.
-- **Recent upload list:** Poori recent video list aur views nahi mile, kyunki YouTube channel pages fetch nahi hue.
+- **Recent video titles and view counts:** Not verified. I couldn't load the channel video lists.
+- **Channel-level signals:** The "vibe" channel has about 100M total views, and the "_adict" channel has about 88M. Both are very large for a company founded in late 2023. The "Clips" channel has 1,536 videos, which suggests heavy repurposing of live-class clips.
+- **Results claim:** A Tribune piece covers a student who scored 500/500 in CBSE Class 10 boards and credits Next Toppers. It is promotional, so treat it as unverified. Source: [Tribune](https://www.tribuneindia.com/news/business/aarav-scores-a-perfect-500-in-cbse-class-10-boards-credits-next-toppers-for-his-success).
 
 ## Hooks & titles that work
-Ye patterns sirf kuch titles se dikhte hain, isliye confidence low hai.
-- **Launch hype:** "Launch 🔥", "Coming LIVE", "Entry" jaise words aur emojis.
-- **Rockstar framing:** Educators ko celebrity ki tarah dikhana, jaise stadium entry.
-- **Price in the announcement:** Batch ka price ₹1,199 aur classes 1 Dec se, ek blog title ke mutabiq (blog khul nahi paaya).
-- **Year-tagged batches:** "2027" jaisa year-tag aur hashtags (#nexttoppers).
-- **Claim-style titles:** "Best SST Teacher for Class 9 & 10".
-- **Thumbnails:** Dekh nahi paaya, unverified.
+I couldn't verify title or thumbnail patterns, because I saw no actual titles. The only evidence is indirect. Sources say students find the brand through short YouTube or Instagram videos and then move to the app for free classes. Check the channels directly before making any claim about hooks.
 
 ## Formats & topics
-- **Live batch launches:** Sabse bada visible result yahi hai.
-- **Offline events:** Parcham meetups (Delhi, Indore) jahan community ek jagah milti hai.
-- **Subject-wise full-course content:** Class 9–10 CBSE, aur ek profile ke mutabiq ab Class 11–12, State Board aur CUET tak expansion. Ye last claim unverified hai.
-- **Clips aur "vibe" channels:** Alag channels par clips aur highlights.
-- **Free-first approach:** YouTube par free content, deeper support app par (The Quint, sponsored).
-- **Shorts vs long ka ratio:** Verify nahi hua.
+- **Verified at a high level:** Subject coverage is Maths, Science and Social Science. Classes 9–12 and CUET are covered, with stream-specific content for 11–12 Humanities. The brand runs separate channels by purpose: clips, Humanities, "Outliers" and others.
+- **Likely but unverified:** Live classes, exam tips, results and motivation content. I saw no video-level data.
 
 ## Timing & frequency
-- **Seasonal cycle:** Batch launch Nov 2026 mein hui aur classes 1 Dec se shuru hone ka source hai. Yani board exam se kuch mahine pehle ka push.
-- **Posting frequency aur best posting time:** Verify nahi hua.
+Not verified. The video counts (1,536, 1,461, 1,075, 494) show high volume. Tracker data also shows monthly subscriber gains of about 1.74K for "vibe" and about 7.23K for "11th Humanities". Upload days and times are unknown.
 
 ## Ideas for Sagar
-Ye ideas sirf public signals par bane hain. Next Toppers ke internal tech ka mujhe koi public data nahi mila, isliye Sagar ko apne actual anubhav se details bharni hongi.
-1. **"Behind a 1.7M-view live launch":** Digraj Sir ke batch launch jaise live event ke peeche kya infra chahiye. Concurrency planning, CDN, chat moderation. Numbers sirf wahi daalo jo company allow kare.
-2. **Scaling for board-exam season:** Nov–Mar mein traffic spike ke liye load testing aur autoscaling ka checklist.
-3. **Offline meets ki tech side:** Parcham jaise stadium events mein ticketing, entry flow aur live streaming ka coordination. Ek IT Manager ka nazariya.
-4. **Teachers ko tech ke saath empower karna:** Digraj Sir, Shobhit Sir aur Prashant Sir jaise educators ke liye simple studio aur recording setup. Isse content consistent rehta hai.
-5. **Free YouTube se app tak ka student journey:** Tier-2/3 students ke liye low-bandwidth delivery aur app performance par ek post.
+1. **Tech behind a live class:** "What it takes to stream one live class to thousands of students at once", covering CDN, latency and failover. Credit Digraj Sir, Shobhit Sir and Prashant Sir for the teaching. Don't state concurrency numbers unless they're approved.
+2. **Scaling for board-exam season:** How the IT team plans capacity before the Class 10 boards. Cover load testing, app stability and support readiness.
+3. **From YouTube to app:** The funnel from a short video to a free class to the app. Cover deep links, login friction, and what IT does to avoid drop-off.
+4. **Clips pipeline:** How one live class becomes many clips across several channels. Cover tagging, editing workflow and automation. This is a good fit given the "Clips" channel's 1,500+ videos.
+5. **Recognition:** "Proud to work with a team led by Digraj Sir, honoured at the ABP SmartEd Conclave". Add what that means for the tech team's responsibility to students.
 
 ## Ideas for Next Toppers
-1. **Launch ke baad ka funnel measure karo:** Live launch ke 1.7M views ko clips, Shorts aur reminder posts mein todo, taaki launch ke baad bhi reach bani rahe.
-2. **Social handles ek jagah dikhao:** Instagram aur Facebook ko YouTube descriptions aur Telegram se clearly link karo. Public search mein official handles dhoondhna mushkil tha.
-3. **Parcham ko content series banao:** Meetup se student stories aur topper interviews ke short clips banao, jo 11th–12th aur CUET audiences ko bhi target karein.
+1. **Consolidate and publish a channel map:** Many channels exist (Clips, vibe, Outliers, Humanities and others). A pinned "start here" guide per class and subject would reduce confusion.
+2. **Exam-season shorts series:** Run daily "last 30 days" revision shorts that link to a free live class. This builds on the short-video-to-free-class path that sources describe.
+3. **Publish verifiable results:** Show student results with proof, such as consented marksheets, instead of only "20,000+ scored 90%+" claims. That would add trust, since the claim is currently unverified.
 
 
 
 Sources:
-- [The Quint BrandStudio](https://www.thequint.com/brandstudio/partner-next-toppers)
-- [Abhay Batch 2027 Launch](https://www.youtube.com/live/4d4NTDLzcog)
-- [Abhay Batch 2026-27 channel About](https://www.youtube.com/channel/UCAyakwV86hoE13dOlJCcSXA/about)
-- [Parcham Delhi video](https://www.youtube.com/watch?v=SCPi7_bUMPE)
-- [Indore video](https://m.youtube.com/watch?v=BIw4_Rrrd9w)
-- [Best SST Teacher video](https://www.youtube.com/watch?v=3TI4dU-nih8)
-- [Next Toppers 10th Telegram](https://t.me/s/nexttoppers10th?before=1564)
-- [SocialCounts: Nexttoppers Clips](https://socialcounts.org/youtube-live-subscriber-count/UCemgezm2ihfQO7gEut7ePug)
-- [Educart: Digraj Singh Rajput](https://www.educart.co/digraj-singh-rajput-notes-and-videos)
+- [socialcounts.org (Nexttoppers Clips)](https://socialcounts.org/youtube-live-subscriber-count/UCemgezm2ihfQO7gEut7ePug)
+- [socialcounts.org (other channels)](https://socialcounts.org/youtube-live-subscriber-count/UCRW9HytAezsd3DmFlqq0Ilw)
+- [Tribune: ABP SmartEd Conclave award](https://www.tribuneindia.com/news/business/digraj-singh-rajput-awarded-emerging-educator-of-digital-bharat-by-union-education-minister-dharmendra-pradhan-at-abp-smarted-conclave)
+- [Tribune: Times Power Icons'25](https://www.tribuneindia.com/news/business/digraj-singh-rajput-of-next-toppers-honored-with-excellence-in-education-at-times-power-icons25)
+- [Tribune: 500/500 Class 10 result](https://www.tribuneindia.com/news/business/aarav-scores-a-perfect-500-in-cbse-class-10-boards-credits-next-toppers-for-his-success)
+- [ThePrint](https://theprint.in/ani-press-releases/digraj-singh-rajput-awarded-emerging-educator-of-digital-bharat-by-union-education-minister-dharmendra-pradhan-at-abp-smarted-conclave/2653918)
+- [7knetwork](https://7knetwork.com/?p=268354)

@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569570,
+  "telegram_offset": 83569571,
   "next_id": 39,
   "topic_index": 36,
   "drafts": [
@@ -1290,22 +1290,28 @@
       "status": "pending",
       "created": "2026-12-14T20:23+05:30",
       "scheduled_date": null,
-      "feedback": [],
-      "subject": "Navigation Files Permissions",
-      "headline": "Files, Navigation and Permissions",
-      "subline": "Move around Linux, copy, find and lock down files without fear.",
-      "statement": "rm has no recycle bin. The shell trusts you completely, so slow down before you press Enter.",
-      "big_number": "755",
-      "big_number_label": "common permission for scripts and folders",
-      "points": [
-        "ls -la /var/log",
-        "find . -name '*.log'",
-        "chmod 640 secrets.txt"
+      "feedback": [
+        "Rewrite the post again (dubara banao)"
       ],
-      "viral_tip": "Post Tuesday morning IST. First comment mein cheat sheet ka link ya image daalo aur beginners ko reply do jo 'done' likhein. Series follow karne ke liye 2-3 DevOps learners ko tag karo.",
-      "scene": "seated at a laptop in a bright, casual co-working space, dark grey t-shirt, terminal open on screen, relaxed and smiling",
-      "text": "Linux Shell Scripting from Zero | Day 2\n\nA mistyped rm command can wipe a production folder in under a second, and Linux has no recycle bin to pull it back from.\n\nSo today is about moving around safely. Day 1 got the terminal open, and Day 2 covers navigation, files and permissions. A building is a decent mental model here: folders are rooms, files are the things in them, and permissions are the locks on the doors.\n\nThese are the commands I use daily:\n\npwd  (where am I?)\nls -la  (show everything, with owners and permissions)\ncd /var/log  (go there)\ncp app.conf app.conf.bak  (copy)\nmv old.txt new.txt  (move or rename)\nfind . -name \"*.log\"  (search)\nchmod 640 secrets.txt  (owner reads/writes, group reads, others nothing)\n\nPermissions are three digits covering owner, group and others, where read = 4, write = 2 and execute = 1. That makes 640 a 6 (4+2) for the owner, a 4 for the group and a 0 for everyone else. To change who owns a file, use chown user:group file.\n\nMistakes I've seen on real servers:\n\n1. Running rm -rf on a variable or wildcard you haven't echoed first. Run ls against the same path before you delete anything.\n2. \"Fixing\" a permission error with chmod 777. It works, and it also quietly opens the file to everyone.\n3. Editing a config without running cp file file.bak first. The backup takes 5 seconds and can save you hours.\n\nYour exercise for today: make a folder called practice, use touch to create three .log files inside it, locate them with find, then set one to 640 and confirm it with ls -l.\n\nFollow the series and comment \"done\" when you finish. Day 3 is your first bash script, covering the shebang, variables, echo, read and chmod +x.\n\n#Linux #DevOps #LearnDevOps #ShellScripting #Bash #CloudComputing #TechCareers #SoftwareEngineering #SysAdmin #100DaysOfCode",
-      "sources": [],
+      "subject": "Promtool per-metric disk usage",
+      "headline": "Prometheus now shows which metrics cost disk",
+      "subline": "Prometheus 3.17.0 adds per-metric disk usage to promtool tsdb analyze --extended",
+      "statement": "Prometheus doesn't charge you for dashboards. It charges you for series, and one careless label can cost more than everything else.",
+      "big_number": "3.17.0",
+      "big_number_label": "Prometheus release, shipped 10 December 2026",
+      "points": [
+        "Disk usage now shown per metric",
+        "Bytes on disk, not series count",
+        "Drop unused metrics at scrape time"
+      ],
+      "viral_tip": "Post it Tuesday or Wednesday, 9-10 am IST, so it lands in both India and the EU morning. In the first comment, paste the exact command (promtool tsdb analyze --extended /prometheus/data) so engineers save it.",
+      "scene": "Sitting at a wooden meeting table in a small, bright team room, wearing a dark green polo with a laptop open, explaining something to two colleagues off-frame, relaxed and focused.",
+      "text": "Prometheus 3.17.0 came out on 10 December, and the change I care about most is one changelog line: promtool tsdb analyze --extended now reports disk usage per metric name.\n\nThat's useful because what Prometheus actually bills you in is series, whatever your dashboards look like. Every unique label combination becomes its own series, held in memory first and then written to disk, so one careless label can outweigh all your other metrics combined.\n\nAt Next Toppers, Prometheus watches the infrastructure behind our live classes, and the metrics that worry me never come up in code review. The worst offenders carry a full request path as a label, or a pod name from a Deployment that churns all day.\n\nUntil now, promtool could tell me which metric names had the most series. But series count is only a proxy for cost. Bytes on disk is a number a finance team understands, and it's what decides when the volume needs resizing.\n\nTwo things to check before you upgrade. 3.17.0 reverts the Kubernetes SD loadbalancer_ip label to read only spec.loadBalancerIP and marks it deprecated, so look at any relabel rules that depend on it. And while dropping a metric with metric_relabel_configs and action: drop is one line of config, tracking down the alert that quietly relied on that metric is a much slower job.\n\nIf high cardinality is inherent to what you measure rather than an accident, VictoriaMetrics or Grafana Mimir will cope with it better than a single Prometheus. Neither will rescue you from a label that shouldn't exist in the first place.\n\nThis week our staging Prometheus moves to 3.17.0. I'll run the extended analyze, take the top 10 metric names by bytes to the people who own them, and add a drop rule for anything no dashboard or alert reads. I'll post the before and after disk numbers once I have them.\n\n#Prometheus #Observability #DevOps #SRE #Kubernetes #CloudComputing #FinOps #CTO #TechLeadership #Technology",
+      "sources": [
+        "https://github.com/prometheus/prometheus/releases",
+        "https://newreleases.io/project/github/prometheus/prometheus/release/v3.17.0",
+        "https://prometheus.io/download/"
+      ],
       "format": "series",
       "image_style": "series",
       "series": {
@@ -1500,7 +1506,8 @@
     "Yah wali post 15 December ko subah 8:00 baje jayegi",
     "🎓 Learning series: Linux Shell Scripting from Zero, Day 2/10 · approve karo to Tue 15 Dec 11:00 ko jayega\n\nDraft #38 · Navigation Files Permissions\n\nLinux Shell Scripting from Zero | Day 2\n\nOne wrong rm command can delete a production folder in a second. There is no recycle bin in Linux.\n\nThat is why this day matters. Yesterday we opened the terminal (Day 1). Today we learn to move around safely.\n\nThink of Linux as a building. Folders are rooms, files are things inside, and permissions are the d",
     "Nahi ye 15 dec ki morning 8Am ko jayegi na ki 15:00 ko",
-    "Redesign the post"
+    "Redesign the post",
+    "No #38 post ko dubara bano"
   ],
   "learned_date": "2026-12-14"
 }

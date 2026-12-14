@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569582,
+  "telegram_offset": 83569583,
   "next_id": 44,
   "topic_index": 36,
   "drafts": [
@@ -813,9 +813,9 @@
       "id": 24,
       "topic": "software_dev",
       "tag": "SOFTWARE DEVELOPMENT",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T19:40+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-15",
       "feedback": [
         "Rewrite from scratch in the required NEW format. He said posts still feel like the same template. Make this one genuinely fresh: build it on something real and new from the last 7 days (use web search, cite the source) or a specific moment from his own work, and give his personal take. Different shape, rhythm and ending from his recent posts. Sharing, not teaching; no 'lesson'; no marketing."
       ],
@@ -839,7 +839,8 @@
       "photo": "assets/photos/photo-002.jpg",
       "theme": "dark",
       "image": "data/images/post-24-245191.jpg",
-      "photo_seed": 245191
+      "photo_seed": 245191,
+      "scheduled_time": "10:00"
     },
     {
       "id": 25,
@@ -1571,7 +1572,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 24,
+      "approved": 25,
       "rejected": 21
     }
   },
@@ -1719,7 +1720,8 @@
     "Redesign the post",
     "No #38 post ko dubara bano",
     "Kal kon kon si post jayegi",
-    "Ok"
+    "Ok",
+    "Approve"
   ],
   "learned_date": "2026-12-14",
   "series_style": {

@@ -13,23 +13,30 @@ from . import aiphoto, creator, hfphoto, image, leader, linkedin, photos, studio
 from .common import (IMAGES_DIR, ROOT, drafts_with, find_draft, load_config, load_state, next_free_slot, plan_days, slot_of,
                      nice_date, now_local, past_time, save_state)
 
-HELP = """🤖 LinkedIn agent commands (English / Hinglish dono chalega):
+HELP = """🤖 Commands (English / Hinglish, spelling galat ho to bhi chalega):
 
-post now 1 / abhi post karo 1 → turant LinkedIn pe
-approve 1            → post #1 approve (next free slot; default roz 3 PM)
-approve 1 3          → multiple approve, ek-ek din schedule
-approve devops       → subject ke first word se
-approve all          → sab approve
-aaj 5 post bhejo     → aaj 5 post (10 AM - 9 PM ke beech)
-next 3 din 3 post daily → 3 din tak roz 3 post
-change 2 thoda short karo, AWS example add karo   (wording change)
-image 2 / photo badlo 2 → sirf photo change (dusri photo + naya look), wording same
-📷 Kai photos bhejo  → har post me alag photo use hogi
-📊 stats 3 2500 views 40 likes → post ka result (ya analytics screenshot, caption 'stats 3')
-reject 3             → draft hatao
-post chahiye / i want post / new  → turant naya post (new kubernetes pe post)
-list                 → queue dekho
-unschedule 4         → approved post wapas draft me
+✍️ POST BANAO
+post chahiye / new post        → naya post
+next toppers post              → Next Toppers pe post
+shell scripting / series post  → learning series ka next episode (Linux → DevOps)
+docker pe post / kubernetes post / networking post → us topic pe post
+idea: <aapki soch>             → aapke idea pe post
+
+✅ APPROVE / POST
+approve 1 / approve all        → approve (roz 3 PM)
+post now 1 / abhi post karo 1  → turant LinkedIn pe
+change 1 thoda short karo      → usi post ko better banao (aaj ka post wahi rahega)
+photo badlo 1                  → sirf image change
+reject 1 / list / unschedule 1
+aaj 5 post bhejo / next 3 din roz 3 post → plan
+pause / resume                 → posting rokna / chalu
+
+📊 ANALYSIS
+linkedin analysis / meri posts ka analysis → aapke LinkedIn posts ka analysis
+next toppers analysis          → Next Toppers YouTube/Insta/FB analysis
+stats 35 1200 views 30 likes   → (optional) post ke numbers
+analytics delete karo          → saari analysis delete
+help                           → ye list
 """
 
 
@@ -253,7 +260,8 @@ def new_draft(cfg, state, topic_hint=""):
             traceback.print_exc()
     topic = pick_topic(cfg, state)
     if topic_hint:
-        topic["brief"] = f"{topic_hint} (user's request)"
+        named = [t for t in cfg["topics"] if t["key"] == topic_hint.strip().lower()]
+        topic = dict(named[0]) if named else {**topic, "brief": f"{topic_hint} (user's request)"}
     recent, approved = build_context(state)
     openings = [d["text"].splitlines()[0][:140] for d in state["drafts"][-15:] if d.get("text")]
     approved = []  # old approved posts all had one shape; don't copy it
@@ -506,6 +514,31 @@ def performance_text(state):
     return base
 
 
+def linkedin_analysis(cfg, state):
+    """On request: analysis of his recent LinkedIn posts made by the agent (saved to GitHub too)."""
+    posted = [d for d in drafts_with(state, "posted") if d.get("posted_at")][-12:]
+    if not posted:
+        telegram.send_text("Abhi koi post publish nahi hua hai.")
+        return
+    telegram.send_text(f"🔍 Aapke last {len(posted)} LinkedIn posts ka analysis kar raha hoon...")
+    rows = [f"#{d['id']} {d['posted_at']} topic={d['topic']} format={d.get('format', '?')} "
+            f"image={d.get('image_style', '?')} stats={d.get('stats') or 'n/a'}\n{d['text'][:700]}" for d in posted]
+    try:
+        md = writer.linkedin_report(rows)
+    except Exception as e:
+        traceback.print_exc()
+        telegram.send_text(f"⚠️ Analysis nahi ho paya: {e}")
+        return
+    today = now_local(cfg).date().isoformat()
+    out = ROOT / "data" / "analysis" / f"linkedin-{today}.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(f"# LinkedIn posts analysis {today}\n\n{md}\n")
+    writer.update_learnings(f"Overall analysis of his LinkedIn posts: {md[:800]}")
+    for i in range(0, len(md), 3800):
+        telegram.send_text(("📊 Aapke LinkedIn posts ka analysis\n\n" if i == 0 else "") + md[i:i + 3800])
+    telegram.send_text(f"(GitHub: data/analysis/{out.name})")
+
+
 def nexttoppers_analysis(cfg, state, force=False):
     """Weekly (Mondays) or on request: public analysis of Next Toppers' YouTube/Instagram/Facebook."""
     now = now_local(cfg)
@@ -545,7 +578,8 @@ def cleanup_old(cfg, state, days=7):
         if d.get("image") and (ROOT / d["image"]).exists():
             (ROOT / d["image"]).unlink()
     from datetime import date as _date
-    for f in (ROOT / "data" / "analysis").glob("nexttoppers-*.md"):
+    for f in list((ROOT / "data" / "analysis").glob("nexttoppers-*.md")) + \
+            list((ROOT / "data" / "analysis").glob("linkedin-*.md")):
         try:
             if (now.date() - _date.fromisoformat(f.stem.split("-", 1)[1])).days >= days:
                 f.unlink()
@@ -671,6 +705,8 @@ def do_actions(cfg, state, actions, text):
             for _ in range(n):
                 if not series_draft(cfg, state):
                     break
+        elif act == "my_analysis":
+            linkedin_analysis(cfg, state)
         elif act == "nt_analysis":
             nexttoppers_analysis(cfg, state, force=True)
         elif act == "clear_analysis":

@@ -431,6 +431,16 @@ def analyze_post(post, meta, stats, others):
                  [{"role": "user", "content": prompt}], max_tokens=4000, effort="medium")
 
 
+def linkedin_report(rows):
+    prompt = ("His recent LinkedIn posts (newest last), with numbers when available:\n\n" + "\n\n=====\n\n".join(rows) +
+              "\n\nWrite an honest Markdown analysis: start with a 2-line Hinglish summary, then '## Best posts' "
+              "(and why), '## Weak posts' (and why), '## Patterns' (topics, formats, hooks, length, hashtags, timing), "
+              "'## Variety check' (are posts too similar?), '## Next 7 days plan' (7 concrete post ideas with format). "
+              "If numbers are missing, judge on content quality and say so. Max 450 words.")
+    return _call("You are a sharp LinkedIn growth analyst for senior tech professionals.",
+                 [{"role": "user", "content": prompt}], max_tokens=5000, effort="medium")
+
+
 def nexttoppers_report(today):
     """Public-data analysis of Next Toppers' YouTube, Instagram and Facebook. Returns (markdown, short insights)."""
     prompt = (f"Today is {today}. Research Next Toppers (Indian ed-tech for school students; educators Digraj Sir, "
@@ -465,7 +475,7 @@ COMMAND_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "action": {"type": "string", "enum": ["approve", "nt_analysis", "clear_analysis", "pause", "resume", "series", "post_now", "stats", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
+                    "action": {"type": "string", "enum": ["approve", "my_analysis", "nt_analysis", "clear_analysis", "pause", "resume", "series", "post_now", "stats", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
                     "ids": {"type": "array", "items": {"type": "integer"}},
                     "instructions": {"type": "string"},
                     "count": {"type": "integer"},
@@ -502,11 +512,17 @@ Convert it to actions on the drafts above.
   (e.g. "image change karo 2", "photo badlo", "change pic of 1"); instructions = any wish for the image.
 - series: he wants the next episode(s) of his learning series (Linux shell scripting / DevOps from zero:
   "series post do", "learning post", "devops seekhne wala post", "next episode"). count = how many.
+- my_analysis: he wants an analysis of HIS OWN LinkedIn posts ("linkedin analysis", "meri post ka analysis",
+  "mere posts kaise chal rahe", "linkdin anlysis").
 - nt_analysis: he wants the analysis of Next Toppers' YouTube/Instagram/Facebook ("next toppers analysis do",
   "NT ka analysis", "next toppers ka kya chal raha hai").
 - clear_analysis: delete the saved post analytics/analysis ("analytics delete karo", "analysis hatao").
 - pause: stop all posting ("posting band karo", "stop posting"). resume: start posting again ("resume", "posting chalu karo").
 - reject: discard these drafts. unschedule: move an approved draft back to waiting.
+- TOPIC SHORTCUTS (spelling may be loose): "next toppers post"/"nt post"/"nexttopers" -> new with
+  instructions exactly "nexttoppers". "shell scripting"/"shel script"/"linux"/"series"/"devops learning" -> series.
+  A named tech topic ("docker pe post", "kubernetes post", "networking post") -> new with instructions = that topic.
+  Just "next toppers" alone -> new with "nexttoppers". Only if he says analysis/analisis -> nt_analysis.
 - new: he wants a post now; if he gives his own idea/thought/topic ("idea: ...", "is pe post likho ..."), put
   it in instructions ("i want post", "post chahiye", "post do", "ek post banao", "new"); create a fresh
   draft; instructions = any topic he asked for (empty if none); count = how many drafts he wants

@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569564,
+  "telegram_offset": 83569565,
   "next_id": 39,
   "topic_index": 36,
   "drafts": [
@@ -1286,9 +1286,9 @@
       "id": 38,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 2",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-14T20:23+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-15",
       "feedback": [],
       "subject": "Navigation Files Permissions",
       "headline": "Files, Navigation and Permissions",
@@ -1313,14 +1313,11 @@
         "total": 10,
         "pos": 1
       },
-      "reserved_slot": [
-        "2026-12-15",
-        "11:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 510955,
       "theme": "light",
-      "image": "data/images/post-38-510955.jpg"
+      "image": "data/images/post-38-510955.jpg",
+      "scheduled_time": "15:00"
     }
   ],
   "last_reminder_date": null,
@@ -1353,7 +1350,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 22,
+      "approved": 23,
       "rejected": 16
     }
   },
@@ -1492,7 +1489,8 @@
   "nt_insights": "- Founded in November 2023, Next Toppers had its founders' existing YouTube audiences to build on, with reportedly little paid acquisition (secondary source, unverified).\n- It runs many YouTube channels, including Clips (154.8K subscribers, 1,536 videos), Outliers (14K) and 11th Humanities (22M+ views). Subscriber counts come from third-party trackers.\n- Company claims, unverified, are 1M+ learners and downloads and a 4.4★ Play Store rating from 60K+ reviews (June 2025 press release).\n- Digraj Sir was honoured at the ABP SmartEd Conclave (June 2025) and Times Power Icons'25 (March 2025).\n- Instagram and Facebook counts and recent video views could not be verified, so don't cite specific numbers for them.",
   "draft_counter": 2,
   "his_messages": [
-    "Next draft"
+    "Next draft",
+    "#38 goes on 15 dec not 14 dec"
   ],
   "learned_date": "2026-12-14"
 }

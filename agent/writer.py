@@ -413,6 +413,21 @@ def review_strategy(rows, topic_keys, format_names):
     return json.loads(out[out.find("{"): out.rfind("}") + 1])
 
 
+def analyze_post(post, meta, stats, others):
+    """Honest analysis of one published post, in simple Hinglish + English, as Markdown."""
+    prompt = (f"Published LinkedIn post by {CFG.get('name')} ({meta}):\n\n{post}\n\n"
+              f"Its numbers: {stats or 'not available yet (LinkedIn does not share analytics with this app)'}\n\n"
+              "His other recent posts and their numbers (if any):\n" + ("\n".join(others) or "(none)") +
+              "\n\nWrite a short post analysis in Markdown with these sections: "
+              "'## Score' (hook, value, originality, reach potential, each out of 10, one line each), "
+              "'## What worked', '## What to improve', '## Hashtags' (are they right for global reach? better ones), "
+              "'## Next post idea' (one concrete follow-up post that builds on this one). "
+              "If numbers exist, explain them vs his other posts. Be specific and honest, max 250 words. "
+              "Write in simple English with a 1-line Hinglish summary at the top.")
+    return _call("You are a sharp LinkedIn growth analyst for senior tech professionals.",
+                 [{"role": "user", "content": prompt}], max_tokens=4000, effort="medium")
+
+
 COMMAND_SCHEMA = {
     "type": "object",
     "properties": {
@@ -473,7 +488,8 @@ Convert it to actions on the drafts above.
 - list: show the queue. help: show commands. chat: anything else (instructions = short friendly reply in his language).
 Drafts may be referred to by number ("1", "#1", "pehla", "dusra" = order in the waiting list) or by
 the first word of the subject. Map them to the draft ids shown.
-If he says change/image/approve without saying which draft, use the latest draft #{last_id}."""
+If he says change/image/approve without saying which draft, use TODAY'S post #{last_id} (the one he is being
+asked to approve for today). "change" means rewrite that same draft; never pick another day's draft."""
     text = _call("You map chat messages to commands. Be precise; never guess ids that weren't referred to.",
                  [{"role": "user", "content": prompt}], max_tokens=2000, effort="low",
                  output_format={"type": "json_schema", "schema": COMMAND_SCHEMA})

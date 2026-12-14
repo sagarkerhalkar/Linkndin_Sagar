@@ -64,6 +64,7 @@ def slot_of(cfg, d):
 def next_free_slot(cfg, state):
     """Earliest free (date, time) slot that is still in the future."""
     taken = {slot_of(cfg, d) for d in drafts_with(state, "approved", "posted") if d.get("scheduled_date")}
+    taken |= {tuple(d["reserved_slot"]) for d in drafts_with(state, "pending") if d.get("reserved_slot")}
     now = now_local(cfg)
     soon = (now + timedelta(minutes=5)).strftime("%H:%M")
     day = now.date()

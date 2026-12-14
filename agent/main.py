@@ -307,8 +307,12 @@ def change_draft(cfg, state, d, instructions, new_format=False):
         d["format"], d["image_style"] = fmt["name"], fmt["image"]
         d.pop("photo_seed", None)
     d["feedback"].append(instructions)
+    if d["status"] == "approved" and d.get("scheduled_date"):
+        d["reserved_slot"] = [d["scheduled_date"], d["scheduled_time"]]  # same day/time once he re-approves
     d["status"] = "pending"
     d["scheduled_date"] = None
+    if d.get("reserved_slot") and d["reserved_slot"][0] == now_local(cfg).date().isoformat():
+        state["today_draft"] = d["id"]
     render(cfg, d, state=state)
     save_state(state)
     send_draft(d, note="✏️ Updated as you asked.\n\n")
@@ -349,8 +353,37 @@ def queue_text(state):
     return "\n".join(lines)
 
 
+def today_covered(cfg, state):
+    today = now_local(cfg).date().isoformat()
+    return any(d.get("scheduled_date") == today for d in drafts_with(state, "approved", "posted"))
+
+
+def current_draft(cfg, state):
+    """Today's post: the one approved for today, or the one he is being asked to approve for today."""
+    today = now_local(cfg).date().isoformat()
+    for d in drafts_with(state, "approved"):
+        if d.get("scheduled_date") == today:
+            return d
+    cur = find_draft(state, state.get("today_draft") or -1)
+    if cur and cur["status"] == "pending":
+        return cur
+    pend = drafts_with(state, "pending")
+    reserved = [d for d in pend if (d.get("reserved_slot") or [""])[0] == today]
+    return (reserved or pend or [None])[0]
+
+
 def assign_slot(cfg, state, d):
-    d["scheduled_date"], d["scheduled_time"] = next_free_slot(cfg, state)
+    """Re-approved after a change -> keep its old slot. Nothing posted today yet -> today (a post every day)."""
+    now = now_local(cfg)
+    rs = d.pop("reserved_slot", None)
+    taken = {slot_of(cfg, x) for x in drafts_with(state, "approved", "posted") if x.get("scheduled_date") and x is not d}
+    if rs and tuple(rs) > (now.date().isoformat(), now.strftime("%H:%M")) and tuple(rs) not in taken:
+        d["scheduled_date"], d["scheduled_time"] = rs
+        return
+    slot = next_free_slot(cfg, state)
+    if not today_covered(cfg, state) and slot[0] != now.date().isoformat() and now.hour < 22:
+        slot = (now.date().isoformat(), (now + __import__("datetime").timedelta(minutes=3)).strftime("%H:%M"))
+    d["scheduled_date"], d["scheduled_time"] = slot
 
 
 def reschedule_all(cfg, state):
@@ -473,6 +506,43 @@ def performance_text(state):
     return base
 
 
+def analyze_posts(cfg, state):
+    """Analysis of every post (24h after posting, and again when its numbers arrive): saved in the GitHub repo
+    under data/analysis/ and sent to him on Telegram."""
+    from datetime import datetime, timedelta
+    now = now_local(cfg)
+    for d in drafts_with(state, "posted"):
+        if not d.get("posted_at"):
+            continue
+        age = now - datetime.fromisoformat(d["posted_at"])
+        stage = "stats" if d.get("stats") else ("first" if age > timedelta(hours=24) else None)
+        if not stage or stage in d.get("analysis_done", []):
+            continue
+        if stage == "first" and age > timedelta(days=3):  # old posts from before this feature: skip
+            d.setdefault("analysis_done", []).append("first")
+            continue
+        others = [f"{x['subject']}: {x.get('stats')}" for x in drafts_with(state, "posted") if x is not d][-8:]
+        meta = (f"#{d['id']}, topic {d['topic']}, format {d.get('format', '?')}, image {d.get('image_style', '?')}, "
+                f"posted {d['posted_at']}")
+        try:
+            md = writer.analyze_post(d["text"], meta, d.get("stats"), others)
+        except Exception:
+            traceback.print_exc()
+            return
+        link = f"https://www.linkedin.com/feed/update/{d['posted_urn']}/" if d.get("posted_urn") else ""
+        out = ROOT / "data" / "analysis" / f"post-{d['id']:03d}.md"
+        out.parent.mkdir(parents=True, exist_ok=True)
+        prev = out.read_text() + "\n\n---\n\n" if out.exists() else ""
+        out.write_text(prev + f"# #{d['id']} {d['subject']} ({'with numbers' if stage == 'stats' else 'day 1'})\n\n"
+                       f"{link}\n\nAnalysed {now.isoformat(timespec='minutes')}. Stats: {d.get('stats') or 'n/a'}\n\n{md}\n")
+        d.setdefault("analysis_done", []).append(stage)
+        save_state(state)
+        writer.update_learnings(f"Analysis of post '{d['subject']}': {md[:600]}")
+        telegram.send_text(f"🔍 Post analysis #{d['id']} {d['subject']}\n\n{md[:3500]}\n\n"
+                           f"(GitHub: data/analysis/{out.name})")
+        return  # one per loop
+
+
 def ask_for_stats(cfg, state):
     """Two days after a post goes live, ask him for its numbers (LinkedIn doesn't share them with this app)."""
     from datetime import datetime
@@ -484,9 +554,9 @@ def ask_for_stats(cfg, state):
         if (now - datetime.fromisoformat(d["posted_at"])).total_seconds() > 48 * 3600:
             d["stats_asked"] = True
             save_state(state)
-            telegram.send_text(f"📊 #{d['id']} \"{d['subject']}\" ko 2 din ho gaye. Kaisa chala? LinkedIn me post ke neeche "
-                               f"'View analytics' ka screenshot bhejo caption 'stats {d['id']}' ke saath, ya likho: "
-                               f"'stats {d['id']} 2500 views 40 likes 6 comments'. Main seekh kar reach badhaunga.")
+            telegram.send_text(f"📊 #{d['id']} \"{d['subject']}\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do "
+                               f"(screenshot zaroori nahi): 'stats {d['id']} 2500 views 40 likes 6 comments'. "
+                               f"Ye optional hai; analysis main waise bhi deta rahunga.")
 
 
 def handle_message(cfg, state, msg):
@@ -522,7 +592,8 @@ def handle_message(cfg, state, msg):
         return
     pend = drafts_with(state, "pending")
     sched = drafts_with(state, "approved")
-    last = max((d["id"] for d in pend + sched), default=None)
+    cur = current_draft(cfg, state)
+    last = cur["id"] if cur else max((d["id"] for d in pend + sched), default=None)
     actions = writer.parse_command(text, pend, sched, last)
     do_actions(cfg, state, actions, text)
 
@@ -751,17 +822,34 @@ def publish_due(cfg, state, only=None):
                                f"30 min baad dobara try karunga.")
 
 
+REMIND_HOURS = [10, 12, 14, 16, 18, 20]
+
+
 def remind(cfg, state):
-    today = now_local(cfg).date().isoformat()
-    if state.get("last_reminder_date") == today or not past_time(cfg, cfg["reminder_time"]) or past_time(cfg, cfg["post_time"]):
+    """A post must go out every day: until today's post is approved, keep asking (every 2 hours)."""
+    now = now_local(cfg)
+    today = now.date().isoformat()
+    if state.get("paused") or today_covered(cfg, state):
         return
-    if any(d["scheduled_date"] == today for d in drafts_with(state, "approved", "posted")):
+    due = [h for h in REMIND_HOURS if now.hour >= h]
+    if not due:
         return
-    state["last_reminder_date"] = today
+    sent = state.setdefault("reminders", {}).get(today, [])
+    if due[-1] in sent:
+        return
+    state["reminders"] = {today: sent + [due[-1]]}
+    d = current_draft(cfg, state)
+    if not d:
+        save_state(state)
+        return  # new drafts get made by the run loop; next reminder will show one
+    state["today_draft"] = d["id"]
     save_state(state)
-    if drafts_with(state, "pending"):
-        telegram.send_text("⏰ Aaj 3 PM ke liye koi post approve nahi hua.\n\n" + queue_text(state) +
-                           "\n\nReply 'approve <number>' to post today.")
+    n = len(state["reminders"][today])
+    head = ("⏰ Aaj ka LinkedIn post abhi approve nahi hua. Ye aaj ke liye ready hai 👇\n"
+            "✅ Approve = aaj post hoga. ✏️ Edit text = isi draft ko better bana dunga (agle din ka nahi).\n\n")
+    if n > 1:
+        head = f"⏰ Reminder {n}: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\n"
+    send_draft(d, note=head)
 
 
 def run():
@@ -806,6 +894,7 @@ def run():
     publish_due(cfg, state)
     remind(cfg, state)
     ask_for_stats(cfg, state)
+    analyze_posts(cfg, state)
     while len(drafts_with(state, "pending")) < cfg["draft_buffer"]:
         new_draft(cfg, state)
     save_state(state)

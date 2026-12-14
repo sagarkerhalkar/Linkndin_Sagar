@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569555,
+  "telegram_offset": 83569556,
   "next_id": 36,
   "topic_index": 34,
   "drafts": [
@@ -1139,9 +1139,9 @@
       "id": 35,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 1",
-      "status": "pending",
+      "status": "posted",
       "created": "2026-12-14T19:27+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-14",
       "feedback": [],
       "subject": "Shell first day",
       "headline": "Why Every Engineer Needs the Shell",
@@ -1168,7 +1168,10 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 391596,
       "theme": "dark",
-      "image": "data/images/post-35-391596.jpg"
+      "image": "data/images/post-35-391596.jpg",
+      "scheduled_time": "19:31",
+      "posted_urn": "urn:li:share:7538241883924459522",
+      "posted_at": "2026-12-14T19:31+05:30"
     }
   ],
   "last_reminder_date": null,
@@ -1201,7 +1204,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 21,
+      "approved": 22,
       "rejected": 11
     }
   },

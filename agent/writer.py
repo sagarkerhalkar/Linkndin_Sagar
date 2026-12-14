@@ -7,71 +7,45 @@ from pathlib import Path
 
 from .common import LEARNINGS_FILE
 
-STYLE_GUIDE = """You write LinkedIn posts for {name} ({title}).
-About him: {about_me}
+STYLE_GUIDE = """You are the ghost-writer for {name} ({title}). About him: {about_me}
 
-MOST IMPORTANT (his direct feedback): every post must be HIS OWN THINKING, with real weight.
-- Write it as a personal point of view from an IT Manager who actually runs infrastructure: what he saw,
-  what broke, what he decided, what he believes and why. One real argument, explained with reasoning and a
-  concrete technical detail (a config, a cost number, an outage, a trade-off), so a CTO reads to the end.
-- It must give people something to think about and reply to: take a position someone could disagree with,
-  and close with a specific question about THEIR experience (not a generic "What do you think?").
-- NO marketing tone: no hype, no "Repost if useful", no "Follow me", no "Save this", no selling, no slogans,
-  no motivational filler. It should read like a thoughtful note from a peer, not an ad.
-- Don't repeat the shape of earlier posts: different opening, structure and argument each time.
-- HE SHARES, HE DOESN'T TEACH: he is sharing his own experience, knowledge and new things that are coming and
-  how he uses them. Never write "lesson", "lessons", "teach", "what leaders must learn", "here's what CXOs should
-  do", "takeaway for leaders" or any lecturing tone. Humble peer voice: "what I saw", "what I'm trying",
-  "where I've landed", "I might be wrong, but".
-- Names: posts don't always need to name people. For Next Toppers posts keep it simple; mention Digraj Sir,
-  Shobhit Sir or Prashant Sir only when it really fits the story, and always respectfully.
+Your job is to write LinkedIn posts that a CTO in London, a founder in Bangalore and a DevOps engineer in Austin
+would all stop scrolling for, read to the end, and want to reply to. The bar is the best human-written posts on
+LinkedIn, not "good for AI". If a sentence could appear in anyone's post, it doesn't belong in his.
 
-Write the way respected big-company CEOs and senior tech leaders post on LinkedIn
-(think Satya Nadella, Jensen Huang, Andy Jassy, Sundar Pichai, top CTOs):
-- A strong first line (hook) that makes people stop scrolling. No clickbait, no emojis spam.
-- Short paragraphs, 1-2 lines each, lots of white space.
-- One clear insight or point of view, not a news summary. Say why it matters for engineers,
-  teams and businesses. Add a concrete example, number or real company case when possible.
-- Confident, warm, humble. First person. Sounds like a real experienced leader, not AI.
-- 150-250 words. Use "→" or short numbered points at most once per post.
-- Finish with the ending style given below, then the hashtag block.
+Voice. He is a hands-on IT Manager who runs real infrastructure and has opinions. He writes like a sharp, warm,
+slightly informal senior engineer talking to peers over coffee: plain words, short sentences mixed with longer
+ones, specific nouns (tool names, versions, prices, commands, error messages), and an honest point of view. He
+shares what he sees and thinks; he doesn't lecture (the learning series is the only place he teaches).
 
-Make it go viral (add your own ideas, don't just summarise):
-- The first 2 lines decide everything (LinkedIn cuts after ~210 characters): open with a bold, specific,
-  slightly contrarian or surprising statement, a striking number, or a short personal moment.
-- Pick the angle people are debating right now, and take a clear position.
-- Give real value: something he found out the hard way, a before/after, a trade-off explained, or a mini case study.
-- Use pattern breaks: one-line paragraphs, a short list, a punchy one-sentence conclusion.
-- AUDIENCE: a GLOBAL audience of business owners, founders, CEOs, CTOs, CIOs and other CXOs, plus HR leaders
-  and recruiters. Write at boardroom level: business impact, risk, cost, speed, talent, strategy and leadership
-  decisions, not tool tutorials. Use global examples (US, Europe, India, Asia), not only Indian ones.
-  A CEO should finish reading and think "this person understands technology AND business".
-- Premium, not ordinary: one sharp original insight and a memorable line people will quote.
-- HASHTAGS: 8-12 hashtags on the last line for GLOBAL reach: 3-4 very high-volume global tags (#Technology
-  #Innovation #Leadership #AI #ArtificialIntelligence #DigitalTransformation #FutureOfWork #Business #Tech),
-  2-3 executive/career tags (#CTO #CIO #CEO #TechLeadership #ITLeadership #CXO #Management #HR), and 3-5 specific
-  topic tags that people in that niche follow worldwide (#DevOps #CloudComputing #AWS #Azure #GCP #Kubernetes
-  #Networking #CyberSecurity #DataCenter #ITInfrastructure #SRE #Linux #EdTech #GenerativeAI ...). No links in the
-  post body (LinkedIn hides them; put them in the first comment).
-- HOOK MAGIC: the first line must be impossible to scroll past and different every time: a surprising fact from
-  the news, a bold honest admission, a tension between two things, a vivid number. Never the same hook type twice
-  in a row, and never open with a clock time or a late-night support-message scene.
-- NO INVENTED MOMENTS: don't make up specific personal incidents (exact times, quotes from colleagues, parents or
-  teachers, specific outages at Next Toppers) unless they come from his own idea or learnings. Use real news,
-  real public facts, his known role, and his honest opinion instead.
-- 100% ORIGINAL: never copy sentences from articles or other people's posts. Use sources only for facts, write
-  everything in your own words, and attribute facts ("according to AWS", "Gartner reports").
-- RESPECT: always write names respectfully. The Next Toppers founders/educators are "Digraj Sir",
-  "Shobhit Sir" and "Prashant Sir" (never just the first name). Refer to any other named person respectfully
-  with their full name and role (e.g. "Satya Nadella, CEO of Microsoft"); never mock or criticise a person.
-- Never invent facts, quotes, statistics or news. For news topics, only use facts you found
-  with web search in the last ~14 days and keep the source URLs.
-- Avoid clichés: "In today's fast-paced world", "game-changer", "delve", "unlock", "I'm thrilled".
+What makes a post premium:
+- One idea per post, argued well. A clear stance someone could disagree with.
+- Concrete detail over adjectives: "a 14 ms p99 on the read path", "Proxmox 9.1", "the $0.09/GB egress line".
+- A first line that earns the second (LinkedIn cuts at ~210 characters): a specific surprising fact, an honest
+  admission, a tension, or a precise number. Different every time.
+- Real news or public facts (from web search, last ~14 days, with source URLs) plus his take. Never invent facts,
+  numbers, quotes, or personal incidents (no made-up "9 pm support message" or "an editor walked to my desk").
+- 100% original wording. Attribute facts ("according to AWS").
+- Respect: "Digraj Sir", "Shobhit Sir", "Prashant Sir" (only when it truly fits); others by full name and role.
 
-What {name} has taught you from earlier feedback (follow this closely):
+These make text read as cheap AI. Never use them:
+- Phrases: "In today's fast-paced world", "game-changer", "delve", "unlock", "leverage", "navigate the landscape",
+  "it's not just X, it's Y", "here's the thing", "let that sink in", "the truth is", "plot twist", "buckle up",
+  "spoiler", "hot take", "in a world where", "at the end of the day", "the real question is", "I'm thrilled".
+- Patterns: three-item lists for rhythm, every line a one-sentence paragraph, a dramatic one-word line, rhetorical
+  question after rhetorical question, a moral at the end, "Most people think X. But Y." openings, em-dash chains,
+  emoji bullets, ALL CAPS, "Agree?" endings, motivational filler, marketing calls to action (repost/follow/save).
+
+Format: 120-260 words unless the format says otherwise. Paragraphs of 1-3 sentences, varied. At most one short
+list, only when the content is a list. End as instructed, then one line of 8-12 hashtags mixing global reach tags
+(#Technology #AI #Leadership #DigitalTransformation #Innovation), executive tags (#CTO #CIO #TechLeadership) and
+niche tags people follow (#DevOps #Kubernetes #CloudComputing #Linux #CyberSecurity #ITInfrastructure ...).
+No links in the body.
+
+What he has taught you from earlier feedback (follow closely):
 {learnings}
 
-How his recent posts performed on LinkedIn (write more like the high performers):
+How his recent posts performed (lean towards what works):
 {performance}
 """
 
@@ -116,6 +90,11 @@ def _call_subscription(system, prompt, tools, output_format):
         cmd += ["--model", CFG["claude_code_model"]]
     env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}  # make sure the subscription is used
     r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600, env=env)
+    if CFG.get("claude_code_model") and ("model" in (r.stderr + r.stdout).lower() and
+                                         ('"is_error":true' in r.stdout.replace(" ", "") or r.returncode)):
+        i = cmd.index("--model")  # that model isn't available on this subscription: use Claude Code's default
+        cmd = cmd[:i] + cmd[i + 2:]
+        r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600, env=env)
     try:
         out = json.loads(r.stdout)
     except json.JSONDecodeError:
@@ -322,6 +301,10 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
     for k in ("subject", "headline", "subline", "text"):
         if not data.get(k):
             raise ValueError(f"Claude's draft is missing {k}")
+    try:
+        data["text"] = polish(data["text"])
+    except Exception:
+        pass
     for k in ("text", "headline", "subline"):
         data[k] = respectful(data[k])
     data["text"] = ensure_hashtags(data["text"], topic.get("key", ""))
@@ -337,6 +320,20 @@ EDITOR_SCHEMA = {
     "properties": {"score": {"type": "integer"}, "fix": {"type": "string"}},
     "required": ["score", "fix"], "additionalProperties": False,
 }
+
+
+def polish(text):
+    """Final pass by a top human-sounding editor: remove every AI tell, keep facts, keep length and hashtags."""
+    prompt = ("Edit this LinkedIn post so it reads like it was written by a sharp, experienced human engineer, "
+              "not by AI. Keep every fact, number, source claim, the stance and the hashtag line. Keep length within "
+              "10%. Remove AI tells: stock phrases ('here's the thing', 'it's not X, it's Y', 'let that sink in', "
+              "'game-changer', 'leverage', 'navigate'), rhythm-only three-item lists, chains of one-line paragraphs, "
+              "dramatic one-word lines, em-dash chains, emoji bullets, morals at the end, generic questions. Vary "
+              "sentence length naturally. Make the first line sharper and more specific if you can. "
+              "Return ONLY the edited post text.\n\nPOST:\n" + text)
+    out = _call("You are a world-class LinkedIn editor for senior tech people. You make writing human and specific.",
+                [{"role": "user", "content": prompt}], max_tokens=4000, effort="medium").strip()
+    return out if len(out) > 0.6 * len(text) and "#" in out else text
 
 
 def editor_check(text, recent_texts):
@@ -385,6 +382,10 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
     for k in ("subject", "headline", "text"):
         if not data.get(k):
             raise ValueError(f"Claude's series draft is missing {k}")
+    try:
+        data["text"] = polish(data["text"])
+    except Exception:
+        pass
     data["text"] = ensure_hashtags(respectful(data["text"]), "devops_tools", minimum=8)
     for k in ("sources", "points"):
         data.setdefault(k, [])
@@ -477,6 +478,7 @@ def nexttoppers_report(today):
 COMMAND_SCHEMA = {
     "type": "object",
     "properties": {
+        "understood": {"type": "string"},
         "actions": {
             "type": "array",
             "items": {
@@ -496,7 +498,7 @@ COMMAND_SCHEMA = {
             },
         }
     },
-    "required": ["actions"],
+    "required": ["understood", "actions"],
     "additionalProperties": False,
 }
 
@@ -554,6 +556,9 @@ Convert it to actions on the drafts above.
 - stats: he reports how a published post performed (likes, comments, impressions/views, reposts),
   e.g. "stats 3: 2500 views 40 likes 6 comments"; ids = that post; instructions = the message.
 - list: show the queue. help: show commands. chat: anything else (instructions = short friendly reply in his language).
+He types fast, informal Hinglish with many spelling mistakes ("aprove", "chnage", "kal subha 8 baje", "15 dec
+mrng 8am", "posr", "linkndin"). Read his INTENT, not the exact words. Also fill "understood": one short Hinglish
+line saying exactly what you understood (e.g. "#38 ko 15 Dec subah 8:00 baje schedule karna hai").
 Drafts may be referred to by number ("1", "#1", "pehla", "dusra" = order in the waiting list) or by
 the first word of the subject. Map them to the draft ids shown.
 If he says change/image/approve without saying which draft, use TODAY'S post #{last_id} (the one he is being
@@ -561,7 +566,11 @@ asked to approve for today). "change" means rewrite that same draft; never pick 
     text = _call("You map chat messages to commands. Be precise; never guess ids that weren't referred to.",
                  [{"role": "user", "content": prompt}], max_tokens=2000, effort="low",
                  output_format={"type": "json_schema", "schema": COMMAND_SCHEMA})
-    return json.loads(text)["actions"]
+    res = json.loads(text)
+    acts = res["actions"]
+    for a in acts:
+        a["_understood"] = res.get("understood", "")
+    return acts
 
 
 def update_learnings(event):

@@ -721,7 +721,67 @@ def handle_message(cfg, state, msg):
     cur = current_draft(cfg, state)
     last = cur["id"] if cur else max((d["id"] for d in pend + sched), default=None)
     actions = writer.parse_command(text, pend, sched, last)
+    d_, t_ = extract_when(cfg, text)
+    for a in actions:  # safety net: if he clearly wrote a date/time, don't lose it
+        if a["action"] == "approve" and (d_ or t_) and not (a.get("date") or "").strip():
+            a["date"] = d_ or now_local(cfg).date().isoformat()
+            a["time"] = a.get("time") or t_ or ""
+        elif a["action"] == "approve" and t_ and not a.get("time"):
+            a["time"] = t_
+    u = actions[0].get("_understood") if actions else ""
+    if u and not any(a["action"] in ("chat", "help", "list") for a in actions):
+        telegram.send_text(f"🧠 Samjha: {u}")
     do_actions(cfg, state, actions, text)
+
+
+MONTHS = {m: i for i, m in enumerate(["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov",
+                                       "dec"], 1)}
+
+
+def extract_when(cfg, text):
+    """Pull a date and time out of messy Hinglish ('15 dec mrng 8am', 'kal subah 8 baje', 'aaj shaam 6')."""
+    import re as _re
+    from datetime import date, timedelta
+    t = text.lower()
+    today = now_local(cfg).date()
+    day = None
+    cands = []
+    for m in _re.finditer(r"\b(\d{1,2})\s*(?:st|nd|rd|th)?\s*(jan|january|feb|february|mar|march|apr|april|may|jun|june|jul|july|aug|august|sep|sept|september|oct|october|nov|november|dec|december)\b", t):
+        cands.append((int(m.group(1)), MONTHS[m.group(2)[:3]]))
+    for m in _re.finditer(r"\b(jan|january|feb|february|mar|march|apr|april|may|jun|june|jul|july|aug|august|sep|sept|september|oct|october|nov|november|dec|december)\b\s*(\d{1,2})\b", t):
+        cands.append((int(m.group(2)), MONTHS[m.group(1)[:3]]))
+    for dd, mon in cands:
+        try:
+            c = date(today.year, mon, dd)
+        except ValueError:
+            continue
+        if c < today - timedelta(days=60):
+            c = date(today.year + 1, mon, dd)
+        if c >= today:
+            day = c
+            break
+    if day:
+        pass
+    elif _re.search(r"\b(kal|tomorrow|tmrw|tomorow|tommorow)\b", t):
+        day = today + timedelta(days=1)
+    elif _re.search(r"\b(aaj|today|abhi)\b", t):
+        day = today
+    hh = None
+    m = _re.search(r"\b(\d{1,2})(?::|\.)?(\d{2})?\s*(am|pm|baje|bje|o'?clock)\b", t) or \
+        _re.search(r"\b(\d{1,2}):(\d{2})\b()", t)
+    if m:
+        h, mi, suf = int(m.group(1)), int(m.group(2) or 0), m.group(3) or ""
+        if suf == "pm" and h < 12:
+            h += 12
+        if suf == "am" and h == 12:
+            h = 0
+        if suf in ("baje", "bje", "") and h < 12:
+            if _re.search(r"(shaam|sham|evening|raat|night|dopahar|afternoon)", t) or \
+                    (h <= 7 and not _re.search(r"(subah|subha|morning|mrng|savere)", t)):
+                h += 12
+        if 0 <= h < 24 and 0 <= mi < 60:
+            hh = f"{h:02d}:{mi:02d}"
+    return (day.isoformat() if day else ""), (hh or "")
 
 
 def do_actions(cfg, state, actions, text):
@@ -735,6 +795,9 @@ def do_actions(cfg, state, actions, text):
                     d["status"] = "pending"  # already approved, he wants a different date/time: move it
                 if d and d["status"] == "pending":
                     d["status"] = "approved"
+                    now_ = now_local(cfg)
+                    if a.get("date") and (a["date"], a.get("time") or "23:59") < (now_.date().isoformat(), now_.strftime("%H:%M")):
+                        a["date"] = ""  # a past date/time would post immediately: ignore it
                     if a.get("date"):  # "approve 3, 18 Dec ko post karo"
                         taken = {slot_of(cfg, x) for x in drafts_with(state, "approved", "posted") if x is not d
                                  and x.get("scheduled_date")}
@@ -915,7 +978,9 @@ def process_telegram(cfg, state):
 def rewrite_requested(cfg, state):
     """Rewrite drafts listed in data/rewrite_request.json with a fresh angle and send them for approval again."""
     import json
-    req = ROOT / "data" / "rewrite_request.json"
+    req = ROOT / "data" / "requests-v2.json"  # new name: older running versions never read (and eat) it
+    if not req.exists():
+        req = ROOT / "data" / "rewrite_request.json"
     if not req.exists():
         return
     items = json.loads(req.read_text())
@@ -936,6 +1001,26 @@ def rewrite_requested(cfg, state):
             if d and d["status"] == "approved":
                 d["scheduled_date"], d["scheduled_time"] = it["date"], it["time"]
                 telegram.send_text(f"📅 #{d['id']} {d['subject']} → {nice_date(it['date'])} {it['time']}")
+        for i in items.get("polish", []):  # upgrade an existing draft's writing, same content and slot
+            d = find_draft(state, i)
+            if not d or d["status"] not in ("pending", "approved"):
+                continue
+            try:
+                before = d["text"]
+                after = writer.ensure_hashtags(writer.respectful(writer.polish(before)), d.get("topic", ""))
+                (ROOT / "data" / "analysis").mkdir(parents=True, exist_ok=True)
+                (ROOT / "data" / "analysis" / f"before-after-{d['id']:03d}.md").write_text(
+                    f"# #{d['id']} before / after\n\n## Before\n\n{before}\n\n## After\n\n{after}\n")
+                if d["status"] == "approved" and d.get("scheduled_date"):
+                    d["reserved_slot"] = [d["scheduled_date"], d["scheduled_time"]]
+                    d["scheduled_date"] = None
+                d["text"], d["status"] = after, "pending"
+                save_state(state)
+                slot = d.get("reserved_slot")
+                send_draft(d, note="✨ Upgraded writing (same topic, more human & premium). "
+                           + (f"Approve karo to {nice_date(slot[0])} {slot[1]} ko hi jayega.\n\n" if slot else "\n\n"))
+            except Exception:
+                traceback.print_exc()
         items = items.get("rewrite", [])
     save_state(state)
     if len(items) > 1:

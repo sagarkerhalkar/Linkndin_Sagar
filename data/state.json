@@ -131,7 +131,8 @@
       ],
       "old_urns": [
         "urn:li:share:7537477527217364992"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 5,
@@ -163,7 +164,8 @@
       "theme": "dark",
       "old_urns": [
         "urn:li:share:7537478628847153153"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 6,
@@ -198,7 +200,8 @@
       "theme": "light",
       "old_urns": [
         "urn:li:share:7537478856870432768"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 7,
@@ -229,7 +232,8 @@
       "theme": "dark",
       "old_urns": [
         "urn:li:share:7537479165890076675"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 8,
@@ -290,7 +294,8 @@
       "theme": "dark",
       "old_urns": [
         "urn:li:share:7537484793781907456"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 10,

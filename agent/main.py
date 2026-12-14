@@ -1108,6 +1108,11 @@ def rewrite_requested(cfg, state):
             d = find_draft(state, it["id"])
             if d and d["status"] == "pending":
                 send_draft(d, note=it.get("note", ""))
+        for i in items.get("drop", []):  # duplicate drafts: remove quietly (no replacement)
+            d = find_draft(state, i)
+            if d and d["status"] == "pending":
+                d["status"] = "rejected"
+                save_state(state)
         for it in items.get("set_text", []):  # he picked a ready-made version: use it as is
             d = find_draft(state, it["id"])
             if d and d["status"] == "pending":

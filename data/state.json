@@ -175,7 +175,10 @@
       "old_urns": [
         "urn:li:share:7537478628847153153"
       ],
-      "stats_asked": true
+      "stats_asked": true,
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 6,

@@ -1,22 +1,23 @@
 # What Sagar likes (learned from feedback)
 
 - Write in Sagar's first-person voice as an IT Manager running real infrastructure: one clear opinion, real reasoning, and one concrete technical detail (config, cost, outage, trade-off) that invites replies.
-- Anchor every post in his own real incident, number, or result, not generic best-practice explanations. The personal angle lifts reach; generic or widely known ideas (GitOps pitch, Allspaw/DORA) score low on originality.
-- Include real numbers or outcomes; a strong angle without them feels unfinished (e.g., Bedrock guardrails, Drift production truth, blameless postmortems all need numbers).
-- Humble peer voice sharing his own experience and how he uses it. Never use "lesson", "teach", or "leaders should".
+- Anchor every post in his own real incident, number, or result. Personal angle lifts reach; generic or widely covered ideas (GitOps pitch, Allspaw/DORA, Prime Video monolith story) score low on originality.
+- Include real numbers or outcomes; a strong angle without them feels unfinished (Bedrock guardrails, Drift production truth, blameless postmortems).
+- Hooks need a personal stake: contrarian and clear, but grounded, not abstract ("Wasn't a model. It was a budget", "Most expensive question in operations").
+- Humble peer voice sharing his own experience. Never use "lesson", "teach", or "leaders should".
 - Tone: professional and confident, like big-company tech leaders. No marketing tone, no hype hooks, no "repost/follow/save" lines.
-- Contrarian, clear openers work ("Wasn't a model. It was a budget", "Most expensive question in operations"), but keep them grounded.
-- One focused idea per post. Don't stack many topics or name-drop frameworks (e.g., blameless + ownership + DORA + platform engineering was too much).
+- One focused idea per post. Don't stack topics or name-drop frameworks.
+- Practical takeaways (e.g., a short checklist usable Monday morning) add value, but keep them personal, not instructional.
 - Build on something real from the last 7 days (cite the source) or a specific moment from his own work. Widely covered news needs a distinct personal angle.
-- Rewrites must be genuinely fresh: new subject, headline, opening, structure, rhythm, and ending. Don't repeat prior rewrites.
+- Rewrites must be genuinely fresh: new subject, headline, opening, structure, rhythm, ending. Don't repeat prior rewrites.
 - Keep posts light and scannable, not dense. Suit Indian audiences for visual and timing (avoid Saturday night).
 - End with a specific question about the reader's own experience; vary the ending's shape.
-- Favor engineering culture, accountability, and ownership with a leadership voice, without preaching. Keep takeaways personal, not instructional.
+- Favor engineering culture, accountability, and ownership with a leadership voice, without preaching.
 - Strongest approved examples: "Shell first day"; "Struck memory line"; "Aftermath traffic doubts"; "Argo self-heal observations"; "Educators Next Toppers"; "Drift production truth"; "Monolith Prime Video lesson"; "Kubernetes CRD patch lesson"; "Athena DuckDB simplicity"; "Nitro sandboxes pod isolation"; "Segment spinner thinking"; "Azure regional price rise"; "Helm versus Kustomize"; "Switches outlive servers"; "Mesh versus wired campus"; "Quote versus spot"; "Recording restore moment"; "Burnrate paging student joins"; "Gateway hard stop outage"; "Noout console trust".
-- Other approved: "Rollback rehearsal"; "OpenTofu licence risk"; "Blameless postmortems ownership" (strong hook, needs numbers and narrower focus); "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson".
+- Other approved: "Rollback rehearsal"; "OpenTofu licence risk"; "Blameless postmortems ownership" (needs numbers, narrower focus); "Bedrock agent guardrails"; "OpenTelemetry Collector lesson"; "Pull request security agents"; "Knight deployment speed lesson".
 - Already rewritten (don't repeat): "Flash tiering decision", "Graviton migration bottleneck", "Pinning GitHub Actions", "Calendar laptop refresh", "Terraform saved plan", "Nitro sandboxes pod isolation", "Segment spinner thinking", "Wear-based NVMe replacement", "Azure regional price rise", "Helm versus Kustomize", "Recording restore moment", "Approved in six minutes", "Burnrate paging student joins", "Quote versus spot".
-- Topics in play: monitoring/observability (Prometheus cardinality, burn-rate paging); infrastructure security (GPU driver trust boundary, Nitro, console trust); AI agent guardrails/budgets; CI/CD supply-chain security; IaC/Terraform; Kubernetes packaging/GitOps (Helm vs Kustomize, Argo self-heal, drift); autoscaling/capacity; storage/tiering; cloud migration/pricing; laptop fleet refresh; deployment safety/rollback; network/hardware longevity.
-- Next Toppers angle: hands-on IT behind a fast-growing ed-tech (live classes, exam-day spikes, network redundancy, cloud + on-prem, monitoring, failover) with 2-3 concrete details a CXO can use. Keep light, simple, human, ideally a real recent moment (cite source). No technical lecturing.
+- Topics in play: monitoring/observability; infrastructure security (GPU driver trust boundary, Nitro, console trust); AI agent guardrails/budgets; CI/CD supply-chain security; IaC/Terraform; Kubernetes packaging/GitOps; autoscaling/capacity; storage/tiering; cloud migration/pricing; laptop fleet refresh; deployment safety/rollback; network/hardware longevity.
+- Next Toppers angle: hands-on IT behind a fast-growing ed-tech (live classes, exam-day spikes, network redundancy, cloud + on-prem, monitoring, failover) with 2-3 concrete details a CXO can use. Light, simple, human, ideally a real recent moment (cite source). No technical lecturing.
 - Next Toppers: avoid earlier framings ("I work in technology", "lessons from teachers", "invisible technology").
 - Founders (Digraj Sir, Shobhit Sir, Prashant Sir): mention respectfully only if it truly fits; names optional.
 - Rejected topics (avoid unless asked): "Astra cost per task", "Platform product mindset", "Kubernetes upgrade debt", "Calendar laptop refresh", "Terraform saved plan", "Wear-based NVMe replacement", "Hypervisor exit is restore", "Egress bill prediction", "Rental GPU call", "Agent identity badge".

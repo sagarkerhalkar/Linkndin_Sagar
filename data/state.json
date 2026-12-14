@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569562,
+  "telegram_offset": 83569563,
   "next_id": 38,
   "topic_index": 36,
   "drafts": [
@@ -1252,7 +1252,7 @@
       "id": 37,
       "topic": "ai_infra",
       "tag": "AI INFRASTRUCTURE",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-14T20:19+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -1314,7 +1314,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 22,
-      "rejected": 15
+      "rejected": 16
     }
   },
   "next_photo": 24,

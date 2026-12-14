@@ -8,10 +8,10 @@
 - One focused idea per post. Don't stack topics, list many tips, or name-drop frameworks.
 - Keep posts short, light, scannable; trim when long. A short personal checklist (arrows OK) helps; avoid instructional tone. Practical Monday-morning questions score well.
 - Human scenes with honest tension work (NAS unfinished upload: "disks I trusted because they had not failed yet"). Clear verdicts on when to use which are the most saveable (Helm for what you consume, Kustomize for what you write).
-- Generic or widely covered ideas score low without a personal angle (GitOps pitch, DORA, CVE news, price-rise news, known tool tips). On common news, lead with his own reframe backed by personal proof (e.g. patching → "who can create CRDs").
+- Generic or widely covered ideas score low without a personal angle (GitOps pitch, DORA, CVE news, price-rise news, known tool tips, deep-dive architecture explainers like prefill/decode split). On common news, lead with his own reframe backed by personal proof (e.g. patching → "who can create CRDs").
 - Build on something real from the last 7 days (cite the source) or a specific moment from his own work. News older than 1-2 weeks lowers reach.
 - Spread posts out over time; dumping many posts in a few days hurts reach. Avoid Saturday night (IST); suit Indian audiences for visuals and timing.
-- Niche topics (cloud cost, FinOps, platform internals, networking) need a story or visual hook and framing a wider audience can relate to.
+- Niche topics (cloud cost, FinOps, platform internals, networking, LLM serving) need a story or visual hook and framing a wider audience can relate to.
 - End with a specific question about the reader's own experience; vary the ending's shape.
 - Favor engineering culture, accountability, and ownership in a leadership voice, without preaching.
 - Hashtags: specific, narrow, global-reach friendly. Avoid generic, broad, local, or tagging-style tags; thanking people by name adds no reach.
@@ -21,5 +21,5 @@
 - Other approved: OpenTofu licence risk, Bedrock agent guardrails, OpenTelemetry Collector, Pull request security agents, Knight deployment speed.
 - Topics in play: observability; infrastructure security; AI agent guardrails and budgets; CI/CD supply chain; IaC; Kubernetes packaging and GitOps; autoscaling; storage tiering; cloud migration and pricing; deployment safety and rollback; network and hardware longevity.
 - Next Toppers angle: hands-on IT behind a fast-growing ed-tech (live classes, exam-day spikes, network redundancy, cloud + on-prem, monitoring, failover). Give 2-3 concrete details a CXO can use from a recent real moment (cite source). Light, human, no lecturing. Avoid "I work in technology", "lessons from teachers", "invisible technology". Mention founders (Digraj Sir, Shobhit Sir, Prashant Sir) respectfully, only if it fits.
-- Rejected topics (avoid unless asked): Astra cost per task; Platform product mindset; Kubernetes upgrade debt; Calendar laptop refresh; Terraform saved plan; Wear-based NVMe replacement; Hypervisor exit is restore; Egress bill prediction; Rental GPU call; Agent identity badge; Runner pricing whiplash (no reason given; pricing news is already a weak area).
+- Rejected topics (avoid unless asked): Astra cost per task; Platform product mindset; Kubernetes upgrade debt; Calendar laptop refresh; Terraform saved plan; Wear-based NVMe replacement; Hypervisor exit is restore; Egress bill prediction; Rental GPU call; Agent identity badge; Runner pricing whiplash; Prefill decode split (no reasons given).
 - Images: when asked, change only the image and keep wording identical. With no direction, vary scenes. Avoid a conference-stage podium speaker, a seated standing-desk office (two monitors, rolled sleeves, light blue shirt), and a server-room aisle (dark jacket, holding tablet).

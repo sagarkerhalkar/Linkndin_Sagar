@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569569,
+  "telegram_offset": 83569570,
   "next_id": 39,
   "topic_index": 36,
   "drafts": [
@@ -972,12 +972,13 @@
       "text": "Last Tuesday the live class ended at its usual time, and the dashboard did something I keep thinking about.\n\nStream traffic fell away in a smooth slope. Doubt and chat requests did the opposite. They climbed sharply within the first few minutes and then ran as a long tail late into the evening.\n\nThe video side has never worried me. Thousands of students watch the same thing, and the CDN absorbs it.\n\nThe chat side is different. Each student asks something different, so every request reaches our own servers.\n\nToday a teacher or a moderator answers those questions. I expect AI-assisted doubt solving to become normal within the next 12 to 24 months. When it does, each question becomes a unit of compute that we pay for.\n\nThe busiest part of our day will then be the few minutes after class, and exam season will stretch it further.\n\nSo I have already moved doubt and chat onto their own path, away from the streaming services, so one can't starve the other. I now read cost per student question next to cost per viewer hour. I also want rate limits and queue depth alerts in place before any AI feature ships, not after.\n\nWhat I haven't settled is whether to absorb that spike or spread it with queued answers. Students want the answer now, and the bill prefers later.\n\nFor now, I plan for the five minutes after class before I plan for the class itself.\n\n#EdTech #CTO #Education #NextToppers #Technology #Innovation #Leadership #AI",
       "sources": [],
       "format": "prediction",
-      "image_style": "stat",
+      "image_style": "terminal",
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 638666,
-      "theme": "light",
-      "image": "data/images/post-28-638666.jpg",
-      "scheduled_time": "21:00"
+      "photo_seed": 528698,
+      "theme": "dark",
+      "image": "data/images/post-28-528698.jpg",
+      "scheduled_time": "21:00",
+      "style": "portrait_left"
     },
     {
       "id": 29,
@@ -1355,7 +1356,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 23,
-      "rejected": 16
+      "rejected": 17
     }
   },
   "next_photo": 24,
@@ -1498,7 +1499,8 @@
     "15 dec morning 8Am ko jayegi #38",
     "Yah wali post 15 December ko subah 8:00 baje jayegi",
     "🎓 Learning series: Linux Shell Scripting from Zero, Day 2/10 · approve karo to Tue 15 Dec 11:00 ko jayega\n\nDraft #38 · Navigation Files Permissions\n\nLinux Shell Scripting from Zero | Day 2\n\nOne wrong rm command can delete a production folder in a second. There is no recycle bin in Linux.\n\nThat is why this day matters. Yesterday we opened the terminal (Day 1). Today we learn to move around safely.\n\nThink of Linux as a building. Folders are rooms, files are things inside, and permissions are the d",
-    "Nahi ye 15 dec ki morning 8Am ko jayegi na ki 15:00 ko"
+    "Nahi ye 15 dec ki morning 8Am ko jayegi na ki 15:00 ko",
+    "Redesign the post"
   ],
   "learned_date": "2026-12-14"
 }

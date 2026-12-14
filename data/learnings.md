@@ -1,25 +1,43 @@
 # What Sagar likes (learned from feedback)
 
-- Write in Sagar's first-person voice as an IT Manager running real infrastructure: one clear opinion, real reasoning, one concrete technical detail (config, cost, outage, trade-off) that invites replies.
-- Anchor every post in his own incident, number, or result; posts without real numbers feel unfinished (e.g. 9 pm outage: 340 students, 38 minutes; 60 alerts, 25 pages a week, fewer than 5 mattered; Mesh vs wired: 120 clients, 40% drop). Flag vendor numbers as the vendor's claims.
-- Hooks need personal stake and urgency: lead with the concrete shock, number, time, or result in the first line or two. No setup or context openers, no soft, abstract, or question-only openers, no "notes from the last few weeks" titles. Short quotable lines work ("Wasn't a model. It was a budget."; "A hope with a runbook").
-- Humble peer voice sharing his own experience; admitting he might be wrong ("for small offices") works. Never use "lesson", "teach", or "leaders should". Avoid generic takeaways.
+- Write in Sagar's first-person voice as an IT Manager running real infrastructure: one clear opinion, real reasoning, and one concrete technical detail (config, cost, outage, trade-off) that invites replies.
+- Anchor every post in his own incident, number, or result. Posts without real numbers feel unfinished (e.g. 9 pm outage: 340 students, 38 minutes; 60 alerts, 25 pages a week, fewer than 5 mattered; Mesh vs wired: 120 clients, 40% drop). Label vendor numbers as the vendor's claims.
+- Hooks need personal stake and urgency. Lead with the concrete shock, number, time, or result in the first line or two.
+  - No setup or context openers.
+  - No soft, abstract, or question-only openers.
+  - No "notes from the last few weeks" titles.
+  - Short quotable lines work ("Wasn't a model. It was a budget."; "A hope with a runbook").
+- Use a humble peer voice that shares his own experience. Admitting he might be wrong ("for small offices") works. Never use "lesson", "teach", or "leaders should", and avoid generic takeaways.
 - Tone: professional and confident, like big-company tech leaders. No marketing tone, hype hooks, or "repost/follow/save" lines.
 - One focused idea per post. Don't stack topics, list many tips, or name-drop frameworks.
-- Keep posts short, light, scannable; trim when long. A short personal checklist (arrows OK) helps; avoid instructional tone. Practical Monday-morning questions score well.
+- Keep posts short, light, and scannable, and trim when long. A short personal checklist (arrows OK) helps, but avoid an instructional tone. Practical Monday-morning questions score well.
 - Human scenes with honest tension work (NAS unfinished upload: "disks I trusted because they had not failed yet"). Clear verdicts on when to use which are the most saveable (Helm for what you consume, Kustomize for what you write).
 - Generic or widely covered ideas score low without a personal angle (GitOps pitch, DORA, CVE news, price-rise news, known tool tips, deep-dive architecture explainers). On common news, lead with his own reframe backed by personal proof (e.g. patching → "who can create CRDs").
 - Build on something real from the last 7 days (cite the source) or a specific moment from his own work. News older than 1-2 weeks lowers reach.
-- Spread posts out over time; dumping many posts in a few days hurts reach. Avoid Saturday night (IST); suit Indian audiences for visuals and timing.
-- Niche topics (cloud cost, FinOps, platform internals, networking, LLM serving) need a story or visual hook and framing a wider audience can relate to.
-- End with a specific question about the reader's own experience; vary the ending's shape.
+- Niche topics (cloud cost, FinOps, platform internals, networking, LLM serving) need a story or visual hook and framing that a wider audience can relate to.
+- End with a specific question about the reader's own experience, and vary the ending's shape.
 - Favor engineering culture, accountability, and ownership in a leadership voice, without preaching.
-- Hashtags: specific, narrow, global-reach friendly. Avoid generic, broad, local, or tagging-style tags; thanking people by name adds no reach.
-- Rewrites must be genuinely fresh: new subject, headline, opening, structure, rhythm, ending. Already rewritten (don't repeat): Flash tiering, Graviton migration, Pinning GitHub Actions, Terraform saved plan, Nitro sandboxes, Segment spinner, Wear-based NVMe, Azure price rise, Helm vs Kustomize, Recording restore moment, Approved in six minutes, Burnrate paging, Quote vs spot.
-- Strong past posts: SLO / 9 pm outage; NAS unfinished upload; Shell first day; Aftermath traffic doubts; Drift production truth; Kubernetes CRD patch; Switches outlive servers; Helm vs Kustomize; Mesh vs wired; Navigation Files Permissions (newly approved). "Gateway hard stop outage", "Struck memory line", "Noout console trust" were recently rejected; don't reuse their angles without a fresh take.
-- Need sharper hooks, proof, or hashtags: Argo self-heal (tighten hook); Educators Next Toppers ("The platform is the road" worked); Athena DuckDB; Rollback rehearsal (needs numbers, real irreversible-migration story); Blameless postmortems (needs numbers, narrower focus).
-- Other approved: OpenTofu licence risk, Bedrock agent guardrails, OpenTelemetry Collector, Pull request security agents, Knight deployment speed.
+- Hashtags: specific, narrow, and friendly to global reach. Avoid generic, broad, local, or tagging-style tags. Thanking people by name adds no reach.
+- Spread posts out over time, since dumping many posts in a few days hurts reach. Avoid Saturday night (IST), and suit Indian audiences for visuals and timing.
+- Rewrites must be genuinely fresh: new subject, headline, opening, structure, rhythm, and ending. Already rewritten (don't repeat): Flash tiering, Graviton migration, Pinning GitHub Actions, Terraform saved plan, Nitro sandboxes, Segment spinner, Wear-based NVMe, Azure price rise, Helm vs Kustomize, Recording restore moment, Approved in six minutes, Burnrate paging, Quote vs spot.
+- Strong past posts: SLO / 9 pm outage; NAS unfinished upload; Shell first day; Aftermath traffic doubts; Drift production truth; Kubernetes CRD patch; Switches outlive servers; Helm vs Kustomize; Mesh vs wired; Navigation Files Permissions.
+- Recently rejected: "Gateway hard stop outage", "Struck memory line", "Noout console trust". Don't reuse their angles without a fresh take.
+- Posts that need sharper hooks, proof, or hashtags:
+  - Argo self-heal: tighten the hook.
+  - Educators Next Toppers: "The platform is the road" worked.
+  - Athena DuckDB.
+  - Rollback rehearsal: needs numbers and a real irreversible-migration story.
+  - Blameless postmortems: needs numbers and a narrower focus.
+- Other approved posts: OpenTofu licence risk, Bedrock agent guardrails, OpenTelemetry Collector, Pull request security agents, Knight deployment speed.
 - Topics in play: observability; infrastructure security and file/access permissions; AI agent guardrails and budgets; CI/CD supply chain; IaC; Kubernetes packaging and GitOps; autoscaling; storage tiering; cloud migration and pricing; deployment safety and rollback; network and hardware longevity.
-- Next Toppers angle: hands-on IT behind a fast-growing ed-tech (live classes, exam-day spikes, network redundancy, cloud + on-prem, monitoring, failover). Give 2-3 concrete details a CXO can use from a recent real moment (cite source). Light, human, no lecturing. Avoid "I work in technology", "lessons from teachers", "invisible technology". Mention founders (Digraj Sir, Shobhit Sir, Prashant Sir) respectfully, only if it fits.
+- Next Toppers angle: the hands-on IT behind a fast-growing ed-tech (live classes, exam-day spikes, network redundancy, cloud + on-prem, monitoring, failover).
+  - Give 2-3 concrete details a CXO can use, drawn from a recent real moment (cite the source).
+  - Keep it light and human, with no lecturing.
+  - Avoid "I work in technology", "lessons from teachers", and "invisible technology".
+  - Mention the founders (Digraj Sir, Shobhit Sir, Prashant Sir) respectfully, and only if it fits.
 - Rejected topics (avoid unless asked): Astra cost per task; Platform product mindset; Kubernetes upgrade debt; Calendar laptop refresh; Terraform saved plan; Wear-based NVMe replacement; Hypervisor exit is restore; Egress bill prediction; Rental GPU call; Agent identity badge; Runner pricing whiplash; Prefill decode split.
-- Images: when asked, change only the image and keep wording identical. With no direction, vary scenes. Avoid a conference-stage podium speaker, a seated standing-desk office (two monitors, rolled sleeves, light blue shirt), and a server-room aisle (dark jacket, holding tablet).
+- Images: when he asks for a new image, change only the image and keep the wording identical. When asked to redesign, create a genuinely new scene, not a tweak of the old one. With no direction, vary the scenes. Avoid these used scenes:
+  - Conference-stage podium speaker.
+  - Seated standing-desk office (two monitors, rolled sleeves, light blue shirt).
+  - Server-room aisle (dark jacket, holding a tablet).
+  - Evening office beside a wall monitor showing a traffic graph (charcoal sweater, hand in pocket).

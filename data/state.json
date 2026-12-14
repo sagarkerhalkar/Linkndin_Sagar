@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 83569578,
-  "next_id": 43,
+  "telegram_offset": 83569579,
+  "next_id": 44,
   "topic_index": 36,
   "drafts": [
     {
@@ -1463,7 +1463,7 @@
       "id": 42,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 2",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-14T21:11+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -1498,7 +1498,49 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 756119,
       "theme": "light",
-      "image": "data/images/post-42-756119.jpg"
+      "image": "data/images/post-42-756119.jpg",
+      "replaced_by": 43
+    },
+    {
+      "id": 43,
+      "topic": "devops_tools",
+      "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 2",
+      "status": "pending",
+      "created": "2026-12-14T21:13+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Inode interview questions",
+      "headline": "Files, Navigation and Permissions",
+      "subline": "Answer three classic Linux file interview questions, and prove each in one command.",
+      "statement": "Deleting a file doesn't free its space. Closing the last process holding it open does.",
+      "big_number": "0022",
+      "big_number_label": "default umask behind 644 files and 755 directories",
+      "points": [
+        "ls -i report.csv",
+        "lsof +L1",
+        "umask -S"
+      ],
+      "viral_tip": "Tuesday ya Wednesday subah 9-10 AM IST post karo. First comment mein ek 4th interview question daalo (e.g. 'hard link vs soft link?') aur readers ko answer karne do, isse thread chalta hai.",
+      "scene": "Seated across a small table in a bright interview room with a whiteboard behind him showing a few shell commands, white Oxford shirt, leaning forward slightly with a calm, explaining expression.",
+      "text": "Linux Shell Scripting · Day 2/10\nOn the same filesystem, mv doesn't touch a single byte of file data, which is why renaming a huge file returns instantly. Interviewers love asking about it, along with two other file questions in the same vein.\n\nQ1. What does mv actually do?\nWithin one filesystem it just renames the directory entry. The inode and the data blocks it points to don't move. You can check:\nls -i report.csv → 1048601 report.csv\nmv report.csv q4.csv && ls -i q4.csv → 1048601 q4.csv\nThe inode number is identical. Cross a mount point, say from tmpfs /tmp to /srv, and mv falls back to copy-then-delete. You get a new inode, and on a 20 GB file you'll be waiting a while.\n\nQ2. df says the disk is 100% full, du says 40%. Where did the space go?\nrm removes the name, not the data. As long as some process holds the file open, its blocks stay allocated until that handle closes. The usual culprit is a growing log someone rm'd while nginx was still writing to it.\nlsof +L1\nThis shows open files with a link count of zero, i.e. deleted but still held. Reload the service and the space comes back. If you need to empty a live log, truncate it instead of deleting it:\n: > /var/log/nginx/access.log\n\nQ3. Why does touch create 644 files while mkdir creates 755 directories?\nThe kernel starts from 666 for files and 777 for directories, and the umask then clears bits. A umask of 0022 strips write for group and others.\numask -S → u=rwx,g=rx,o=rx\nGive a service user umask 027 and its new files come out as 640, so nobody outside the group can read them.\n\nDay 3: your first bash script, from the shebang line to actually running it.\n\n#Linux #ShellScripting #Bash #SysAdmin #DevOps #LearnDevOps #CloudComputing #TechCareers #SoftwareEngineering #ITInfrastructure",
+      "sources": [],
+      "series_style": "interview-ready",
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "Linux Shell Scripting from Zero",
+        "ep": 2,
+        "total": 10,
+        "pos": 1
+      },
+      "reserved_slot": [
+        "2026-12-15",
+        "08:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 726221,
+      "theme": "dark",
+      "image": "data/images/post-43-726221.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -1532,7 +1574,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 23,
-      "rejected": 20
+      "rejected": 21
     }
   },
   "next_photo": 24,
@@ -1681,6 +1723,6 @@
   ],
   "learned_date": "2026-12-14",
   "series_style": {
-    "1": 3
+    "1": 4
   }
 }

@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569560,
+  "telegram_offset": 83569561,
   "next_id": 37,
   "topic_index": 35,
   "drafts": [
@@ -1218,7 +1218,7 @@
       "id": 36,
       "topic": "devops_practice",
       "tag": "DEVOPS",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-14T20:16+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -1280,7 +1280,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 22,
-      "rejected": 14
+      "rejected": 15
     }
   },
   "next_photo": 24,

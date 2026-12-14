@@ -294,6 +294,9 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
                  "versions, specs, commands or architecture details) so engineers AND executives learn something.")
     if topic["key"] == "nexttoppers":
         parts.append(f"Context: {CFG.get('nexttoppers_note', '')}")
+        if CFG.get("_nt_insights"):
+            parts.append("Latest analysis of what's working on Next Toppers' YouTube/Instagram/Facebook (use it):\n"
+                         + CFG["_nt_insights"])
     if topic.get("news"):
         parts.append("Use web search first to find a real, recent story (last 14 days) and build the post around it.")
     if recent_subjects:
@@ -428,6 +431,32 @@ def analyze_post(post, meta, stats, others):
                  [{"role": "user", "content": prompt}], max_tokens=4000, effort="medium")
 
 
+def nexttoppers_report(today):
+    """Public-data analysis of Next Toppers' YouTube, Instagram and Facebook. Returns (markdown, short insights)."""
+    prompt = (f"Today is {today}. Research Next Toppers (Indian ed-tech for school students; educators Digraj Sir, "
+              "Shobhit Sir, Prashant Sir) using ONLY public information: web search and fetching public pages "
+              "(their YouTube channel(s) and recent video titles/view counts, public Instagram and Facebook pages, "
+              "news articles). Do not log in anywhere. Then write a Markdown report:\n"
+              "'## Snapshot' (channels found with links, subscriber/follower counts if publicly shown),\n"
+              "'## What is performing' (recent videos/posts with the most views or engagement, with numbers when visible),\n"
+              "'## Hooks & titles that work' (patterns in titles/thumbnails/captions),\n"
+              "'## Formats & topics' (shorts vs long, live classes, exam tips, results, motivation...),\n"
+              "'## Timing & frequency' (if visible),\n"
+              "'## Ideas for Sagar' (3-5 LinkedIn post ideas for Sagar, the IT Manager, built on what is working, "
+              "e.g. the tech behind a viral live class, scaling for exam season; respectful, write 'Sir' after names),\n"
+              "'## Ideas for Next Toppers' (3 concrete suggestions to grow reach).\n"
+              "Start with a 2-line Hinglish summary. Mark anything you couldn't verify. Never invent numbers. "
+              "Then, after the report, add a line '<insights>' + 3-5 one-line facts/insights the post writer should "
+              "use + '</insights>'.")
+    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 10}]
+    text = _call("You are a careful social media analyst. Public data only; you cite sources.",
+                 [{"role": "user", "content": prompt}], tools=tools)
+    m = re.search(r"<insights>(.*?)</insights>", text, re.S)
+    insights = m.group(1).strip() if m else ""
+    report = re.sub(r"<insights>.*?</insights>", "", text, flags=re.S).strip()
+    return report, insights
+
+
 COMMAND_SCHEMA = {
     "type": "object",
     "properties": {
@@ -436,7 +465,7 @@ COMMAND_SCHEMA = {
             "items": {
                 "type": "object",
                 "properties": {
-                    "action": {"type": "string", "enum": ["approve", "clear_analysis", "pause", "resume", "series", "post_now", "stats", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
+                    "action": {"type": "string", "enum": ["approve", "nt_analysis", "clear_analysis", "pause", "resume", "series", "post_now", "stats", "change", "image", "reject", "unschedule", "new", "schedule", "list", "help", "chat"]},
                     "ids": {"type": "array", "items": {"type": "integer"}},
                     "instructions": {"type": "string"},
                     "count": {"type": "integer"},
@@ -473,6 +502,8 @@ Convert it to actions on the drafts above.
   (e.g. "image change karo 2", "photo badlo", "change pic of 1"); instructions = any wish for the image.
 - series: he wants the next episode(s) of his learning series (Linux shell scripting / DevOps from zero:
   "series post do", "learning post", "devops seekhne wala post", "next episode"). count = how many.
+- nt_analysis: he wants the analysis of Next Toppers' YouTube/Instagram/Facebook ("next toppers analysis do",
+  "NT ka analysis", "next toppers ka kya chal raha hai").
 - clear_analysis: delete the saved post analytics/analysis ("analytics delete karo", "analysis hatao").
 - pause: stop all posting ("posting band karo", "stop posting"). resume: start posting again ("resume", "posting chalu karo").
 - reject: discard these drafts. unschedule: move an approved draft back to waiting.

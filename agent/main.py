@@ -506,6 +506,32 @@ def performance_text(state):
     return base
 
 
+def nexttoppers_analysis(cfg, state, force=False):
+    """Weekly (Mondays) or on request: public analysis of Next Toppers' YouTube/Instagram/Facebook."""
+    now = now_local(cfg)
+    today = now.date().isoformat()
+    if not force and (now.weekday() != 0 or now.hour < 11 or state.get("nt_analysis_date") == today):
+        return
+    state["nt_analysis_date"] = today
+    save_state(state)
+    if force:
+        telegram.send_text("🔎 Next Toppers ke YouTube, Instagram, Facebook ka analysis kar raha hoon (2-4 min)...")
+    try:
+        report, insights = writer.nexttoppers_report(today)
+    except Exception as e:
+        traceback.print_exc()
+        telegram.send_text(f"⚠️ Next Toppers analysis nahi ho paya: {e}")
+        return
+    out = ROOT / "data" / "analysis" / f"nexttoppers-{today}.md"
+    out.parent.mkdir(parents=True, exist_ok=True)
+    out.write_text(f"# Next Toppers analysis {today}\n\n{report}\n")
+    state["nt_insights"] = insights
+    save_state(state)
+    for i in range(0, len(report), 3800):
+        telegram.send_text(("📊 Next Toppers analysis\n\n" if i == 0 else "") + report[i:i + 3800])
+    telegram.send_text(f"(GitHub: data/analysis/{out.name}. Next Toppers posts ab isi se seekh kar banenge.)")
+
+
 def cleanup_old(cfg, state, days=7):
     """Keep the repo small: analysis files and images of posts older than 7 days are deleted."""
     from datetime import datetime, timedelta
@@ -518,6 +544,13 @@ def cleanup_old(cfg, state, days=7):
             f.unlink()
         if d.get("image") and (ROOT / d["image"]).exists():
             (ROOT / d["image"]).unlink()
+    from datetime import date as _date
+    for f in (ROOT / "data" / "analysis").glob("nexttoppers-*.md"):
+        try:
+            if (now.date() - _date.fromisoformat(f.stem.split("-", 1)[1])).days >= days:
+                f.unlink()
+        except ValueError:
+            pass
     for d in drafts_with(state, "rejected"):
         if d.get("image") and (ROOT / d["image"]).exists():
             (ROOT / d["image"]).unlink()
@@ -638,6 +671,8 @@ def do_actions(cfg, state, actions, text):
             for _ in range(n):
                 if not series_draft(cfg, state):
                     break
+        elif act == "nt_analysis":
+            nexttoppers_analysis(cfg, state, force=True)
         elif act == "clear_analysis":
             import shutil
             shutil.rmtree(ROOT / "data" / "analysis", ignore_errors=True)
@@ -768,6 +803,8 @@ def rewrite_requested(cfg, state):
         if items.get("pause"):
             state["paused"] = True
             telegram.send_text("⏸️ Posting paused. Approve kiye bina kuch LinkedIn pe nahi jayega.")
+        if items.get("nt_analysis"):
+            nexttoppers_analysis(cfg, state, force=True)
         for _ in range(items.get("series", 0)):
             try:
                 series_draft(cfg, state)
@@ -906,6 +943,7 @@ def run():
     collect_stats(cfg, state)
     update_strategy(cfg, state)
     cfg["_performance"] = performance_text(state)
+    cfg["_nt_insights"] = state.get("nt_insights", "")
     writer.init(cfg)
     replace_posted(cfg, state)
     rewrite_requested(cfg, state)
@@ -917,6 +955,7 @@ def run():
     remind(cfg, state)
     ask_for_stats(cfg, state)
     analyze_posts(cfg, state)
+    nexttoppers_analysis(cfg, state)
     cleanup_old(cfg, state)
     while len(drafts_with(state, "pending")) < cfg["draft_buffer"]:
         new_draft(cfg, state)

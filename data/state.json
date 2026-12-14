@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 83569572,
-  "next_id": 39,
+  "telegram_offset": 83569573,
+  "next_id": 40,
   "topic_index": 36,
   "drafts": [
     {
@@ -1288,31 +1288,28 @@
       "id": 38,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 2",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-14T20:23+05:30",
       "scheduled_date": null,
       "feedback": [
-        "Rewrite the post again (dubara banao)"
+        "Rewrite the post again (dubara banao)",
+        "He did not like it. Restore Linux Shell Scripting Day 2 (files, navigation, permissions) and make it clearly better: sharper hook, clearer real-world examples, better commands. Same topic."
       ],
-      "subject": "Promtool per-metric disk usage",
-      "headline": "Prometheus now shows which metrics cost disk",
-      "subline": "Prometheus 3.17.0 adds per-metric disk usage to promtool tsdb analyze --extended",
-      "statement": "Prometheus doesn't charge you for dashboards. It charges you for series, and one careless label can cost more than everything else.",
-      "big_number": "3.17.0",
-      "big_number_label": "Prometheus release, shipped 10 December 2026",
+      "subject": "Filesystem permissions shell basics",
+      "headline": "Files, Navigation and Permissions Made Simple",
+      "subline": "Move around Linux, handle files safely and read permissions like a pro.",
+      "statement": "The file is exactly where it should be. The wrong user owns it.",
+      "big_number": "750",
+      "big_number_label": "chmod value: owner full, group read+run, others none",
       "points": [
-        "Disk usage now shown per metric",
-        "Bytes on disk, not series count",
-        "Drop unused metrics at scrape time"
+        "cd /var/log && ls -lh",
+        "chmod 750 deploy.sh",
+        "find . -name \"*.log\""
       ],
-      "viral_tip": "Post it Tuesday or Wednesday, 9-10 am IST, so it lands in both India and the EU morning. In the first comment, paste the exact command (promtool tsdb analyze --extended /prometheus/data) so engineers save it.",
-      "scene": "Sitting at a wooden meeting table in a small, bright team room, wearing a dark green polo with a laptop open, explaining something to two colleagues off-frame, relaxed and focused.",
-      "text": "Prometheus 3.17.0 came out on 10 December, and the change I care about most is one changelog line: promtool tsdb analyze --extended now reports disk usage per metric name.\n\nThat's useful because what Prometheus actually bills you in is series, whatever your dashboards look like. Every unique label combination becomes its own series, held in memory first and then written to disk, so one careless label can outweigh all your other metrics combined.\n\nAt Next Toppers, Prometheus watches the infrastructure behind our live classes, and the metrics that worry me never come up in code review. The worst offenders carry a full request path as a label, or a pod name from a Deployment that churns all day.\n\nUntil now, promtool could tell me which metric names had the most series. But series count is only a proxy for cost. Bytes on disk is a number a finance team understands, and it's what decides when the volume needs resizing.\n\nTwo things to check before you upgrade. 3.17.0 reverts the Kubernetes SD loadbalancer_ip label to read only spec.loadBalancerIP and marks it deprecated, so look at any relabel rules that depend on it. And while dropping a metric with metric_relabel_configs and action: drop is one line of config, tracking down the alert that quietly relied on that metric is a much slower job.\n\nIf high cardinality is inherent to what you measure rather than an accident, VictoriaMetrics or Grafana Mimir will cope with it better than a single Prometheus. Neither will rescue you from a label that shouldn't exist in the first place.\n\nThis week our staging Prometheus moves to 3.17.0. I'll run the extended analyze, take the top 10 metric names by bytes to the people who own them, and add a drop rule for anything no dashboard or alert reads. I'll post the before and after disk numbers once I have them.\n\n#Prometheus #Observability #DevOps #SRE #Kubernetes #CloudComputing #FinOps #CTO #TechLeadership #Technology",
-      "sources": [
-        "https://github.com/prometheus/prometheus/releases",
-        "https://newreleases.io/project/github/prometheus/prometheus/release/v3.17.0",
-        "https://prometheus.io/download/"
-      ],
+      "viral_tip": "Tuesday ya Wednesday subah 8:30-9:30 IST post karo, students aur working engineers dono online hote hain. First comment mein chmod 750 ka breakdown (4+2+1) ek line mein daal do, aur jo bhi 'done' likhe unko 1-2 ghante ke andar reply karo.",
+      "scene": "seated at a wooden table in a bright co-working space, laptop open with a terminal on screen, grey henley with sleeves pushed up, turned slightly towards the camera mid-explanation, relaxed and friendly",
+      "text": "Linux Shell Scripting from Zero | Day 2\n\nPlenty of \"the app is down\" tickets get closed by a single ls -l. The file is exactly where it should be, and the wrong user owns it.\n\nThat's why today covers files, folders and permissions. (Day 1 was what a shell is, plus your first commands.)\n\nPicture a Linux server as an office building. pwd tells you which room you're in, cd walks you to another one, and ls shows what's sitting on the desks. Permissions work like key cards. They're handed out in three sets, to the owner, the owner's group and everyone else, and each set can allow read (r), write (w) or execute (x).\n\nThese are the commands I actually use on real servers:\n\npwd\ncd /var/log && ls -lh\ncp nginx.conf nginx.conf.bak\nmv report.csv archive/\nrm -i old.log\nfind /var/log -name \"*.log\" -mtime +7\nchmod 750 deploy.sh\nsudo chown www-data:www-data /var/www/app\n\nThe 750 in chmod 750 is plain addition, with r=4, w=2 and x=1. The owner gets 7 (read, write, run), the group gets 5 (read, run) and everyone else gets 0.\n\nThree habits I picked up running infrastructure at Next Toppers. Don't \"fix\" a permission error with chmod 777. Figure out which user needs access and use chown. Run find without -delete first and actually read the list, because rm has no recycle bin. And copy a config to .bak before you edit it, so rolling back is a single mv.\n\nToday's exercise: make a folder called practice, create notes.txt inside it, run chmod 600 notes.txt, then run ls -l and read the permission string out loud.\n\nIf you're following the series, comment \"done\" once you've tried it. Day 3 is your first bash script, and why chmod +x is the line that lets it run.\n\n#Linux #DevOps #LearnDevOps #ShellScripting #Bash #CloudComputing #SysAdmin #TechCareers #SoftwareEngineering #100DaysOfCode #Kubernetes",
+      "sources": [],
       "format": "series",
       "image_style": "series",
       "series": {
@@ -1330,6 +1327,46 @@
         "2026-12-15",
         "08:00"
       ]
+    },
+    {
+      "id": 39,
+      "topic": "devops_tools",
+      "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 2",
+      "status": "pending",
+      "created": "2026-12-14T20:49+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Navigation files permissions basics",
+      "headline": "Files, Navigation and Permissions Made Simple",
+      "subline": "Move around Linux, handle files safely, and control who can touch them.",
+      "statement": "chmod 777 doesn't fix a permission problem. It just stops Linux from telling you about it.",
+      "big_number": "777",
+      "big_number_label": "the chmod mode that hides problems",
+      "points": [
+        "find /var/log -mtime +7",
+        "cp app.conf app.conf.bak",
+        "chmod 640 app.conf"
+      ],
+      "viral_tip": "Tuesday ya Wednesday 9-10 am IST pe post karo. First comment mein khud 'done' likho with your ls -l output screenshot, aur Day 1 ke commenters ko reply karke Day 2 ka bata do.",
+      "scene": "Sitting at a wooden table in a bright co-working space beside a window, laptop open with a terminal showing ls -l output, wearing a dark green polo, turned slightly toward the camera mid-explanation with a relaxed, encouraging smile.",
+      "text": "Linux Shell Scripting from Zero | Day 2\n\nls -la /var/www lists a folder. rm -rf /var/www deletes it. The two commands are one word apart, and on a real server you'll type both, so today is about knowing where you are and what you're touching.\n\n(Day 1 covered what the shell is and your first commands.)\n\nI think of the filesystem as an office building. pwd is the \"you are here\" map, cd walks you to a room, and ls shows what's on the desks. Permissions work like keycards: the owner, the group and everyone else each get read (4), write (2) or execute (1).\n\nThese are the commands I use almost daily:\n\npwd\ncd /var/log && ls -lh\ncp app.conf app.conf.bak\nmv report.txt archive/\nfind /var/log -name \"*.log\" -mtime +7\nchmod 640 app.conf\nchown www-data:www-data app.conf\n\nOn the servers I manage, I hold myself to a few habits.\n\nI always run find without -delete first, read the list it prints, and only then add -delete. rm gets the same treatment: ls the pattern before you remove anything.\n\nI copy a config before editing it. If the edit goes wrong, rolling back is one mv instead of a long evening.\n\nAnd I never reach for chmod 777. It doesn't fix a permission problem; it just stops Linux from telling you about it. Find the right owner with chown, then use 640 for files and 750 for folders.\n\nTry this today: make a folder called practice and create notes.txt inside it. Copy the file, rename the copy, run chmod 600 on it, then run ls -l and read what changed.\n\nFollow the series and comment \"done\" when you finish.\n\nDay 3 is your first bash script. chmod, the command you just ran, is also what turns a plain text file into something you can execute.\n\n#Linux #DevOps #LearnDevOps #ShellScripting #Bash #CloudComputing #SysAdmin #TechCareers #100DaysOfCode #SoftwareEngineering",
+      "sources": [],
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "Linux Shell Scripting from Zero",
+        "ep": 2,
+        "total": 10,
+        "pos": 1
+      },
+      "reserved_slot": [
+        "2026-12-15",
+        "08:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 226793,
+      "theme": "dark",
+      "image": "data/images/post-39-226793.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -1363,7 +1400,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 23,
-      "rejected": 17
+      "rejected": 18
     }
   },
   "next_photo": 24,

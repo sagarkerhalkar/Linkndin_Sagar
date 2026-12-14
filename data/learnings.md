@@ -1,27 +1,37 @@
 # What Sagar likes (learned from feedback)
 
 - Write in Sagar's first-person voice as an IT Manager running real infrastructure. Each post needs one clear opinion, real reasoning, and one concrete technical detail (config, cost, outage, or trade-off) that invites replies.
-- Anchor every post in his own incident, number, or result. Posts without real numbers feel unfinished. Examples: 9 pm outage (340 students, 38 minutes), 60 alerts and 25 pages a week with fewer than 5 that mattered, mesh vs wired (120 clients, 40% drop). Label vendor numbers as the vendor's claims.
+- Anchor every post in his own incident, number, or result, because posts without real numbers feel unfinished. Examples: 9 pm outage (340 students, 38 minutes); 60 alerts and 25 pages a week, fewer than 5 that mattered; mesh vs wired (120 clients, 40% drop). Label vendor numbers as the vendor's claims.
 - Open with personal stake and urgency: put the concrete shock, number, time, or result in the first line or two. Avoid setup, context, soft, abstract, or question-only openers, and "notes from the last few weeks" titles.
 - Use short, quotable lines ("Wasn't a model. It was a budget."; "A hope with a runbook").
-- Use a humble peer voice that shares his own experience. Admitting limits ("for small offices") works. Never use "lesson", "teach", or "leaders should", and avoid generic takeaways and preaching.
+- Use a humble peer voice that shares his own experience. Admitting limits ("for small offices") works. Never use "lesson", "teach", or "leaders should", and avoid preaching and generic takeaways.
 - Keep the tone professional and confident, like big-company tech leaders. Avoid marketing tone, hype hooks, and "repost/follow/save" lines.
 - Stick to one focused idea per post. Don't stack topics, list many tips, or name-drop frameworks.
 - Keep posts short, light, and scannable, and trim when long. A short personal checklist (arrows OK) helps, but avoid an instructional tone. Practical Monday-morning questions score well.
 - Human scenes with honest tension work (NAS: "disks I trusted because they had not failed yet"). Clear verdicts on when to use which are the most saveable (Helm for what you consume, Kustomize for what you write).
-- Generic or widely covered ideas score low without a personal angle. This includes GitOps pitches, DORA, CVE news, price-rise news, known tool tips, and deep-dive explainers. On common news, lead with his own reframe backed by personal proof (e.g. patching → "who can create CRDs").
-- Niche or tool-level internals (Prometheus/promtool, cloud cost, FinOps, platform internals, networking, LLM serving) often get rejected. Use them only with a story or visual hook that a wider audience can relate to.
-- Build on something real from the last 7 days (cite the source) or a specific moment from his own work. News older than 1-2 weeks lowers reach.
 - End with a specific question about the reader's own experience, and vary the ending's shape.
-- Favor engineering culture, accountability, and ownership in a leadership voice.
-- Topics in play: observability; infrastructure security and file/access permissions; AI agent guardrails and budgets; CI/CD supply chain; IaC; Kubernetes packaging and GitOps; autoscaling; storage tiering; cloud migration and pricing; deployment safety and rollback; network and hardware longevity.
+- Build on something real from the last 7 days (cite the source) or a specific moment from his own work. News older than 1-2 weeks lowers reach.
+- Generic or widely covered ideas score low without a personal angle. This includes GitOps pitches, DORA, CVE news, price-rise news, known tool tips, basic tutorials, and deep-dive explainers. On common news, lead with his own reframe backed by personal proof (e.g. patching → "who can create CRDs").
+- Niche or tool-level internals (Prometheus/promtool, cloud cost, FinOps, platform internals, networking, LLM serving) often get rejected. Use them only with a story or visual hook that a wider audience can relate to.
+- Learning series ("Linux Shell Scripting from Zero"):
+  - Keep each day on its set topic. Day 2 is files, navigation, and permissions, and it is already covered.
+  - Each episode needs a sharp hook, clear real-world examples from his own work, and practical, correct commands he actually uses.
+  - Don't re-cover the same topic. A flat or generic basics post gets rejected, as "Filesystem permissions shell basics" was.
+- Topics in play: observability; infrastructure security and access permissions; AI agent guardrails and budgets; CI/CD supply chain; IaC; Kubernetes packaging and GitOps; autoscaling; storage tiering; cloud migration and pricing; deployment safety and rollback; network and hardware longevity; Linux/shell fundamentals. Favor engineering culture, accountability, and ownership in a leadership voice.
 - Strong past posts: SLO / 9 pm outage, NAS unfinished upload, Shell first day, Aftermath traffic doubts, Drift production truth, Kubernetes CRD patch, Switches outlive servers, Helm vs Kustomize, Mesh vs wired, Navigation Files Permissions. Also approved: OpenTofu licence risk, Bedrock agent guardrails, OpenTelemetry Collector, Pull request security agents, Knight deployment speed.
-- Posts that need sharper hooks or proof: Argo self-heal (tighter hook); Athena DuckDB; Rollback rehearsal (needs numbers and a real irreversible-migration story); Blameless postmortems (needs numbers and a narrower focus).
-- Rejected topics (avoid unless asked): Promtool per-metric disk usage, Astra cost per task, Platform product mindset, Kubernetes upgrade debt, Calendar laptop refresh, Terraform saved plan, Wear-based NVMe replacement, Hypervisor exit is restore, Egress bill prediction, Rental GPU call, Agent identity badge, Runner pricing whiplash, Prefill decode split, Gateway hard stop outage, Struck memory line, Noout console trust. Don't reuse their angles without a fresh take.
+- Posts that need sharper hooks or proof:
+  - Argo self-heal needs a tighter hook.
+  - Athena DuckDB needs a sharper hook or proof.
+  - Rollback rehearsal needs numbers and a real irreversible-migration story.
+  - Blameless postmortems needs numbers and a narrower focus.
+- Rejected topics (avoid unless asked): Promtool per-metric disk usage, Astra cost per task, Platform product mindset, Kubernetes upgrade debt, Calendar laptop refresh, Terraform saved plan, Wear-based NVMe replacement, Hypervisor exit is restore, Egress bill prediction, Rental GPU call, Agent identity badge, Runner pricing whiplash, Prefill decode split, Gateway hard stop outage, Struck memory line, Noout console trust, Filesystem permissions shell basics. Don't reuse their angles without a fresh take.
 - Rewrites must be genuinely fresh: new subject, headline, opening, structure, rhythm, and ending. Already rewritten (don't repeat): Flash tiering, Graviton migration, Pinning GitHub Actions, Nitro sandboxes, Segment spinner, Azure price rise, Helm vs Kustomize, Recording restore moment, Approved in six minutes, Burnrate paging, Quote vs spot.
 - Next Toppers angle: the hands-on IT behind a fast-growing ed-tech (live classes, exam-day spikes, network redundancy, cloud + on-prem, monitoring, failover). Give 2-3 concrete details a CXO can use, drawn from a recent real moment (cite the source). Keep it light and human ("The platform is the road" worked).
 - On Toppers posts, avoid "I work in technology", "lessons from teachers", and "invisible technology". Mention the founders (Digraj Sir, Shobhit Sir, Prashant Sir) respectfully, and only if it fits.
 - Hashtags should be specific, narrow, and friendly to global reach. Avoid generic, broad, local, or tagging-style tags. Thanking people by name adds no reach.
 - Spread posts out over time, since dumping many in a few days hurts reach. Avoid Saturday night (IST), and suit Indian audiences for visuals and timing.
-- Images: when he asks for a new image, change only the image and keep the wording identical. When asked to redesign, create a genuinely new scene. With no direction, vary the scenes.
-- Avoid these used image scenes: conference-stage podium speaker; seated standing-desk office (two monitors, rolled sleeves, light blue shirt); server-room aisle (dark jacket, tablet); evening office beside a wall monitor showing a traffic graph (charcoal sweater, hand in pocket).
+- Images: when he asks for a new image, change only the image and keep the wording identical. When asked to redesign, create a genuinely new scene. With no direction, vary the scenes. Avoid these used scenes:
+  - conference-stage podium speaker
+  - seated standing-desk office (two monitors, rolled sleeves, light blue shirt)
+  - server-room aisle (dark jacket, tablet)
+  - evening office beside a wall monitor showing a traffic graph (charcoal sweater, hand in pocket)

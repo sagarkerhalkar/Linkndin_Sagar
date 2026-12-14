@@ -316,7 +316,29 @@ def new_draft(cfg, state, topic_hint=""):
     return d
 
 
+def change_series_draft(cfg, state, d, instructions):
+    """'Change' on a series episode = rewrite the SAME episode (same day, same topic) with better content."""
+    eps = series_episodes(cfg)
+    pos = d["series"].get("pos", d["series"]["ep"] - 1)
+    name, ep, total, topic, prev, nxt = eps[pos]
+    data = writer.write_series_post(name, ep, total, topic, prev, nxt, now_local(cfg).date().isoformat(),
+                                    change_request=instructions or "make it better", previous=d["text"])
+    d.update(data)
+    d["feedback"].append(instructions)
+    if d["status"] == "approved" and d.get("scheduled_date"):
+        d["reserved_slot"] = [d["scheduled_date"], d["scheduled_time"]]
+    d["status"], d["scheduled_date"] = "pending", None
+    render(cfg, d, state=state)
+    save_state(state)
+    slot = d.get("reserved_slot")
+    send_draft(d, note=f"✏️ {name}, Day {ep} dobara likha (topic same: {topic.split(':')[0]})."
+               + (f" Approve karo to {nice_date(slot[0])} {slot[1]} ko jayega." if slot else "") + "\n\n")
+    writer.update_learnings(f"He asked to improve a learning-series episode ({name} Day {ep}): {instructions}")
+
+
 def change_draft(cfg, state, d, instructions, new_format=False):
+    if d.get("series"):
+        return change_series_draft(cfg, state, d, instructions)
     topic = next((t for t in cfg["topics"] if t["key"] == d["topic"]), cfg["topics"][0])
     recent, approved = build_context(state)
     fmt = next_format(state) if new_format else None
@@ -1021,6 +1043,13 @@ def rewrite_requested(cfg, state):
                            + (f"Approve karo to {nice_date(slot[0])} {slot[1]} ko hi jayega.\n\n" if slot else "\n\n"))
             except Exception:
                 traceback.print_exc()
+        for it in items.get("change", []):
+            d = find_draft(state, it["id"])
+            if d and d["status"] in ("pending", "approved"):
+                try:
+                    change_draft(cfg, state, d, it["instructions"])
+                except Exception:
+                    traceback.print_exc()
         items = items.get("rewrite", [])
     save_state(state)
     if len(items) > 1:

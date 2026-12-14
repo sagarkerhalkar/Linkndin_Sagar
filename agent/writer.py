@@ -292,7 +292,8 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
                      "\n\n---\n\n".join(approved_examples))
     if previous and change_request:
         parts.append("He asked to change this draft:\n\n" + previous +
-                     f"\n\nHis change request (may be Hinglish): {change_request}\nRewrite it accordingly.")
+                     f"\n\nHis change request (may be Hinglish): {change_request}\nRewrite it accordingly. Keep the SAME "
+                     "subject and topic and improve the content (unless he explicitly names a different topic).")
     parts.append(POST_SCHEMA_HINT)
     tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 6}]
     text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}], tools=tools)
@@ -353,7 +354,8 @@ def editor_check(text, recent_texts):
     return {"score": int(r.get("score", 10)), "fix": r.get("fix", "")}
 
 
-def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, today):
+def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, today, change_request=None,
+                      previous=None):
     """One episode of his learning series. Here teaching IS the point (he asked for it)."""
     parts = [
         f"Today is {today}. Write episode {ep} of {total} of his LinkedIn learning series \"{series_name}\".",
@@ -376,6 +378,12 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         "subline = one sentence on what you will learn.",
         POST_SCHEMA_HINT,
     ]
+    if previous and change_request:
+        parts.insert(-1, "He did not like this version of THIS SAME episode:\n\n" + previous +
+                     f"\n\nHis request (may be Hinglish/typos): {change_request}\n"
+                     f"Rewrite THIS SAME episode ({series_name}, Day {ep}: {topic}) with clearly better content: sharper "
+                     "hook, clearer explanation, better real-world example and commands. Do NOT change the topic, "
+                     "do NOT jump to another tool or another episode.")
     text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}])
     m = re.search(r"<post_json>(.*?)</post_json>", text, re.S)
     data = json.loads(m.group(1) if m else text[text.find("{"): text.rfind("}") + 1])

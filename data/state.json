@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 83569575,
-  "next_id": 40,
+  "telegram_offset": 83569576,
+  "next_id": 41,
   "topic_index": 36,
   "drafts": [
     {
@@ -1333,7 +1333,7 @@
       "id": 39,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 2",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-14T20:49+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -1367,7 +1367,48 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 226793,
       "theme": "dark",
-      "image": "data/images/post-39-226793.jpg"
+      "image": "data/images/post-39-226793.jpg",
+      "replaced_by": 40
+    },
+    {
+      "id": 40,
+      "topic": "devops_tools",
+      "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 2",
+      "status": "pending",
+      "created": "2026-12-14T20:57+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Keycard Linux files day2",
+      "headline": "Files, Navigation and Permissions",
+      "subline": "Move, copy, find and lock down files without deleting the wrong thing.",
+      "statement": "Linux has no Recycle Bin. Read the find output first, then add -delete.",
+      "big_number": "640",
+      "big_number_label": "Owner read-write, group read, others nothing",
+      "points": [
+        "cd /var/log && ls -lh",
+        "find . -name '*.log'",
+        "chmod 640 app.env"
+      ],
+      "viral_tip": "Post Tuesday 9-10 am IST. Day 2 pehle reject hua tha, isliye ye version naye angle (no Recycle Bin + keycard analogy) pe hai. First comment mein ek screenshot daalo of 'ls -l' output with 640 highlighted, and reply to every 'done' with a one-line follow-up question.",
+      "scene": "Seated at a corner table in a bright co-working space, laptop open to a terminal, olive overshirt over a white tee, turned slightly to explain something to a junior beside him, relaxed and focused.",
+      "text": "Linux Shell Scripting from Zero | Day 2\n\nrm doesn't send anything to a Recycle Bin, because Linux doesn't have one. The file is gone, and the terminal won't ask twice unless you tell it to.\n\nThat's why I want you comfortable with files and folders before you write a single script. (Day 1 covered what the shell is and your first commands.)\n\nI picture the filesystem as an office building. pwd tells you which room you're standing in, cd walks you to another one, and ls shows what's on the desk. Permissions are the keycards: one for the owner, one for the team (group), one for everyone else. Read = 4, write = 2, execute = 1. So 640 means the owner can read and write, the group can read, and everyone else gets nothing.\n\nThese are the commands I run almost daily:\n\npwd\ncd /var/log && ls -lh\ncp nginx.conf nginx.conf.bak\nmv old-report.csv archive/\nfind . -name \"*.log\" -mtime +7\nfind . -name \"*.log\" -mtime +7 -delete\nchmod 640 app.env\nsudo chown deploy:deploy app.env\n\nA few habits I picked up running real servers:\n\nRun find without -delete first and actually read the list it prints. Only once it looks right do you add -delete, with the exact same pattern.\n\n\"Permission denied\" is never a reason to reach for chmod 777. That gives write access to every user on the box. Run ls -l, see who owns the file, and fix the ownership with chown.\n\nBefore you edit a config, cp it to .bak. If the change goes wrong, your rollback is a single mv.\n\nYour task for today: make a folder called practice, create three files in it with touch, copy one, rename one, list them with find, then set one to 600 and check it with ls -l.\n\nFollow the series and comment 'done' when you've finished. Day 3 is your first bash script, from the shebang line through chmod +x to watching it run.\n\n#Linux #DevOps #LearnDevOps #ShellScripting #Bash #CloudComputing #SysAdmin #TechCareers #SoftwareEngineering #100DaysOfCode",
+      "sources": [],
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "Linux Shell Scripting from Zero",
+        "ep": 2,
+        "total": 10,
+        "pos": 1
+      },
+      "reserved_slot": [
+        "2026-12-15",
+        "08:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 584330,
+      "theme": "light",
+      "image": "data/images/post-40-584330.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -1401,7 +1442,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 23,
-      "rejected": 18
+      "rejected": 19
     }
   },
   "next_photo": 24,

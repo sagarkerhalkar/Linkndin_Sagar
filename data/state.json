@@ -1297,5 +1297,7 @@
   },
   "paused": false,
   "format_index": 28,
-  "hashtags_v2": true
+  "hashtags_v2": true,
+  "stats_checked_at": "2026-12-14T19:10+05:30",
+  "stats_api_blocked_at": "2026-12-14T19:10+05:30"
 }

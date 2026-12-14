@@ -26,7 +26,9 @@ class SeriesChangeTest(unittest.TestCase):
         for (mod, name), fn in self.saved.items():
             setattr(mod, name, fn)
 
-    def fake_series(self, name, ep, total, topic, prev, nxt, today, change_request=None, previous=None):
+    def fake_series(self, name, ep, total, topic, prev, nxt, today, change_request=None, previous=None,
+                    style_index=0, avoid_texts=None):
+        self.avoid = avoid_texts
         self.calls.append((name, ep, topic, change_request))
         return {"subject": f"Day {ep} better", "headline": "h", "subline": "", "points": [], "sources": [],
                 "viral_tip": "", "text": f"{name} | Day {ep}\n{topic}"}
@@ -85,3 +87,31 @@ class ApproveMessageTest(unittest.TestCase):
             self.assertIn("Linux Shell Scripting Day 2", sent[-1])
         finally:
             telegram.send_text, telegram.send_buttons, telegram.send_photo, main.save_state = saved
+
+
+class RejectVariesTest(unittest.TestCase):
+    def test_rewrite_gets_old_versions_and_new_style(self):
+        cfg = load_config()
+        seen = []
+
+        def fake(name, ep, total, topic, prev, nxt, today, change_request=None, previous=None, style_index=0,
+                 avoid_texts=None):
+            seen.append((style_index, list(avoid_texts or [])))
+            # first attempt copies an old version, second is new
+            text = (avoid_texts or ["x"])[0] if len(seen) == 1 else "Completely different post about namei and x bits"
+            return {"subject": "s", "headline": "h", "subline": "", "points": [], "sources": [], "viral_tip": "",
+                    "text": text}
+        saved = writer.write_series_post
+        writer.write_series_post = fake
+        try:
+            state = {"drafts": [
+                {"id": 38, "status": "rejected", "text": "Old version one about keycards and rooms",
+                 "series": {"name": "Linux Shell Scripting from Zero", "ep": 2, "total": 10, "pos": 1}}]}
+            data = main.write_episode(cfg, state, 1, change_request="same hai, badlo",
+                                      current_text="Old version two about keycards")
+            self.assertEqual(len(seen), 2)  # retried because the first was a copy
+            self.assertIn("Old version one about keycards and rooms", seen[0][1])
+            self.assertNotEqual(seen[0][0], seen[1][0])  # different style on retry
+            self.assertIn("namei", data["text"])
+        finally:
+            writer.write_series_post = saved

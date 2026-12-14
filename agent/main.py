@@ -215,6 +215,36 @@ def series_episodes(cfg):
             for sr in cfg.get("series", []) for i, t in enumerate(sr["topics"])]
 
 
+def episode_versions(state, pos):
+    """Every earlier version of one series episode (rejected drafts + replaced texts), oldest first."""
+    out = []
+    for x in state["drafts"]:
+        if x.get("series") and x["series"].get("pos", x["series"]["ep"] - 1) == pos:
+            out += x.get("old_texts", [])
+            if x["status"] == "rejected":
+                out.append(x["text"])
+    return out
+
+
+def write_episode(cfg, state, pos, change_request=None, current_text=None):
+    """Write a series episode; when he didn't like earlier versions, use a new style and make sure it's different."""
+    name, ep, total, topic, prev, nxt = series_episodes(cfg)[pos]
+    avoid = episode_versions(state, pos) + ([current_text] if current_text else [])
+    style = state.setdefault("series_style", {}).get(str(pos), (pos * 2) % len(writer.SERIES_STYLES))
+    if avoid:
+        style += 1
+    data = None
+    for _ in range(2):
+        state["series_style"][str(pos)] = style
+        data = writer.write_series_post(name, ep, total, topic, prev, nxt, now_local(cfg).date().isoformat(),
+                                        change_request=change_request, previous=current_text, style_index=style,
+                                        avoid_texts=avoid)
+        if not avoid or max(writer.similarity(data["text"], t) for t in avoid) < 0.45:
+            break
+        style += 1  # still too close to a version he didn't like: try a different style
+    return data
+
+
 def series_draft(cfg, state, pos=None, slot=None):
     eps = series_episodes(cfg)
     advance = pos is None
@@ -223,7 +253,7 @@ def series_draft(cfg, state, pos=None, slot=None):
         telegram.send_text("🎓 Learning series complete! Naya series chahiye to batao.")
         return None
     name, ep, total, topic, prev, nxt = eps[pos]
-    data = writer.write_series_post(name, ep, total, topic, prev, nxt, now_local(cfg).date().isoformat())
+    data = write_episode(cfg, state, pos)
     if advance:
         state["series_pos"] = pos + 1
     d = {"id": state["next_id"], "topic": "devops_tools", "tag": f"{name.upper()} · DAY {ep}", "status": "pending",
@@ -321,8 +351,8 @@ def change_series_draft(cfg, state, d, instructions):
     eps = series_episodes(cfg)
     pos = d["series"].get("pos", d["series"]["ep"] - 1)
     name, ep, total, topic, prev, nxt = eps[pos]
-    data = writer.write_series_post(name, ep, total, topic, prev, nxt, now_local(cfg).date().isoformat(),
-                                    change_request=instructions or "make it better", previous=d["text"])
+    d.setdefault("old_texts", []).append(d["text"])
+    data = write_episode(cfg, state, pos, change_request=instructions or "make it better", current_text=d["text"])
     d.update(data)
     d["feedback"].append(instructions)
     if d["status"] == "approved" and d.get("scheduled_date"):
@@ -346,6 +376,11 @@ def change_draft(cfg, state, d, instructions, new_format=False):
     data = writer.write_post(topic, recent, [], now_local(cfg).date().isoformat(),
                              change_request=instructions, previous=d["text"], fmt=fmt,
                              recent_openings=openings if new_format else None)
+    if writer.similarity(data["text"], d["text"]) > 0.6:  # came back nearly the same: force a real rewrite
+        data = writer.write_post(topic, recent, [], now_local(cfg).date().isoformat(),
+                                 change_request=instructions + " -- He says it keeps coming back the same. Write it "
+                                 "fresh: new hook, new structure, new example, no reused sentences.",
+                                 previous=d["text"], fmt=next_format(state))
     if new_format:
         try:
             recent_texts = [x["text"] for x in state["drafts"][-12:] if x.get("text") and x is not d]

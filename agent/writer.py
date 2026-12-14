@@ -354,36 +354,60 @@ def editor_check(text, recent_texts):
     return {"score": int(r.get("score", 10)), "fix": r.get("fix", "")}
 
 
+SERIES_STYLES = [
+    ("one concept, deep", "Pick the single most misunderstood idea of this episode and go deep on it: a surprising "
+     "true statement as the hook, a tiny reproducible demo (3-6 commands with what each prints), the rule behind it, "
+     "and how it shows up on real servers."),
+    ("cheat sheet worth saving", "A tight, scannable reference people will save: 3-4 small groups of commands, each "
+     "line 'command → what it does' (use →, never column alignment), then 2 sharp defaults worth changing early."),
+    ("misconceptions", "Three beliefs beginners hold about this topic, each quoted, each corrected with the real "
+     "reason and the right command."),
+    ("broken → fixed", "Start from a realistic error message or symptom people hit with this topic (show the exact "
+     "error text), walk through how to diagnose it step by step with commands, end with the fix and the habit that "
+     "prevents it. Present it as a common situation, not as a made-up personal story."),
+    ("interview-ready", "Two or three questions this topic comes up as in DevOps/SysAdmin interviews, with crisp, "
+     "correct answers and one command each that proves the answer."),
+    ("before / after", "Show the naive way most people do it and the way experienced engineers do it, side by side, "
+     "2-4 pairs, each with one line on why."),
+]
+
+SERIES_REFERENCE = Path(__file__).resolve().parent.parent / "assets" / "series" / "reference-day2.md"
+
+
 def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, today, change_request=None,
-                      previous=None):
+                      previous=None, style_index=0, avoid_texts=None):
     """One episode of his learning series. Here teaching IS the point (he asked for it)."""
+    style_name, style_how = SERIES_STYLES[style_index % len(SERIES_STYLES)]
+    short = series_name.replace(" from Zero", "")
     parts = [
-        f"Today is {today}. Write episode {ep} of {total} of his LinkedIn learning series \"{series_name}\".",
-        f"This episode: {topic}.",
-        (f"Previous episode was: {prev_topic}. Link back in one short line." if prev_topic else
-         "This is episode 1: say in one line what the series is and who it is for."),
-        (f"Next episode will be: {next_topic}. Tease it in the last lines." if next_topic else
-         "This is the last episode: wrap up the series."),
-        "SERIES RULES (these override the 'no teaching' rule for this post only): this post DOES teach, for a "
-        "global audience of beginners, students, career-switchers and working engineers. Clear, friendly, "
-        "practical. Start with a strong hook that says why this matters in real jobs. Explain the concept in plain "
-        "words with a real-world analogy, then show real commands or a short code/YAML snippet (plain text, max 8 "
-        "lines, no markdown code fences), then 2-3 common mistakes or pro tips from his own work as an IT Manager. "
-        "Add a tiny practice task ('Try this today: ...'). 180-300 words. Start the post with the series label "
-        f"line exactly like: \"{series_name} | Day {ep}\". Ask people to follow the series and comment 'done' when "
-        "they finish the practice task. 8-12 hashtags with global reach (#DevOps #Linux #LearnDevOps #Kubernetes "
-        "#Docker #CloudComputing #100DaysOfCode #TechCareers #SoftwareEngineering ... as relevant).",
-        "For the image: headline = the episode title (max 7 words); points = exactly 3 short real commands or "
-        "keywords from the episode (max 32 characters each, e.g. 'chmod +x backup.sh', 'docker run -d nginx'); "
-        "subline = one sentence on what you will learn.",
-        POST_SCHEMA_HINT,
+        f"Today is {today}. Write Day {ep} of {total} of his LinkedIn learning series \"{series_name}\".",
+        f"This episode's topic (stay exactly on it): {topic}.",
+        f"STYLE for this version: {style_name}. {style_how}",
+        "This series teaches (it's the one place he teaches). Audience: engineers worldwide, from students to working "
+        "sysadmins. Write like a senior engineer's high-signal post, not a school lesson: no analogies about "
+        "buildings/keys/rooms, no 'think of it like', no cheerleading, no emojis, no 'comment done', no 'follow the "
+        "series', no 'try this today' homework framing, no engagement bait. Every line must teach something exact and "
+        "correct. Real commands with real flags and real output where useful (plain text, no code fences, no column "
+        "alignment). 150-260 words.",
+        f"First line exactly: \"{short} · Day {ep}/{total}\". Second line: the hook (specific, surprising, true).",
+        (f"Last line before hashtags: one short line on what Day {ep + 1} covers ({next_topic.split(':')[0]})."
+         if next_topic else "This is the last episode: one closing line on what to learn next."),
+        "8-12 hashtags with global reach (#Linux #DevOps #ShellScripting #Bash #SysAdmin #CloudComputing "
+        "#LearnDevOps #TechCareers #SoftwareEngineering ... as relevant).",
+        "For the image: headline = the episode title (max 7 words); points = exactly 3 real commands from the post "
+        "(max 32 characters each); subline = one sentence on what the reader will be able to do.",
     ]
+    if SERIES_REFERENCE.exists():
+        parts.append("Quality bar (three Day-2 posts in different styles; match this density and precision for "
+                     "THIS episode, never copy them):\n\n" + SERIES_REFERENCE.read_text())
     if previous and change_request:
-        parts.insert(-1, "He did not like this version of THIS SAME episode:\n\n" + previous +
-                     f"\n\nHis request (may be Hinglish/typos): {change_request}\n"
-                     f"Rewrite THIS SAME episode ({series_name}, Day {ep}: {topic}) with clearly better content: sharper "
-                     "hook, clearer explanation, better real-world example and commands. Do NOT change the topic, "
-                     "do NOT jump to another tool or another episode.")
+        parts.append(f"He rejected or asked to change earlier versions of this same episode. His words (Hinglish, "
+                     f"typos): {change_request}")
+    if avoid_texts:
+        parts.append("Earlier versions of THIS episode that he did NOT like. Yours must be clearly different: a "
+                     "different hook, different structure, different examples and commands where possible, no "
+                     "reused sentences:\n\n" + "\n\n=====\n\n".join(t[:1500] for t in avoid_texts[-4:]))
+    parts.append(POST_SCHEMA_HINT)
     text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}])
     m = re.search(r"<post_json>(.*?)</post_json>", text, re.S)
     data = json.loads(m.group(1) if m else text[text.find("{"): text.rfind("}") + 1])
@@ -399,7 +423,14 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         data.setdefault(k, [])
     data.setdefault("subline", "")
     data.setdefault("viral_tip", "")
+    data["series_style"] = style_name
     return data
+
+
+def similarity(a, b):
+    import difflib
+    strip = lambda t: re.sub(r"#\w+", "", t).lower()
+    return difflib.SequenceMatcher(None, strip(a), strip(b)).ratio()
 
 
 STRATEGY_SCHEMA = {

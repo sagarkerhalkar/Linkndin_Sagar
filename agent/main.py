@@ -1108,6 +1108,20 @@ def rewrite_requested(cfg, state):
             d = find_draft(state, it["id"])
             if d and d["status"] == "pending":
                 send_draft(d, note=it.get("note", ""))
+        for it in items.get("set_text", []):  # he picked a ready-made version: use it as is
+            d = find_draft(state, it["id"])
+            if d and d["status"] == "pending":
+                d.setdefault("old_texts", []).append(d["text"])
+                d["text"] = writer.ensure_hashtags(it["text"], d.get("topic", ""))
+                for k in ("subject", "headline", "subline", "points"):
+                    if k in it:
+                        d[k] = it[k]
+                d.pop("photo_seed", None)
+                render(cfg, d, state=state)
+                save_state(state)
+                slot = d.get("reserved_slot")
+                send_draft(d, note="✅ Aapka chuna hua version. " + (f"Approve dabao, {nice_date(slot[0])} {slot[1]} ko "
+                                                                      "jayega.\n\n" if slot else "\n\n"))
         for it in items.get("change", []):
             d = find_draft(state, it["id"])
             if d and d["status"] in ("pending", "approved"):

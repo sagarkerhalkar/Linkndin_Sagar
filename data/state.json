@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569559,
-  "next_id": 36,
-  "topic_index": 34,
+  "telegram_offset": 83569560,
+  "next_id": 37,
+  "topic_index": 35,
   "drafts": [
     {
       "id": 1,
@@ -983,7 +983,7 @@
       "id": 29,
       "topic": "it_hardware",
       "tag": "IT HARDWARE",
-      "status": "approved",
+      "status": "rejected",
       "created": "2026-12-12T19:49+05:30",
       "scheduled_date": "2026-12-15",
       "feedback": [],
@@ -1048,7 +1048,7 @@
       "id": 31,
       "topic": "cloud",
       "tag": "CLOUD",
-      "status": "approved",
+      "status": "rejected",
       "created": "2026-12-12T19:52+05:30",
       "scheduled_date": "2026-12-15",
       "feedback": [],
@@ -1115,7 +1115,7 @@
       "id": 33,
       "topic": "onprem_infra",
       "tag": "ON-PREM INFRA",
-      "status": "approved",
+      "status": "rejected",
       "created": "2026-12-13T08:29+05:30",
       "scheduled_date": "2026-12-15",
       "feedback": [],
@@ -1213,6 +1213,40 @@
       "scheduled_time": "19:31",
       "posted_urn": "urn:li:share:7538241883924459522",
       "posted_at": "2026-12-14T19:31+05:30"
+    },
+    {
+      "id": 36,
+      "topic": "devops_practice",
+      "tag": "DEVOPS",
+      "status": "pending",
+      "created": "2026-12-14T20:16+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Runner pricing whiplash",
+      "headline": "The runner fee was never the real cost",
+      "subline": "What GitHub's self-hosted pricing U-turn made me recheck on our own CI",
+      "statement": "The $0.002 fee was easy to argue about. The patching, isolation and credentials on that runner were already ours.",
+      "big_number": "$0.002",
+      "big_number_label": "per minute, proposed self-hosted runner fee, later postponed",
+      "points": [
+        "Fee postponed, not the risk",
+        "Ephemeral runners, one job each",
+        "Deploy credentials never on shared runners"
+      ],
+      "viral_tip": "Subah 9-10 baje IST post karo (Tue-Thu). Pehle comment mein GitHub changelog aur Register ka link daalo. Jo self-hosted runner chalate hain unhe reply karke discuss karo.",
+      "scene": "Standing beside a rack in a small on-prem server room at Next Toppers, casual dark blue shirt, looking at a laptop showing a CI pipeline, calm focused mood",
+      "text": "In December 2025, GitHub announced a $0.002 per minute platform charge for self-hosted Actions runners, starting 1 March 2026. Within days it postponed the change after developer backlash. According to GitHub's own changelog, the hosted-runner price cuts went ahead anyway.\n\nI read the reaction and noticed that almost everyone argued about the fee. At 50,000 minutes a month, $0.002 comes to $100. I spend more than that on coffee for the team. What bothered me was how little of the debate was about what a self-hosted runner actually costs, and that cost was never on GitHub's invoice.\n\nIt was on mine. A runner on our own hardware is a machine that executes code from our repositories, with a Docker socket, a warm layer cache and whatever tokens a job can reach. When I went back through ours after the news, the question I cared about wasn't minutes. It was what a job could still read on that host after the previous job finished. The honest answer for our first setup was too much, and I fixed it by moving to ephemeral runners, one job per fresh container, with the cache mounted read-only from a separate volume.\n\nMy position is that if you run self-hosted runners, you should treat them like production servers, with patching, isolation and credential scoping, and stop thinking of them as a way to save on CI. Deploy credentials in particular should never sit on a runner that also builds pull request code. If the only reason a team runs its own runners is a pricing line, a fee change should make them rethink the whole decision, not just the budget.\n\nThe fee was postponed. The attack surface is the same as before.\n\n#DevOps #CICD #DevSecOps #SRE #Technology #Innovation #Leadership #AI",
+      "sources": [
+        "https://github.blog/changelog/2025-12-16-coming-soon-simpler-pricing-and-a-better-experience-for-github-actions/",
+        "https://www.theregister.com/2025/12/17/github_charge_dev_own_hardware/",
+        "https://www.techzine.eu/news/devops/137396/github-bends-to-criticism-and-delays-paid-self-hosting-of-runners/"
+      ],
+      "format": "this vs that",
+      "image_style": "leader",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 741798,
+      "theme": "light",
+      "image": "data/images/post-36-741798.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -1246,7 +1280,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 22,
-      "rejected": 11
+      "rejected": 14
     }
   },
   "next_photo": 24,
@@ -1375,11 +1409,12 @@
     ]
   },
   "paused": false,
-  "format_index": 28,
+  "format_index": 29,
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-14T19:10+05:30",
   "stats_api_blocked_at": "2026-12-14T19:10+05:30",
   "series_pos": 1,
   "nt_analysis_date": "2026-12-14",
-  "nt_insights": "- Founded in November 2023, Next Toppers had its founders' existing YouTube audiences to build on, with reportedly little paid acquisition (secondary source, unverified).\n- It runs many YouTube channels, including Clips (154.8K subscribers, 1,536 videos), Outliers (14K) and 11th Humanities (22M+ views). Subscriber counts come from third-party trackers.\n- Company claims, unverified, are 1M+ learners and downloads and a 4.4★ Play Store rating from 60K+ reviews (June 2025 press release).\n- Digraj Sir was honoured at the ABP SmartEd Conclave (June 2025) and Times Power Icons'25 (March 2025).\n- Instagram and Facebook counts and recent video views could not be verified, so don't cite specific numbers for them."
+  "nt_insights": "- Founded in November 2023, Next Toppers had its founders' existing YouTube audiences to build on, with reportedly little paid acquisition (secondary source, unverified).\n- It runs many YouTube channels, including Clips (154.8K subscribers, 1,536 videos), Outliers (14K) and 11th Humanities (22M+ views). Subscriber counts come from third-party trackers.\n- Company claims, unverified, are 1M+ learners and downloads and a 4.4★ Play Store rating from 60K+ reviews (June 2025 press release).\n- Digraj Sir was honoured at the ABP SmartEd Conclave (June 2025) and Times Power Icons'25 (March 2025).\n- Instagram and Facebook counts and recent video views could not be verified, so don't cite specific numbers for them.",
+  "draft_counter": 1
 }

@@ -745,7 +745,8 @@
       "posted_at": "2026-12-13T15:30+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 22,
@@ -881,7 +882,10 @@
       "photo_seed": 528090,
       "scheduled_time": "15:30",
       "posted_urn": "urn:li:share:7538180997582909440",
-      "posted_at": "2026-12-14T15:30+05:30"
+      "posted_at": "2026-12-14T15:30+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 26,

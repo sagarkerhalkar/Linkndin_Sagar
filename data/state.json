@@ -488,7 +488,10 @@
       "image_style": "leader",
       "photo_seed": 950733,
       "posted_urn": "urn:li:share:7538097988196331520",
-      "posted_at": "2026-12-14T10:00+05:30"
+      "posted_at": "2026-12-14T10:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 15,
@@ -605,7 +608,8 @@
       "posted_at": "2026-12-13T10:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 18,
@@ -813,7 +817,7 @@
       "id": 24,
       "topic": "software_dev",
       "tag": "SOFTWARE DEVELOPMENT",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-12T19:40+05:30",
       "scheduled_date": "2026-12-15",
       "feedback": [
@@ -840,7 +844,9 @@
       "theme": "dark",
       "image": "data/images/post-24-245191.jpg",
       "photo_seed": 245191,
-      "scheduled_time": "10:00"
+      "scheduled_time": "10:00",
+      "posted_urn": "urn:li:share:7538460361134505984",
+      "posted_at": "2026-12-15T10:00+05:30"
     },
     {
       "id": 25,

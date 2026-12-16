@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 83569584,
-  "next_id": 46,
+  "telegram_offset": 83569586,
+  "next_id": 48,
   "topic_index": 36,
   "drafts": [
     {
@@ -1612,7 +1612,7 @@
       "id": 45,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 4",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-16T11:00+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -1647,7 +1647,90 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 193427,
       "theme": "dark",
-      "image": "data/images/post-45-193427.jpg"
+      "image": "data/images/post-45-193427.jpg",
+      "replaced_by": 47
+    },
+    {
+      "id": 46,
+      "topic": "devops_tools",
+      "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 4",
+      "status": "pending",
+      "created": "2026-12-16T15:32+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Conditions cheat sheet Day4",
+      "headline": "Bash Conditions, Tests and Exit Codes",
+      "subline": "Read any exit code and write checks that fail when they should.",
+      "statement": "Inside if ! cmd; then, $? is always 0. The real error code is gone before your first line runs.",
+      "big_number": "137",
+      "big_number_label": "Exit code for SIGKILL, often the OOM killer",
+      "points": [
+        "echo \"${PIPESTATUS[@]}\"",
+        "[ new -nt old ]",
+        "set -o pipefail"
+      ],
+      "viral_tip": "Wed/Thu 8 AM IST pe daalo, US evening + India morning dono cover honge. First comment mein ek sawal daalo: 'Exit code 141 kab dekha aapne?', isse sysadmins reply karenge.",
+      "scene": "Sitting at a wooden desk in a sunlit Pune co-working space, light grey shirt with sleeves rolled up, laptop open to a terminal, pointing at a line on screen while explaining to a junior engineer beside him, relaxed and focused.",
+      "text": "Linux Shell Scripting · Day 4/10\n\n`if ! cmd; then echo \"failed: $?\"; fi` prints \"failed: 0\" every time. Inside that branch $? is always 0, because the real error code was discarded before your first line ran.\n\nThe ! flips the status, so the branch only ever sees success. If you need the actual code, drop the ! and read $? in the else branch:\nif systemctl restart nginx; then echo ok; else echo \"failed: $?\"; fi\n\nExit codes worth recognising on sight\ncmd; echo $? → status of the last command only\n0 → success, 1 to 255 → failure\ngrep returns 1 or 2 → no match vs a real error\n126 → found, but not executable\n127 → command not found (typo or PATH)\n130 → stopped by Ctrl+C (128 + signal 2)\n137 → SIGKILL (128 + 9), often the OOM killer\necho \"${PIPESTATUS[@]}\" → every status from the last pipeline\n\nFile checks\n[ -e p ] → exists, any type\n[ -f p ] → regular file\n[ -d p ] → directory\n[ -s p ] → exists and is not empty\n[ -L p ] → symlink, even a broken one\n[ new -nt old ] → new was modified more recently\n\nStrings and numbers\n[ -z \"$v\" ] → empty string\n[ \"$a\" = \"$b\" ] → strings match\n[ \"$n\" -ge 10 ] → numeric comparison\n[ 10 > 9 ] → not a comparison at all: it creates a file named 9 and returns 0\n[[ $f == *.log ]] → glob match, bash only\n(( n % 2 == 0 )) → arithmetic, no $ needed\n\nI'd change two defaults early on. First, turn on set -o pipefail. Without it, mysqldump app | gzip > app.sql.gz returns 0 even when the dump fails, since only gzip's status counts. Second, use [[ ]] in bash scripts and save [ ] for anything that has to run under sh. On Debian and Ubuntu /bin/sh is dash, which has no [[.\n\nDay 5: loops in bash.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #LearnDevOps #CloudComputing #SoftwareEngineering #TechCareers",
+      "sources": [],
+      "series_style": "cheat sheet worth saving",
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "Linux Shell Scripting from Zero",
+        "ep": 4,
+        "total": 10,
+        "pos": 3
+      },
+      "reserved_slot": [
+        "2026-12-17",
+        "11:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 372835,
+      "theme": "light",
+      "image": "data/images/post-46-372835.jpg"
+    },
+    {
+      "id": 47,
+      "topic": "devops_tools",
+      "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 4",
+      "status": "pending",
+      "created": "2026-12-16T15:33+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Redirect trap conditions Day4",
+      "headline": "Conditions, File Checks and Exit Codes",
+      "subline": "Write bash conditions that catch empty files and failed pipelines.",
+      "statement": "[ 2 > 10 ] returns true, and it leaves behind an empty file named 10.",
+      "big_number": "2",
+      "big_number_label": "grep exit code for an error, not no-match",
+      "points": [
+        "[ 2 -gt 10 ]; echo $?",
+        "if [ -s backup.sql ]; then",
+        "set -o pipefail"
+      ],
+      "viral_tip": "Kal 8 AM IST post karo. First comment me poocho: \"Aapke scripts me pipefail on hai ya nahi?\" Isse sysadmins reply karenge.",
+      "scene": "Sitting at a wooden desk in a bright home office in Pune, laptop open to a terminal, light grey kurta-style shirt, one hand on the keyboard, half-smiling towards the camera, calm focused mood.",
+      "text": "Linux Shell Scripting · Day 4/10\nRun [ 2 > 10 ] and bash says true. Then check your current directory: there's a new, empty file named 10.\n\nMost broken bash conditions I've debugged trace back to one of three beliefs.\n\n1. \"> compares numbers inside [ ].\"\nTo bash, > is a redirect. That line runs [ 2 ] and sends its output to a file called 10, and a one-word test is true for any non-empty string. For numbers, use -eq -ne -lt -le -gt -ge. For strings, use = and !=:\n[ 2 -gt 10 ]; echo $? → 1\nIf you want > to mean greater-than, use the arithmetic form: (( 2 > 10 )).\n\n2. \"-f means the file is good.\"\nAll -f tells you is that a regular file exists. With pg_dump app > backup.sql, the shell creates backup.sql before pg_dump even starts, so a failed dump leaves a zero-byte file that still passes -f. Check size with -s instead:\nif [ -s backup.sql ]; then\n  echo \"dump ok\"\nelse\n  echo \"dump empty\" >&2; exit 1\nfi\nRelated checks: -e is any path, -d is a directory, -r is readable by you.\n\n3. \"$? tells me whether the pipeline worked.\"\nIt only holds the status of the last command in the pipeline:\ngrep ERROR missing.log | wc -l; echo $?\ngrep: missing.log: No such file or directory\n0\n0\nwc succeeded, so grep's failure disappears. Either run echo \"${PIPESTATUS[@]}\" immediately after the pipeline (it prints 2 0), or set -o pipefail and $? becomes 2.\n\nOne more grep detail that bites people: it has three exit codes. 0 is a match, 1 is no match, 2 is an error. So if grep -q can't tell a missing file from a file with no matches.\n\nDay 5: loops in bash.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #LearnDevOps #CloudComputing #SoftwareEngineering #TechCareers",
+      "sources": [],
+      "series_style": "misconceptions",
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "Linux Shell Scripting from Zero",
+        "ep": 4,
+        "total": 10,
+        "pos": 3
+      },
+      "reserved_slot": [
+        "2026-12-17",
+        "11:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 354922,
+      "theme": "dark",
+      "image": "data/images/post-47-354922.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -1681,7 +1764,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 26,
-      "rejected": 21
+      "rejected": 22
     }
   },
   "next_photo": 24,
@@ -1835,6 +1918,6 @@
   "series_style": {
     "1": 4,
     "2": 4,
-    "3": 0
+    "3": 2
   }
 }

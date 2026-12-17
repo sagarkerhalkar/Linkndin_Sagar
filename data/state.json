@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569588,
+  "telegram_offset": 83569589,
   "next_id": 49,
   "topic_index": 37,
   "drafts": [
@@ -1737,9 +1737,9 @@
       "id": 48,
       "topic": "security_infra",
       "tag": "IT SECURITY",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-17T09:22+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-17",
       "feedback": [],
       "subject": "Svcmon vCenter key rotation",
       "headline": "The patch doesn't take the stolen key back",
@@ -1768,7 +1768,8 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 401344,
       "theme": "light",
-      "image": "data/images/post-48-401344.jpg"
+      "image": "data/images/post-48-401344.jpg",
+      "scheduled_time": "15:00"
     }
   ],
   "last_reminder_date": null,
@@ -1801,7 +1802,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 27,
+      "approved": 28,
       "rejected": 22
     }
   },

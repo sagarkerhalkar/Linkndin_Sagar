@@ -1610,7 +1610,10 @@
       "image": "data/images/post-44-461345.jpg",
       "scheduled_time": "11:00",
       "posted_urn": "urn:li:share:7538837840009256960",
-      "posted_at": "2026-12-16T11:00+05:30"
+      "posted_at": "2026-12-16T11:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 45,
@@ -1699,7 +1702,7 @@
       "id": 47,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 4",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-16T15:33+05:30",
       "scheduled_date": "2026-12-17",
       "feedback": [],
@@ -1731,7 +1734,9 @@
       "photo_seed": 354922,
       "theme": "dark",
       "image": "data/images/post-47-354922.jpg",
-      "scheduled_time": "11:00"
+      "scheduled_time": "11:00",
+      "posted_urn": "urn:li:share:7539200236464783361",
+      "posted_at": "2026-12-17T11:00+05:30"
     },
     {
       "id": 48,

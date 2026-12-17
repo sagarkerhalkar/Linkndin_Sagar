@@ -1742,7 +1742,7 @@
       "id": 48,
       "topic": "security_infra",
       "tag": "IT SECURITY",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-17T09:22+05:30",
       "scheduled_date": "2026-12-17",
       "feedback": [],
@@ -1774,7 +1774,9 @@
       "photo_seed": 401344,
       "theme": "light",
       "image": "data/images/post-48-401344.jpg",
-      "scheduled_time": "15:00"
+      "scheduled_time": "15:00",
+      "posted_urn": "urn:li:share:7539260628792856576",
+      "posted_at": "2026-12-17T15:00+05:30"
     }
   ],
   "last_reminder_date": null,

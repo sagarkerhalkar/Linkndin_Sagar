@@ -183,5 +183,15 @@
 "t": "18 Dec 17:03",
 "who": "bot",
 "text": "🗓️ It News · approve karo to Sat 19 Dec 18:00 ko jayega.\n\nDraft #54 · Boostcheck MANA driver line\n\nAzure write latency: 5.4 ms down to 0.6 ms.\nI'm not planning anything around it, and the reason is in the fine print.\n\nThe size name won't tell you whether you're on it, but the driver will. On Linux, accelerated networking gives each NIC a second interface with a name like enP30832p0s0, and you can ask that interface which driver it uses:\n\n$ ethtool -i enP30832p0s0\ndriver: mana\n\nmana is the Microsoft Azure Network Adapter, which is the Boost path. If you get mlx5_core instead, you're on the older Mellanox card. Microsoft's 400 Gbps headline only applies to the largest Esv7 and Edsv7 sizes, and it needs \"a current OS image with the latest MANA drivers.\" That catch matters more than it sounds. An old golden image (the base template every new VM is cloned from) can keep you off the fast path even after you resize.\n\nThe number that got the most attention was write latency falling from 5.4 ms to 0.6 ms. It comes from Microsoft's own DiskSpd test on nine Premium SSD v2 disks using a feature called Automatic Cache Bypass, which Microsoft expects to reach private preview in Q1 2027. In other words, a synthetic load run in the vendor's lab on a feature nobody outside Microsoft can switch on yet.\n\nSo I'm not planning anything around 0.6 ms. When the preview opens, I'll take one write-heavy disk on a fresh image where ethtool prints driver: mana and run 4k random writes at queue depth 1 f"
+},
+{
+"t": "18 Dec 17:04",
+"who": "sagar",
+"text": "[tapped button] approve:54"
+},
+{
+"t": "18 Dec 17:04",
+"who": "bot",
+"text": "✅ Scheduled:\n#54 Boostcheck MANA driver line → Sat 19 Dec 18:00"
 }
 ]

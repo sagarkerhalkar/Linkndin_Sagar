@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569603,
+  "telegram_offset": 83569604,
   "next_id": 55,
   "topic_index": 39,
   "drafts": [
@@ -2407,9 +2407,9 @@
       "id": 54,
       "topic": "cloud",
       "tag": "CLOUD",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-18T17:03+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-19",
       "feedback": [],
       "subject": "Boostcheck MANA driver line",
       "headline": "Half of Azure runs Boost. Which half?",
@@ -2473,14 +2473,11 @@
       "format": "one number",
       "image_style": "stat",
       "lane": "it_news",
-      "reserved_slot": [
-        "2026-12-19",
-        "18:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 387372,
       "theme": "light",
-      "image": "data/images/post-54-387372.jpg"
+      "image": "data/images/post-54-387372.jpg",
+      "scheduled_time": "18:00"
     }
   ],
   "last_reminder_date": null,
@@ -2513,7 +2510,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 36,
+      "approved": 37,
       "rejected": 24
     }
   },

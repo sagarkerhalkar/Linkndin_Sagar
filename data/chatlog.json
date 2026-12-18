@@ -68,5 +68,30 @@
 "t": "18 Dec 14:46",
 "who": "bot",
 "text": "✅ Scheduled:\n#52 Kubernetes 1.38 simple → Fri 18 Dec 18:00"
+},
+{
+"t": "18 Dec 14:47",
+"who": "sagar",
+"text": "Next draft"
+},
+{
+"t": "18 Dec 14:47",
+"who": "bot",
+"text": "👍 Samajh raha hoon..."
+},
+{
+"t": "18 Dec 14:47",
+"who": "bot",
+"text": "🧠 Samjha: Ek naya draft chahiye, koi specific topic nahi diya"
+},
+{
+"t": "18 Dec 14:47",
+"who": "bot",
+"text": "🧠 1 naya draft bana raha hoon... (har ek ~1-2 min)"
+},
+{
+"t": "18 Dec 14:48",
+"who": "bot",
+"text": "⚠️ Error: Extra data: line 51 column 2 (char 5948)"
 }
 ]

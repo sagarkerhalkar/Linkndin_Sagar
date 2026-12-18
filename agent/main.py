@@ -41,11 +41,16 @@ help                           → ye list
 """
 
 
+HOLD = {"on": False}
+
+
 def draft_caption(d):
     return f"📝 Draft #{d['id']} · {d['subject']}"
 
 
-def send_draft(d, note=""):
+def send_draft(d, note="", force=False):
+    if HOLD["on"] and not force:
+        return  # held: the setup chat checks it first, then sends it with resend_after
     if d.get("media") and (ROOT / d["media"]).exists():
         kind = "🎞️ Swipeable carousel (PDF)" if d["media"].endswith(".pdf") else "🎬 Animated GIF"
         try:
@@ -375,7 +380,62 @@ def pick_topic(cfg, state):
     return t
 
 
-def new_draft(cfg, state, topic_hint=""):
+def lane_slot(cfg, state, day, t):
+    """Slot for a lane on a day; today, a time already gone moves to the next free hour (till 21:00)."""
+    from datetime import timedelta
+    now = now_local(cfg)
+    if day > now.date():
+        return t
+    taken = {slot_of(cfg, x)[1] for x in drafts_with(state, "approved", "posted") if x.get("scheduled_date") == day.isoformat()}
+    taken |= {x["reserved_slot"][1] for x in drafts_with(state, "pending") if (x.get("reserved_slot") or [""])[0] == day.isoformat()}
+    earliest = (now + timedelta(minutes=60)).strftime("%H:%M")
+    cand = t
+    h = int(t[:2])
+    while cand < earliest or cand in taken:
+        h += 1
+        cand = f"{h:02d}:00"
+        if h > 21:
+            return None
+    return cand
+
+
+def ensure_daily_lanes(cfg, state):
+    """3 posts a day: the learning series (its own slot) + one post per lane in cfg['daily_lanes']
+    (IT leadership, IT news). Each lane gets one draft per day with its slot reserved; nothing posts unapproved."""
+    from datetime import timedelta
+    lanes = cfg.get("daily_lanes") or []
+    if not lanes or state.get("paused"):
+        return
+    now = now_local(cfg)
+    days = [now.date()] + ([now.date() + timedelta(days=1)] if now.hour >= 17 else [])
+    for day in days:
+        iso = day.isoformat()
+        for lane in lanes:
+            have = [x for x in state["drafts"] if x.get("lane") == lane["key"] and x["status"] in ("pending", "approved", "posted")
+                    and (x.get("scheduled_date") == iso or (x.get("reserved_slot") or [""])[0] == iso)]
+            if have or state.setdefault("lane_done", {}).get(f"{iso}:{lane['key']}"):
+                continue
+            t = lane_slot(cfg, state, day, lane["time"])
+            state["lane_done"][f"{iso}:{lane['key']}"] = True  # once per day, even if he rejects it
+            if not t:
+                continue
+            keys = lane["topics"]
+            i = state.setdefault("lane_index", {}).get(lane["key"], 0)
+            state["lane_index"][lane["key"]] = i + 1
+            topic = next((dict(x) for x in cfg["topics"] if x["key"] == keys[i % len(keys)]), None)
+            if not topic:
+                continue
+            topic["brief"] = f"{topic['brief']} LANE: {lane['brief']}"
+            try:
+                d = new_draft(cfg, state, topic=topic, slot=(iso, t), lane=lane["key"])
+            except Exception:
+                traceback.print_exc()
+                continue
+        state["lane_done"] = {k: v for k, v in state["lane_done"].items() if k[:10] >= (now.date() - timedelta(days=3)).isoformat()}
+        save_state(state)
+
+
+def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None):
     every = cfg.get("series_every", 0)
     state["draft_counter"] = state.get("draft_counter", 0) + 1
     if not topic_hint and every and state["draft_counter"] % every == 0:
@@ -385,7 +445,7 @@ def new_draft(cfg, state, topic_hint=""):
                 return d
         except Exception:
             traceback.print_exc()
-    topic = pick_topic(cfg, state)
+    topic = topic or pick_topic(cfg, state)
     if topic_hint:
         named = [t for t in cfg["topics"] if t["key"] == topic_hint.strip().lower()]
         topic = dict(named[0]) if named else {**topic, "brief": f"{topic_hint} (user's request)"}
@@ -412,11 +472,20 @@ def new_draft(cfg, state, topic_hint=""):
     d = {"id": state["next_id"], "topic": topic["key"], "tag": topic["tag"], "status": "pending",
          "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data,
          "format": fmt["name"], "image_style": fmt["image"]}
+    if lane:
+        d["lane"] = lane
+    if slot:
+        d["reserved_slot"] = list(slot)
+    if isinstance(d.get("visual"), dict) and d["image_style"] == "none":
+        d["image_style"] = "leader"
     state["next_id"] += 1
     render(cfg, d, state=state)
     state["drafts"].append(d)
     save_state(state)
-    send_draft(d)
+    note = ""
+    if slot:
+        note = f"🗓️ {lane.replace('_', ' ').title() if lane else 'Post'} · approve karo to {nice_date(slot[0])} {slot[1]} ko jayega.\n\n"
+    send_draft(d, note=note)
     return d
 
 
@@ -1164,6 +1233,19 @@ def rewrite_requested(cfg, state):
             telegram.send_text("⏸️ Posting paused. Approve kiye bina kuch LinkedIn pe nahi jayega.")
         if items.get("nt_analysis"):
             nexttoppers_analysis(cfg, state, force=True)
+        if "hold" in items:  # True: new drafts are made but not sent until checked (then 'resend_after')
+            state["hold_sends"] = HOLD["on"] = bool(items["hold"])
+        for i in items.get("cancel", []):  # he cancelled it: never posts
+            d = find_draft(state, i)
+            if d and d["status"] in ("pending", "approved"):
+                d["status"], d["scheduled_date"] = "rejected", None
+                d.pop("reserved_slot", None)
+                save_state(state)
+        for it in items.get("reserve", []):  # pending draft -> the slot it goes to once approved
+            d = find_draft(state, it["id"])
+            if d and d["status"] == "pending":
+                d["reserved_slot"] = [it["date"], it["time"]]
+                save_state(state)
         for _ in range(items.get("series", 0)):
             try:
                 series_draft(cfg, state)
@@ -1233,7 +1315,7 @@ def rewrite_requested(cfg, state):
         for it in items.get("resend_after", []):  # after set_text above, so he sees the final version
             d = find_draft(state, it["id"])
             if d and d["status"] == "pending":
-                send_draft(d, note=it.get("note", ""))
+                send_draft(d, note=it.get("note", ""), force=True)
         for it in items.get("change", []):
             d = find_draft(state, it["id"])
             if d and d["status"] in ("pending", "approved"):
@@ -1364,6 +1446,7 @@ def run():
     cfg = load_config()
     writer.init(cfg)
     state = load_state()
+    HOLD["on"] = bool(state.get("hold_sends"))
     telegram.CHAT["id"] = os.environ.get("TELEGRAM_CHAT_ID", "").strip() or str(state.get("telegram_chat_id") or "")
     if telegram.CHAT["id"] and not state.get("leader_cards_v2"):
         # one-time: replace the wrong AI photos with your real photo on a professional background
@@ -1400,9 +1483,10 @@ def run():
     analyze_posts(cfg, state)
     nexttoppers_analysis(cfg, state)
     ensure_next_series(cfg, state)
+    ensure_daily_lanes(cfg, state)
     daily_learning(cfg, state)
     cleanup_old(cfg, state)
-    while len(drafts_with(state, "pending")) < cfg["draft_buffer"]:
+    while len(drafts_with(state, "pending")) < cfg.get("draft_buffer", 0):
         new_draft(cfg, state)
     save_state(state)
 

@@ -6,7 +6,7 @@ photo: "assets/photo.jpg"            # send your photo to the Telegram bot, or p
 # ---- Schedule ----
 timezone: "Asia/Kolkata"
 post_time: "15:00"                   # 3 PM IST, every day
-draft_buffer: 3                      # how many drafts waiting for approval at a time
+draft_buffer: 0                      # extra drafts on top of the 3 daily ones (0 = only the daily plan)
 reminder_time: "12:00"               # ping on Telegram if nothing is approved for today
 
 # ---- Claude ----
@@ -31,7 +31,7 @@ gemini_image_model: "gemini-3.1-flash-image"   # or "gemini-3.1-flash-lite-image
 topics:
   - key: it_hardware
     tag: "IT HARDWARE"
-    brief: "IT hardware: servers, storage (NVMe, SAN/NAS), GPUs and AI accelerators, CPUs (Intel, AMD, ARM/Graviton), laptops and endpoint fleets, refresh cycles, hardware failures he has seen. Hands-on and specific (specs, costs, real vendor examples)."
+    brief: "IT hardware: servers, storage (NVMe, SAN/NAS), GPUs and AI accelerators, CPUs (Intel, AMD, ARM/Graviton), laptops and endpoint fleets, refresh cycles, hardware failures he has seen. Hands-on and specific (specs, real vendor examples)."
     news: true
   - key: networking
     tag: "NETWORKING"
@@ -39,7 +39,7 @@ topics:
     news: true
   - key: cloud
     tag: "CLOUD"
-    brief: "A specific recent launch, change or price move on AWS, Azure or Google Cloud (rotate providers; compare when useful) and what it means in practice."
+    brief: "A specific recent launch or change on AWS, Azure or Google Cloud (rotate providers; compare when useful) and what it means in practice."
     news: true
   - key: devops_tools
     tag: "DEVOPS TOOLS"
@@ -51,7 +51,7 @@ topics:
     news: true
   - key: cloud_infra
     tag: "CLOUD INFRASTRUCTURE"
-    brief: "Cloud infrastructure architecture: landing zones, multi-region and multi-cloud, networking in the cloud (VPCs, transit gateways), FinOps and cost control, reliability, cloud security posture, real architecture examples."
+    brief: "Cloud infrastructure architecture: landing zones, multi-region and multi-cloud, networking in the cloud (VPCs, transit gateways), reliability, cloud security posture, real architecture examples."
     news: false
   - key: devops_practice
     tag: "DEVOPS"
@@ -59,7 +59,7 @@ topics:
     news: false
   - key: ai_infra
     tag: "AI INFRASTRUCTURE"
-    brief: "Infrastructure for AI: GPU clusters, inference cost, AI data centres, model hosting on cloud vs on-prem, MLOps, AI in IT operations (AIOps)."
+    brief: "Infrastructure for AI: GPU clusters, AI data centres, model hosting on cloud vs on-prem, MLOps, AI in IT operations (AIOps)."
     news: true
   - key: security_infra
     tag: "IT SECURITY"
@@ -75,12 +75,28 @@ topics:
     news: true
   - key: it_hardware
     tag: "IT HARDWARE"
-    brief: "IT hardware for businesses: choosing servers vs cloud instances, storage tiers, network switches/firewalls, end-user devices, total cost of ownership, lifecycle and e-waste."
+    brief: "IT hardware for businesses: choosing servers vs cloud instances, storage tiers, network switches/firewalls, end-user devices, lifecycle and e-waste."
     news: false
   - key: networking
     tag: "NETWORKING"
     brief: "Practical networking for growing companies: office/campus networks, segmentation, firewalls, monitoring, redundancy, a real outage story and what he changed."
     news: false
+  - key: it_leadership_team
+    tag: "IT LEADERSHIP"
+    brief: "Leading an IT team: hiring and growing engineers, upskilling juniors, on-call and burnout, giving feedback, delegation, running incidents calmly, what a good IT manager does differently. His own view; no invented stories; no finance."
+    news: false
+  - key: it_leadership_ai
+    tag: "AI LEADERSHIP"
+    brief: "Leading AI adoption in an IT organisation: where AI tools help IT teams today (coding, ops, support), how to roll them out safely, data and access rules, skills the team needs. Use a recent real development if relevant; no finance."
+    news: true
+  - key: it_leadership_ops
+    tag: "IT OPERATIONS LEADERSHIP"
+    brief: "Running IT operations well: change management, documentation, monitoring that people trust, vendor and partner management, uptime culture, post-incident reviews without blame. Practical, his own view; no finance."
+    news: false
+  - key: it_leadership_security
+    tag: "SECURITY LEADERSHIP"
+    brief: "Security as a leadership job: building a security culture, phishing and access hygiene, patch discipline, what leaders should ask their teams after a big public breach. Use a real recent incident if relevant; no finance."
+    news: true
   - key: nexttoppers
     tag: "NEXT TOPPERS"
     brief: "Next Toppers, but from a NEW angle every time (never the generic 'what great teachers taught me', never lecturing): e.g. the IT/infra behind live classes for many students, scaling for exam-season traffic, a day in the IT team, a specific achievement, launch, result or milestone found by web search, ESPECIALLY from Next Toppers' own YouTube, Instagram and Facebook pages (recent videos, announcements, student results). Names are optional: keep it simple; only when a founder really fits, write 'Digraj Sir', 'Shobhit Sir' or 'Prashant Sir'. Sagar works at Next Toppers as IT Manager. Never invent facts or numbers."
@@ -97,7 +113,18 @@ nexttoppers_note: >
 
 # Learning series (teaching is welcome here): one episode at a time, each builds on the last.
 series_every: 0   # series runs on its own: one episode per day, in order
-series_time: "11:00"   # series episode posts at 11 AM IST (main post stays at 3 PM)
+series_time: "13:00"   # learning-series episode posts at 1 PM IST
+
+# ---- 3 posts a day: learning series (series_time) + these two lanes, each with its own draft and time ----
+daily_lanes:
+  - key: it_leadership
+    time: "09:00"
+    brief: "IT LEADERSHIP post. His own view as an IT Manager on leading IT: people, teams, decisions, culture. No finance."
+    topics: [it_leadership_team, nexttoppers, it_leadership_ai, it_leadership_ops, it_leadership_security]
+  - key: it_news
+    time: "18:00"
+    brief: "IT NEWS post. One real piece of IT news from the last few days (with sources) explained simply, plus his view. No finance."
+    topics: [devops_news, cloud, security_infra, ai_infra, networking, onprem_infra, software_dev, it_hardware]
 series:
   - {name: "Linux Shell Scripting from Zero", topics: [
       "Why every DevOps/cloud engineer needs the shell: terminal, shell, bash vs zsh, your first commands",

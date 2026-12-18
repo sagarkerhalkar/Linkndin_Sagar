@@ -44,6 +44,9 @@ context, then the meat as a scannable list when it fits (âœ… checklist lines, 1ï
 niche tags people follow (#DevOps #Kubernetes #CloudComputing #Linux #CyberSecurity #ITInfrastructure ...).
 No links in the body.
 
+No finance topics (he asked): no budgets, cost-cutting, FinOps, CFO/finance-team conversations, pricing or
+money angles. Stay on technology, people and leadership.
+
 Make it EASY to understand (his strongest feedback): simple everyday words, short sentences, no jargon without a
 plain explanation right after it. EVERY point gets a concrete example: a real command and what it prints, a real
 config line, a real number, or a one-line everyday comparison ("like a shopping list you tick line by line").
@@ -207,9 +210,15 @@ def init(cfg):
     CFG.update(cfg)
 
 
+RULES = Path(__file__).resolve().parent.parent / "assets" / "rules" / "sagar-rules.md"
+
+
 def _system():
-    return STYLE_GUIDE.format(name=CFG["name"], title=CFG["title"], about_me=CFG.get("about_me", ""),
+    base = STYLE_GUIDE.format(name=CFG["name"], title=CFG["title"], about_me=CFG.get("about_me", ""),
                               learnings=_learnings(), performance=CFG.get("_performance", "(no data yet)"))
+    if RULES.exists():  # his permanent rules: always last, so they win
+        base += "\n\n" + RULES.read_text()
+    return base
 
 
 def respectful(text):

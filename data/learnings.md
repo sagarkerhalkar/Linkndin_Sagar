@@ -1,26 +1,55 @@
 # What Sagar likes (learned from feedback)
 
-- **Scheduling is exact.** Use his exact date and time in IST. For example, "15 Dec 8 AM" means Tue 15 Dec 08:00. It does not mean 14 Dec, 11:00, or 15:00. Never move a slot. When he corrects one, apply it everywhere. Every confirmation restates the exact slot. For "kal kon kon si post jayegi", list each post with its exact slot.
+- **Scheduling is exact.** Use his exact date and time in IST. For example, "15 Dec 8 AM" means Tue 15 Dec 08:00, not 14 Dec, 11:00 or 15:00. Never move a slot. When he corrects one, apply the correction everywhere. Every confirmation restates the exact slot. For "kal kon kon si post jayegi", list each post with its exact slot.
 - **Default slots:** about 8 AM IST, because afternoon IST slots miss US mornings. Spread posts out and avoid Saturday and Sunday nights.
-- **Line 1 is the only hook that counts.** Open with the strongest line: the confession, the number, the dated moment, or a real bug that breaks expectations (e.g., "I approved a 40-file PR in six minutes", "9:05 pm" plus a real support message, or `name = "Sagar"`). Never open with a series label ("Day 2/10"), "Yesterday we…", setup, an opinion, a soft or abstract opener, a question alone, or "notes from the last few weeks".
-- **Replies to him:** keep them short and clear in Hinglish ("approve karo", "dubara bana"). When he says "next draft" or "give me draft", send the full draft right away. Write the posts themselves in professional English.
-- **Voice:** write in Sagar's first person as an IT Manager running real infrastructure. Be humble and confident, like a peer. Show honest limits, a buyer's doubt, and human scenes with tension. Honest self-confessions score highest on originality.
-- **Each post needs** one clear opinion, real reasoning, one concrete technical detail (config, cost, outage, credential handling, or trade-off), and the fix or what he changed. Every claim needs strong proof.
+- **Line 1 is the only hook that counts.** Open with the strongest line: a confession, a number, a dated moment, or a real bug that breaks expectations (e.g., "I approved a 40-file PR in six minutes", "9:05 pm" plus a real support message, or `name = "Sagar"`). Never open with:
+  - a series label ("Day 2/10") or "Yesterday we…"
+  - setup, an opinion, or an abstract opener
+  - a question on its own, or "notes from the last few weeks"
+- **Replies to him:** keep them short and clear, in Hinglish ("approve karo", "dubara bana"). When he says "next draft" or "give me draft", send the full draft right away. Write the posts themselves in professional English.
+- **Voice:** write in Sagar's first person as an IT Manager running real infrastructure. Sound humble and confident, like a peer. Show honest limits, a buyer's doubt, and human scenes with tension. Honest self-confessions score highest on originality.
+- **Each post needs:**
+  - one clear opinion with real reasoning
+  - one concrete technical detail (config, cost, outage, credential handling, or trade-off)
+  - the fix, or what he changed
+  - strong proof for every claim
 - **Numbers:** anchor every post in at least one real number from his own work (e.g., 340 students in 38 minutes; 120 clients with a 40% drop). Label vendor numbers as the vendor's claims.
-- **Verdicts:** give a clear verdict or personal decision rule ("Helm for what you consume, Kustomize for what you write"). Write short, quotable lines ("healthy disk ≠ tested restore"). If he changed his mind, state that turn plainly in one line.
-- **Fresh angle:** reframe common debates into a personal stake ("which copy would I bet a class on?") and include clear, practical actions.
-- **Format:** keep one focused idea per post, short and scannable. A brief personal checklist (arrows OK) or Monday-morning questions work. Avoid an instructional tone, stacked tips, and framework name-drops.
+- **Verdicts:** give a clear verdict or personal decision rule ("Helm for what you consume, Kustomize for what you write"). Use short, quotable lines ("healthy disk ≠ tested restore"). If he changed his mind, state that turn plainly in one line.
+- **Fresh angle:** reframe common debates into a personal stake ("which copy would I bet a class on?") and include practical actions.
+- **Format:** one focused idea per post, short and scannable. A brief personal checklist (arrows are fine) or a few Monday-morning questions work well. Avoid an instructional tone, stacked tips, and framework name-drops.
 - **Endings:** end with a specific question about the reader's own experience, and vary its shape. A light "comment done" call-to-action is OK only on beginner series posts.
-- **Hashtags:** use a maximum of 3. Keep them sharp, specific, and globally friendly. No generic, broad, or local tags.
-- **Avoid:** "lesson", "teach", "leaders should", preaching, generic takeaways, marketing tone, hype hooks, "repost/follow/save" lines, and thanking people by name.
-- **Freshness:** build on something real from the last 7 days (cite the source) or a specific moment from his own work. News older than 1-2 weeks lowers reach.
-- **Low reach without a personal reframe and proof:** generic or widely covered ideas (GitOps pitches, DORA, CVE news, price rises, market recaps, known tool tips, tutorials, explainers). Niche internals (SRE alerting, Prometheus, FinOps, procurement, networking, LLM serving, GPUs, cron) also need a relatable story or visual hook.
-- **Topics in play:** observability, infra security and access (service accounts, key rotation, e.g., vCenter), AI agent guardrails, budgets, and AI code review, CI/CD supply chain, IaC, Kubernetes packaging and GitOps, autoscaling, backup/restore, cloud migration, rollback, hardware longevity, and Linux/shell. Favor engineering culture, ownership, and accountability.
-- **Shell series ("Linux Shell Scripting from Zero"):** keep each day on its set topic and keep moving forward. Each episode must stand alone for new readers, because series framing limits reach. No more navigation, files, permissions, chmod, the x-bit, or building/keycard analogies. These have been rejected repeatedly, including #38.
-- **Shell episodes:** open with a sharp hook ("one wrong rm, no recycle bin"). Frame each topic around a trap that bites in production. Use his real production stories (e.g., the df-vs-du ghost space), the correct commands he actually uses, and clean analogies. Use interview framing with testable answers, and back each answer with a proof command. Favor less common questions. Flat basics and isolated gotchas get rejected.
-- **Toppers posts:** show the hands-on IT behind a fast-growing ed-tech (live classes, exam-day spikes, chat surges, failover, cloud + on-prem). Give 2-3 concrete details a CXO can use, drawn from a recent real moment. Keep it light and human ("The platform is the road"). Avoid "I work in technology", "lessons from teachers", and "invisible technology". Mention Digraj Sir, Shobhit Sir, and Prashant Sir respectfully, and only if it fits.
+- **Hashtags:** use at most 3. Keep them sharp, specific, and globally friendly. No generic, broad, or local tags.
+- **Avoid:**
+  - "lesson", "teach", "leaders should", and preaching
+  - generic takeaways, marketing tone, and hype hooks
+  - "repost/follow/save" lines
+  - thanking people by name
+- **Freshness:** build on something real from the last 7 days (cite the source) or on a specific moment from his own work. News older than 1–2 weeks lowers reach.
+- **Low reach without a personal reframe and proof:**
+  - Widely covered ideas: GitOps pitches, DORA, CVE news, price rises, market recaps, known tool tips, tutorials, explainers.
+  - Niche internals: SRE alerting, Prometheus, FinOps, procurement, networking, DNS, LLM serving, GPUs, cron. These need a relatable story or a visual hook.
+- **Topics in play:**
+  - observability
+  - infra security and access (service accounts, key rotation, vCenter)
+  - AI agent guardrails, budgets, and AI code review
+  - CI/CD supply chain and IaC
+  - Kubernetes packaging, GitOps, and autoscaling
+  - backup/restore, rollback, failover, and cloud migration
+  - hardware longevity and Linux/shell
+  - Favor engineering culture, ownership, and accountability.
+- **Shell series ("Linux Shell Scripting from Zero"):** keep each day on its set topic and keep moving forward. Each episode must stand alone for new readers, because series framing limits reach. Never return to navigation, files, permissions, chmod, the x-bit, or building/keycard analogies. These have been rejected repeatedly, including #38.
+- **Shell episodes:**
+  - Open with a sharp hook ("one wrong rm, no recycle bin").
+  - Frame each topic around a trap that bites in production, using his real production stories (e.g., the df-vs-du ghost space) and the commands he actually uses.
+  - Use interview framing with testable answers, each backed by a proof command. Favor less common questions.
+  - Flat basics and isolated gotchas get rejected.
+- **Toppers posts:** show the hands-on IT behind a fast-growing ed-tech (live classes, exam-day spikes, chat surges, failover, cloud plus on-prem). Give 2–3 concrete details a CXO can use, drawn from a recent real moment. Keep it light and human ("The platform is the road"). Avoid "I work in technology", "lessons from teachers", and "invisible technology". Mention Digraj Sir, Shobhit Sir, and Prashant Sir respectfully, and only where it fits.
 - **Redo requests ("dubara bana" / "redesign the post"):** rebuild from scratch with a new angle, headline, hook, structure, rhythm, and ending. Keep the same slot. Don't recycle earlier rewrites (Flash tiering, Graviton, Pinning Actions, Nitro, Helm vs Kustomize, Recording restore, Burnrate, Quote vs spot, #38).
 - **Images:** for a new image, change only the image and keep the wording identical. For a redesign, create a genuinely new scene suited to Indian audiences. Don't reuse these scenes: conference podium, standing desk with two monitors, server aisle with tablet, or traffic-graph wall at evening.
-- **Strong posts to emulate:** Svcmon vCenter key rotation, SLO / 9 pm outage, NAS unfinished upload, Shebang first script and Inode interviews, Redirect trap conditions (Day 4), Drift production truth, Switches outlive servers, Mesh vs wired, Approved in six minutes, Rollback rehearsal, OpenTofu licence risk, Bedrock guardrails, PR security agents.
-- **Common fixes for weaker posts:** move buried punchlines into line 1 (Approved in six minutes, Argo self-heal, Recording restore, Aftermath, Inode "Day 2/10"). Add numbers and narrow the focus (Blameless postmortems, Athena DuckDB). Make "changed my mind" explicit (Burnrate). Cut excess and generic tags.
+- **Strong posts to emulate:** Resolver cache failover night, Svcmon vCenter key rotation, SLO / 9 pm outage, NAS unfinished upload, Shebang first script, Inode interviews, Redirect trap conditions (Day 4), Drift production truth, Switches outlive servers, Mesh vs wired, Approved in six minutes, Rollback rehearsal, OpenTofu licence risk, Bedrock guardrails, PR security agents.
+- **Common fixes for weaker posts:**
+  - Move buried punchlines into line 1 (Approved in six minutes, Argo self-heal, Recording restore, Aftermath, Inode "Day 2/10").
+  - Add numbers and narrow the focus (Blameless postmortems, Athena DuckDB).
+  - Make "changed my mind" explicit (Burnrate).
+  - Cut excess and generic tags.
 - **Rejected angles (reuse only with a fresh take):** Promtool disk, Astra cost per task, Platform mindset, K8s upgrade debt, Laptop refresh, Terraform saved plan, NVMe wear, Hypervisor exit, Egress bill prediction, Rental GPU, Agent identity badge, Runner pricing, Prefill/decode split, Gateway hard stop, Struck memory line, Noout console trust, Cronpath trap, Exitcode conditions Day 4.

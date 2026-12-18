@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569589,
+  "telegram_offset": 83569590,
   "next_id": 49,
   "topic_index": 37,
   "drafts": [
@@ -1048,9 +1048,9 @@
       "id": 30,
       "topic": "networking",
       "tag": "NETWORKING",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-12T19:50+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-18",
       "feedback": [],
       "subject": "Resolver cache failover night",
       "headline": "The router failed over. The students didn't.",
@@ -1072,7 +1072,8 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 551357,
       "theme": "light",
-      "image": "data/images/post-30-551357.jpg"
+      "image": "data/images/post-30-551357.jpg",
+      "scheduled_time": "15:00"
     },
     {
       "id": 31,
@@ -1809,7 +1810,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 28,
+      "approved": 29,
       "rejected": 22
     }
   },

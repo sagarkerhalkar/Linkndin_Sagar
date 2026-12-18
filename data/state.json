@@ -2292,135 +2292,97 @@
       "status": "pending",
       "created": "2026-12-18T15:02+05:30",
       "scheduled_date": null,
-      "feedback": [],
-      "subject": "Reviewgate Agent Merge human comments",
-      "headline": "Copilot can now answer your reviewer",
-      "subline": "GitHub's 15 December Agent Merge update: four settings I'd use, one I'd keep off",
-      "statement": "A senior's review comment is often a question for the junior. If the agent answers it, the code changes and the junior learns nothing.",
+      "feedback": [
+        "Keep this exact topic and wording style, but the image must show the SAME story: a chat comic where the senior asks 'why is retry set to 5 here?', the junior explains, and Sagar's point that the agent should not answer human review questions for the junior. Simple words. Keep the strong opening."
+      ],
+      "subject": "Retryfive human review agent",
+      "headline": "Why is retry set to 5?",
+      "subline": "Copilot Agent Merge can now act on human review comments. I'd keep that off.",
+      "statement": "A review comment from a person is a question for a person. A commit can change the number but not explain it.",
       "big_number": "5",
-      "big_number_label": "kinds of PR blockers Agent Merge can now fix",
+      "big_number_label": "kinds of fixes Agent Merge can now do",
       "cards": [
         {
           "title": "Watch and fix",
-          "body": "The button in the PR's merge box. It turns Agent Merge on, and Copilot then fixes what blocks the merge."
+          "body": "Agent Merge button on a PR. Copilot pushes fixes for blockers but never merges.",
+          "body_note": ""
         },
         {
-          "title": "Failed Actions runs",
-          "body": "Copilot pushes a fix when a CI check goes red. This is routine work, so I'd turn it on."
+          "title": "Failed checks → ON",
+          "body": "A red GitHub Actions run is routine work. A safe job for the agent."
         },
         {
-          "title": "Merge conflicts",
-          "body": "Two people edited the same YAML file. Nobody learns much fixing that by hand, so I'd turn it on."
+          "title": "Merge conflicts → ON",
+          "body": "Two people edited the same deploy.yaml. That's mechanical work, no judgement needed."
         },
         {
-          "title": "Copilot code review comments",
-          "body": "A machine wrote the comment, so letting a machine act on it is fine. I'd turn it on."
+          "title": "Copilot review → ON",
+          "body": "A machine wrote the comment, so a machine can act on it."
         },
         {
-          "title": "Human review comments",
-          "body": "New since 15 Dec. I'd keep it off, because a senior's question is meant for the junior to answer."
+          "title": "Human review → OFF",
+          "body": "The senior wants to hear the junior's reasoning, not just see a new number."
         },
         {
-          "title": "Code scanning alerts",
-          "body": "Also new. My doubt: will it fix the query or just make the CodeQL alert go quiet?"
+          "title": "Code scanning → UNSURE",
+          "body": "A CodeQL SQL injection needs a parameterised query, not something that only hides the alert."
         },
         {
-          "title": "Org policy targeting",
-          "body": "Org owners pick repos by name or property, the same way rulesets work. Start with internal tools."
+          "title": "cursor.execute(sql, (id,))",
+          "body": "A parameterised query passes user input separately, so it never becomes SQL text."
         },
         {
           "title": "PR author owns it",
-          "body": "The person who opened the PR still owns every line the agent pushes."
+          "body": "Every line the agent pushes still belongs to the person who opened the PR."
         }
       ],
       "points": [
-        "Let the bot fix routine blockers",
-        "Keep human review comments human",
-        "Check how it fixes CodeQL alerts"
+        "Bots fix pipelines and conflicts",
+        "Humans answer human questions",
+        "Read every agent commit"
       ],
-      "viral_tip": "Thursday/Friday 9 AM IST post karo. Pehle comment mein ek short code pair daal do: SQL query string jodke banane wala galat version aur %s placeholder wala sahi version, aur poocho 'agent kaunsa push karega?'. Isse engineers reply karte hain.",
-      "scene": "Sitting at a small round table in a bright meeting room, sleeves rolled up on a light blue shirt, pointing at a pull request on a laptop while turned towards an unseen colleague, thoughtful half-smile.",
-      "text": "A senior asks a junior: \"why is retry set to 5 here?\"\nSince 15 December, Copilot can change it to 3 and close the thread. That's the one I'd keep off.\n\nAgent Merge is the \"Watch and fix\" button on a pull request. Copilot watches the PR in the cloud and pushes fixes for whatever is blocking the merge. Until now that meant failed GitHub Actions runs and merge conflicts. GitHub's changelog says it can now also act on Copilot review comments, human review comments and code scanning alerts.\n\nFailed checks, merge conflicts and Copilot's own review comments I'd enable without a second thought. A red pipeline, or two people editing the same YAML file, is routine work, and if a machine wrote the comment it's fair for a machine to act on it. Org owners can pick repos by name or property, the same way rulesets work. I'd start with internal tools and leave the code behind Next Toppers' live classes for later.\n\nHuman review comments stay off. Say a senior asks \"why is retry set to 5 here?\" They want an answer from the junior, and the answer matters more than the number. The junior might say \"the video API times out twice under load, so 5 covers it\", or \"I copied it from another service\". Either reply tells the senior how the junior thinks. The agent just changes 5 to 3 and resolves the thread. The code gets updated while the junior learns nothing, and the same habit turns up in the next service.\n\nCode scanning is where I'm genuinely unsure. If CodeQL flags a SQL injection, the proper fix is a parameterised query, which keeps user input out of the SQL text. The lazy fix is whatever makes the alert go away, and I haven't seen enough of the agent's fixes to know which one it reaches for. Whichever it picks, the person who opened the PR still owns every line the agent pushes.\n\nHave you seen Agent Merge close a CodeQL alert by silencing it instead of fixing the query?\n\n#GitHubCopilot #CodeReview #DevOps #EdTech #Education #NextToppers #Technology #Innovation",
+      "viral_tip": "Post karo 9 AM IST pe. First comment mein likho: 'Five switches: which ones have you turned on?' Kisi senior engineer ya engineering manager ko tag karo jo code review culture pe likhta hai.",
+      "scene": "Sagar sitting beside a junior engineer at a shared desk in a bright Indian tech office, pointing at a pull request on a laptop screen, light blue shirt with sleeves rolled up, relaxed mentoring mood",
+      "text": "\"Why is retry set to 5 here?\" used to get you the junior's reasoning.\nSince 15 December, Copilot can answer it with a commit instead. That's the switch I'd leave off.\n\n✅ Failed checks → ON. A red GitHub Actions run is routine.\n✅ Merge conflicts → ON. Two people editing the same deploy.yaml is mechanical, and nobody needs to think hard to untangle it.\n✅ Copilot review comments → ON. A machine wrote the comment, so letting a machine act on it seems fair.\n❌ Human review comments → OFF. The senior wants the junior's reasoning. \"The video API times out twice under load, so 5 covers it\" is a useful reply. So is \"I copied it from another service.\" A commit that changes 5 to 3 gives the senior nothing to go on, and the same habit turns up again in the next service.\n🤔 Code scanning alerts → UNSURE. If CodeQL flags a SQL injection, the proper fix is a parameterised query: user input is passed separately, as in cursor.execute(sql, (user_id,)), so it never becomes SQL text. A lazy fix just makes the alert go away. I haven't seen enough of the agent's fixes yet to know which one it reaches for.\n\nWhichever switches you turn on, whoever opened the PR still owns every line the agent pushes.\n\nI'm starting with the first three switches on a few internal tools repos. The code behind Next Toppers' live classes stays out for now. For two weeks I'll read every commit the agent pushes, then write up what it got right and what it got wrong.\n\n#GitHubCopilot #CodeReview #DevOps #AI #TechLeadership #CTO #EngineeringCulture #EdTech #Technology",
       "visual": {
-        "type": "quiz",
-        "label": "Agent Merge · Review Quiz",
-        "title": "Beat the retry boss",
-        "subtitle": "Four retry bugs an agent might fix quietly. Can you spot them?",
-        "questions": [
+        "type": "chat",
+        "channel": "pr-reviews",
+        "title": "\"Why is retry set to 5 here?\"",
+        "junior": "Junior engineer",
+        "junior_initials": "JE",
+        "messages": [
           {
-            "question": "What does this print?",
-            "code": "retries=5\necho 'retry=$retries'",
-            "line_numbers": false,
-            "options": [
-              "retry=5",
-              "retry=$retries",
-              "retry=",
-              "retry=retries"
-            ],
-            "answer": 1,
-            "why": "Single quotes stop bash from expanding anything, so $retries is printed exactly as typed. Use double quotes when you want the variable's value.",
-            "short_why": "Single quotes keep $retries as plain text",
-            "fix": "echo \"retry=$retries\"",
-            "fix_output": "retry=5"
+            "from": "senior",
+            "text": "Quick one on your PR. Why is retry set to 5 here?",
+            "code": "$ grep -n max_retries config.yaml\n12:  max_retries: 5"
           },
           {
-            "question": "This should print try 1 to try 5. Which line is wrong?",
-            "code": "retries=5\nfor i in {1..$retries}; do\n  echo \"try $i\"\ndone",
-            "line_numbers": true,
-            "options": [
-              "Line 1",
-              "Line 2",
-              "Line 3",
-              "Line 4"
-            ],
-            "answer": 1,
-            "why": "Bash expands braces before variables, so {1..$retries} never becomes a range. The loop runs once and prints: try {1..5}",
-            "short_why": "Brace expansion runs before variable expansion",
-            "fix": "for ((i=1; i<=retries; i++)); do echo \"try $i\"; done",
-            "fix_output": "try 1\ntry 2\ntry 3\ntry 4\ntry 5"
+            "from": "junior",
+            "text": "The video API times out twice under heavy load. 5 retries covers that with some room to spare."
           },
           {
-            "question": "How many conflict-marker lines does grep count?",
-            "code": "printf '<<<<<<< HEAD\\nretry: 5\\n=======\\nretry: 3\\n>>>>>>> fix\\n' | grep -c '^[<=>]\\{7\\}'",
-            "line_numbers": false,
-            "options": [
-              "1",
-              "2",
-              "3",
-              "5"
-            ],
-            "answer": 2,
-            "why": "A merge conflict has three marker lines: <<<<<<< HEAD, ======= and >>>>>>> fix. The two retry lines don't start with seven markers.",
-            "short_why": "Every conflict has three marker lines",
-            "fix": "printf '<<<<<<< HEAD\\nretry: 5\\n=======\\nretry: 3\\n>>>>>>> fix\\n' | grep -n '^[<=>]\\{7\\}'",
-            "fix_output": "1:<<<<<<< HEAD\n3:=======\n5:>>>>>>> fix"
+            "from": "senior",
+            "text": "Good answer. That tells me you checked how it behaves under load and didn't just copy a number from another service."
           },
           {
-            "question": "BOSS LEVEL: The config says retries=08. What prints?",
-            "code": "retries=08\necho $((retries + 1))",
-            "line_numbers": false,
-            "options": [
-              "9",
-              "09",
-              "081",
-              "An error"
-            ],
-            "answer": 3,
-            "why": "In bash arithmetic, a leading 0 means octal (base 8). Octal has no digit 8, so bash stops with: value too great for base (error token is \"08\")",
-            "short_why": "A leading zero makes bash read 08 as octal",
-            "fix": "echo $((10#$retries + 1))",
-            "fix_output": "9"
+            "from": "junior",
+            "text": "Copilot Agent Merge can act on human review comments now. Why not let it handle questions like yours?"
+          },
+          {
+            "from": "senior",
+            "text": "It can push a commit, but it can't tell me why you picked 5. So I keep the human review comment switch off."
+          },
+          {
+            "from": "junior",
+            "text": "Got it. The agent can fix code, but a reviewer's question is mine to answer."
           }
-        ],
-        "summary": [
-          "Single quotes block expansion",
-          "Braces expand before variables",
-          "Conflicts have three markers",
-          "Leading zero means octal"
-        ],
-        "question": "How many did you get right? Comment your score out of 4."
+        ]
       },
-      "sources": [],
+      "sources": [
+        "https://letsdatascience.com/news/github-agent-merge-in-the-cloud-adds-review-fixes-and-org-wi-f5a0a96b",
+        "https://www.neoteo.com/en/github-announces-broader-cloud-fixes-for-agent-merge",
+        "https://ai-tldr.dev/releases/github-copilot-agent-merge-review-fixes/"
+      ],
       "format": "new thing + how I'd use it",
       "image_style": "terminal",
       "lane": "it_leadership",
@@ -2431,8 +2393,7 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 782589,
       "theme": "dark",
-      "image": "data/images/post-53-782589.jpg",
-      "media": "data/images/post-53-782589.pdf"
+      "image": "data/images/post-53-782589.jpg"
     }
   ],
   "last_reminder_date": null,

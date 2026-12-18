@@ -270,23 +270,50 @@ def series_draft(cfg, state, pos=None, slot=None):
     return d
 
 
+def spos(d):
+    return d["series"].get("pos", d["series"]["ep"] - 1)
+
+
+def series_next_pos(state):
+    """The next episode to publish = last POSTED episode + 1 (the only source of truth for the day number)."""
+    posted = [spos(d) for d in state["drafts"] if d.get("series") and d["status"] == "posted"]
+    return (max(posted) + 1) if posted else 0
+
+
+def retire_episode_copies(state, done):
+    """An episode was posted: any other draft of that same day (or earlier days) must never go out."""
+    for x in state["drafts"]:
+        if x is not done and x.get("series") and x["status"] in ("pending", "approved") and spos(x) <= spos(done):
+            x["status"], x["superseded_by"] = "rejected", done["id"]
+
+
 def ensure_next_series(cfg, state):
     """Strict order: once an episode is posted, the next one is drafted for the next day (series_time)."""
     from datetime import date, timedelta
     sd = [d for d in state["drafts"] if d.get("series")]
-    if not sd or any(d["status"] in ("pending", "approved") for d in sd):
-        return
     posted = [d for d in sd if d["status"] == "posted" and d.get("posted_at")]
     if not posted:
         return
-    last = max(posted, key=lambda d: d["series"].get("pos", d["series"]["ep"] - 1))
-    pos = last["series"].get("pos", state.get("series_pos", 1) - 1) + 1
+    for d in posted:  # clean up copies of days that are already out
+        retire_episode_copies(state, d)
+    pos = series_next_pos(state)
     if pos >= len(series_episodes(cfg)):
         return
-    day = max(date.fromisoformat(last["posted_at"][:10]) + timedelta(days=1), now_local(cfg).date() + timedelta(days=1)
-              if now_local(cfg).strftime("%H:%M") >= cfg.get("series_time", "11:00") else now_local(cfg).date())
+    if any(spos(d) == pos and d["status"] in ("pending", "approved") for d in sd):
+        return
+    last = max(posted, key=spos)
+    now = now_local(cfg)
+    st = cfg.get("series_time", "11:00")
+    due = date.fromisoformat(last["posted_at"][:10]) + timedelta(days=1)
+    if due > now.date():
+        slot = (due.isoformat(), st)
+    elif now.strftime("%H:%M") < st:
+        slot = (now.date().isoformat(), st)
+    else:  # today's episode is late: offer it for later today instead of skipping a day
+        t = now + timedelta(minutes=60)
+        slot = (now.date().isoformat(), f"{t.hour:02d}:00") if t.hour < 22 else ((now.date() + timedelta(days=1)).isoformat(), st)
     state["series_pos"] = pos + 1
-    series_draft(cfg, state, pos=pos, slot=(day.isoformat(), cfg.get("series_time", "11:00")))
+    series_draft(cfg, state, pos=pos, slot=slot)
 
 
 def pick_topic(cfg, state):
@@ -894,17 +921,27 @@ def do_actions(cfg, state, actions, text):
                         notes.append(f"#{i} reject ho chuka hai. 'list' bhejo to pending drafts dikhaunga.")
             msg = ("✅ Scheduled:\n" + "\n".join(done) if done else "") + ("\n\n" if done and notes else "") + "\n".join(notes)
             telegram.send_text(msg or "Koi pending draft nahi mila. 'list' bhejo.")
-        elif act == "series" and any(d.get("series") and d["status"] in ("pending", "approved") for d in state["drafts"]):
-            d = next(d for d in state["drafts"] if d.get("series") and d["status"] in ("pending", "approved"))
-            status = (f"✅ Already approved for {nice_date(d['scheduled_date'])} {d['scheduled_time']}"
-                      if d["status"] == "approved" else "Series order me ye agla episode hai")
-            send_draft(d, note=f"🎓 {status}\n\n")
         elif act == "series":
-            n = max(1, min(a.get("count") or 1, 5))
-            telegram.send_text(f"🎓 Learning series ke next {n} episode bana raha hoon...")
-            for _ in range(n):
-                if not series_draft(cfg, state):
-                    break
+            import re as _re
+            eps = series_episodes(cfg)
+            pos = series_next_pos(state)
+            m = _re.search(r"\bday\s*(\d{1,2})\b", (text or "").lower())
+            if m:  # "day 5 post do" -> that day of the current series
+                cur = eps[min(pos, len(eps) - 1)][0]
+                pos = next((i for i, e in enumerate(eps) if e[0] == cur and e[1] == int(m.group(1))), pos)
+            if pos >= len(eps):
+                telegram.send_text("🎓 Series complete!")
+                continue
+            ready = [d for d in state["drafts"] if d.get("series") and spos(d) == pos and d["status"] in ("pending", "approved")]
+            if ready:
+                d = ready[-1]
+                status = (f"✅ Already approved for {nice_date(d['scheduled_date'])} {d['scheduled_time']}"
+                          if d["status"] == "approved" else "Approve dabao to post hoga")
+                send_draft(d, note=f"🎓 {eps[pos][0]}, Day {eps[pos][1]}. {status}\n\n")
+            else:
+                telegram.send_text(f"🎓 {eps[pos][0]}, Day {eps[pos][1]} likh raha hoon...")
+                state["series_pos"] = max(state.get("series_pos", 0), pos + 1)
+                series_draft(cfg, state, pos=pos)
         elif act == "style_example":
             f = ROOT / "data" / "my_posts.md"
             old = f.read_text() if f.exists() else "# His own past posts (style reference)\n"
@@ -1194,6 +1231,8 @@ def publish_due(cfg, state, only=None):
                                          f"{cfg['name']} - {d['subject']}")
             d["status"], d["posted_urn"] = "posted", urn
             d["posted_at"] = now.isoformat(timespec="minutes")
+            if d.get("series"):
+                retire_episode_copies(state, d)
             save_state(state)
             link = f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
             telegram.send_text(f"🚀 Posted on LinkedIn: #{d['id']} {d['subject']}\n{link}")

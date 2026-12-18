@@ -115,3 +115,32 @@ class RejectVariesTest(unittest.TestCase):
             self.assertIn("namei", data["text"])
         finally:
             writer.write_series_post = saved
+
+
+class SeriesDayTrackingTest(unittest.TestCase):
+    """Day 4 posted while another Day 4 copy was still approved -> next must be Day 5, the copy retired."""
+
+    def test_next_day_after_posted_day4(self):
+        cfg = load_config()
+        made = []
+        saved = (main.series_draft, main.save_state, telegram.send_text, telegram.send_buttons, telegram.send_photo)
+        main.series_draft = lambda cfg, state, pos=None, slot=None: made.append(pos)
+        main.save_state = lambda s: None
+        telegram.send_text = telegram.send_buttons = telegram.send_photo = lambda *a, **k: None
+        try:
+            S = lambda ep: {"name": "Linux Shell Scripting from Zero", "ep": ep, "total": 10, "pos": ep - 1}
+            state = {"drafts": [
+                {"id": 44, "status": "posted", "series": S(3), "posted_at": "2026-12-16T11:00+05:30"},
+                {"id": 46, "status": "approved", "series": S(4), "scheduled_date": "2026-12-19", "scheduled_time": "15:00"},
+                {"id": 47, "status": "posted", "series": S(4), "posted_at": "2026-12-17T11:00+05:30"},
+            ]}
+            self.assertEqual(main.series_next_pos(state), 4)  # pos 4 = Day 5
+            main.ensure_next_series(cfg, state)
+            self.assertEqual(state["drafts"][1]["status"], "rejected")  # duplicate Day 4 never posts
+            self.assertEqual(made, [4])
+            made.clear()
+            main.do_actions(cfg, state, [{"action": "series", "ids": [], "instructions": "", "count": 1, "days": 0,
+                                          "start_offset": 0, "date": "", "time": ""}], "give me day 5 post")
+            self.assertEqual(made, [4])
+        finally:
+            main.series_draft, main.save_state, telegram.send_text, telegram.send_buttons, telegram.send_photo = saved

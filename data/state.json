@@ -1806,7 +1806,7 @@
       ],
       "viral_tip": "Post kar do 8 AM IST pe. First comment me GitHub ka 13 Nov wala changelog line daalo: \"Kimi K3: replacement to be announced\". Usse thread me debate shuru hogi.",
       "scene": "sitting at a wooden café table in Bengaluru with a laptop showing a chat window, light blue linen shirt, leaning forward and explaining something to a colleague across the table, relaxed but focused mood",
-      "text": "If your Copilot code review pins Kimi K3, the job starts failing today. If it pinned Grok 4.6, it has been running on Grok 4.7 since 14 December and probably nobody noticed.\n\nGitHub retired five Copilot models that day. Kimi K3 follows today, 18 Dec, after GitHub moved its date. A teammate asking me about it would get roughly this.\n\n💬 \"Will our stuff break?\"\n→ Depends on which model you've configured, so check that first:\ngrep -rnE \"kimi-k3|haiku-4.5|grok-4.6\" .github/\nYou'll get output like review.yml:14: model: kimi-k3\n\n💬 \"Why does the model matter?\"\n→ For Grok 4.6, Haiku 4.5 and three others, GitHub says Business and Enterprise orgs get the replacement turned on by default, so Grok 4.6 becomes Grok 4.7 without anyone opening a PR. Kimi K3 is different. GitHub's November notice listed its replacement as \"to be announced\", and reports say Kimi K3.1 Pro, out since 15 Dec, needs an admin to enable it.\n\n💬 \"Isn't a failing job worse?\"\n→ I'd take the failing job every time. A red pipeline gets fixed by lunch, while a quiet swap leaves you with a reviewer nobody has tested.\n\n💬 \"What could the new one miss?\"\n→ Say a PR changes GET /results/:id and drops the check that the student owns that id. The tests still pass, but now any logged-in student can read anyone's marks. If the new model misses that, the PR looks clean and nothing anywhere throws an error.\n\n💬 \"So what would you do?\"\n→ Plant 5 bugs we already know about in a test branch and run both models against it. If the new one finds fewer, it isn't reviewing our code yet. A model name in config is a dependency with an expiry date, and I'd test the swap the way I'd test a database upgrade.\n\nIf your org let the Grok 4.7 swap through without a test like that, I'm curious what convinced you it was safe.\n\n#GitHubCopilot #AI #CodeReview #DevOps #SoftwareEngineering #AppSec #TechLeadership #CTO #Technology",
+      "text": "GitHub retired five Copilot models on 14 December. If your code review uses one of them, the AI reviewing your pull requests may have changed this week, and nobody told you.\n\nHere's how I'd explain it to a junior engineer 👇\n\n1️⃣ Check first. One command shows if your config uses an old model:\ngrep -rnE \"kimi-k3|haiku-4.5|grok-4.6\" .github/\n→ review.yml:14: model: kimi-k3\n\n2️⃣ Two very different outcomes:\n✅ Kimi K3 is retired today. The job fails. Annoying, but you see it and fix it.\n⚠️ Grok 4.6: GitHub quietly switches Business and Enterprise orgs to Grok 4.7. Nothing fails. Nobody is told.\n\n3️⃣ The quiet one is the risky one. A new reviewer can miss a bug the old one caught, like a missing \"does this student own this record?\" check. Tests still pass, the PR looks clean, and the hole goes live.\n\n4️⃣ A simple test before you trust it: put 5 bugs you already know about into a test branch, run the old and the new model, and count what each one finds.\n\nA model name in your config is a dependency with an expiry date.\n\nDid your team test the new model, or did it just switch?\n\n#GitHubCopilot #AI #CodeReview #DevOps #SoftwareEngineering #AppSec #TechLeadership #CTO #Technology",
       "sources": [
         "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
         "https://www.datastudios.org/post/github-copilot-kimi-k3-1-pro-2-10-per-1m-tokens-kimi-k3-retires-december-18",
@@ -1816,9 +1816,8 @@
       "format": "text only",
       "image_style": "leader",
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 882820,
-      "theme": "dark",
-      "image": "data/images/post-49-882820.jpg",
+      "theme": "light",
+      "image": "data/images/post-49-471378.jpg",
       "cards": [
         {
           "title": "grep -rnE \"kimi-k3|grok-4.6\"",
@@ -1890,7 +1889,11 @@
             "text": "Got it. A model name is a dependency with an expiry date, so test the new one before trusting it."
           }
         ]
-      }
+      },
+      "old_texts": [
+        "If your Copilot code review pins Kimi K3, the job starts failing today. If it pinned Grok 4.6, it has been running on Grok 4.7 since 14 December and probably nobody noticed.\n\nGitHub retired five Copilot models that day. Kimi K3 follows today, 18 Dec, after GitHub moved its date. A teammate asking me about it would get roughly this.\n\n💬 \"Will our stuff break?\"\n→ Depends on which model you've configured, so check that first:\ngrep -rnE \"kimi-k3|haiku-4.5|grok-4.6\" .github/\nYou'll get output like review.yml:14: model: kimi-k3\n\n💬 \"Why does the model matter?\"\n→ For Grok 4.6, Haiku 4.5 and three others, GitHub says Business and Enterprise orgs get the replacement turned on by default, so Grok 4.6 becomes Grok 4.7 without anyone opening a PR. Kimi K3 is different. GitHub's November notice listed its replacement as \"to be announced\", and reports say Kimi K3.1 Pro, out since 15 Dec, needs an admin to enable it.\n\n💬 \"Isn't a failing job worse?\"\n→ I'd take the failing job every time. A red pipeline gets fixed by lunch, while a quiet swap leaves you with a reviewer nobody has tested.\n\n💬 \"What could the new one miss?\"\n→ Say a PR changes GET /results/:id and drops the check that the student owns that id. The tests still pass, but now any logged-in student can read anyone's marks. If the new model misses that, the PR looks clean and nothing anywhere throws an error.\n\n💬 \"So what would you do?\"\n→ Plant 5 bugs we already know about in a test branch and run both models against it. If the new one finds fewer, it isn't reviewing our code yet. A model name in config is a dependency with an expiry date, and I'd test the swap the way I'd test a database upgrade.\n\nIf your org let the Grok 4.7 swap through without a test like that, I'm curious what convinced you it was safe.\n\n#GitHubCopilot #AI #CodeReview #DevOps #SoftwareEngineering #AppSec #TechLeadership #CTO #Technology"
+      ],
+      "photo_seed": 471378
     },
     {
       "id": 50,

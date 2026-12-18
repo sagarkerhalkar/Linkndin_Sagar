@@ -29,6 +29,10 @@ gemini_image_model: "gemini-3.1-flash-image"   # or "gemini-3.1-flash-lite-image
 
 # ---- Topic rotation (one per draft, in this order, then repeats) ----
 topics:
+  - key: fun_tech
+    tag: "SUNDAY FUN"
+    brief: "Sunday Fun for IT people: Linux/DevOps riddles, guess-the-command puzzles, true surprising tech facts and history, clean relatable IT memes. Simple words, everyone can play."
+    news: false
   - key: it_hardware
     tag: "IT HARDWARE"
     brief: "IT hardware: servers, storage (NVMe, SAN/NAS), GPUs and AI accelerators, CPUs (Intel, AMD, ARM/Graviton), laptops and endpoint fleets, refresh cycles, hardware failures he has seen. Hands-on and specific (specs, real vendor examples)."
@@ -125,6 +129,12 @@ daily_lanes:
     time: "18:00"
     brief: "IT NEWS post. One real piece of IT news from the last few days (with sources) explained simply, plus his view. No finance."
     topics: [devops_news, cloud, security_infra, ai_infra, networking, onprem_infra, software_dev, it_hardware]
+  - key: sunday_fun
+    time: "11:00"
+    days: [6]
+    brief: "SUNDAY FUN post. Light, playful and 100% true tech fun: a riddle, a 'guess the command' puzzle, surprising tech facts or a clean office-IT meme. Short caption, ask people to answer in the comments. Never mean, no finance, no invented personal stories."
+    topics: [fun_tech]
+    visuals: ["blocks:fun_puzzle", "blocks:fun_facts", "blocks:tech_meme", "quiz_gif"]
 series:
   - {name: "Linux Shell Scripting from Zero", topics: [
       "Why every DevOps/cloud engineer needs the shell: terminal, shell, bash vs zsh, your first commands",

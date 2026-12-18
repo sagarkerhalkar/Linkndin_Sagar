@@ -225,9 +225,9 @@ def too_similar(data, state):
     return False
 
 
-SERIES_VISUALS = ["quiz", "blocks:cheat_code", "gif", "blocks:myth_fact", "carousel", "blocks:flowchart", "chat",
+SERIES_VISUALS = ["blocks:animated_flow", "blocks:notes", "quiz", "blocks:cheat_code", "gif", "blocks:myth_fact", "carousel", "blocks:flowchart", "chat",
                   "blocks:qa", "quiz_gif", "blocks:before_after", "blocks:story_slides", "blocks:do_dont"]
-POST_VISUALS = ["blocks:before_after", "chat", "blocks:stat_card", "blocks:decision_tree", "incident", "blocks:timeline",
+POST_VISUALS = ["blocks:animated_flow", "blocks:notes", "blocks:animated_timeline", "blocks:animated_tree", "blocks:before_after", "chat", "blocks:stat_card", "blocks:decision_tree", "incident", "blocks:timeline",
                 "blocks:quote_card", "carousel", "blocks:bar_chart", "blocks:checklist", "cover", "blocks:mind_map",
                 "blocks:qa", "blocks:three_pillars", "blocks:poster", "blocks:story_slides", "blocks:scorecard",
                 "blocks:do_dont", "blocks:myth_fact", "blocks:flowchart"]
@@ -399,7 +399,7 @@ def ensure_next_series(cfg, state):
 def pick_topic(cfg, state):
     """Rotate through topics; half the time lean towards the topics that performed best."""
     import random
-    topics = cfg["topics"]
+    topics = [t for t in cfg["topics"] if t["key"] != "fun_tech"]  # fun is Sunday-only
     best = (state.get("strategy") or {}).get("best_topics") or []
     pool = [t for t in topics if t["key"] in best]
     if pool and random.random() < 0.5:
@@ -437,6 +437,8 @@ def make_lane_draft(cfg, state, lane, iso, t, note=""):
     if not topic:
         return None
     topic["brief"] = f"{topic['brief']} LANE: {lane['brief']}"
+    if lane.get("visuals"):  # e.g. Sunday Fun: puzzle / facts / meme / quiz, rotating
+        state["force_visual"] = lane["visuals"][i % len(lane["visuals"])]
     try:
         return new_draft(cfg, state, topic=topic, slot=(iso, t), lane=lane["key"], note=note)
     except Exception as e:
@@ -463,6 +465,8 @@ def ensure_daily_lanes(cfg, state):
     for day in days:
         iso = day.isoformat()
         for lane in lanes:
+            if "days" in lane and day.weekday() not in lane["days"]:  # e.g. Sunday Fun only on Sunday (6)
+                continue
             have = [x for x in state["drafts"] if x.get("lane") == lane["key"] and x["status"] in ("pending", "approved", "posted")
                     and (x.get("scheduled_date") == iso or (x.get("reserved_slot") or [""])[0] == iso)]
             if have or state.setdefault("lane_done", {}).get(f"{iso}:{lane['key']}"):

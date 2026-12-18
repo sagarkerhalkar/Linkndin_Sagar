@@ -53,6 +53,13 @@ FAMILIES = {  # suggested block mixes; Claude composes the actual layout
     "mind_map": "tree block: the central idea and 4-6 branches",
     "three_pillars": "stats or compare with 3 columns: use grid of 3 callouts",
     "poster": "title + one big callout + small list; very bold, few words",
+    "notes": "handwritten study notes on notebook paper: title + list + 1-2 code or qa blocks, like a student's neat notes",
+    "animated_flow": "ANIMATED (set \"animate\": true): a steps block of 4-7 short steps that appear one by one, then a callout",
+    "animated_tree": "ANIMATED (set \"animate\": true): a tree block whose branches appear one by one",
+    "animated_timeline": "ANIMATED (set \"animate\": true): a timeline block whose events appear one by one",
+    "fun_puzzle": "Sunday fun: a riddle or puzzle (qa block with the answer hidden as 'Answer in comments' or on page 2)",
+    "fun_facts": "Sunday fun: 4-6 surprising but TRUE tech facts as a grid or list, light and playful",
+    "tech_meme": "Sunday fun: a text meme layout using compare (e.g. 'What I tell the manager' vs 'What actually happened'), clean, never mean",
 }
 
 STATE_FILE = Path(__file__).resolve().parent.parent / "data" / "design_history.json"
@@ -81,6 +88,12 @@ class Look:
         self.name, self.bg, self.surface, self.ink, self.sub, self.acc, self.acc2 = p
         self.font, self.bgstyle, self.card, self.header = look[1:]
         self.dark = sum(self.bg) < 300
+        self.notes = False
+
+    def body(self, weight, size):
+        if self.notes:
+            return HAND(int(size * 1.2))
+        return F(weight, size)
 
     def head(self, size):
         if self.font == "mono":
@@ -111,6 +124,14 @@ def _background(L):
         g = Image.new("L", (W // 4, H // 4), 0)
         ImageDraw.Draw(g).ellipse([W // 8, -40, W // 4 + 60, H // 8], fill=120)
         img = Image.composite(Image.new("RGB", (W, H), L.acc), img, g.filter(ImageFilter.GaussianBlur(30)).resize((W, H)).point(lambda v: v // 3))
+    elif L.bgstyle == "paper":
+        img = Image.new("RGB", (W, H), (255, 253, 240))
+        d = ImageDraw.Draw(img)
+        for y in range(150, H, 52):
+            d.line([0, y, W, y], fill=(186, 209, 240), width=2)
+        d.line([110, 0, 110, H], fill=(240, 150, 150), width=3)
+        for y in range(120, H, 260):
+            d.ellipse([30, y, 62, y + 32], fill=(225, 225, 215))
     elif L.bgstyle == "corners":
         d.ellipse([-260, -260, 150, 150], fill=L.acc)
         d.ellipse([W - 200, H - 420, W + 240, H + 20], fill=L.acc2)
@@ -166,7 +187,7 @@ def _header(img, d, L, title, sub, label):
             y += ts * 1.08
         y += 14
     if sub:
-        sf, sl, ss = wrap_fit(d, sub, lambda z: F("Medium", z), W - 140, 90, 32, 22, 1.25)
+        sf, sl, ss = wrap_fit(d, sub, lambda z: L.body("Medium", z), W - 140, 90, 32, 22, 1.25)
         for l in sl:
             d.text((60 if L.header in ("leftbar", "band") else W // 2, y), l, font=sf, fill=L.sub,
                    anchor="la" if L.header in ("leftbar", "band") else "ma")
@@ -189,7 +210,7 @@ def _text_lines(d, text, font_maker, width, max_h, size, mn, lh=1.3):
 
 
 def b_text(img, d, L, b, x0, y, x1, mh, m, k=1.0):
-    f, ls, s = _text_lines(d, b.get("text", ""), lambda z: F("Medium", z), x1 - x0, mh, int(38 * k), 22)
+    f, ls, s = _text_lines(d, b.get("text", ""), lambda z: L.body("Medium", z), x1 - x0, mh, int(38 * k), 22)
     if not m:
         for l in ls:
             d.text((x0, y), l, font=f, fill=L.ink)
@@ -198,7 +219,7 @@ def b_text(img, d, L, b, x0, y, x1, mh, m, k=1.0):
 
 
 def b_callout(img, d, L, b, x0, y, x1, mh, m, k=1.0):
-    f, ls, s = _text_lines(d, b.get("text", ""), lambda z: F("Bold", z), x1 - x0 - 70, mh - 50, int(40 * k), 22)
+    f, ls, s = _text_lines(d, b.get("text", ""), lambda z: L.body("Bold", z), x1 - x0 - 70, mh - 50, int(40 * k), 22)
     h = len(ls) * s * 1.3 + 50
     if not m:
         d.rounded_rectangle([x0, y, x1, y + h], radius=22, fill=L.acc)
@@ -218,7 +239,7 @@ def b_list(img, d, L, b, x0, y, x1, mh, m, k=1.0):
     size = int(min(36 * k, per / 1.5))
     total = 0
     for i, it in enumerate(items):
-        f, ls, s = _text_lines(d, it, lambda z: F("Medium", z), x1 - x0 - 80, per - 8, size, 18)
+        f, ls, s = _text_lines(d, it, lambda z: L.body("Medium", z), x1 - x0 - 80, per - 8, size, 18)
         h = max(len(ls) * s * 1.3, s * 1.3) + 14
         if not m:
             col = L.acc if style != "cross" else (220, 38, 38)
@@ -238,7 +259,7 @@ def b_list(img, d, L, b, x0, y, x1, mh, m, k=1.0):
 
 def b_stat(img, d, L, b, x0, y, x1, mh, m, k=1.0):
     vf = fit_big(d, b.get("value", ""), L, x1 - x0, int(200 * k))
-    lf, ll, ls = _text_lines(d, b.get("label", ""), lambda z: F("SemiBold", z), x1 - x0 - 40, 120, int(36 * k), 22)
+    lf, ll, ls = _text_lines(d, b.get("label", ""), lambda z: L.body("SemiBold", z), x1 - x0 - 40, 120, int(36 * k), 22)
     h = vf.size * 1.1 + len(ll) * ls * 1.3 + 20
     if not m:
         d.text(((x0 + x1) // 2, y), b.get("value", ""), font=vf, fill=L.acc, anchor="mt")
@@ -294,18 +315,19 @@ def b_steps(img, d, L, b, x0, y, x1, mh, m, k=1.0):
     items = b.get("items", [])[:7]
     n = max(len(items), 1)
     bh = min(120 * k, (mh - (n - 1) * 30) / n)
+    show = b.get("_show", len(items))
     for i, it in enumerate(items):
-        if not m:
+        if not m and i < show:
             col = [L.acc, L.acc2][i % 2]
             _card(d, L, (x0 + 60, y, x1, y + bh), col)
             d.ellipse([x0, y + bh / 2 - 26, x0 + 52, y + bh / 2 + 26], fill=col)
             d.text((x0 + 26, y + bh / 2), str(i + 1), font=F("Bold", 26), fill=(255, 255, 255), anchor="mm")
-            f, ls, s = _text_lines(d, it, lambda z: F("SemiBold", z), x1 - x0 - 120, bh - 16, int(32 * k), 18, 1.2)
+            f, ls, s = _text_lines(d, it, lambda z: L.body("SemiBold", z), x1 - x0 - 120, bh - 16, int(32 * k), 18, 1.2)
             yy = y + bh / 2 - len(ls) * s * 1.2 / 2
             for l in ls:
                 d.text((x0 + 90, yy), l, font=f, fill=L.ink)
                 yy += s * 1.2
-            if i < n - 1:
+            if i < min(n, show) - 1:
                 d.polygon([(x0 + 26 - 12, y + bh + 6), (x0 + 26 + 12, y + bh + 6), (x0 + 26, y + bh + 24)], fill=L.sub)
         y += bh + 30
     return n * bh + (n - 1) * 30
@@ -334,8 +356,8 @@ def b_quote(img, d, L, b, x0, y, x1, mh, m, k=1.0):
 
 
 def b_qa(img, d, L, b, x0, y, x1, mh, m, k=1.0):
-    qf, ql, qs = _text_lines(d, b.get("q", ""), lambda z: F("Bold", z), x1 - x0 - 100, mh * 0.35, int(34 * k), 20, 1.2)
-    af, al, as_ = _text_lines(d, b.get("a", ""), lambda z: F("Medium", z), x1 - x0 - 100, mh * 0.6, int(30 * k), 18, 1.3)
+    qf, ql, qs = _text_lines(d, b.get("q", ""), lambda z: L.body("Bold", z), x1 - x0 - 100, mh * 0.35, int(34 * k), 20, 1.2)
+    af, al, as_ = _text_lines(d, b.get("a", ""), lambda z: L.body("Medium", z), x1 - x0 - 100, mh * 0.6, int(30 * k), 18, 1.3)
     h = len(ql) * qs * 1.2 + len(al) * as_ * 1.3 + 50
     if not m:
         _card(d, L, (x0, y, x1, y + h))
@@ -358,11 +380,12 @@ def b_timeline(img, d, L, b, x0, y, x1, mh, m, k=1.0):
     rh = min(110 * k, mh / n)
     if not m:
         d.line([x0 + 170, y + 10, x0 + 170, y + rh * n - 20], fill=L.acc, width=4)
-    for it in items:
-        if not m:
+    show = b.get("_show", len(items))
+    for j, it in enumerate(items):
+        if not m and j < show:
             d.text((x0, y + 4), it.get("time", ""), font=MONO(24), fill=L.sub)
             d.ellipse([x0 + 160, y + 8, x0 + 180, y + 28], fill=L.acc)
-            f, ls, s = _text_lines(d, it.get("text", ""), lambda z: F("Medium", z), x1 - x0 - 210, rh - 8, int(30 * k), 17, 1.2)
+            f, ls, s = _text_lines(d, it.get("text", ""), lambda z: L.body("Medium", z), x1 - x0 - 210, rh - 8, int(30 * k), 17, 1.2)
             yy = y
             for l in ls:
                 d.text((x0 + 205, yy), l, font=f, fill=L.ink)
@@ -396,7 +419,7 @@ def fit_font_simple(d, text, w, size):
 
 def b_tree(img, d, L, b, x0, y, x1, mh, m, k=1.0):
     br = b.get("branches", [])[:6]
-    rf, rl, rs = _text_lines(d, b.get("root", ""), lambda z: F("Bold", z), x1 - x0 - 120, 120, int(38 * k), 22, 1.2)
+    rf, rl, rs = _text_lines(d, b.get("root", ""), lambda z: L.body("Bold", z), x1 - x0 - 120, 120, int(38 * k), 22, 1.2)
     rh = len(rl) * rs * 1.2 + 40
     n = max(len(br), 1)
     bh = min(150 * k, (mh - rh - 40) / n - 16)
@@ -409,12 +432,14 @@ def b_tree(img, d, L, b, x0, y, x1, mh, m, k=1.0):
         cy = y + rh + 40
         d.line([x0 + 40, y + rh, x0 + 40, cy + (n - 1) * (bh + 16) + bh / 2], fill=L.sub, width=4)
         for i, bb in enumerate(br):
+            if i >= b.get("_show", len(br)):
+                break
             d.line([x0 + 40, cy + bh / 2, x0 + 90, cy + bh / 2], fill=L.sub, width=4)
             _card(d, L, (x0 + 90, cy, x1, cy + bh), [L.acc2, L.acc][i % 2])
             lab = bb.get("label", "")
             lf = fit_font_simple(d, lab, x1 - x0 - 140, 30)
             d.text((x0 + 116, cy + 16), lab, font=lf, fill=[L.acc2, L.acc][i % 2])
-            f, ls, s = _text_lines(d, bb.get("leaf", ""), lambda z: F("Medium", z), x1 - x0 - 150, bh - 60, int(28 * k), 16, 1.2)
+            f, ls, s = _text_lines(d, bb.get("leaf", ""), lambda z: L.body("Medium", z), x1 - x0 - 150, bh - 60, int(28 * k), 16, 1.2)
             yy = cy + 56
             for l in ls:
                 d.text((x0 + 116, yy), l, font=f, fill=L.ink)
@@ -438,7 +463,7 @@ def b_grid(img, d, L, b, x0, y, x1, mh, m, k=1.0):
             _card(d, L, (cx, cy, cx + cw, cy + ch), col)
             tf = fit_font_simple(d, it.get("title", ""), cw - 40, 32)
             d.text((cx + 20, cy + 20), it.get("title", ""), font=tf, fill=col)
-            f, ls, s = _text_lines(d, it.get("text", ""), lambda z: F("Medium", z), cw - 40, ch - 80, int(26 * k), 16, 1.25)
+            f, ls, s = _text_lines(d, it.get("text", ""), lambda z: L.body("Medium", z), cw - 40, ch - 80, int(26 * k), 16, 1.25)
             yy = cy + 66
             for l in ls:
                 d.text((cx + 20, yy), l, font=f, fill=L.ink)
@@ -474,15 +499,26 @@ def render_page(L, title, sub, label, blocks, name, role, photo, page=None):
     y += max(0, (avail - total) / 2)  # centre what is left over
     for b, h in zip(blocks, nat):
         mh = min(h + 10, H - 160 - y)
-        used = BLOCKS[b["kind"]](img, d, L, b, 60, y, W - 60, mh, False, k)
+        used = BLOCKS[b["kind"]](img, d, L, b, 60, y, W - 60, mh, bool(b.get("_ghost")), k)
         y += used + gap
     _footer(img, d, L, photo, name, role, page)
     return img
 
 
+def make_look(v, seed):
+    L = Look(pick_look(seed or json.dumps(v)[:200]))
+    if v.get("family") in ("notes", "handwritten_notes"):  # notebook paper + handwriting
+        L.notes, L.font, L.bgstyle, L.header, L.card = True, "hand", "paper", "pill", "outline"
+        L.bg, L.surface, L.ink, L.sub = (255, 253, 240), (255, 253, 240), (30, 41, 99), (60, 70, 120)
+        L.dark = False
+    return L
+
+
 def render_blocks(out, v, name, role, photo, seed=""):
     """v = {"type":"blocks","family":..., "title","subtitle","label","blocks":[...]} or with "pages":[{title,blocks}]"""
-    L = Look(pick_look(seed or json.dumps(v)[:200]))
+    if v.get("animate"):
+        return render_animated(out, v, name, role, photo, seed)
+    L = make_look(v, seed)
     pages = v.get("pages")
     if pages:
         n = len(pages) + 1
@@ -499,3 +535,28 @@ def render_blocks(out, v, name, role, photo, seed=""):
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     img.save(out, quality=95)
     return out
+
+
+def render_animated(out, v, name, role, photo, seed=""):
+    """Animated diagram: the page builds itself one step / branch / event at a time, then holds. GIF."""
+    import copy
+    L = make_look(v, seed)
+    blocks = v.get("blocks", [])
+    grow = next((b for b in blocks if b.get("kind") in ("steps", "timeline", "tree")), None)
+    n = len((grow or {}).get("items") or (grow or {}).get("branches") or [])
+    frames, durs = [], []
+    for k in range(0, n + 1):
+        vv = copy.deepcopy(blocks)
+        for b in vv:
+            if b.get("kind") in ("steps", "timeline", "tree"):
+                b["_show"] = k
+            elif b.get("kind") in ("callout", "list") and k < n:
+                b["_ghost"] = True  # keeps its space so the layout never jumps
+        page = render_page(L, v.get("title", ""), v.get("subtitle", ""), v.get("label", ""), vv, name, role, photo)
+        frames.append(page.resize((864, 1080), Image.LANCZOS).convert("P", palette=Image.ADAPTIVE, colors=128))
+        durs.append(900 if k == 0 else 1300 if k < n else 5000)
+    gif = Path(out).with_suffix(".gif")
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    frames[0].save(gif, save_all=True, append_images=frames[1:], duration=durs, loop=0, optimize=False)
+    frames[-1].convert("RGB").save(out, quality=92)
+    return gif

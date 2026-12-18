@@ -377,6 +377,8 @@ def ensure_visual(data, visual):
     if visual.startswith("blocks:") and isinstance(data.get("visual"), dict):
         data["visual"]["type"] = "blocks"
         data["visual"]["family"] = visual.split(":", 1)[1]
+        if data["visual"]["family"].startswith("animated_"):
+            data["visual"]["animate"] = True  # builds itself frame by frame (GIF)
     return data
 
 

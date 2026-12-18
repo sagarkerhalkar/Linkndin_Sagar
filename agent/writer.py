@@ -210,6 +210,21 @@ def init(cfg):
     CFG.update(cfg)
 
 
+def parse_json_obj(text):
+    """First complete JSON object in text; ignores anything after it (the 'Extra data' error he saw)."""
+    dec = json.JSONDecoder()
+    i = text.find("{")
+    while i != -1:
+        try:
+            obj, _ = dec.raw_decode(text, i)
+            if isinstance(obj, dict):
+                return obj
+        except json.JSONDecodeError:
+            pass
+        i = text.find("{", i + 1)
+    raise ValueError("Claude's reply had no valid JSON draft")
+
+
 RULES = Path(__file__).resolve().parent.parent / "assets" / "rules" / "sagar-rules.md"
 
 
@@ -374,7 +389,7 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
     tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 6}]
     text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}], tools=tools)
     m = re.search(r"<post_json>(.*?)</post_json>", text, re.S)
-    data = json.loads(m.group(1) if m else text[text.find("{"): text.rfind("}") + 1])
+    data = parse_json_obj(m.group(1) if m else text)
     for k in ("subject", "headline", "subline", "text"):
         if not data.get(k):
             raise ValueError(f"Claude's draft is missing {k}")
@@ -382,6 +397,7 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
         data["text"] = polish(data["text"])
     except Exception:
         pass
+    data["text"] = viral_hook(data["text"])
     for k in ("text", "headline", "subline"):
         data[k] = respectful(data[k])
     data["text"] = ensure_hashtags(data["text"], topic.get("key", ""))
@@ -411,6 +427,52 @@ def polish(text):
     out = _call("You are a world-class LinkedIn editor for senior tech people. You make writing human and specific.",
                 [{"role": "user", "content": prompt}], max_tokens=4000, effort="medium").strip()
     return out if len(out) > 0.6 * len(text) and "#" in out else text
+
+
+HOOK_SCHEMA = {
+    "type": "object",
+    "properties": {"hooks": {"type": "array", "items": {"type": "string"}}, "best": {"type": "integer"},
+                   "opening": {"type": "string"}},
+    "required": ["hooks", "best", "opening"], "additionalProperties": False,
+}
+
+
+def viral_hook(text):
+    """Rewrite only the opening (the part LinkedIn shows before '...see more') so people stop scrolling and click.
+    Formulas from top DevOps/IT creators; facts stay exactly the same; the rest of the post is untouched."""
+    lines = text.split("\n")
+    head_n = 0
+    shown = 0
+    for i, l in enumerate(lines):  # the first ~210 characters = what shows before 'see more'
+        shown += len(l) + 1
+        head_n = i + 1
+        if shown >= 210:
+            break
+    keep_first = lines[0] if re.match(r".+ · Day \d+/\d+$", lines[0]) else None  # series label stays line 1
+    if keep_first:
+        head_n = max(head_n, 2)
+    head = "\n".join(lines[1 if keep_first else 0:head_n])
+    prompt = ("This is the opening of a LinkedIn post (what readers see before '...see more'):\n\n" + head +
+              "\n\nThe full post, for facts only:\n\n" + text +
+              "\n\nWrite 5 alternative openings (max 2 short lines, max 200 characters in total, simple words) that "
+              "make an engineer stop scrolling and tap 'see more'. Use these proven patterns, one each: "
+              "1) a surprising real number or result from the post, 2) a relatable pain every engineer has felt, "
+              "3) a contrarian but true claim, 4) a challenge ('4 loops. Most people get #3 wrong.'), "
+              "5) a curiosity gap that the post answers. Line 2 must leave an open loop so they need to click. "
+              "Only facts that are in the post; no invented stories, no clickbait lies, no emojis, no hashtags, "
+              "no 'here's the thing', no questions to the reader in line 1. Pick the strongest as best (0-4) and "
+              "return it as opening.")
+    try:
+        out = parse_json_obj(_call("You write the best LinkedIn hooks in tech. Honest, specific, impossible to scroll past.",
+                               [{"role": "user", "content": prompt}], max_tokens=3000, effort="high",
+                               output_format={"type": "json_schema", "schema": HOOK_SCHEMA}))
+        opening = out["opening"].strip()
+    except Exception:
+        return text
+    if not opening or len(opening) > 260 or "#" in opening:
+        return text
+    rest = lines[head_n:]
+    return "\n".join(([keep_first] if keep_first else []) + [opening, ""] + rest).replace("\n\n\n", "\n\n")
 
 
 def editor_check(text, recent_texts):
@@ -494,7 +556,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
     parts.append(POST_SCHEMA_HINT)
     text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}])
     m = re.search(r"<post_json>(.*?)</post_json>", text, re.S)
-    data = json.loads(m.group(1) if m else text[text.find("{"): text.rfind("}") + 1])
+    data = parse_json_obj(m.group(1) if m else text)
     for k in ("subject", "headline", "text"):
         if not data.get(k):
             raise ValueError(f"Claude's series draft is missing {k}")
@@ -502,6 +564,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         data["text"] = polish(data["text"])
     except Exception:
         pass
+    data["text"] = viral_hook(data["text"])
     data["text"] = ensure_hashtags(respectful(data["text"]), "devops_tools", minimum=8)
     for k in ("sources", "points"):
         data.setdefault(k, [])

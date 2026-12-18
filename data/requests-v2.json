@@ -1,0 +1,16 @@
+{
+ "set_text": [
+  {
+   "id": 50,
+   "text": "Linux Shell Scripting · Day 5/10\n4 bash loops. Zero error messages.\nAll 4 quietly do the wrong thing on a real server. Can you find the bug in the boss level before you swipe?\n\nA loop runs the same commands once per item, the way you'd tick through a checklist line by line. Today's post is a game with 3 levels and a boss. Make your guess before you swipe, because the next slides show the answer, the real output and the fix.\n\nLevel 1 · The folder has no .bak files. What prints?\nfor f in *.bak; do echo \"$f\"; done\n(*.bak is a glob, so bash swaps it for the names of any files that match.)\n\nLevel 2 · What does the last echo print?\ncount=0\nprintf 'a\\nb\\nc\\n' | while read -r line; do count=$((count+1)); done\necho \"$count\"\n(| is a pipe. It feeds one command's output into the next command.)\n\nLevel 3 · hosts.txt lists web-01, web-02 and web-03, but only web-01 gets checked. Which line is the bug?\n1 #!/bin/bash\n2 while read -r host; do\n3   ssh \"$host\" uptime\n4 done < hosts.txt\n\nBoss level · A nightly backup counter. What prints?\n#!/bin/bash\nset -e\ncount=0\nfor db in app billing reports; do\n  ((count++))\ndone\necho \"done: $count\"\n(set -e stops the script at the first command that reports a failure.)\n\nScore one point per level and drop your total out of 4 in the comments, along with the level that caught you.\n\nDay 6 covers functions, arguments ($1, $@) and how to make scripts reusable.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #LearnDevOps #CloudComputing #TechCareers",
+   "quiet": true
+  }
+ ],
+ "resend_after": [
+  {
+   "id": 50,
+   "note": "🎮 Day 5 with a stronger opening line. Approve karo to aaj 4 PM ko jayega.\n\n"
+  }
+ ],
+ "rewrite": []
+}

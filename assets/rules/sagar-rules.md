@@ -49,3 +49,11 @@ He gave all of this feedback himself, over many messages. Never forget any of it
 - Nothing is ever posted without his approval. Send him only drafts that are fully ready and checked.
 - If he approves with a date or time ("19 dec 8am"), post exactly then. Reply "✅ Scheduled: <date> <time>".
 - Until today's posts are approved, keep reminding him (every 2 hours, 10 AM to 8 PM).
+
+## Viral opening (he asked for the click that goes viral)
+- The first 2 lines (what LinkedIn shows before "...see more", about 210 characters) decide everything.
+- Line 1: short (under 12 words) and specific: a surprising real number, a relatable pain, a true contrarian
+  claim, or a challenge ("4 loops. Most people get #3 wrong.").
+- Line 2: opens a loop that only the rest of the post closes, so they must tap "see more".
+- The image cover must make the same promise in big words. End with a question people can disagree about.
+- Never clickbait: every claim in the opening must be true and answered in the post.

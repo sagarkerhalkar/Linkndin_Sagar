@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569593,
+  "telegram_offset": 83569595,
   "next_id": 50,
   "topic_index": 38,
   "drafts": [
@@ -1684,7 +1684,7 @@
       "sources": [],
       "series_style": "cheat sheet worth saving",
       "format": "series",
-      "image_style": "series",
+      "image_style": "photo",
       "series": {
         "name": "Linux Shell Scripting from Zero",
         "ep": 4,
@@ -1692,10 +1692,11 @@
         "pos": 3
       },
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 372835,
+      "photo_seed": 328418,
       "theme": "light",
-      "image": "data/images/post-46-372835.jpg",
-      "scheduled_time": "15:00"
+      "image": "data/images/post-46-328418.jpg",
+      "scheduled_time": "15:00",
+      "style": "circle"
     },
     {
       "id": 47,
@@ -1847,7 +1848,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 30,
-      "rejected": 22
+      "rejected": 24
     }
   },
   "next_photo": 24,
@@ -1998,7 +1999,8 @@
     "Approve",
     "Give me draft",
     "Day 5 post darft",
-    "Give me day 5 post"
+    "Give me day 5 post",
+    "You given day for post I want day 5 in the picture you given day 4"
   ],
   "learned_date": "2026-12-18",
   "series_style": {

@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569602,
-  "next_id": 53,
+  "next_id": 54,
   "topic_index": 39,
   "drafts": [
     {
@@ -1048,7 +1048,7 @@
       "id": 30,
       "topic": "networking",
       "tag": "NETWORKING",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-12T19:50+05:30",
       "scheduled_date": "2026-12-18",
       "feedback": [],
@@ -1073,7 +1073,9 @@
       "photo_seed": 551357,
       "theme": "light",
       "image": "data/images/post-30-551357.jpg",
-      "scheduled_time": "15:00"
+      "scheduled_time": "15:00",
+      "posted_urn": "urn:li:share:7539623534952681472",
+      "posted_at": "2026-12-18T15:02+05:30"
     },
     {
       "id": 31,
@@ -1780,7 +1782,10 @@
       "image": "data/images/post-48-401344.jpg",
       "scheduled_time": "15:00",
       "posted_urn": "urn:li:share:7539260628792856576",
-      "posted_at": "2026-12-17T15:00+05:30"
+      "posted_at": "2026-12-17T15:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 49,
@@ -2279,6 +2284,155 @@
       "photo_seed": 703839,
       "media": "data/images/post-52-703839.pdf",
       "scheduled_time": "18:00"
+    },
+    {
+      "id": 53,
+      "topic": "nexttoppers",
+      "tag": "NEXT TOPPERS",
+      "status": "pending",
+      "created": "2026-12-18T15:02+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Reviewgate Agent Merge human comments",
+      "headline": "Copilot can now answer your reviewer",
+      "subline": "GitHub's 15 December Agent Merge update: four settings I'd use, one I'd keep off",
+      "statement": "A senior's review comment is often a question for the junior. If the agent answers it, the code changes and the junior learns nothing.",
+      "big_number": "5",
+      "big_number_label": "kinds of PR blockers Agent Merge can now fix",
+      "cards": [
+        {
+          "title": "Watch and fix",
+          "body": "The button in the PR's merge box. It turns Agent Merge on, and Copilot then fixes what blocks the merge."
+        },
+        {
+          "title": "Failed Actions runs",
+          "body": "Copilot pushes a fix when a CI check goes red. This is routine work, so I'd turn it on."
+        },
+        {
+          "title": "Merge conflicts",
+          "body": "Two people edited the same YAML file. Nobody learns much fixing that by hand, so I'd turn it on."
+        },
+        {
+          "title": "Copilot code review comments",
+          "body": "A machine wrote the comment, so letting a machine act on it is fine. I'd turn it on."
+        },
+        {
+          "title": "Human review comments",
+          "body": "New since 15 Dec. I'd keep it off, because a senior's question is meant for the junior to answer."
+        },
+        {
+          "title": "Code scanning alerts",
+          "body": "Also new. My doubt: will it fix the query or just make the CodeQL alert go quiet?"
+        },
+        {
+          "title": "Org policy targeting",
+          "body": "Org owners pick repos by name or property, the same way rulesets work. Start with internal tools."
+        },
+        {
+          "title": "PR author owns it",
+          "body": "The person who opened the PR still owns every line the agent pushes."
+        }
+      ],
+      "points": [
+        "Let the bot fix routine blockers",
+        "Keep human review comments human",
+        "Check how it fixes CodeQL alerts"
+      ],
+      "viral_tip": "Thursday/Friday 9 AM IST post karo. Pehle comment mein ek short code pair daal do: SQL query string jodke banane wala galat version aur %s placeholder wala sahi version, aur poocho 'agent kaunsa push karega?'. Isse engineers reply karte hain.",
+      "scene": "Sitting at a small round table in a bright meeting room, sleeves rolled up on a light blue shirt, pointing at a pull request on a laptop while turned towards an unseen colleague, thoughtful half-smile.",
+      "text": "A senior asks a junior: \"why is retry set to 5 here?\"\nSince 15 December, Copilot can change it to 3 and close the thread. That's the one I'd keep off.\n\nAgent Merge is the \"Watch and fix\" button on a pull request. Copilot watches the PR in the cloud and pushes fixes for whatever is blocking the merge. Until now that meant failed GitHub Actions runs and merge conflicts. GitHub's changelog says it can now also act on Copilot review comments, human review comments and code scanning alerts.\n\nFailed checks, merge conflicts and Copilot's own review comments I'd enable without a second thought. A red pipeline, or two people editing the same YAML file, is routine work, and if a machine wrote the comment it's fair for a machine to act on it. Org owners can pick repos by name or property, the same way rulesets work. I'd start with internal tools and leave the code behind Next Toppers' live classes for later.\n\nHuman review comments stay off. Say a senior asks \"why is retry set to 5 here?\" They want an answer from the junior, and the answer matters more than the number. The junior might say \"the video API times out twice under load, so 5 covers it\", or \"I copied it from another service\". Either reply tells the senior how the junior thinks. The agent just changes 5 to 3 and resolves the thread. The code gets updated while the junior learns nothing, and the same habit turns up in the next service.\n\nCode scanning is where I'm genuinely unsure. If CodeQL flags a SQL injection, the proper fix is a parameterised query, which keeps user input out of the SQL text. The lazy fix is whatever makes the alert go away, and I haven't seen enough of the agent's fixes to know which one it reaches for. Whichever it picks, the person who opened the PR still owns every line the agent pushes.\n\nHave you seen Agent Merge close a CodeQL alert by silencing it instead of fixing the query?\n\n#GitHubCopilot #CodeReview #DevOps #EdTech #Education #NextToppers #Technology #Innovation",
+      "visual": {
+        "type": "quiz",
+        "label": "Agent Merge · Review Quiz",
+        "title": "Beat the retry boss",
+        "subtitle": "Four retry bugs an agent might fix quietly. Can you spot them?",
+        "questions": [
+          {
+            "question": "What does this print?",
+            "code": "retries=5\necho 'retry=$retries'",
+            "line_numbers": false,
+            "options": [
+              "retry=5",
+              "retry=$retries",
+              "retry=",
+              "retry=retries"
+            ],
+            "answer": 1,
+            "why": "Single quotes stop bash from expanding anything, so $retries is printed exactly as typed. Use double quotes when you want the variable's value.",
+            "short_why": "Single quotes keep $retries as plain text",
+            "fix": "echo \"retry=$retries\"",
+            "fix_output": "retry=5"
+          },
+          {
+            "question": "This should print try 1 to try 5. Which line is wrong?",
+            "code": "retries=5\nfor i in {1..$retries}; do\n  echo \"try $i\"\ndone",
+            "line_numbers": true,
+            "options": [
+              "Line 1",
+              "Line 2",
+              "Line 3",
+              "Line 4"
+            ],
+            "answer": 1,
+            "why": "Bash expands braces before variables, so {1..$retries} never becomes a range. The loop runs once and prints: try {1..5}",
+            "short_why": "Brace expansion runs before variable expansion",
+            "fix": "for ((i=1; i<=retries; i++)); do echo \"try $i\"; done",
+            "fix_output": "try 1\ntry 2\ntry 3\ntry 4\ntry 5"
+          },
+          {
+            "question": "How many conflict-marker lines does grep count?",
+            "code": "printf '<<<<<<< HEAD\\nretry: 5\\n=======\\nretry: 3\\n>>>>>>> fix\\n' | grep -c '^[<=>]\\{7\\}'",
+            "line_numbers": false,
+            "options": [
+              "1",
+              "2",
+              "3",
+              "5"
+            ],
+            "answer": 2,
+            "why": "A merge conflict has three marker lines: <<<<<<< HEAD, ======= and >>>>>>> fix. The two retry lines don't start with seven markers.",
+            "short_why": "Every conflict has three marker lines",
+            "fix": "printf '<<<<<<< HEAD\\nretry: 5\\n=======\\nretry: 3\\n>>>>>>> fix\\n' | grep -n '^[<=>]\\{7\\}'",
+            "fix_output": "1:<<<<<<< HEAD\n3:=======\n5:>>>>>>> fix"
+          },
+          {
+            "question": "BOSS LEVEL: The config says retries=08. What prints?",
+            "code": "retries=08\necho $((retries + 1))",
+            "line_numbers": false,
+            "options": [
+              "9",
+              "09",
+              "081",
+              "An error"
+            ],
+            "answer": 3,
+            "why": "In bash arithmetic, a leading 0 means octal (base 8). Octal has no digit 8, so bash stops with: value too great for base (error token is \"08\")",
+            "short_why": "A leading zero makes bash read 08 as octal",
+            "fix": "echo $((10#$retries + 1))",
+            "fix_output": "9"
+          }
+        ],
+        "summary": [
+          "Single quotes block expansion",
+          "Braces expand before variables",
+          "Conflicts have three markers",
+          "Leading zero means octal"
+        ],
+        "question": "How many did you get right? Comment your score out of 4."
+      },
+      "sources": [],
+      "format": "new thing + how I'd use it",
+      "image_style": "terminal",
+      "lane": "it_leadership",
+      "reserved_slot": [
+        "2026-12-19",
+        "09:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 782589,
+      "theme": "dark",
+      "image": "data/images/post-53-782589.jpg",
+      "media": "data/images/post-53-782589.pdf"
     }
   ],
   "last_reminder_date": null,
@@ -2441,14 +2595,14 @@
     ]
   },
   "paused": false,
-  "format_index": 35,
+  "format_index": 36,
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-14T19:10+05:30",
   "stats_api_blocked_at": "2026-12-14T19:10+05:30",
   "series_pos": 5,
   "nt_analysis_date": "2026-12-14",
   "nt_insights": "- Founded in November 2023, Next Toppers had its founders' existing YouTube audiences to build on, with reportedly little paid acquisition (secondary source, unverified).\n- It runs many YouTube channels, including Clips (154.8K subscribers, 1,536 videos), Outliers (14K) and 11th Humanities (22M+ views). Subscriber counts come from third-party trackers.\n- Company claims, unverified, are 1M+ learners and downloads and a 4.4★ Play Store rating from 60K+ reviews (June 2025 press release).\n- Digraj Sir was honoured at the ABP SmartEd Conclave (June 2025) and Times Power Icons'25 (March 2025).\n- Instagram and Facebook counts and recent video views could not be verified, so don't cite specific numbers for them.",
-  "draft_counter": 7,
+  "draft_counter": 8,
   "his_messages": [
     "Next draft",
     "#38 goes on 15 dec not 14 dec",
@@ -2485,11 +2639,12 @@
   "hold_sends": false,
   "lane_done": {
     "2026-12-18:it_leadership": true,
-    "2026-12-18:it_news": true
+    "2026-12-18:it_news": true,
+    "2026-12-19:it_leadership": true
   },
   "lane_index": {
-    "it_leadership": 1,
+    "it_leadership": 2,
     "it_news": 1
   },
-  "visual_index_post": 3
+  "visual_index_post": 4
 }

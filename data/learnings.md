@@ -1,47 +1,27 @@
 # What Sagar likes (learned from feedback)
 
-- **Line 1 is the only hook that counts:** Open with a confession, a number, a dated moment, or a real bug (e.g., "I approved a 40-file PR in six minutes", "9:05 pm", `[ 2 > 10 ]` says true). Never open with a series label ("Day 4/10"), "Yesterday we…", setup, an opinion, an abstract line, a bare question, or "notes from the last few weeks".
-- **Plain words:** Use very simple everyday words and short sentences, with no jargon or dense phrasing. Even technical news, such as Kubernetes releases, should be explained simply. If he says a post is hard to understand, simplify it further.
-- **Voice:** Write in first person as Sagar, an IT Manager running real infrastructure. Sound humble, confident, and peer-like, with honest limits and a buyer's doubt. Self-confessions score highest, but use only his real moments.
-- **Never invent:** Don't make up stories or team actions ("our runbook", "we changed", "our on-call") unless he gave them. If there is no real moment, give his view: what he would check first, why, and one concrete example.
-- **Every post needs:** One clear opinion with reasoning, one concrete technical detail (config, cost, outage, credentials, or trade-off), and the fix or what he would change. Back claims with proof and a real number from his work (e.g., 340 students in 38 minutes). Label vendor numbers as the vendor's claims.
-- **Verdicts and angle:** Give a clear decision rule and a quotable line ("healthy disk ≠ tested restore"). If he changed his mind, say so plainly in one line. Reframe common debates as a personal stake with practical actions.
-- **Chat-comic format (preferred for news posts such as breaches, AI attacks, and Copilot model changes):** A junior engineer or colleague asks simple questions, and Sagar answers in plain words with his own view and one concrete example. Keep it to roughly 120–180 words, conversational, with no lecture, and keep the news facts accurate.
-- **Format:** One focused idea per post, short and scannable. A brief checklist (arrows are fine), a compact cheat sheet, a before → after contrast, or a few Monday-morning questions all work. Avoid an instructional tone, stacked tips, and framework name-drops.
-- **Endings:** End with a specific question about the reader's own experience, and vary its shape. A light call-to-action ("comment done", "comment your score") is fine on beginner series posts only.
-- **Avoid:** "lesson", "teach", "leaders should", preaching, lecturing, generic takeaways, marketing tone, hype hooks, "repost/follow/save" lines, and thanking people by name.
-- **Hashtags:** Strict maximum of 3. Keep them sharp, specific, and globally friendly. No generic, broad, or local tags.
-- **Proofread before sending:** Every command, output, closing line, and any text in images must be complete and correct. Also check for buried punchlines, missing numbers, loose focus, an unstated change of mind, excess tags, word count, and broken final lines (such as a truncated grep).
-- **Freshness:** Build on something real from the last 7 days (cite the source) or a specific moment from his own work. News older than 1–2 weeks hurts reach.
-- **Low reach unless reframed personally with proof:** Widely covered ideas (GitOps pitches, DORA, CVE and breach news, price rises, market recaps, tool tips, tutorials, explainers) and niche internals (SRE alerting, Prometheus, FinOps, procurement, networking, DNS, LLM serving, GPUs, cron) need a relatable story, a chat-comic, or a visual hook.
-- **Topics in play:**
-  - Observability.
-  - Infra security and access: service accounts, key rotation, vCenter, breach response and first hours, and AI-assisted attacks.
-  - AI agent guardrails, budgets, and code review, including Copilot model and tool changes.
-  - CI/CD supply chain and IaC.
-  - Kubernetes releases, packaging, GitOps, and autoscaling.
-  - Backup, restore, rollback, failover, and migration.
-  - Hardware longevity, and Linux and shell.
-  - Favor engineering culture, ownership, and accountability.
-- **Replies to him:** Keep them short and in Hinglish ("approve karo", "dubara bana"). On "next draft" or "give me draft", send the full draft immediately. Write the posts themselves in professional English.
-- **Exact scheduling:** Use his exact IST date and time ("15 Dec 8 AM" means 15 Dec 08:00), and never move a slot. Apply any correction everywhere, and restate the exact slot in every confirmation. For "kal kon kon si post jayegi", list each post with its slot. Default to around 8 AM IST, because afternoon slots miss US mornings. Spread posts out, and avoid Saturday and Sunday nights.
-- **Redo requests ("dubara bana" / "redesign" / "improve episode" / "fresh new version"):** Rebuild from scratch with a new angle, headline, hook, structure, rhythm, and ending, or use the format he names. Keep the same slot. Never recycle earlier rewrites (Flash tiering, Graviton, Pinning Actions, Nitro, Helm vs Kustomize, Recording restore, Burnrate, Quote vs spot, #38, earlier Day 5 loop versions, earlier Reviewswap and Modelswap versions).
-- **Shell series ("Linux Shell Scripting from Zero"):** Match the standard of top DevOps creators. Keep each day on its set topic (Day 5 = bash loops), keep moving forward, and make each episode stand alone.
-  - Never return to navigation, files, permissions, chmod, the x-bit, or building/keycard analogies.
-  - Open with a sharp hook ("one wrong rm, no recycle bin"), and frame production-grade patterns around a real production trap (df-vs-du ghost space, the pg_dump redirect).
-  - Show the exact command, its real output, and a simple real-life comparison.
-  - Before → after fixes, myth-vs-reality items, less common interview questions, and cheat sheets work. Flat basics and isolated gotchas get rejected.
-- **Shell episode format:** Use a swipeable carousel (one pattern per slide), a rich cheat-sheet image, an infographic card set (e.g., 8 cards), or a game-quiz with levels, a boss level, and a score. Use a different structure from the previous episode and from earlier versions of the same day. Close with one punchy line and one question. Quiz captions are a short hook plus "comment your score".
-- **Toppers posts:** Show the hands-on IT behind a fast-growing ed-tech: live classes, exam-day spikes, chat surges, failover, and cloud plus on-prem.
-  - Give 2–3 concrete details a CXO can use, drawn from a recent real moment.
-  - Keep it light and human ("The platform is the road").
-  - Avoid "I work in technology", "lessons from teachers", and "invisible technology".
-  - Mention Digraj Sir, Shobhit Sir, and Prashant Sir respectfully, only where it fits.
-- **Images:**
-  - **New image:** Change only the image and keep the wording identical.
-  - **Text-only fix:** Keep the scene and change only that text.
-  - **Redesign:** Create a genuinely new scene suited to Indian audiences.
-  - Any series or day label must match the post's actual episode number.
-  - Retired scenes: the conference podium, the standing desk with two monitors, the server aisle with a tablet, the evening traffic-graph wall, and the sunlit Pune co-working desk.
-- **Strong posts to emulate:** Kubernetes 1.38 simple, Firstshift breach hours chat, Modelswap loud versus quiet, Loopquiz bash boss level, Loops before-after (Day 5), Resolver cache failover night, Svcmon vCenter key rotation, SLO / 9 pm outage, NAS unfinished upload, Shebang first script, Inode interviews, Redirect trap conditions, Conditions cheat sheet, Drift production truth, Switches outlive servers, Mesh vs wired, Approved in six minutes, Rollback rehearsal, OpenTofu licence risk, Bedrock guardrails, and PR security agents.
-- **Rejected angles (reuse only with a fresh take):** Promtool disk, Astra cost per task, Platform mindset, K8s upgrade debt, Laptop refresh, Terraform saved plan, NVMe wear, Hypervisor exit, Egress bill prediction, Rental GPU, Agent identity badge, Runner pricing, Prefill/decode split, Gateway hard stop, Struck memory line, Noout console trust, Cronpath trap, Exitcode conditions Day 4, Day 4's "3 beliefs" list format, and the Day 5 loop drafts rejected before the approved before-after version.
+- **Line 1 is the only hook that counts:** Open with a confession, a number, a dated moment, or a real bug ("I approved a 40-file PR in six minutes", "69 seconds", `[ 2 > 10 ]` says true). Never open with a series label, "Yesterday we…", setup, an opinion, an abstract line, a bare question, or "notes from the last few weeks".
+- **Plain words:** Use simple everyday words and short sentences, with no jargon. Explain even technical news simply. If he says a post is hard to understand, simplify it further.
+- **Voice:** Write in first person as Sagar, an IT Manager running real infrastructure. Be humble, confident and peer-like, with honest limits and a buyer's doubt. Self-confessions and "I changed my mind" frames score highest.
+- **Never invent:** Use only his real moments. Don't make up stories or team actions ("our runbook", "our on-call"). If there is no real moment, give his view: what he would check first, why, and one concrete example.
+- **Every post needs:** One clear opinion with reasoning, one concrete technical detail (config, cost, outage, credentials, or trade-off), and the fix. Back it with a real number from his work. Label vendor numbers as the vendor's claims.
+- **Challenge the hidden assumption:** Name and question the comfortable belief behind the issue ("internal = safe", "healthy disk = tested restore"). Give a clear decision rule and one quotable line.
+- **Outlast the news peg:** Pair a time-bound hook (deadline, patch date) with a durable takeaway, so the post stays useful after the date passes.
+- **Chat-comic format for news (breaches, AI attacks, Copilot changes):** A junior engineer asks simple questions and Sagar answers plainly with his view and one example. Keep it to about 120–180 words, with no lecture and accurate facts.
+- **Format:** One focused idea per post, short and scannable. Good options are a brief checklist (arrows are fine), a cheat sheet, a before → after contrast, or Monday-morning questions. Avoid an instructional tone, stacked tips, and framework name-drops.
+- **Endings:** End with a specific question about the reader's own experience, and vary its shape. "Comment done" or "comment your score" is fine on beginner series posts only.
+- **Avoid:** "lesson", "teach", "leaders should", preaching, generic takeaways, marketing tone, hype hooks, "repost/follow/save" lines, and thanking people by name.
+- **Hashtags:** Use 3 at most. Make them specific to the post and globally friendly. Never use generic, broad or local tags.
+- **Proofread:** Check that every command, output, closing line and image text is complete and correct. Also check for buried punchlines, missing numbers, an unstated change of mind, excess tags, word count, and truncated final lines.
+- **Freshness:** Build on something real from the last 7 days (cite the source) or on a specific moment from his work. News older than 1–2 weeks hurts reach.
+- **Niche or widely covered topics need a personal reframe:** This covers CVEs, breaches, GitOps, DORA, pricing, tutorials, SRE alerting, Prometheus, FinOps, DNS, GPUs and cron. They need a relatable story, a chat-comic, or a visual hook, plus proof.
+- **Topics in play:** Observability; infra security and access (service accounts, key rotation, vCenter, breach first hours, AI attacks); AI agent guardrails and code review; CI/CD supply chain and IaC; Kubernetes; backup, restore, rollback and failover; hardware longevity; Linux and shell; engineering culture and ownership.
+- **Shell series ("Linux Shell Scripting from Zero"):** Match top DevOps creators. Stay on each day's topic and keep each episode standalone. Use a sharp hook, a real production trap, the exact command with real output, and a simple real-life comparison. Never revisit navigation, permissions, chmod, or keycard analogies. Flat basics and isolated gotchas get rejected.
+- **Shell episode formats:** Choose a carousel, a cheat-sheet image, an infographic card set, or a game-quiz with levels and a boss level. Use a different structure each episode. Close with one punchy line and one question.
+- **Toppers posts:** Show the hands-on IT behind a fast-growing ed-tech (exam-day spikes, live classes, failover, cloud plus on-prem). Give 2–3 concrete CXO-useful details and keep it light and human. Avoid "invisible technology" clichés. Mention Digraj Sir, Shobhit Sir and Prashant Sir respectfully, only where it fits.
+- **Redo requests ("dubara bana", "redesign", "fresh new version"):** Rebuild from scratch with a new angle, hook, structure and ending, or use the format he names. Keep the same slot and never recycle earlier rewrites.
+- **Images:** For a new image, keep the wording identical. For a text fix, change only that text. For a redesign, create a new scene suited to Indian audiences. Series labels must match the episode. Retired scenes: podium, standing desk, server aisle with tablet, traffic-graph wall, and Pune co-working desk.
+- **Scheduling:** Use his exact IST date and time, never move a slot, and restate the slot in every confirmation. Default to about 8 AM IST, spread posts out, and avoid weekend nights. For "kal kon kon si post jayegi", list each post with its slot.
+- **Replies to him:** Keep them short and in Hinglish. On "next draft" or "give me draft", send the full draft immediately. Write the posts themselves in professional English.
+- **Strong posts to emulate:** Kubernetes 1.38 simple, Firstshift breach chat, Modelswap, Loopquiz boss level, Loops before-after, Svcmon vCenter key rotation, SLO 9 pm outage, NAS unfinished upload, Redirect trap, Drift production truth, Switches outlive servers, Approved in six minutes, Rollback rehearsal, OpenTofu licence risk, and PR security agents.
+- **Rejected angles (reuse only with a fresh take):** Promtool disk, Platform mindset, K8s upgrade debt, Terraform saved plan, NVMe wear, Hypervisor exit, Egress bill, Rental GPU, Agent identity badge, Runner pricing, Gateway hard stop, Cronpath trap, Exitcode Day 4, and "3 beliefs" lists.

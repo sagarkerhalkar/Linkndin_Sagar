@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569603,
-  "next_id": 54,
+  "next_id": 55,
   "topic_index": 39,
   "drafts": [
     {
@@ -2073,7 +2073,7 @@
       "id": 51,
       "topic": "it_leadership_team",
       "tag": "IT LEADERSHIP",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-18T14:07+05:30",
       "scheduled_date": "2026-12-18",
       "feedback": [
@@ -2168,7 +2168,9 @@
           }
         ]
       },
-      "scheduled_time": "17:00"
+      "scheduled_time": "17:00",
+      "posted_urn": "urn:li:share:7539653219451396097",
+      "posted_at": "2026-12-18T17:00+05:30"
     },
     {
       "id": 52,
@@ -2400,6 +2402,85 @@
       "theme": "dark",
       "image": "data/images/post-53-782589.jpg",
       "scheduled_time": "09:00"
+    },
+    {
+      "id": 54,
+      "topic": "cloud",
+      "tag": "CLOUD",
+      "status": "pending",
+      "created": "2026-12-18T17:03+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Boostcheck MANA driver line",
+      "headline": "Half of Azure runs Boost. Which half?",
+      "subline": "The VM size name won't tell you. One ethtool line will.",
+      "statement": "Until I've measured 5.4 to 0.6 on my own disk, it's Microsoft's number, not mine.",
+      "big_number": "50%",
+      "big_number_label": "Azure fleet on Azure Boost, per Microsoft",
+      "cards": [
+        {
+          "title": "Azure Boost",
+          "body": "Moves network and storage work onto Microsoft's own cards, so the VM keeps more CPU"
+        },
+        {
+          "title": "ethtool -i enP30832p0s0",
+          "body": "Asks the accelerated interface which driver it uses. The enP* name differs per VM"
+        },
+        {
+          "title": "driver: mana",
+          "body": "Microsoft Azure Network Adapter. Your VM is on the Boost network path"
+        },
+        {
+          "title": "driver: mlx5_core",
+          "body": "Older Mellanox card. Accelerated networking works, but this is not Boost"
+        },
+        {
+          "title": "400 Gbps",
+          "body": "Microsoft's top figure, only on the largest Esv7 and Edsv7 sizes"
+        },
+        {
+          "title": "Old golden image",
+          "body": "Microsoft says you need a current OS image with the latest MANA drivers"
+        },
+        {
+          "title": "5.4 ms → 0.6 ms",
+          "body": "Microsoft's DiskSpd write-latency test for Automatic Cache Bypass. Vendor lab, synthetic"
+        },
+        {
+          "title": "Private preview Q1 2027",
+          "body": "Cache Bypass isn't available yet. Public preview expected later in H1 2027"
+        }
+      ],
+      "points": [
+        "Size name isn't the driver",
+        "Stale image blocks the fast path",
+        "0.6 ms is vendor, unreleased"
+      ],
+      "viral_tip": "Post 6 PM IST pe. First comment mein Microsoft ka Ignite 2026 Azure Boost blog link daalo aur ek line likho: 'Aapke VM pe ethtool kya print karta hai, mana ya mlx5_core?' Azure engineers ke saath yahi conversation shuru hogi.",
+      "scene": "Sagar seated at a wooden table in a bright Indian café, open laptop showing a dark terminal window, light grey kurta-style shirt, leaning slightly forward, calm and focused expression.",
+      "visual": {
+        "type": "cover",
+        "headline": "Half of Azure runs Boost. Which half?",
+        "subline": "The VM size name won't tell you. One ethtool line will.",
+        "highlight": "driver: mana"
+      },
+      "text": "Azure write latency: 5.4 ms down to 0.6 ms.\nI'm not planning anything around it, and the reason is in the fine print.\n\nThe size name won't tell you whether you're on it, but the driver will. On Linux, accelerated networking gives each NIC a second interface with a name like enP30832p0s0, and you can ask that interface which driver it uses:\n\n$ ethtool -i enP30832p0s0\ndriver: mana\n\nmana is the Microsoft Azure Network Adapter, which is the Boost path. If you get mlx5_core instead, you're on the older Mellanox card. Microsoft's 400 Gbps headline only applies to the largest Esv7 and Edsv7 sizes, and it needs \"a current OS image with the latest MANA drivers.\" That catch matters more than it sounds. An old golden image (the base template every new VM is cloned from) can keep you off the fast path even after you resize.\n\nThe number that got the most attention was write latency falling from 5.4 ms to 0.6 ms. It comes from Microsoft's own DiskSpd test on nine Premium SSD v2 disks using a feature called Automatic Cache Bypass, which Microsoft expects to reach private preview in Q1 2027. In other words, a synthetic load run in the vendor's lab on a feature nobody outside Microsoft can switch on yet.\n\nSo I'm not planning anything around 0.6 ms. When the preview opens, I'll take one write-heavy disk on a fresh image where ethtool prints driver: mana and run 4k random writes at queue depth 1 for 10 minutes, before and after enabling the bypass. Until I have that result, 5.4 to 0.6 stays filed under things Microsoft measured.\n\n#Azure #CloudComputing #Linux #AWS #Technology #Innovation #Leadership #AI",
+      "sources": [
+        "https://techcommunity.microsoft.com/blog/azurecompute/what%e2%80%99s-new-in-azure-boost-%e2%80%94-ignite-2026/4582230",
+        "https://learn.microsoft.com/azure/virtual-network/accelerated-networking-mana-linux",
+        "https://learn.microsoft.com/en-us/azure/azure-boost/overview"
+      ],
+      "format": "one number",
+      "image_style": "stat",
+      "lane": "it_news",
+      "reserved_slot": [
+        "2026-12-19",
+        "18:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 387372,
+      "theme": "light",
+      "image": "data/images/post-54-387372.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -2562,14 +2643,14 @@
     ]
   },
   "paused": false,
-  "format_index": 36,
+  "format_index": 37,
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-14T19:10+05:30",
   "stats_api_blocked_at": "2026-12-14T19:10+05:30",
   "series_pos": 5,
   "nt_analysis_date": "2026-12-14",
   "nt_insights": "- Founded in November 2023, Next Toppers had its founders' existing YouTube audiences to build on, with reportedly little paid acquisition (secondary source, unverified).\n- It runs many YouTube channels, including Clips (154.8K subscribers, 1,536 videos), Outliers (14K) and 11th Humanities (22M+ views). Subscriber counts come from third-party trackers.\n- Company claims, unverified, are 1M+ learners and downloads and a 4.4★ Play Store rating from 60K+ reviews (June 2025 press release).\n- Digraj Sir was honoured at the ABP SmartEd Conclave (June 2025) and Times Power Icons'25 (March 2025).\n- Instagram and Facebook counts and recent video views could not be verified, so don't cite specific numbers for them.",
-  "draft_counter": 8,
+  "draft_counter": 9,
   "his_messages": [
     "Next draft",
     "#38 goes on 15 dec not 14 dec",
@@ -2607,11 +2688,12 @@
   "lane_done": {
     "2026-12-18:it_leadership": true,
     "2026-12-18:it_news": true,
-    "2026-12-19:it_leadership": true
+    "2026-12-19:it_leadership": true,
+    "2026-12-19:it_news": true
   },
   "lane_index": {
     "it_leadership": 2,
-    "it_news": 1
+    "it_news": 2
   },
-  "visual_index_post": 4
+  "visual_index_post": 5
 }

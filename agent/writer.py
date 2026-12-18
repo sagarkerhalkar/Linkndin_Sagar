@@ -82,6 +82,25 @@ VISUAL_SPECS = {
            '"steps":[{"cmd":"one real, correct command, max 48 chars","output":"its real output, 1-4 short lines '
            'max 48 chars each","note":"what this step shows, in plain words, max 9 words"}] with 3-5 steps that '
            'tell one small story (problem → find → fix),"final":"one punchy closing line, max 8 words"}',
+    "chat": 'a chat-screenshot comic (Slack style) where a junior/colleague asks and Sagar answers simply: {"type":'
+            '"chat","channel":"short-channel-name","title":"the question in quotes, max 9 words","junior":"who asks, '
+            'e.g. Junior engineer / Finance head / New intern","junior_initials":"2 letters","messages":[{"from":'
+            '"junior" or "senior","text":"max 30 plain words","code":"optional real command + its real output, max 4 '
+            'short lines"}] 5-6 messages, alternating, ending with the junior summing up the lesson in one line}. '
+            'Never present it as a real conversation that happened; it is an illustration',
+    "quiz": 'a swipeable quiz carousel: question slide then answer slide. Either "Guess the output" (real command, '
+            'options = possible outputs) or "Find the bug" (a 3-6 line script with line_numbers true, options = '
+            '"Line N"): {"type":"quiz","label":"max 4 words","title":"Guess the output / Find the bug / Which one is '
+            'right?","subtitle":"max 12 words","questions":[{"question":"max 14 words","code":"real code","line_numbers":'
+            'false,"options":["max 22 chars" x4],"answer":index 0-3,"why":"plain-English reason, max 40 words",'
+            '"fix":"the correct command","fix_output":"its real output or empty"}] 3-4 questions,"summary":["max 7 '
+            'words" 3-4],"question":"one fun specific question"}. Run every example in your head: outputs must be '
+            'exactly what bash prints',
+    "incident": 'an incident report card, ONLY for a real public outage/breach from the news (if the post is not '
+                'about one, return the "chat" format instead): {"type":"incident","date":"e.g. 20 OCT 2025 · AWS '
+                'us-east-1","title":"max 10 words","stats":[{"value":"max 8 chars","label":"max 7 words"}] x3,'
+                '"timeline":[{"time":"e.g. 2:25 AM","event":"max 10 plain words"}] 5-6 events from the official '
+                'report,"cause":"root cause in simple words, max 45 words","lesson":["max 9 words" x3]}',
     "cover": 'a bold photo cover (his real photo is added below the text): {"type":"cover","label":"max 3 words",'
              '"title":"the big claim, max 7 words","highlight":"a quoted myth or key line, max 8 words","subtitle":'
              '"max 7 words"}',

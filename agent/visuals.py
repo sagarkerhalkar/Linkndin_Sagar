@@ -407,6 +407,12 @@ def render_visual(out, v, name, role, photo):
         return carousel(out, v, name, role, photo)
     if t == "gif":
         return terminal_gif(out, v, name, role, photo)
+    if t == "chat":
+        return chat(out, v, name, role, photo)
+    if t == "quiz":
+        return quiz(out, v, name, role, photo)
+    if t == "incident":
+        return incident(out, v, name, role, photo)
     raise ValueError(f"unknown visual type {t}")
 
 
@@ -614,3 +620,211 @@ def terminal_gif(out, v, name, role, photo):
     frames[0].save(gif, save_all=True, append_images=frames[1:], duration=durs, loop=0, optimize=False)
     frames[-1].convert("RGB").save(out, quality=92)  # still preview
     return gif
+
+
+# 9. chat comic: a junior and a senior (his photo) talking it through, Slack-style bubbles
+def chat(out, v, name, role, photo):
+    img = Image.new("RGB", (W, H), (237, 242, 247))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 120], fill=(74, 21, 75))
+    d.text((60, 60), "# " + v.get("channel", "ask-a-senior"), font=F("Bold", 36), fill=(255, 255, 255), anchor="lm")
+    tf, tl, ts = wrap_fit(d, v.get("title", ""), lambda z: F("Bold", z), W - 120, 110, 46, 30, 1.15)
+    y = 150
+    for l in tl:
+        d.text((W // 2, y), l, font=tf, fill=INK, anchor="mt")
+        y += ts * 1.15
+    y += 20
+    msgs = v.get("messages", [])[:6]
+    junior = v.get("junior", "Junior engineer")
+    avail = H - 180 - y
+    # measure at decreasing sizes until everything fits
+    for size in range(34, 17, -1):
+        f, mf = F("Medium", size), MONO(size - 3, bold=False)
+        blocks = []
+        for m in msgs:
+            tl_ = _wrap(d, m.get("text", ""), f, 760) if m.get("text") else []
+            cl_ = [w for c in (m.get("code") or "").splitlines() for w in _wrap_mono(d, c, mf, 740)]
+            h = 60 + len(tl_) * size * 1.35 + (len(cl_) * (size - 3) * 1.45 + 30 if cl_ else 0) + 20
+            blocks.append((m, tl_, cl_, h))
+        if sum(b[3] + 18 for b in blocks) <= avail:
+            break
+    for m, tl_, cl_, h in blocks:
+        me = m.get("from") == "senior"
+        av = 64
+        ax = W - 60 - av if me else 60
+        bx0, bx1 = (W - 50 - av - 16 - 810, W - 50 - av - 16) if me else (50 + av + 16, 50 + av + 16 + 810)
+        ax = W - 50 - av if me else 50
+        if me and photo and Path(photo).exists():
+            face = face_avatar(photo, av)
+            img.paste(face, (ax, int(y)), face)
+        else:
+            d.ellipse([ax, y, ax + av, y + av], fill=(234, 88, 12) if not me else NAVY)
+            d.text((ax + av // 2, y + av // 2), v.get("junior_initials", "JR") if not me else name[:1], font=F("Bold", 24), fill=(255, 255, 255), anchor="mm")
+        fill = (219, 234, 254) if me else (255, 255, 255)
+        d.rounded_rectangle([bx0, y, bx1, y + h], radius=22, fill=fill, outline=(203, 213, 225), width=2)
+        d.text((bx0 + 24, y + 16), name if me else junior, font=F("Bold", 22), fill=NAVY if me else (234, 88, 12))
+        yy = y + 52
+        for l in tl_:
+            d.text((bx0 + 24, yy), l, font=f, fill=INK)
+            yy += size * 1.35
+        if cl_:
+            ch = len(cl_) * (size - 3) * 1.45 + 20
+            d.rounded_rectangle([bx0 + 16, yy + 6, bx1 - 16, yy + 6 + ch], radius=12, fill=(15, 23, 42))
+            cy = yy + 16
+            for c in cl_:
+                d.text((bx0 + 32, cy), c, font=mf, fill=(134, 239, 172), features=["-calt", "-liga"])
+                cy += (size - 3) * 1.45
+        y += h + 18
+    name_card(img, d, photo, name, role, H - 130)
+    return _save(img, out)
+
+
+# 10. guess-the-output / find-the-bug quiz carousel: question slide, then answer slide
+def _quiz_q(q, k, n, page, total, name, role, photo):
+    img = Image.new("RGB", (W, H), (254, 249, 195))
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([60, 60, 420, 120], radius=30, fill=INK)
+    d.text((240, 90), f"QUESTION {k} OF {n}", font=F("Bold", 26), fill=(250, 204, 21), anchor="mm")
+    qf, ql, qs = wrap_fit(d, q["question"], lambda z: F("Bold", z), W - 120, 180, 50, 30, 1.2)
+    y = 150
+    for l in ql:
+        d.text((60, y), l, font=qf, fill=INK)
+        y += qs * 1.2
+    y += 20
+    code = q.get("code", "")
+    if q.get("line_numbers"):
+        code = "\n".join(f"{i + 1:>2}  {c}" for i, c in enumerate(code.splitlines()))
+        y = _terminal(d, 60, y, W - 60, "", code, 470)
+    else:
+        y = _terminal(d, 60, y, W - 60, code, "", 470)
+    y += 30
+    opts = q.get("options", [])[:4]
+    oh = min(100, (H - 170 - y) // max(len(opts), 1) - 14)
+    for i, o in enumerate(opts):
+        d.rounded_rectangle([60, y, W - 60, y + oh], radius=18, fill=(255, 255, 255), outline=INK, width=3)
+        d.ellipse([80, y + oh / 2 - 26, 132, y + oh / 2 + 26], fill=INK)
+        d.text((106, y + oh / 2), "ABCD"[i], font=F("Bold", 28), fill=(250, 204, 21), anchor="mm")
+        of = fit_font(d, o, lambda z: MONO(z, False), W - 260, 30, 18)
+        d.text((160, y + oh / 2), o, font=of, fill=INK, anchor="lm", features=["-calt", "-liga"])
+        y += oh + 14
+    _footer(img, d, photo, name, role, page, total)
+    return img
+
+
+def _quiz_a(q, k, page, total, name, role, photo):
+    img = Image.new("RGB", (W, H), (240, 253, 244))
+    d = ImageDraw.Draw(img)
+    ans = q.get("answer", 0)
+    opts = q.get("options", [])
+    d.rounded_rectangle([60, 60, 380, 120], radius=30, fill=(22, 163, 74))
+    d.text((220, 90), f"ANSWER {k}: {'ABCD'[ans]}", font=F("Bold", 28), fill=(255, 255, 255), anchor="mm")
+    if ans < len(opts):
+        of = fit_font(d, opts[ans], lambda z: MONO(z), W - 160, 40, 22)
+        d.rounded_rectangle([60, 150, W - 60, 240], radius=18, fill=(255, 255, 255), outline=(22, 163, 74), width=4)
+        d.text((90, 195), opts[ans], font=of, fill=(21, 128, 61), anchor="lm", features=["-calt", "-liga"])
+    y = 280
+    d.text((60, y), "WHY, IN SIMPLE WORDS", font=F("Bold", 24), fill=(22, 163, 74))
+    wf, wl, ws = wrap_fit(d, q.get("why", ""), lambda z: F("Medium", z), W - 120, 330, 40, 26, 1.35)
+    y += 44
+    for l in wl:
+        d.text((60, y), l, font=wf, fill=INK)
+        y += ws * 1.35
+    y += 30
+    if q.get("fix"):
+        d.text((60, y), "THE RIGHT WAY", font=F("Bold", 24), fill=(22, 163, 74))
+        _terminal(d, 60, y + 40, W - 60, q["fix"], q.get("fix_output", ""), H - 180 - y - 40)
+    _footer(img, d, photo, name, role, page, total)
+    return img
+
+
+def quiz(out, v, name, role, photo):
+    qs = [q for q in v.get("questions", []) if q.get("question")][:4]
+    total = 2 * len(qs) + 2
+    img = Image.new("RGB", (W, H), (250, 204, 21))
+    d = ImageDraw.Draw(img)
+    d.text((W // 2, 140), v.get("label", "QUIZ").upper(), font=F("Bold", 34), fill=INK, anchor="mt")
+    tf, tl, ts = wrap_fit(d, v["title"], lambda z: F("Bold", z), W - 140, 420, 110, 60, 1.05)
+    y = 230
+    for l in tl:
+        d.text((W // 2, y), l, font=tf, fill=INK, anchor="mt")
+        y += ts * 1.05
+    sf, sl, ss = wrap_fit(d, v.get("subtitle", ""), lambda z: F("SemiBold", z), W - 160, 160, 40, 26, 1.25)
+    y += 30
+    for l in sl:
+        d.text((W // 2, y), l, font=sf, fill=(66, 32, 6), anchor="mt")
+        y += ss * 1.25
+    d.rounded_rectangle([W // 2 - 230, y + 50, W // 2 + 230, y + 130], radius=40, fill=INK)
+    d.text((W // 2, y + 90), "SWIPE TO PLAY  >>", font=F("Bold", 32), fill=(250, 204, 21), anchor="mm")
+    _footer(img, d, photo, name, role, 1, total)
+    pages = [img]
+    p = 2
+    for k, q in enumerate(qs, 1):
+        pages.append(_quiz_q(q, k, len(qs), p, total, name, role, photo))
+        pages.append(_quiz_a(q, k, p + 1, total, name, role, photo))
+        p += 2
+    pages.append(carousel_end(v.get("summary", []), v.get("question", ""), name, role, photo, total))
+    pages[0].save(out, quality=95)
+    pdf = Path(out).with_suffix(".pdf")
+    pages[0].save(pdf, save_all=True, append_images=pages[1:], resolution=150)
+    return pdf
+
+
+# 11. incident report: impact numbers, timeline, root cause, what to copy
+def incident(out, v, name, role, photo):
+    img = Image.new("RGB", (W, H), (255, 255, 255))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 210], fill=(127, 29, 29))
+    d.text((60, 40), "INCIDENT REPORT", font=MONO(26), fill=(254, 202, 202))
+    d.text((W - 60, 40), v.get("date", ""), font=MONO(26), fill=(254, 202, 202), anchor="ra")
+    tf, tl, ts = wrap_fit(d, v["title"], lambda z: F("Bold", z), W - 120, 120, 54, 32, 1.1)
+    y = 82
+    for l in tl:
+        d.text((60, y), l, font=tf, fill=(255, 255, 255))
+        y += ts * 1.1
+    y = 236
+    stats = v.get("stats", [])[:3]
+    if stats:
+        bw = (W - 120 - 20 * (len(stats) - 1)) // len(stats)
+        for i, s in enumerate(stats):
+            x = 60 + i * (bw + 20)
+            d.rounded_rectangle([x, y, x + bw, y + 130], radius=18, fill=(254, 242, 242))
+            nf = fit_font(d, s.get("value", ""), lambda z: F("Bold", z), bw - 30, 52, 26)
+            d.text((x + bw // 2, y + 22), s.get("value", ""), font=nf, fill=(185, 28, 28), anchor="mt")
+            lf, ll, lsz = wrap_fit(d, s.get("label", ""), lambda z: F("Medium", z), bw - 30, 50, 22, 15, 1.15)
+            ly = y + 84
+            for l in ll:
+                d.text((x + bw // 2, ly), l, font=lf, fill=SUB, anchor="mt")
+                ly += lsz * 1.15
+        y += 160
+    d.text((60, y), "TIMELINE", font=F("Bold", 24), fill=(185, 28, 28))
+    y += 40
+    ev = v.get("timeline", [])[:7]
+    rest = 330
+    eh = min(78, (H - 150 - rest - y) // max(len(ev), 1))
+    d.line([210, y + 10, 210, y + eh * len(ev) - 20], fill=(254, 202, 202), width=4)
+    for e in ev:
+        d.text((60, y + 4), e.get("time", ""), font=MONO(22), fill=INK)
+        d.ellipse([201, y + 8, 219, y + 26], fill=(220, 38, 38))
+        ef, el, es = wrap_fit(d, e.get("event", ""), lambda z: F("Medium", z), W - 310, eh - 6, 26, 17, 1.2)
+        yy = y
+        for l in el:
+            d.text((240, yy), l, font=ef, fill=INK)
+            yy += es * 1.2
+        y += eh
+    y += 10
+    for label, key, col, bg in (("ROOT CAUSE, IN SIMPLE WORDS", "cause", (185, 28, 28), (254, 242, 242)),
+                                ("WHAT ANY TEAM CAN COPY", "lesson", (21, 128, 61), (240, 253, 244))):
+        txt = v.get(key, "")
+        if isinstance(txt, list):
+            txt = "  •  ".join(txt)
+        bh = (H - 150 - y - 20) // 2 if key == "cause" else H - 150 - y
+        d.rounded_rectangle([60, y, W - 60, y + bh], radius=18, fill=bg)
+        d.text((84, y + 16), label, font=F("Bold", 22), fill=col)
+        tf2, tl2, ts2 = wrap_fit(d, txt, lambda z: F("Medium", z), W - 170, bh - 70, 28, 17, 1.25)
+        yy = y + 54
+        for l in tl2:
+            d.text((84, yy), l, font=tf2, fill=INK)
+            yy += ts2 * 1.25
+        y += bh + 20
+    name_card(img, d, photo, name, role, H - 130)
+    return _save(img, out)

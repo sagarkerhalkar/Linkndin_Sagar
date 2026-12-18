@@ -440,21 +440,24 @@ def change_series_draft(cfg, state, d, instructions):
     writer.update_learnings(f"He asked to improve a learning-series episode ({name} Day {ep}): {instructions}")
 
 
-def change_draft(cfg, state, d, instructions, new_format=False):
+def change_draft(cfg, state, d, instructions, new_format=False, quiet=False):
     if d.get("series"):
         return change_series_draft(cfg, state, d, instructions)
     topic = next((t for t in cfg["topics"] if t["key"] == d["topic"]), cfg["topics"][0])
     recent, approved = build_context(state)
     fmt = next_format(state) if new_format else None
+    vis = next_visual(state) if (new_format or state.get("force_visual") or d.get("visual")) else None
+    if vis and fmt and fmt.get("image") == "none":
+        fmt = None  # the new designs need an image
     openings = [x["text"].splitlines()[0][:140] for x in state["drafts"][-15:] if x.get("text") and x is not d]
     data = writer.write_post(topic, recent, [], now_local(cfg).date().isoformat(),
                              change_request=instructions, previous=d["text"], fmt=fmt,
-                             recent_openings=openings if new_format else None)
+                             recent_openings=openings if new_format else None, visual=vis)
     if writer.similarity(data["text"], d["text"]) > 0.6:  # came back nearly the same: force a real rewrite
         data = writer.write_post(topic, recent, [], now_local(cfg).date().isoformat(),
                                  change_request=instructions + " -- He says it keeps coming back the same. Write it "
                                  "fresh: new hook, new structure, new example, no reused sentences.",
-                                 previous=d["text"], fmt=next_format(state))
+                                 previous=d["text"], fmt=None, visual=vis)
     if new_format:
         try:
             recent_texts = [x["text"] for x in state["drafts"][-12:] if x.get("text") and x is not d]
@@ -462,13 +465,15 @@ def change_draft(cfg, state, d, instructions, new_format=False):
             if review["score"] < 8:
                 data = writer.write_post(topic, recent, [], now_local(cfg).date().isoformat(),
                                          change_request="Editor feedback (make it genuinely fresh): " + review["fix"],
-                                         previous=data["text"], fmt=fmt, recent_openings=openings)
+                                         previous=data["text"], fmt=fmt, recent_openings=openings, visual=vis)
         except Exception:
             traceback.print_exc()
     d.update(data)
     if fmt:
         d["format"], d["image_style"] = fmt["name"], fmt["image"]
         d.pop("photo_seed", None)
+    if vis and isinstance(data.get("visual"), dict):
+        d["image_style"] = "leader" if d.get("image_style") == "none" else d.get("image_style", "leader")
     d["feedback"].append(instructions)
     if d["status"] == "approved" and d.get("scheduled_date"):
         d["reserved_slot"] = [d["scheduled_date"], d["scheduled_time"]]  # same day/time once he re-approves
@@ -478,7 +483,8 @@ def change_draft(cfg, state, d, instructions, new_format=False):
         state["today_draft"] = d["id"]
     render(cfg, d, state=state)
     save_state(state)
-    send_draft(d, note="✏️ Updated as you asked.\n\n")
+    if not quiet:
+        send_draft(d, note="✏️ Updated as you asked.\n\n")
     writer.update_learnings(f"He asked to change a draft about '{d['subject']}': {instructions}")
 
 
@@ -841,6 +847,7 @@ def handle_message(cfg, state, msg):
     if text.lower() in ("/start", "/help", "help"):
         telegram.send_text(HELP)
         return
+    telegram.log("sagar", text)
     telegram.send_text("👍 Samajh raha hoon...")
     state["his_messages"] = (state.get("his_messages") or [])[-49:] + [text[:500]]
     if state.get("awaiting_edit"):
@@ -1114,6 +1121,7 @@ def process_telegram(cfg, state):
         cb = upd.get("callback_query")
         if cb:
             if telegram.CHAT["id"] and str(cb["from"]["id"]) == telegram.CHAT["id"]:
+                telegram.log("sagar", f"[tapped button] {cb.get('data')}")
                 try:
                     handle_button(cfg, state, cb)
                 except Exception as e:
@@ -1213,13 +1221,20 @@ def rewrite_requested(cfg, state):
                 slot = d.get("reserved_slot")
                 send_draft(d, note="✅ Aapka chuna hua version. " + (f"Approve dabao, {nice_date(slot[0])} {slot[1]} ko "
                                                                       "jayega.\n\n" if slot else "\n\n"))
+        for i in items.get("unschedule", []):  # back to pending, slot kept, nothing posts until he approves
+            d = find_draft(state, i)
+            if d and d["status"] == "approved":
+                if d.get("scheduled_date"):
+                    d["reserved_slot"] = [d["scheduled_date"], d.get("scheduled_time") or cfg["post_time"]]
+                d["status"], d["scheduled_date"] = "pending", None
+                save_state(state)
         for it in items.get("change", []):
             d = find_draft(state, it["id"])
             if d and d["status"] in ("pending", "approved"):
                 try:
                     if it.get("visual"):
                         state["force_visual"] = it["visual"]
-                    change_draft(cfg, state, d, it["instructions"])
+                    change_draft(cfg, state, d, it["instructions"], quiet=bool(it.get("quiet")))
                 except Exception:
                     traceback.print_exc()
         items = items.get("rewrite", [])

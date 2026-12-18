@@ -1,0 +1,3 @@
+{"unschedule": [50],
+ "change": [{"id": 49, "visual": "chat", "quiet": true, "instructions": "Fresh new version in the chat-comic format: a colleague asks simple questions about this GitHub Copilot model retirement news and Sagar answers in plain everyday words with one concrete example. Short, simple, his own view, no lecture, no invented personal stories."}],
+ "rewrite": []}

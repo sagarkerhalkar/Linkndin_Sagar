@@ -19,6 +19,22 @@ def chat_id():
     return CHAT["id"]
 
 
+def log(who, text):
+    """Keep the last 120 Telegram lines (his messages, button taps, bot replies) in data/chatlog.json so the
+    setup chat can read exactly what was said."""
+    import json
+    from datetime import datetime, timedelta, timezone
+    from .common import ROOT
+    p = ROOT / "data" / "chatlog.json"
+    try:
+        items = json.loads(p.read_text()) if p.exists() else []
+    except Exception:
+        items = []
+    t = datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%d %b %H:%M")
+    items = (items + [{"t": t, "who": who, "text": str(text)[:1500]}])[-120:]
+    p.write_text(json.dumps(items, ensure_ascii=False, indent=0))
+
+
 def get_updates(offset):
     r = requests.get(_url("getUpdates"), params={"offset": offset, "timeout": 0}, timeout=30)
     r.raise_for_status()
@@ -26,6 +42,7 @@ def get_updates(offset):
 
 
 def send_text(text):
+    log("bot", text)
     for i in range(0, len(text), 4000):  # Telegram limit is 4096 chars
         r = requests.post(_url("sendMessage"), data={"chat_id": chat_id(), "text": text[i:i + 4000],
                                                      "disable_web_page_preview": "true"}, timeout=30)
@@ -33,6 +50,7 @@ def send_text(text):
 
 
 def send_photo(path, caption=""):
+    log("bot", f"[photo {path}] {caption}")
     with open(path, "rb") as f:
         r = requests.post(_url("sendPhoto"), data={"chat_id": chat_id(), "caption": caption[:1000]},
                           files={"photo": f}, timeout=60)
@@ -40,6 +58,7 @@ def send_photo(path, caption=""):
 
 
 def send_file(path, caption=""):
+    log("bot", f"[file {path}] {caption}")
     """Carousel PDF as a document, GIF as an animation, so he sees exactly what will be posted."""
     method, field = ("sendAnimation", "animation") if str(path).lower().endswith(".gif") else ("sendDocument", "document")
     with open(path, "rb") as f:
@@ -49,6 +68,7 @@ def send_file(path, caption=""):
 
 
 def send_buttons(text, rows):
+    log("bot", text)
     """rows = [[(label, callback_data), ...], ...] shown as tap buttons under the message."""
     import json
     kb = {"inline_keyboard": [[{"text": l, "callback_data": c} for l, c in row] for row in rows]}

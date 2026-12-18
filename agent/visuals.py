@@ -886,6 +886,8 @@ def _gq(q, k, n, page, total, name, role, photo, reveal=None, countdown=None):
     if q.get("line_numbers"):
         code = "\n".join(f"{i + 1:>2}  {c}" for i, c in enumerate(code.splitlines()))
         y = _terminal(d, 60, y, W - 60, "", code, 420)
+    elif len(code.splitlines()) > 1:  # a small script: show it as written, no $ prompts
+        y = _terminal(d, 60, y, W - 60, "", code, 420)
     else:
         y = _terminal(d, 60, y, W - 60, code, "", 420)
     y += 26

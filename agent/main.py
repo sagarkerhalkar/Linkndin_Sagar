@@ -1246,6 +1246,17 @@ def rewrite_requested(cfg, state):
             nexttoppers_analysis(cfg, state, force=True)
         if "hold" in items:  # True: new drafts are made but not sent until checked (then 'resend_after')
             state["hold_sends"] = HOLD["on"] = bool(items["hold"])
+        for i in items.get("delete_posted", []):  # he chose to remove a published post from LinkedIn
+            d = find_draft(state, i)
+            if d and d["status"] == "posted" and d.get("posted_urn"):
+                try:
+                    linkedin.delete_post(d["posted_urn"])
+                    d["status"], d["deleted_urn"] = "deleted", d.pop("posted_urn")
+                    save_state(state)
+                    telegram.send_text(f"🗑️ #{d['id']} {d['subject']} LinkedIn se delete kar diya (aapke kehne par).")
+                except Exception as e:
+                    traceback.print_exc()
+                    telegram.send_text(f"⚠️ #{i} delete nahi ho paya: {str(e)[:200]}")
         for i in items.get("cancel", []):  # he cancelled it: never posts
             d = find_draft(state, i)
             if d and d["status"] in ("pending", "approved"):

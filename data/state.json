@@ -1790,74 +1790,115 @@
       "created": "2026-12-18T10:50+05:30",
       "scheduled_date": null,
       "feedback": [
-        "He wants a fresh new version in the new chat-comic format: a colleague asks a simple question about this news and Sagar answers in plain words with one concrete example. Simple words, his own view, no lecture, no invented personal stories."
+        "He wants a fresh new version in the new chat-comic format: a colleague asks a simple question about this news and Sagar answers in plain words with one concrete example. Simple words, his own view, no lecture, no invented personal stories.",
+        "Fresh new version in the chat-comic format: a colleague asks simple questions about this GitHub Copilot model retirement news and Sagar answers in plain everyday words with one concrete example. Short, simple, his own view, no lecture, no invented personal stories."
       ],
-      "subject": "Reviewswap Copilot retirement chat",
-      "headline": "Your AI reviewer changed. Did anyone notice?",
-      "subline": "GitHub retired six Copilot models this month. The risk is the missing comment.",
-      "statement": "A model name in a config file is a dependency with an expiry date. Test the new one on bugs you already know.",
-      "big_number": "6",
-      "big_number_label": "Copilot models GitHub set to retire in December",
+      "subject": "Modelswap loud versus quiet",
+      "headline": "Your PR reviewer changed. Did anyone notice?",
+      "subline": "GitHub retired five Copilot models on 14 Dec. Kimi K3 goes today.",
+      "statement": "A red job gets fixed by lunch. A quiet model swap is a new reviewer nobody interviewed.",
+      "big_number": "5",
+      "big_number_label": "Copilot models GitHub retired on 14 December",
       "points": [
-        "Find hard-coded model names first",
-        "Newer model can miss your bug",
-        "Test swaps on known bugs"
+        "Find the model name first",
+        "Quiet swaps hide missed bugs",
+        "Test with bugs you know"
       ],
-      "viral_tip": "Tuesday ya Wednesday 8 AM IST pe post karo, US aur UK dono ki morning cover ho jayegi. First comment mein grep command aur sample output paste karo, taaki engineers turant copy karke chala sakein.",
-      "scene": "Sitting at a wooden café-style table in a bright Bengaluru tech-park cafeteria, light grey kurta-style shirt, laptop open beside a cutting chai, half-turned towards a colleague mid-conversation, relaxed and thoughtful.",
-      "text": "GitHub turned off five Copilot models on 14 December, and its changelog says Kimi K3 goes today. If your code review runs on one of them, a different model may have been reviewing your PRs this week.\n\nHere's roughly how I'd answer if a teammate pinged me about it.\n\n💬 \"Do we need to do anything?\"\n→ Start by finding where the old name is written. Running grep -rnE \"haiku|flash|grok|kimi\" .github/ infra/ gives you file and line, something like review.yml:14: model: claude-haiku-4.5. Changing that string takes a minute.\n\n💬 \"So what's the catch?\"\n→ On Business and Enterprise plans, GitHub says suggested replacements such as Claude Haiku 5.5, Gemini 4 Carbon and Grok 4.7 are on by default unless an admin turned that off. Your reviewer can change without anyone on the team opening a PR.\n\n💬 \"Isn't newer always better?\"\n→ Maybe on benchmarks. Your bugs are a different test. Say a query drops WHERE batch_id = 42 and returns marks for every student instead of one class. It compiles and passes tests on seed data, so a reviewer is the only thing that catches it. If the new model stops flagging that, nothing turns red. The comment just never shows up.\n\n💬 \"How would you even notice?\"\n→ I haven't fully worked that out. My plan is to replay a month of merged PRs through both models and diff the comments. Because a missing comment looks exactly like a clean PR, I'll also plant a few known bugs and count which model finds each one.\n\nMy current position is that a model name in a config file is a dependency with an expiry date. I handle a model swap the way I'd handle a database upgrade: before we trust it, it has to find bugs we already know about.\n\n#GitHubCopilot #AI #AIAgents #CodeReview #DevOps #SoftwareEngineering #TechLeadership #CTO #Technology",
+      "viral_tip": "Post kar do 8 AM IST pe. First comment me GitHub ka 13 Nov wala changelog line daalo: \"Kimi K3: replacement to be announced\". Usse thread me debate shuru hogi.",
+      "scene": "sitting at a wooden café table in Bengaluru with a laptop showing a chat window, light blue linen shirt, leaning forward and explaining something to a colleague across the table, relaxed but focused mood",
+      "text": "If your Copilot code review pins Kimi K3, the job starts failing today. If it pinned Grok 4.6, it has been running on Grok 4.7 since 14 December and probably nobody noticed.\n\nGitHub retired five Copilot models that day. Kimi K3 follows today, 18 Dec, after GitHub moved its date. A teammate asking me about it would get roughly this.\n\n💬 \"Will our stuff break?\"\n→ Depends on which model you've configured, so check that first:\ngrep -rnE \"kimi-k3|haiku-4.5|grok-4.6\" .github/\nYou'll get output like review.yml:14: model: kimi-k3\n\n💬 \"Why does the model matter?\"\n→ For Grok 4.6, Haiku 4.5 and three others, GitHub says Business and Enterprise orgs get the replacement turned on by default, so Grok 4.6 becomes Grok 4.7 without anyone opening a PR. Kimi K3 is different. GitHub's November notice listed its replacement as \"to be announced\", and reports say Kimi K3.1 Pro, out since 15 Dec, needs an admin to enable it.\n\n💬 \"Isn't a failing job worse?\"\n→ I'd take the failing job every time. A red pipeline gets fixed by lunch, while a quiet swap leaves you with a reviewer nobody has tested.\n\n💬 \"What could the new one miss?\"\n→ Say a PR changes GET /results/:id and drops the check that the student owns that id. The tests still pass, but now any logged-in student can read anyone's marks. If the new model misses that, the PR looks clean and nothing anywhere throws an error.\n\n💬 \"So what would you do?\"\n→ Plant 5 bugs we already know about in a test branch and run both models against it. If the new one finds fewer, it isn't reviewing our code yet. A model name in config is a dependency with an expiry date, and I'd test the swap the way I'd test a database upgrade.\n\nIf your org let the Grok 4.7 swap through without a test like that, I'm curious what convinced you it was safe.\n\n#GitHubCopilot #AI #CodeReview #DevOps #SoftwareEngineering #AppSec #TechLeadership #CTO #Technology",
       "sources": [
-        "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
-        "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/"
+        "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+        "https://www.datastudios.org/post/github-copilot-kimi-k3-1-pro-2-10-per-1m-tokens-kimi-k3-retires-december-18",
+        "https://letsdatascience.com/news/github-copilot-adds-moonshot-ais-open-weight-kimi-k31-pro-bea40e47",
+        "https://neomanex.com/news/github-copilot-drops-fable-5-haiku-4-5-gemini-argon-grok-4-6-kimi-k3-dec-14"
       ],
       "format": "text only",
-      "image_style": "none",
+      "image_style": "leader",
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 882820,
       "theme": "dark",
-      "image": null,
+      "image": "data/images/post-49-882820.jpg",
       "cards": [
         {
-          "title": "grep -rnE \"haiku|flash|grok\"",
-          "body": "Finds every hard-coded model name and prints the file and line number"
+          "title": "grep -rnE \"kimi-k3|grok-4.6\"",
+          "body": "Shows which file and line still name a retired model, e.g. review.yml:14"
         },
         {
-          "title": "model: claude-haiku-4.5",
-          "body": "One config line like this pins your reviewer to a model GitHub can switch off"
+          "title": "Grok 4.6 → Grok 4.7",
+          "body": "GitHub's suggested replacement. On Business/Enterprise it is on by default"
         },
         {
-          "title": "14 Dec + 18 Dec",
-          "body": "Five models were deprecated on 14 Dec. Kimi K3 follows on 18 Dec, per GitHub"
+          "title": "Haiku 4.5 → Haiku 5.5",
+          "body": "Also turned on by default for orgs, unless an admin turned that default off"
         },
         {
-          "title": "Default-on replacements",
-          "body": "Business and Enterprise get suggested replacements enabled unless an admin turned that off"
+          "title": "Kimi K3: replacement \"TBA\"",
+          "body": "GitHub's November notice named no replacement. Its date moved to 18 Dec"
         },
         {
-          "title": "WHERE batch_id = 42",
-          "body": "Drop this filter and the query returns every student's marks. It still compiles and passes"
+          "title": "Kimi K3.1 Pro: admin opt-in",
+          "body": "Out since 15 Dec. Reports say Business/Enterprise admins must enable it"
         },
         {
-          "title": "Silent miss",
-          "body": "If the new model stops flagging a bug, nothing goes red. The comments just stop"
+          "title": "Loud vs quiet failure",
+          "body": "A failing job gets noticed. A swapped reviewer just leaves fewer comments"
         },
         {
-          "title": "Replay merged PRs",
-          "body": "Run the same month of PRs through the old and new model, then compare their comments"
+          "title": "Plant 5 known bugs",
+          "body": "Run the old and new model on the same branch and count which bugs each one finds"
         },
         {
-          "title": "Planted known bugs",
-          "body": "Seed bugs you already know about, then count which model catches each one"
+          "title": "Model name = dependency",
+          "body": "It has an expiry date. Treat a swap like a database upgrade: test it before you trust it"
         }
-      ]
+      ],
+      "visual": {
+        "type": "chat",
+        "channel": "dev-review",
+        "title": "\"Copilot retired models. Do we care?\"",
+        "junior": "Junior engineer",
+        "junior_initials": "JE",
+        "messages": [
+          {
+            "from": "junior",
+            "text": "GitHub retired some Copilot models this week. Does that affect our PR reviews?"
+          },
+          {
+            "from": "senior",
+            "text": "First check whether our config names one of them. This shows the file and line.",
+            "code": "$ grep -rnE \"kimi-k3|haiku-4.5|grok-4.6\" .github/\n.github/workflows/review.yml:14:  model: kimi-k3"
+          },
+          {
+            "from": "junior",
+            "text": "Found it. If the model is gone, will the job fail?"
+          },
+          {
+            "from": "senior",
+            "text": "For Kimi K3 it probably fails loudly, and that's the good case. For Grok 4.6, GitHub switches orgs to Grok 4.7 by default. Nobody gets told."
+          },
+          {
+            "from": "junior",
+            "text": "So the risky one is the swap that happens quietly?"
+          },
+          {
+            "from": "senior",
+            "text": "Yes. Plant 5 bugs you already know about, run both models, and count how many each one finds. If the new one finds fewer, it doesn't review our code."
+          },
+          {
+            "from": "junior",
+            "text": "Got it. A model name is a dependency with an expiry date, so test the new one before trusting it."
+          }
+        ]
+      }
     },
     {
       "id": 50,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 5",
-      "status": "approved",
+      "status": "pending",
       "created": "2026-12-18T12:28+05:30",
-      "scheduled_date": "2026-12-19",
+      "scheduled_date": null,
       "feedback": [
         "Redo Day 5 (loops) in a DIFFERENT style from Day 4 (not the '3 beliefs/assumptions' list). Richer and more useful for engineers worldwide, every command correct, with 8 infographic cards.",
         "Redo Day 5 (bash loops) to the standard of the top DevOps creators he showed: strong hook, a scannable list of real loop patterns, one punchy line, one question; rich cheat-sheet image. Different from earlier versions.",
@@ -2012,7 +2053,11 @@
         "question": "Comment your score out of 4, and the level that got you."
       },
       "scheduled_time": "15:00",
-      "media": "data/images/post-50-262380.pdf"
+      "media": "data/images/post-50-262380.pdf",
+      "reserved_slot": [
+        "2026-12-19",
+        "15:00"
+      ]
     }
   ],
   "last_reminder_date": null,
@@ -2214,6 +2259,5 @@
     ]
   },
   "today_draft": 30,
-  "visual_index_series": 1,
-  "force_visual": "chat"
+  "visual_index_series": 1
 }

@@ -138,5 +138,15 @@
 "t": "18 Dec 16:27",
 "who": "bot",
 "text": "🗑️ #30 Resolver cache failover night LinkedIn se delete kar diya (aapke kehne par)."
+},
+{
+"t": "18 Dec 16:34",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-53-782589.jpg] 📝 Draft #53 · Agentmerge human switch off"
+},
+{
+"t": "18 Dec 16:34",
+"who": "bot",
+"text": "🖼️ #53 naye format me (photo cover, chat comic nahi). Kal 9 AM. Approve karo to post hoga.\n\nDraft #53 · Agentmerge human switch off\n\nCopilot can now answer \"why is retry set to 5?\" with a commit.\nThat's the one Agent Merge switch I'd leave off, and the reason isn't the code.\n\n✅ Failed checks → ON. When a GitHub Actions run fails on a lint error or a missing import, that's routine work.\n✅ Merge conflicts → ON. Two people edited the same deploy.yaml. Untangling that is mechanical, about as hard as merging two copies of one shopping list.\n✅ Copilot review comments → ON. A machine wrote the comment, so I'm fine letting a machine act on it.\n❌ Human review comments → OFF. When a senior asks that question, they want the junior's thinking. \"The video API times out twice under load, so 5 covers it\" is a real answer. So is \"I copied it from another service.\" A commit that quietly changes 5 to 3 answers nothing, and the same guess shows up again in the next service.\n🤔 Code scanning alerts → UNSURE. SQL injection means user input gets run as database code. If CodeQL flags it, the right fix is a parameterised query: cursor.execute(sql, (user_id,)) passes the input separately, so it never becomes part of the SQL text. A lazy fix just makes the alert disappear. I haven't seen enough of the agent's fixes to know which one it reaches for.\n\nGitHub itself says Agent Merge doesn't replace human review. Whoever opened the PR still owns every line the agent pushes.\n\nSo I'm turning on the first thr"
 }
 ]

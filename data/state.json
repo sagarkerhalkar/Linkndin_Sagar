@@ -2293,57 +2293,57 @@
       "created": "2026-12-18T15:02+05:30",
       "scheduled_date": null,
       "feedback": [
-        "Keep this exact topic and wording style, but the image must show the SAME story: a chat comic where the senior asks 'why is retry set to 5 here?', the junior explains, and Sagar's point that the agent should not answer human review questions for the junior. Simple words. Keep the strong opening."
+        "Keep this exact topic and wording style, but the image must show the SAME story: a chat comic where the senior asks 'why is retry set to 5 here?', the junior explains, and Sagar's point that the agent should not answer human review questions for the junior. Simple words. Keep the strong opening.",
+        "Same topic and the same strong opening, but NOT a chat comic this time (he wants every post to look different). Use the bold photo cover: big claim on top, one key line highlighted. Simple words; keep the facts."
       ],
-      "subject": "Retryfive human review agent",
-      "headline": "Why is retry set to 5?",
-      "subline": "Copilot Agent Merge can now act on human review comments. I'd keep that off.",
-      "statement": "A review comment from a person is a question for a person. A commit can change the number but not explain it.",
-      "big_number": "5",
-      "big_number_label": "kinds of fixes Agent Merge can now do",
+      "subject": "Agentmerge human switch off",
+      "headline": "One Copilot switch I'd leave off",
+      "subline": "Agent Merge fixes PR blockers now. Human review comments should stay human.",
+      "statement": "A commit that quietly changes 5 to 3 answers nothing. The senior asked for the junior's reasoning.",
+      "big_number": "15 Dec",
+      "big_number_label": "Agent Merge started acting on human review comments",
       "cards": [
         {
-          "title": "Watch and fix",
-          "body": "Agent Merge button on a PR. Copilot pushes fixes for blockers but never merges.",
-          "body_note": ""
+          "title": "Agent Merge (15 Dec)",
+          "body": "According to GitHub, Copilot watches a PR and fixes only the blockers you switch on."
         },
         {
           "title": "Failed checks → ON",
-          "body": "A red GitHub Actions run is routine work. A safe job for the agent."
+          "body": "A red GitHub Actions run from a lint error or missing import is routine to fix."
         },
         {
           "title": "Merge conflicts → ON",
-          "body": "Two people edited the same deploy.yaml. That's mechanical work, no judgement needed."
+          "body": "Two people edited the same deploy.yaml. Untangling the edits is mechanical."
         },
         {
-          "title": "Copilot review → ON",
-          "body": "A machine wrote the comment, so a machine can act on it."
+          "title": "Copilot comments → ON",
+          "body": "A machine wrote the review comment, so a machine can act on it."
         },
         {
-          "title": "Human review → OFF",
-          "body": "The senior wants to hear the junior's reasoning, not just see a new number."
+          "title": "Human comments → OFF",
+          "body": "The senior wants the junior's reasoning, not a commit that changes 5 to 3."
         },
         {
           "title": "Code scanning → UNSURE",
-          "body": "A CodeQL SQL injection needs a parameterised query, not something that only hides the alert."
+          "body": "If CodeQL flags SQL injection, the right fix is a parameterised query, not hiding the alert."
         },
         {
-          "title": "cursor.execute(sql, (id,))",
-          "body": "A parameterised query passes user input separately, so it never becomes SQL text."
+          "title": "execute(sql, (user_id,))",
+          "body": "User input is passed separately, so it never becomes part of the SQL text."
         },
         {
-          "title": "PR author owns it",
-          "body": "Every line the agent pushes still belongs to the person who opened the PR."
+          "title": "PR author owns every line",
+          "body": "GitHub says Agent Merge doesn't replace human review."
         }
       ],
       "points": [
-        "Bots fix pipelines and conflicts",
-        "Humans answer human questions",
-        "Read every agent commit"
+        "Three switches on, one off",
+        "Human comments need human answers",
+        "PR author owns agent commits"
       ],
-      "viral_tip": "Post karo 9 AM IST pe. First comment mein likho: 'Five switches: which ones have you turned on?' Kisi senior engineer ya engineering manager ko tag karo jo code review culture pe likhta hai.",
-      "scene": "Sagar sitting beside a junior engineer at a shared desk in a bright Indian tech office, pointing at a pull request on a laptop screen, light blue shirt with sleeves rolled up, relaxed mentoring mood",
-      "text": "\"Why is retry set to 5 here?\" used to get you the junior's reasoning.\nSince 15 December, Copilot can answer it with a commit instead. That's the switch I'd leave off.\n\n✅ Failed checks → ON. A red GitHub Actions run is routine.\n✅ Merge conflicts → ON. Two people editing the same deploy.yaml is mechanical, and nobody needs to think hard to untangle it.\n✅ Copilot review comments → ON. A machine wrote the comment, so letting a machine act on it seems fair.\n❌ Human review comments → OFF. The senior wants the junior's reasoning. \"The video API times out twice under load, so 5 covers it\" is a useful reply. So is \"I copied it from another service.\" A commit that changes 5 to 3 gives the senior nothing to go on, and the same habit turns up again in the next service.\n🤔 Code scanning alerts → UNSURE. If CodeQL flags a SQL injection, the proper fix is a parameterised query: user input is passed separately, as in cursor.execute(sql, (user_id,)), so it never becomes SQL text. A lazy fix just makes the alert go away. I haven't seen enough of the agent's fixes yet to know which one it reaches for.\n\nWhichever switches you turn on, whoever opened the PR still owns every line the agent pushes.\n\nI'm starting with the first three switches on a few internal tools repos. The code behind Next Toppers' live classes stays out for now. For two weeks I'll read every commit the agent pushes, then write up what it got right and what it got wrong.\n\n#GitHubCopilot #CodeReview #DevOps #AI #TechLeadership #CTO #EngineeringCulture #EdTech #Technology",
+      "viral_tip": "Tuesday ya Wednesday ko 9 AM IST pe post karo. First comment mein GitHub changelog ka link daalo aur ek line likho: \"Code scanning wala switch kisne ON kiya hai? Agent ka fix kaisa tha?\" Is se engineers apna experience share karenge.",
+      "scene": "Sagar sits at a wooden desk in a quiet, warmly lit office, reviewing a pull request on two monitors. He wears a light blue shirt with rolled sleeves, rests his chin on one hand and looks thoughtful and calm.",
+      "text": "Copilot can now answer \"why is retry set to 5?\" with a commit.\nThat's the one Agent Merge switch I'd leave off, and the reason isn't the code.\n\n✅ Failed checks → ON. When a GitHub Actions run fails on a lint error or a missing import, that's routine work.\n✅ Merge conflicts → ON. Two people edited the same deploy.yaml. Untangling that is mechanical, about as hard as merging two copies of one shopping list.\n✅ Copilot review comments → ON. A machine wrote the comment, so I'm fine letting a machine act on it.\n❌ Human review comments → OFF. When a senior asks that question, they want the junior's thinking. \"The video API times out twice under load, so 5 covers it\" is a real answer. So is \"I copied it from another service.\" A commit that quietly changes 5 to 3 answers nothing, and the same guess shows up again in the next service.\n🤔 Code scanning alerts → UNSURE. SQL injection means user input gets run as database code. If CodeQL flags it, the right fix is a parameterised query: cursor.execute(sql, (user_id,)) passes the input separately, so it never becomes part of the SQL text. A lazy fix just makes the alert disappear. I haven't seen enough of the agent's fixes to know which one it reaches for.\n\nGitHub itself says Agent Merge doesn't replace human review. Whoever opened the PR still owns every line the agent pushes.\n\nSo I'm turning on the first three switches, and only for a few internal tools repos. The code behind Next Toppers' live classes stays out for now. For two weeks I'll read every commit the agent pushes, then write up what it got right and what it got wrong.\n\n#GitHubCopilot #CodeReview #DevOps #AI #TechLeadership #CTO #EngineeringCulture #EdTech #SoftwareEngineering #Technology #Leadership #DigitalTransformation",
       "visual": {
         "type": "chat",
         "channel": "pr-reviews",
@@ -2379,9 +2379,9 @@
         ]
       },
       "sources": [
-        "https://letsdatascience.com/news/github-agent-merge-in-the-cloud-adds-review-fixes-and-org-wi-f5a0a96b",
-        "https://www.neoteo.com/en/github-announces-broader-cloud-fixes-for-agent-merge",
-        "https://ai-tldr.dev/releases/github-copilot-agent-merge-review-fixes/"
+        "https://blog.github.com/changelog/2026-12-15-agent-merge-in-the-cloud-adds-review-fixes-and-easier-rollout-at-scale/",
+        "https://docs.github.com/en/copilot/how-tos/copilot-on-github/use-copilot-agents/watch-and-fix-pull-requests",
+        "https://windowsforum.com/news/github-copilot-agent-merge-adds-review-fixes-security-alerts-and-automatic-enrollment.457050/"
       ],
       "format": "new thing + how I'd use it",
       "image_style": "terminal",

@@ -375,8 +375,20 @@ def cover(out, top_label, headline, highlight, sub, name, role, photo, page=""):
     return _save(img, out)
 
 
+def _plain_arrows(x):
+    """Poppins has no → glyph; use -> so nothing renders as an empty box."""
+    if isinstance(x, str):
+        return x.replace("→", "->").replace("⇒", "=>")
+    if isinstance(x, list):
+        return [_plain_arrows(i) for i in x]
+    if isinstance(x, dict):
+        return {k: _plain_arrows(i) for k, i in x.items()}
+    return x
+
+
 def render_visual(out, v, name, role, photo):
     """v = {'type': ..., ...} as written by the writer."""
+    v = _plain_arrows(v)
     t = v.get("type")
     if t == "table":
         return table(out, v["title"], v.get("subtitle", ""), v.get("rows", []), name, role, photo)
@@ -399,6 +411,20 @@ def render_visual(out, v, name, role, photo):
 
 
 # 7. swipeable carousel (LinkedIn document post): cover + one idea per slide with a real example + summary
+def _wrap_mono(d, t, f, inner):
+    out = []
+    while d.textlength(t, font=f) > inner:
+        cut = len(t)
+        while cut > 1 and d.textlength(t[:cut], font=f) > inner:
+            cut -= 1
+        sp = t.rfind(" ", 0, cut)
+        cut = sp if sp > 8 else cut
+        out.append(t[:cut])
+        t = "    " + t[cut:].lstrip()
+    out.append(t)
+    return out
+
+
 def _terminal(d, x0, y0, x1, cmd, output, max_h):
     """Dark terminal box: $ command, then its real output; long lines wrap instead of shrinking. Returns bottom y."""
     cl = [c for c in (cmd or "").splitlines() if c.strip()]
@@ -549,10 +575,15 @@ def terminal_gif(out, v, name, role, photo):
     frames, durs = [], []
     shown = []  # (text, colour)
 
+    inner = tx1 - tx0 - 60
+
+    def wrapped(items):
+        return [(w, col) for t, col in items for w in _wrap_mono(d, t, f, inner)]
+
     def frame(note, cursor_line=None, hold=90):
         img = base.copy()
         dd = ImageDraw.Draw(img)
-        lines = (shown + ([cursor_line] if cursor_line else []))[-maxl:]
+        lines = wrapped(shown + ([cursor_line] if cursor_line else []))[-maxl:]
         y = ty0 + 64
         for t, col in lines:
             dd.text((tx0 + 30, y), clip(dd, t, f, tx1 - tx0 - 60), font=f, fill=col, features=["-calt", "-liga"])

@@ -383,8 +383,9 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
                      f"\n\nHis change request (may be Hinglish): {change_request}\nRewrite it accordingly. Keep the SAME "
                      "subject and topic and improve the content (unless he explicitly names a different topic).")
     if visual:
-        parts.append(f"Also add a key \"visual\" for the post image, built from the post's own content (every fact and "
-                     f"command must be correct): {VISUAL_SPECS[visual]}")
+        parts.append(f"Also add a key \"visual\" for the post image. It must show the SAME story and points as this "
+                     f"post (never a different topic or a generic quiz), and every fact and command must be correct: "
+                     f"{VISUAL_SPECS[visual]}")
     parts.append(POST_SCHEMA_HINT)
     tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 6}]
     text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}], tools=tools)

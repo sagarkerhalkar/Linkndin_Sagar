@@ -412,8 +412,13 @@ def make_lane_draft(cfg, state, lane, iso, t, note=""):
         return new_draft(cfg, state, topic=topic, slot=(iso, t), lane=lane["key"], note=note)
     except Exception as e:
         traceback.print_exc()
-        telegram.send_text(f"⚠️ {lane['key']} draft fail hua, dobara try karunga: {str(e)[:150]}")
-        state["lane_done"].pop(f"{iso}:{lane['key']}", None)
+        fails = state.setdefault("lane_fails", {})
+        k = f"{iso}:{lane['key']}"
+        fails[k] = fails.get(k, 0) + 1
+        if fails[k] < 3:  # try again on the next run, at most 3 times
+            state["lane_done"].pop(k, None)
+        else:
+            telegram.send_text(f"⚠️ {lane['key']} draft {nice_date(iso)} nahi ban paya. 'next draft' likho to dobara banaunga.")
         return None
 
 

@@ -2175,8 +2175,8 @@
       "created": "2026-12-18T14:10+05:30",
       "scheduled_date": null,
       "feedback": [],
-      "subject": "Gatesweep Kubernetes 1.38 removals",
-      "headline": "Kubernetes 1.38 deleted 12 feature switches",
+      "subject": "Kubernetes 1.38 simple",
+      "headline": "Kubernetes 1.38 in simple words",
       "subline": "The features stay. A kubelet still setting a removed switch won't start.",
       "statement": "We hold 1.38 until that line prints nothing on every node.",
       "big_number": "12",
@@ -2222,23 +2222,68 @@
       ],
       "viral_tip": "Post karo 6 PM IST. First comment mein poori 12-gate list paste karo (removed-gates.txt ka content), engineers copy karenge aur reply karenge. Kisi platform engineer friend ko tag karo jo self-managed clusters chalata hai.",
       "scene": "Sagar seated at a wooden workbench in a small on-prem server room, rack lights glowing behind him, grey henley with sleeves pushed up, laptop open on a terminal, looking at the camera with a calm, focused half-smile.",
-      "text": "Kubernetes 1.38 kept NodeSwap and DynamicResourceAllocation but deleted the feature gates that turn them on.\n\nThey're 2 of the 12 gates the 16 December release removed, according to the Kubernetes blog. If a kubelet's config still sets any of them, that kubelet won't start.\n\nWe put all 12 names in one file and check every node with a single line:\ngrep -rnwFf removed-gates.txt /etc/kubernetes /var/lib/kubelet\n\nWe're holding 1.38 until that prints nothing on every node.\n\n#Kubernetes #SRE #PlatformEngineering #DevOps #TechNews #CloudComputing #Technology #Innovation",
+      "text": "Kubernetes 1.38 is out (16 December, \"The Lotus of the Heart\"). It has 69 changes: 12 are now stable, 28 moved to beta and 29 are new.\n\nHere's the one I'd look at first, in simple words 👇\n\n✅ Pod-level resources are now stable. Until now you set CPU and memory for each container. Now you can give the whole Pod one shared limit, and the containers inside share it:\nspec:\n  resources:\n    limits:\n      cpu: \"2\"\n      memory: 2Gi\n\n✅ In-place Pod-level resize is stable too. You can change a Pod's CPU and memory without recreating it.\n\n✅ Both are on by default on Linux nodes.\n\n⚠️ If your nodes use swap in LimitedSwap mode, the release notes ask you to read the swap change before you upgrade.\n\nWhat I'd check first is which version my nodes are on:\nkubectl get nodes\nNAME     STATUS   ROLES    AGE   VERSION\nnode-1   Ready    <none>   40d   v1.37.2\n\nResizing a busy app without a restart is a real win for production.\n\nWill you move to pod-level limits, or keep limits per container?\n\n#Kubernetes #CloudNative #DevOps #SRE #PlatformEngineering #CloudComputing #K8s #TechNews #Technology #Containers",
       "sources": [
-        "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
-        "https://raw.githubusercontent.com/kubernetes/kubernetes/master/CHANGELOG/CHANGELOG-1.38.md",
-        "https://www.kubernetes.dev/resources/release/"
+        "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/"
       ],
       "format": "short take",
-      "image_style": "quote",
+      "image_style": "leader",
       "lane": "it_news",
       "reserved_slot": [
         "2026-12-18",
         "18:00"
       ],
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 221649,
-      "theme": "light",
-      "image": "data/images/post-52-221649.jpg"
+      "theme": "dark",
+      "image": "data/images/post-52-703839.jpg",
+      "old_texts": [
+        "Kubernetes 1.38 kept NodeSwap and DynamicResourceAllocation but deleted the feature gates that turn them on.\n\nThey're 2 of the 12 gates the 16 December release removed, according to the Kubernetes blog. If a kubelet's config still sets any of them, that kubelet won't start.\n\nWe put all 12 names in one file and check every node with a single line:\ngrep -rnwFf removed-gates.txt /etc/kubernetes /var/lib/kubelet\n\nWe're holding 1.38 until that prints nothing on every node.\n\n#Kubernetes #SRE #PlatformEngineering #DevOps #TechNews #CloudComputing #Technology #Innovation"
+      ],
+      "visual": {
+        "type": "carousel",
+        "label": "IT News · Kubernetes 1.38",
+        "title": "Kubernetes 1.38 in simple words",
+        "highlight": "One shared limit for the whole Pod",
+        "subtitle": "Released 16 Dec 2026",
+        "slides": [
+          {
+            "title": "What's in 1.38",
+            "simple": "69 changes in total: 12 are now stable (ready for production), 28 moved to beta, 29 are brand new (alpha).",
+            "example": "",
+            "output": "Stable: 12\nBeta:   28\nAlpha:  29",
+            "analogy": "Stable means the feature is finished and safe to rely on."
+          },
+          {
+            "title": "Pod-level resources",
+            "simple": "Before: CPU and memory set for each container. Now: one limit for the whole Pod, shared by the containers inside it.",
+            "example": "",
+            "output": "spec:\n  resources:\n    limits:\n      cpu: \"2\"\n      memory: 2Gi",
+            "analogy": "Like one water tank for a whole building instead of one per flat."
+          },
+          {
+            "title": "Resize without recreating",
+            "simple": "In-place Pod-level resize is stable too. Change a Pod's CPU and memory while it keeps running.",
+            "example": "",
+            "output": "Before: change limits -> new Pod\nNow:    change limits -> same Pod",
+            "analogy": "Both are on by default on Linux nodes."
+          },
+          {
+            "title": "Before you upgrade",
+            "simple": "Check which version your nodes run. If they use swap in LimitedSwap mode, read the swap change in the release notes first.",
+            "example": "kubectl get nodes",
+            "output": "NAME     STATUS   ROLES    AGE   VERSION\nnode-1   Ready    <none>   40d   v1.37.2"
+          }
+        ],
+        "summary": [
+          "69 changes, 12 now stable",
+          "One shared limit per Pod",
+          "Resize without recreating",
+          "Check swap mode before upgrading"
+        ],
+        "question": "Pod-level limits or per-container limits: which will you use?"
+      },
+      "photo_seed": 703839,
+      "media": "data/images/post-52-703839.pdf"
     }
   ],
   "last_reminder_date": null,
@@ -2441,7 +2486,7 @@
   },
   "today_draft": 51,
   "visual_index_series": 1,
-  "hold_sends": true,
+  "hold_sends": false,
   "lane_done": {
     "2026-12-18:it_leadership": true,
     "2026-12-18:it_news": true

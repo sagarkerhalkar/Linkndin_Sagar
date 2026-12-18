@@ -28,5 +28,25 @@
 "t": "18 Dec 13:59",
 "who": "bot",
 "text": "✅ Scheduled:\n#49 Modelswap loud versus quiet → Sun 20 Dec 15:00"
+},
+{
+"t": "18 Dec 14:37",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-51-545801.jpg] 📝 Draft #51 · Firstshift breach hours chat"
+},
+{
+"t": "18 Dec 14:37",
+"who": "bot",
+"text": "👔 IT Leadership post (checked). Approve karo to aaj 5 PM ko jayega.\n\nDraft #51 · Firstshift breach hours chat\n\nOn 29 October, Sygnia turned away as many hacked companies in a single day as it had from January to June, according to Reuters. Then on 9 and 10 December, Infrawatch reports, one AI-assisted attacker put backdoors on 81 US government servers in under 13 hours.\n\nThis is the sort of conversation I'd expect to have with a junior engineer right now (an illustration, not a real chat):\n\n🧑‍💻 Junior: \"If we get hacked, we just call the outside experts, right?\"\n🙋 Sagar: \"Yes. But in a week like this, they might reach you hours later, and those first hours are on you.\"\n\n🧑‍💻 Junior: \"So what would you check first?\"\n🙋 Sagar: \"Who's allowed to cut off a hacked server at 2 am without waking a manager. If the answer is nobody, the attacker gets that time for free.\"\n\n🧑‍💻 Junior: \"How do you cut it off on AWS?\"\n🙋 Sagar: \"Move it into a security group (a firewall list) with every rule removed, inbound and outbound:\naws ec2 modify-instance-attribute --instance-id i-0a1b2c3d4e5f67890 --groups sg-0f1e2d3c4b5a69788\nThere's a catch. The AWS docs say a connection that's already open can survive the swap, so treat this as step one, not the finish.\"\n\nI think of outside experts as the second shift. Your on-call engineer is the first, and when the response firms are turning people away, the first shift may be on its own for a while.\n\nWhich systems can your on-call engineer switch off at 2 am w"
+},
+{
+"t": "18 Dec 14:37",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-52-703839.pdf] 📝 Draft #52 · Kubernetes 1.38 simple · 🎞️ Swipeable carousel (PDF)"
+},
+{
+"t": "18 Dec 14:37",
+"who": "bot",
+"text": "📰 IT News post (checked, facts from the official Kubernetes blog). Approve karo to aaj 6 PM ko jayega.\n\nDraft #52 · Kubernetes 1.38 simple\n\nKubernetes 1.38 is out (16 December, \"The Lotus of the Heart\"). It has 69 changes: 12 are now stable, 28 moved to beta and 29 are new.\n\nHere's the one I'd look at first, in simple words 👇\n\n✅ Pod-level resources are now stable. Until now you set CPU and memory for each container. Now you can give the whole Pod one shared limit, and the containers inside share it:\nspec:\n  resources:\n    limits:\n      cpu: \"2\"\n      memory: 2Gi\n\n✅ In-place Pod-level resize is stable too. You can change a Pod's CPU and memory without recreating it.\n\n✅ Both are on by default on Linux nodes.\n\n⚠️ If your nodes use swap in LimitedSwap mode, the release notes ask you to read the swap change before you upgrade.\n\nWhat I'd check first is which version my nodes are on:\nkubectl get nodes\nNAME     STATUS   ROLES    AGE   VERSION\nnode-1   Ready    <none>   40d   v1.37.2\n\nResizing a busy app without a restart is a real win for production.\n\nWill you move to pod-level limits, or keep limits per container?\n\n#Kubernetes #CloudNative #DevOps #SRE #PlatformEngineering #CloudComputing #K8s #TechNews #Technology #Containers\n\nSources:\nhttps://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/\n\n🚀 Viral tip: Post karo 6 PM IST. First comment mein poori 12-gate list paste karo (removed-gates.txt ka content), engineers copy karenge aur reply karenge. Kisi platform engineer friend"
 }
 ]

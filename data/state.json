@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569595,
-  "next_id": 50,
+  "next_id": 51,
   "topic_index": 38,
   "drafts": [
     {
@@ -1663,7 +1663,7 @@
       "id": 46,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 4",
-      "status": "approved",
+      "status": "rejected",
       "created": "2026-12-16T15:32+05:30",
       "scheduled_date": "2026-12-19",
       "feedback": [],
@@ -1696,7 +1696,8 @@
       "theme": "light",
       "image": "data/images/post-46-328418.jpg",
       "scheduled_time": "15:00",
-      "style": "circle"
+      "style": "circle",
+      "superseded_by": 47
     },
     {
       "id": 47,
@@ -1815,6 +1816,47 @@
       "photo_seed": 882820,
       "theme": "dark",
       "image": null
+    },
+    {
+      "id": 50,
+      "topic": "devops_tools",
+      "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 5",
+      "status": "pending",
+      "created": "2026-12-18T12:28+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Loops bash backup misconceptions",
+      "headline": "Bash Loops: For, While, Real Backups",
+      "subline": "Loop over files and lines safely, then script a backup that never skips.",
+      "statement": "A while-read loop over a host list can run ssh on the first server and quietly skip every other one.",
+      "big_number": "0",
+      "big_number_label": "Counter value after a piped while loop finishes",
+      "points": [
+        "for f in *.log; do",
+        "while IFS= read -r line",
+        "ssh -n \"$host\" uptime"
+      ],
+      "viral_tip": "Post at 8 AM IST so it catches London's morning and the US evening crowd. First comment mein ssh -n wala before/after output paste karo. Replies mein log apne loop bugs share karenge.",
+      "scene": "Seated at a wooden table in a quiet Bengaluru cafe with a laptop open to a terminal, wearing a grey henley under an open olive overshirt, leaning back mid-explanation with a relaxed half-smile, warm morning window light.",
+      "text": "Linux Shell Scripting · Day 5/10\nPut ssh inside a while-read loop over a host list and it can hit the first server, silently skip the rest, and still exit 0.\n\nHere are three assumptions about bash loops that lead to bugs like that.\n\n1. \"for f in $(ls *.log) loops over my files.\"\nThe command substitution splits on spaces, so \"jan report.log\" turns into two iterations, jan and report.log. Let the glob build the list instead:\nshopt -s nullglob\nfor f in /var/log/app/*.log; do gzip \"$f\"; done\nWithout nullglob, an empty directory gives you one pass with the literal string /var/log/app/*.log.\n\n2. \"A counter inside a piped loop keeps its value.\"\ncount=0; cat hosts.txt | while read -r h; do count=$((count+1)); done; echo $count\nThat prints 0. Each side of a pipe runs in a subshell, and the increments vanish when the subshell exits. Redirect the file into the loop:\nwhile IFS= read -r h; do count=$((count+1)); done < hosts.txt\n\n3. \"while read only reads from the file.\"\nEvery command inside the loop shares that stdin, and ssh will happily read it, eating the rest of hosts.txt on the first host. ssh -n \"$h\" uptime hands it /dev/null instead.\n\nHere's a backup script that puts this together:\n#!/usr/bin/env bash\nset -euo pipefail\ndest=/backup/$(date +%F)\nmkdir -p \"$dest\"\nfor dir in /etc/nginx /var/www/app; do\n  tar -czf \"$dest/$(basename \"$dir\").tar.gz\" \"$dir\"\ndone\nfind /backup -mindepth 1 -maxdepth 1 -type d -mtime +7 -print\n\nCheck what find prints before deleting anything. When the list looks right, swap -print for -exec rm -rf {} +.\n\nDay 6 covers functions, arguments ($1, $@), and writing scripts you can reuse.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #CloudComputing #LearnDevOps #SoftwareEngineering",
+      "sources": [],
+      "series_style": "misconceptions",
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "Linux Shell Scripting from Zero",
+        "ep": 5,
+        "total": 10,
+        "pos": 4
+      },
+      "reserved_slot": [
+        "2026-12-18",
+        "13:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 262380,
+      "theme": "light",
+      "image": "data/images/post-50-262380.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -1981,7 +2023,7 @@
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-14T19:10+05:30",
   "stats_api_blocked_at": "2026-12-14T19:10+05:30",
-  "series_pos": 4,
+  "series_pos": 5,
   "nt_analysis_date": "2026-12-14",
   "nt_insights": "- Founded in November 2023, Next Toppers had its founders' existing YouTube audiences to build on, with reportedly little paid acquisition (secondary source, unverified).\n- It runs many YouTube channels, including Clips (154.8K subscribers, 1,536 videos), Outliers (14K) and 11th Humanities (22M+ views). Subscriber counts come from third-party trackers.\n- Company claims, unverified, are 1M+ learners and downloads and a 4.4★ Play Store rating from 60K+ reviews (June 2025 press release).\n- Digraj Sir was honoured at the ABP SmartEd Conclave (June 2025) and Times Power Icons'25 (March 2025).\n- Instagram and Facebook counts and recent video views could not be verified, so don't cite specific numbers for them.",
   "draft_counter": 4,
@@ -2006,7 +2048,8 @@
   "series_style": {
     "1": 4,
     "2": 4,
-    "3": 2
+    "3": 2,
+    "4": 2
   },
   "reminders": {
     "2026-12-18": [

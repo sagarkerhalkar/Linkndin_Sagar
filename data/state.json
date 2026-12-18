@@ -2176,7 +2176,7 @@
       "id": 52,
       "topic": "devops_news",
       "tag": "TECH NEWS",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-18T14:10+05:30",
       "scheduled_date": "2026-12-18",
       "feedback": [],
@@ -2285,7 +2285,9 @@
       },
       "photo_seed": 703839,
       "media": "data/images/post-52-703839.pdf",
-      "scheduled_time": "18:00"
+      "scheduled_time": "18:00",
+      "posted_urn": "urn:li:ugcPost:7539668292429357056",
+      "posted_at": "2026-12-18T18:00+05:30"
     },
     {
       "id": 53,

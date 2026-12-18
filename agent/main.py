@@ -1340,6 +1340,8 @@ def rewrite_requested(cfg, state):
                     if it.get("visual"):
                         state["force_visual"] = it["visual"]
                     change_draft(cfg, state, d, it["instructions"], quiet=bool(it.get("quiet")))
+                    if it.get("send_note"):  # send the finished version (after the change, not before)
+                        send_draft(d, note=it["send_note"], force=True)
                 except Exception:
                     traceback.print_exc()
         items = items.get("rewrite", [])

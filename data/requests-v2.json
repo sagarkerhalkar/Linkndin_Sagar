@@ -1,3 +1,12 @@
-{"change": [{"id": 53, "visual": "chat", "quiet": true, "instructions": "Keep this exact topic and wording style, but the image must show the SAME story: a chat comic where the senior asks 'why is retry set to 5 here?', the junior explains, and Sagar's point that the agent should not answer human review questions for the junior. Simple words. Keep the strong opening."}],
- "resend_after": [{"id": 53, "note": "🆕 SAMPLE of the new design + viral opening (tomorrow 9 AM leadership post). Approve karo to post hoga, warna Reject.\n\n"}],
- "rewrite": []}
+{
+ "change": [
+  {
+   "id": 53,
+   "visual": "chat",
+   "quiet": true,
+   "instructions": "Keep this exact topic and wording style, but the image must show the SAME story: a chat comic where the senior asks 'why is retry set to 5 here?', the junior explains, and Sagar's point that the agent should not answer human review questions for the junior. Simple words. Keep the strong opening.",
+   "send_note": "🆕 SAMPLE of the new design + viral opening (tomorrow 9 AM leadership post). Approve karo to post hoga, warna Reject.\n\n"
+  }
+ ],
+ "rewrite": []
+}

@@ -1789,62 +1789,97 @@
       "status": "pending",
       "created": "2026-12-18T10:50+05:30",
       "scheduled_date": null,
-      "feedback": [],
-      "subject": "Silence copilot model swap",
-      "headline": "When your review bot stops seeing things",
-      "subline": "GitHub retired Copilot models this week. Losing coverage worries me more than the swap.",
-      "statement": "If the replacement stops flagging that pattern, nothing breaks. We just stop hearing about it.",
-      "big_number": "6",
-      "big_number_label": "Copilot models GitHub put on retirement notice",
-      "points": [
-        "Grep every hard-coded model name",
-        "A missing comment looks like clean code",
-        "Replay merged PRs through both models"
+      "feedback": [
+        "He wants a fresh new version in the new chat-comic format: a colleague asks a simple question about this news and Sagar answers in plain words with one concrete example. Simple words, his own view, no lecture, no invented personal stories."
       ],
-      "viral_tip": "Post karo 8 AM IST Monday ko. First comment mein grep wala command code block mein daalo aur poochho kisne apne repos mein run kiya, kitne model IDs nikle.",
-      "scene": "Seated at a wooden table in a small Bengaluru-style meeting room with a laptop showing a terminal, light grey kurta-style shirt, leaning forward with a thoughtful half-smile, warm late-morning light.",
-      "text": "This week I'm running grep -rnE \"haiku|flash|grok|kimi\" .github/ infra/ across our repos, because I honestly don't know how many places we've hard-coded a model name.\n\nThe trigger was GitHub's 13 November changelog. It listed six Copilot models to retire on 14 December, Claude Haiku 4.5, Gemini 3.8 Flash and Grok 4.6 among them. Later reports say five were removed on Monday, with Kimi K3 following today.\n\nChanging the string is the easy part. What worries me is one specific bug: a query that drops its batch filter and returns marks for every student instead of one class. It compiles and passes tests on seed data, so the only real defence is someone reading the diff. Say the replacement model scores higher on benchmarks but no longer flags that pattern. Nothing fails, and we simply stop hearing about it.\n\nI don't know yet how to measure that kind of silence. My first rough attempt is to replay a month of merged PRs through both models and diff their comments, with the obvious catch that a missing comment looks exactly like a clean diff. I'll post the results either way.\n\n#GitHubCopilot #DevOps #AIAgents #SoftwareEngineering #Programming #Developers #Technology #Innovation",
+      "subject": "Reviewswap Copilot retirement chat",
+      "headline": "Your AI reviewer changed. Did anyone notice?",
+      "subline": "GitHub retired six Copilot models this month. The risk is the missing comment.",
+      "statement": "A model name in a config file is a dependency with an expiry date. Test the new one on bugs you already know.",
+      "big_number": "6",
+      "big_number_label": "Copilot models GitHub set to retire in December",
+      "points": [
+        "Find hard-coded model names first",
+        "Newer model can miss your bug",
+        "Test swaps on known bugs"
+      ],
+      "viral_tip": "Tuesday ya Wednesday 8 AM IST pe post karo, US aur UK dono ki morning cover ho jayegi. First comment mein grep command aur sample output paste karo, taaki engineers turant copy karke chala sakein.",
+      "scene": "Sitting at a wooden café-style table in a bright Bengaluru tech-park cafeteria, light grey kurta-style shirt, laptop open beside a cutting chai, half-turned towards a colleague mid-conversation, relaxed and thoughtful.",
+      "text": "GitHub turned off five Copilot models on 14 December, and its changelog says Kimi K3 goes today. If your code review runs on one of them, a different model may have been reviewing your PRs this week.\n\nHere's roughly how I'd answer if a teammate pinged me about it.\n\n💬 \"Do we need to do anything?\"\n→ Start by finding where the old name is written. Running grep -rnE \"haiku|flash|grok|kimi\" .github/ infra/ gives you file and line, something like review.yml:14: model: claude-haiku-4.5. Changing that string takes a minute.\n\n💬 \"So what's the catch?\"\n→ On Business and Enterprise plans, GitHub says suggested replacements such as Claude Haiku 5.5, Gemini 4 Carbon and Grok 4.7 are on by default unless an admin turned that off. Your reviewer can change without anyone on the team opening a PR.\n\n💬 \"Isn't newer always better?\"\n→ Maybe on benchmarks. Your bugs are a different test. Say a query drops WHERE batch_id = 42 and returns marks for every student instead of one class. It compiles and passes tests on seed data, so a reviewer is the only thing that catches it. If the new model stops flagging that, nothing turns red. The comment just never shows up.\n\n💬 \"How would you even notice?\"\n→ I haven't fully worked that out. My plan is to replay a month of merged PRs through both models and diff the comments. Because a missing comment looks exactly like a clean PR, I'll also plant a few known bugs and count which model finds each one.\n\nMy current position is that a model name in a config file is a dependency with an expiry date. I handle a model swap the way I'd handle a database upgrade: before we trust it, it has to find bugs we already know about.\n\n#GitHubCopilot #AI #AIAgents #CodeReview #DevOps #SoftwareEngineering #TechLeadership #CTO #Technology",
       "sources": [
-        "https://windowsforum.com/news/github-copilot-retires-six-models-on-december-14-replacements-and-admin-policy-checks.452259/",
-        "https://www.neoteo.com/en/github-says-five-copilot-models-were-deprecated-kimi-k3-is-scheduled-for-dec-18",
-        "https://codepick.dev/en/guides/copilot-december-model-deprecation/",
-        "https://dev.to/epifive/github-copilot-model-deprecations-on-dec-14-2026-what-to-switch-to-138b"
+        "https://blog.github.com/changelog/2026-12-15-github-copilot-models-deprecated-on-december-14-2026/",
+        "https://blog.github.com/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/"
       ],
       "format": "text only",
       "image_style": "none",
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 882820,
       "theme": "dark",
-      "image": null
+      "image": null,
+      "cards": [
+        {
+          "title": "grep -rnE \"haiku|flash|grok\"",
+          "body": "Finds every hard-coded model name and prints the file and line number"
+        },
+        {
+          "title": "model: claude-haiku-4.5",
+          "body": "One config line like this pins your reviewer to a model GitHub can switch off"
+        },
+        {
+          "title": "14 Dec + 18 Dec",
+          "body": "Five models were deprecated on 14 Dec. Kimi K3 follows on 18 Dec, per GitHub"
+        },
+        {
+          "title": "Default-on replacements",
+          "body": "Business and Enterprise get suggested replacements enabled unless an admin turned that off"
+        },
+        {
+          "title": "WHERE batch_id = 42",
+          "body": "Drop this filter and the query returns every student's marks. It still compiles and passes"
+        },
+        {
+          "title": "Silent miss",
+          "body": "If the new model stops flagging a bug, nothing goes red. The comments just stop"
+        },
+        {
+          "title": "Replay merged PRs",
+          "body": "Run the same month of PRs through the old and new model, then compare their comments"
+        },
+        {
+          "title": "Planted known bugs",
+          "body": "Seed bugs you already know about, then count which model catches each one"
+        }
+      ]
     },
     {
       "id": 50,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 5",
-      "status": "approved",
+      "status": "pending",
       "created": "2026-12-18T12:28+05:30",
-      "scheduled_date": "2026-12-19",
+      "scheduled_date": null,
       "feedback": [
         "Redo Day 5 (loops) in a DIFFERENT style from Day 4 (not the '3 beliefs/assumptions' list). Richer and more useful for engineers worldwide, every command correct, with 8 infographic cards.",
         "Redo Day 5 (bash loops) to the standard of the top DevOps creators he showed: strong hook, a scannable list of real loop patterns, one punchy line, one question; rich cheat-sheet image. Different from earlier versions.",
-        "He says the wording is still hard to understand. Rewrite Day 5 (bash loops) in very simple everyday words, short sentences, and give a real example for every point: the exact command and what it prints, plus a short real-life comparison where it helps. Make it a swipeable carousel: one loop pattern per slide."
+        "He says the wording is still hard to understand. Rewrite Day 5 (bash loops) in very simple everyday words, short sentences, and give a real example for every point: the exact command and what it prints, plus a short real-life comparison where it helps. Make it a swipeable carousel: one loop pattern per slide.",
+        "He wants a NEW version of Day 5 in the new game-quiz format (levels, boss level, score). Topic stays bash loops. Very simple words; every answer explained with the real command and its real output. Caption: short hook, ask readers to comment their score, no lecture."
       ],
-      "subject": "Loops before-after Day5",
-      "headline": "Bash Loops: Quick Way vs Safe Way",
-      "subline": "Files with spaces, reading line by line, and a backup loop that's safe",
-      "statement": "A backup loop should never touch the last good copy until the new one is complete.",
-      "big_number": "0 bytes",
-      "big_number_label": "yesterday's backup after one failed pg_dump redirect",
+      "subject": "Loopquiz bash boss level",
+      "headline": "Beat the bash loop boss",
+      "subline": "Three levels, one boss: four loops that fail without one error",
+      "statement": "None of these loops prints an error. All four still do the wrong thing on a real server.",
+      "big_number": "4 loops",
+      "big_number_label": "Loops that fail without one error message",
       "points": [
-        "cp \"$f\" /backup/",
-        "while IFS= read -r h",
-        "pg_dump > tmp && mv"
+        "shopt -s nullglob",
+        "done < <(cmd)",
+        "ssh -n inside read loops"
       ],
-      "viral_tip": "Subah 8 AM IST pe post karo. First comment me poocho: 'Aapki backup script > se seedha final file me likhti hai ya temp file se?' Replies ka jawab pehle 1 ghante me do.",
-      "scene": "Sagar standing at a whiteboard in a bright training room in Indore, sleeves of a light blue shirt rolled up, marker in hand, explaining a loop diagram to two junior engineers seated with laptops, relaxed and focused mood.",
-      "text": "Linux Shell Scripting · Day 5/10\nIf pg_dump fails inside your backup loop, yesterday's good backup can already be empty by the time the error prints.\n\nA loop runs the same commands once for each item in a list, the way you'd work down a checklist line by line. Below are three common loops, each written the quick way first and then the way that holds up on a real server.\n\n1️⃣ Looping over files\nBefore: for f in *.pdf; do cp $f /backup/; done\nWith a file called \"Q3 report.pdf\" it prints:\ncp: cannot stat 'Q3': No such file or directory\ncp: cannot stat 'report.pdf': No such file or directory\nAfter: cp \"$f\" /backup/\nWithout the quotes, bash cuts the name at every space and cp goes looking for two files that don't exist.\n\n2️⃣ Reading a file line by line\nhosts.txt has one line: db-01 primary\nBefore: for h in $(cat hosts.txt); do echo \"check: $h\"; done\ncheck: db-01\ncheck: primary\nAfter: while IFS= read -r h; do echo \"check: $h\"; done < hosts.txt\ncheck: db-01 primary\nfor splits on spaces, while read takes one whole line per pass. IFS= keeps leading spaces and -r keeps backslashes intact.\n\n3️⃣ The backup loop\nBefore: for db in app billing; do pg_dump $db > /backup/$db.sql; done\nThe > empties billing.sql first. If pg_dump then fails, ls -s /backup/billing.sql prints 0 /backup/billing.sql, and yesterday's copy is gone.\nAfter:\nfor db in app billing; do\n  out=/backup/$db.sql\n  pg_dump \"$db\" > \"$out.tmp\" && mv \"$out.tmp\" \"$out\" || echo \"FAILED: $db\" >&2\ndone\nThe old file is replaced only when the new dump finishes, so the last good copy stays untouched until a complete one exists to take its place.\n\nDay 6: functions, arguments ($1, $@), and making scripts reusable.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #LearnDevOps #CloudComputing #TechCareers",
+      "viral_tip": "Next weekday 8 AM IST pe daalo (Mon 21 Dec). Answers first comment mein mat dena. 2-3 ghante baad jo Level 3 pe atke, unhe reply mein 'ssh bhi stdin padhta hai' hint do.",
+      "scene": "Sagar seated at a wooden table in a busy Bengaluru cafe, laptop open to a dark terminal, light grey linen shirt, chai cup in one hand, leaning in mid-explanation with a relaxed smile",
+      "text": "Linux Shell Scripting · Day 5/10\n4 bash loops that run without a single error message, and every one of them does the wrong thing on a real server.\n\nA loop runs the same commands once per item, the way you'd tick through a checklist line by line. Today's post is a game with 3 levels and a boss. Make your guess before you swipe, because the next slides show the answer, the real output and the fix.\n\nLevel 1 · The folder has no .bak files. What prints?\nfor f in *.bak; do echo \"$f\"; done\n(*.bak is a glob, so bash swaps it for the names of any files that match.)\n\nLevel 2 · What does the last echo print?\ncount=0\nprintf 'a\\nb\\nc\\n' | while read -r line; do count=$((count+1)); done\necho \"$count\"\n(| is a pipe. It feeds one command's output into the next command.)\n\nLevel 3 · hosts.txt lists web-01, web-02 and web-03, but only web-01 gets checked. Which line is the bug?\n1 #!/bin/bash\n2 while read -r host; do\n3   ssh \"$host\" uptime\n4 done < hosts.txt\n\nBoss level · A nightly backup counter. What prints?\n#!/bin/bash\nset -e\ncount=0\nfor db in app billing reports; do\n  ((count++))\ndone\necho \"done: $count\"\n(set -e stops the script at the first command that reports a failure.)\n\nScore one point per level and drop your total out of 4 in the comments, along with the level that caught you.\n\nDay 6 covers functions, arguments ($1, $@) and how to make scripts reusable.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #LearnDevOps #CloudComputing #TechCareers",
       "sources": [],
-      "series_style": "before / after",
+      "series_style": "one concept, deep",
       "format": "series",
       "image_style": "series",
       "series": {
@@ -1860,110 +1895,128 @@
       "old_texts": [
         "Linux Shell Scripting · Day 5/10\nPut ssh inside a while-read loop over a host list and it can hit the first server, silently skip the rest, and still exit 0.\n\nHere are three assumptions about bash loops that lead to bugs like that.\n\n1. \"for f in $(ls *.log) loops over my files.\"\nThe command substitution splits on spaces, so \"jan report.log\" turns into two iterations, jan and report.log. Let the glob build the list instead:\nshopt -s nullglob\nfor f in /var/log/app/*.log; do gzip \"$f\"; done\nWithout nullglob, an empty directory gives you one pass with the literal string /var/log/app/*.log.\n\n2. \"A counter inside a piped loop keeps its value.\"\ncount=0; cat hosts.txt | while read -r h; do count=$((count+1)); done; echo $count\nThat prints 0. Each side of a pipe runs in a subshell, and the increments vanish when the subshell exits. Redirect the file into the loop:\nwhile IFS= read -r h; do count=$((count+1)); done < hosts.txt\n\n3. \"while read only reads from the file.\"\nEvery command inside the loop shares that stdin, and ssh will happily read it, eating the rest of hosts.txt on the first host. ssh -n \"$h\" uptime hands it /dev/null instead.\n\nHere's a backup script that puts this together:\n#!/usr/bin/env bash\nset -euo pipefail\ndest=/backup/$(date +%F)\nmkdir -p \"$dest\"\nfor dir in /etc/nginx /var/www/app; do\n  tar -czf \"$dest/$(basename \"$dir\").tar.gz\" \"$dir\"\ndone\nfind /backup -mindepth 1 -maxdepth 1 -type d -mtime +7 -print\n\nCheck what find prints before deleting anything. When the list looks right, swap -print for -exec rm -rf {} +.\n\nDay 6 covers functions, arguments ($1, $@), and writing scripts you can reuse.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #CloudComputing #LearnDevOps #SoftwareEngineering",
         "Linux Shell Scripting · Day 5/10\n/etc/nginx is right there on disk, and the backup loop still prints: tar: /etc/nginx\\r: Cannot stat: No such file or directory\n\nHere's the loop:\nwhile read dir; do\n  tar -czf \"$dest/$(basename \"$dir\").tar.gz\" \"$dir\"\ndone < backup-dirs.txt\n\nFirst, look at the bytes instead of the rendered text:\ncat -A backup-dirs.txt\n/etc/nginx^M$\n/var/lib/mysql-dumps^M$\n/var/www/app\n\nEach ^M is a carriage return. Someone edited the list on Windows, so every path ends in an invisible \\r, and tar reads it as part of the filename.\n\nThe last line is the quieter problem. It has no $, which means no final newline, so read returns false on it and the loop body never runs. /var/www/app was never backed up, and nothing printed an error about it.\n\nwc -l confirms it:\nwc -l backup-dirs.txt\n2 backup-dirs.txt\nThree paths, two newlines.\n\nThe fixed loop:\nwhile IFS= read -r dir || [[ -n $dir ]]; do\n  dir=${dir%$'\\r'}\n  [[ -z $dir || $dir == \\#* ]] && continue\n  tar -czf \"$dest/$(basename \"$dir\").tar.gz\" \"$dir\"\ndone < backup-dirs.txt\n\nIFS= keeps leading spaces and -r keeps backslashes. The || test catches the unterminated last line, and ${dir%$'\\r'} strips the carriage return. Blank lines and # comments get skipped.\n\nAfter that, a for loop checks that each archive actually opens:\nfor f in \"$dest\"/*.tar.gz; do\n  tar -tzf \"$f\" >/dev/null || echo \"broken: $f\"\ndone\n\nThese days I run cat -A on any file a loop reads, and I compare the number of archives against the number of paths I expected to back up.\n\nDay 6: functions, arguments ($1, $@), and making scripts reusable.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #CloudComputing #LearnDevOps #SoftwareEngineering #TechCareers",
-        "Linux Shell Scripting · Day 5/10\nThree tar runs fail, the fourth succeeds, and $? still reads 0. A bash for loop returns the exit status of its last iteration and nothing else.\n\nHere are three loop questions that come up in DevOps and SysAdmin interviews, each with a command you can run to prove the answer.\n\n1️⃣ What exit code does a for loop return?\nWhatever the last command in its body returned.\nfor f in /nope /etc/hostname; do cat \"$f\" >/dev/null; done; echo $?\ncat: /nope: No such file or directory\n0\n\n2️⃣ Why doesn't for i in {1..$n} count to n?\nBrace expansion happens before variable expansion, so bash never sees a number.\nn=5; echo {1..$n} → {1..5}\nUse for ((i=1; i<=n; i++)) instead.\n\n3️⃣ How do you loop over filenames containing spaces or newlines?\nHave find emit NUL-separated output, read it with -d '', and feed the loop through process substitution so it runs in your current shell rather than a subshell:\nwhile IFS= read -r -d '' f; do gzip \"$f\"; done < <(find /var/log/app -name '*.log' -print0)\nTo see why it matters, try this in an empty directory:\ntouch $'jan\\nreport.log'; ls | wc -l → 2\nfind . -type f -print0 | grep -zc . → 1\n\nAnd a backup loop that doesn't let the question 1 behaviour swallow a failure:\ndest=/backup/$(date +%F); mkdir -p \"$dest\"; failed=0\nfor dir in /etc/nginx /etc/ssh /var/www/app; do\n  tar -czf \"$dest/${dir//\\//_}.tar.gz\" \"$dir\" || { echo \"FAILED: $dir\" >&2; failed=1; }\ndone\nexit \"$failed\"\n\n${dir//\\//_} turns /etc/nginx into _etc_nginx, so two directories with the same basename can't overwrite each other's archive. Every directory still gets attempted, and a single failure makes the job exit 1.\n\nIf one of these came up in your interview, what did they ask next?\n\nDay 6: functions, arguments ($1, $@), and making scripts reusable.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #LearnDevOps #CloudComputing #TechCareers"
+        "Linux Shell Scripting · Day 5/10\nThree tar runs fail, the fourth succeeds, and $? still reads 0. A bash for loop returns the exit status of its last iteration and nothing else.\n\nHere are three loop questions that come up in DevOps and SysAdmin interviews, each with a command you can run to prove the answer.\n\n1️⃣ What exit code does a for loop return?\nWhatever the last command in its body returned.\nfor f in /nope /etc/hostname; do cat \"$f\" >/dev/null; done; echo $?\ncat: /nope: No such file or directory\n0\n\n2️⃣ Why doesn't for i in {1..$n} count to n?\nBrace expansion happens before variable expansion, so bash never sees a number.\nn=5; echo {1..$n} → {1..5}\nUse for ((i=1; i<=n; i++)) instead.\n\n3️⃣ How do you loop over filenames containing spaces or newlines?\nHave find emit NUL-separated output, read it with -d '', and feed the loop through process substitution so it runs in your current shell rather than a subshell:\nwhile IFS= read -r -d '' f; do gzip \"$f\"; done < <(find /var/log/app -name '*.log' -print0)\nTo see why it matters, try this in an empty directory:\ntouch $'jan\\nreport.log'; ls | wc -l → 2\nfind . -type f -print0 | grep -zc . → 1\n\nAnd a backup loop that doesn't let the question 1 behaviour swallow a failure:\ndest=/backup/$(date +%F); mkdir -p \"$dest\"; failed=0\nfor dir in /etc/nginx /etc/ssh /var/www/app; do\n  tar -czf \"$dest/${dir//\\//_}.tar.gz\" \"$dir\" || { echo \"FAILED: $dir\" >&2; failed=1; }\ndone\nexit \"$failed\"\n\n${dir//\\//_} turns /etc/nginx into _etc_nginx, so two directories with the same basename can't overwrite each other's archive. Every directory still gets attempted, and a single failure makes the job exit 1.\n\nIf one of these came up in your interview, what did they ask next?\n\nDay 6: functions, arguments ($1, $@), and making scripts reusable.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #LearnDevOps #CloudComputing #TechCareers",
+        "Linux Shell Scripting · Day 5/10\nIf pg_dump fails inside your backup loop, yesterday's good backup can already be empty by the time the error prints.\n\nA loop runs the same commands once for each item in a list, the way you'd work down a checklist line by line. Below are three common loops, each written the quick way first and then the way that holds up on a real server.\n\n1️⃣ Looping over files\nBefore: for f in *.pdf; do cp $f /backup/; done\nWith a file called \"Q3 report.pdf\" it prints:\ncp: cannot stat 'Q3': No such file or directory\ncp: cannot stat 'report.pdf': No such file or directory\nAfter: cp \"$f\" /backup/\nWithout the quotes, bash cuts the name at every space and cp goes looking for two files that don't exist.\n\n2️⃣ Reading a file line by line\nhosts.txt has one line: db-01 primary\nBefore: for h in $(cat hosts.txt); do echo \"check: $h\"; done\ncheck: db-01\ncheck: primary\nAfter: while IFS= read -r h; do echo \"check: $h\"; done < hosts.txt\ncheck: db-01 primary\nfor splits on spaces, while read takes one whole line per pass. IFS= keeps leading spaces and -r keeps backslashes intact.\n\n3️⃣ The backup loop\nBefore: for db in app billing; do pg_dump $db > /backup/$db.sql; done\nThe > empties billing.sql first. If pg_dump then fails, ls -s /backup/billing.sql prints 0 /backup/billing.sql, and yesterday's copy is gone.\nAfter:\nfor db in app billing; do\n  out=/backup/$db.sql\n  pg_dump \"$db\" > \"$out.tmp\" && mv \"$out.tmp\" \"$out\" || echo \"FAILED: $db\" >&2\ndone\nThe old file is replaced only when the new dump finishes, so the last good copy stays untouched until a complete one exists to take its place.\n\nDay 6: functions, arguments ($1, $@), and making scripts reusable.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #LearnDevOps #CloudComputing #TechCareers"
       ],
       "cards": [
         {
-          "title": "for f in *.pdf; do ...; done",
-          "body": "Runs the body once for each .pdf file in the current folder"
+          "title": "for f in /etc/*.conf",
+          "body": "Runs once per matching file. Quote \"$f\" so names with spaces stay whole"
         },
         {
-          "title": "cp \"$f\" /backup/",
-          "body": "Quotes keep \"Q3 report.pdf\" as one name instead of two broken words"
+          "title": "shopt -s nullglob",
+          "body": "No matching files means zero passes, not one pass on the literal pattern"
         },
         {
-          "title": "for h in $(cat hosts.txt)",
-          "body": "Splits on every space, so \"db-01 primary\" becomes two items"
+          "title": "while IFS= read -r line",
+          "body": "Reads one whole line per pass and keeps leading spaces and backslashes"
         },
         {
-          "title": "while IFS= read -r h",
-          "body": "Reads one whole line at a time. IFS= keeps spaces, -r keeps backslashes"
+          "title": "done < <(cmd)",
+          "body": "Feeds the loop without a pipe, so variables set inside the loop survive"
         },
         {
-          "title": "done < hosts.txt",
-          "body": "Feeds the file into the while loop, one line per pass"
+          "title": "ssh -n \"$host\" uptime",
+          "body": "Stops ssh from swallowing the rest of the file the loop is reading"
         },
         {
-          "title": "for i in {1..10}",
-          "body": "Bash writes the list 1 to 10 for you. Fixed numbers only"
+          "title": "count=$((count+1))",
+          "body": "Safe counter under set -e. ((count++)) on 0 returns status 1 and kills the script"
         },
         {
-          "title": "pg_dump \"$db\" > file.sql",
-          "body": "> empties file.sql before pg_dump starts, even if pg_dump then fails"
+          "title": "for ((i=1; i<=5; i++))",
+          "body": "Counting loop: i takes the values 1, 2, 3, 4, 5"
         },
         {
-          "title": "> \"$out.tmp\" && mv \"$out.tmp\" \"$out\"",
-          "body": "Old backup is replaced only after the new dump finishes cleanly"
+          "title": "tar -czf ... || failed=1",
+          "body": "Records a failed backup and keeps looping. End the script with exit \"$failed\""
         }
       ],
       "visual": {
-        "type": "carousel",
-        "label": "Shell Scripting Day 5",
-        "title": "Bash Loops: Quick vs Safe",
-        "highlight": "Three loops that hold up on servers",
-        "subtitle": "Linux Shell Scripting from Zero",
-        "slides": [
+        "type": "quiz",
+        "label": "Shell Scripting · Day 5/10",
+        "title": "Beat the loop boss",
+        "subtitle": "Three levels, one boss. Guess the output, then swipe.",
+        "questions": [
           {
-            "title": "A loop is a checklist",
-            "simple": "A for loop runs the same command once for every item in a list, then stops.",
-            "example": "for env in dev staging prod; do echo \"deploy $env\"; done",
-            "output": "deploy dev\ndeploy staging\ndeploy prod",
-            "analogy": "Like ticking a checklist line by line until the last line."
+            "question": "Level 1: No .bak files here. What prints?",
+            "code": "for f in *.bak; do echo \"$f\"; done",
+            "line_numbers": false,
+            "options": [
+              "(nothing)",
+              "*.bak",
+              "error",
+              "0"
+            ],
+            "answer": 1,
+            "why": "When no file matches, bash keeps the pattern as plain text. The loop runs once with f set to *.bak, so a cleanup loop would run rm on a file that does not exist.",
+            "short_why": "No match leaves the pattern as text.",
+            "fix": "shopt -s nullglob; for f in *.bak; do echo \"$f\"; done",
+            "fix_output": ""
           },
           {
-            "title": "Quote the file name",
-            "simple": "Without quotes, bash cuts a file name at every space. \"$f\" keeps it whole.",
-            "example": "for f in *.pdf; do cp $f /backup/; done",
-            "output": "cp: cannot stat 'Q3': No such file or directory\ncp: cannot stat 'report.pdf': No such file or directory",
-            "analogy": "Like a courier splitting one parcel labelled \"Q3 report\" into two."
+            "question": "Level 2: What does the last echo print?",
+            "code": "count=0\nprintf 'a\\nb\\nc\\n' | while read -r line; do\n  count=$((count+1))\ndone\necho \"$count\"",
+            "line_numbers": false,
+            "options": [
+              "3",
+              "0",
+              "2",
+              "error"
+            ],
+            "answer": 1,
+            "why": "The pipe runs the while loop in a subshell, which is a separate copy of the shell. count reaches 3 in that copy, and the copy disappears when the loop ends.",
+            "short_why": "The pipe puts the loop in a subshell.",
+            "fix": "count=0; while read -r line; do count=$((count+1)); done < <(printf 'a\\nb\\nc\\n'); echo \"$count\"",
+            "fix_output": "3"
           },
           {
-            "title": "Fixed: cp \"$f\"",
-            "simple": "Same loop with quotes. Each file name reaches cp exactly as it is on disk.",
-            "example": "for f in *.pdf; do cp \"$f\" /backup/; done\nls /backup",
-            "output": "Q3 report.pdf",
-            "analogy": "One parcel, one label, delivered whole."
+            "question": "Level 3: Only web-01 gets checked. Which line is the bug?",
+            "code": "#!/bin/bash\nwhile read -r host; do\n  ssh \"$host\" uptime\ndone < hosts.txt",
+            "line_numbers": true,
+            "options": [
+              "Line 1",
+              "Line 2",
+              "Line 3",
+              "Line 4"
+            ],
+            "answer": 2,
+            "why": "ssh reads from the same input as the loop. It swallows web-02 and web-03, so the next read finds nothing left and the loop ends after one host.",
+            "short_why": "ssh ate the rest of hosts.txt.",
+            "fix": "ssh -n \"$host\" uptime",
+            "fix_output": ""
           },
           {
-            "title": "Read lines, not words",
-            "simple": "for with $(cat) splits on spaces. while read takes one full line each time.",
-            "example": "while IFS= read -r h; do echo \"check: $h\"; done < hosts.txt",
-            "output": "check: db-01 primary",
-            "analogy": "Reading a register row by row, not word by word."
-          },
-          {
-            "title": "Count without typing",
-            "simple": "{1..10} makes the list for you. For a number in a variable, use the (( )) form.",
-            "example": "n=3; for ((i=1; i<=n; i++)); do echo \"try $i\"; done",
-            "output": "try 1\ntry 2\ntry 3",
-            "analogy": "A token machine giving numbers so you don't write them."
-          },
-          {
-            "title": "> empties the file first",
-            "simple": "The shell clears the target file before pg_dump starts. If pg_dump fails, the old backup is already gone.",
-            "example": "pg_dump billing > /backup/billing.sql\nls -s /backup/billing.sql",
-            "output": "pg_dump: error: ... database \"billing\" does not exist\n0 /backup/billing.sql",
-            "analogy": "Shredding last year's file before the new copy is printed."
-          },
-          {
-            "title": "Safe backup loop",
-            "simple": "Write to a temp file. Rename it over the old backup only when the dump succeeds.",
-            "example": "for db in app billing; do\n  pg_dump \"$db\" > \"/backup/$db.sql.tmp\" && mv \"/backup/$db.sql.tmp\" \"/backup/$db.sql\" || echo \"FAILED: $db\" >&2\ndone",
-            "output": "FAILED: billing\n(old billing.sql still intact)",
-            "analogy": "Keep the old key until the new one opens the door."
+            "question": "Boss: the nightly backup counter. What prints?",
+            "code": "#!/bin/bash\nset -e\ncount=0\nfor db in app billing reports; do\n  ((count++))\ndone\necho \"done: $count\"",
+            "line_numbers": false,
+            "options": [
+              "done: 3",
+              "done: 0",
+              "done: 1",
+              "(nothing)"
+            ],
+            "answer": 3,
+            "why": "count++ hands back the old value, which is 0. Inside (( )), a result of 0 means failure, so it returns status 1. set -e then stops the script silently on the first pass.",
+            "short_why": "((0)) counts as a failure under set -e.",
+            "fix": "count=$((count+1))",
+            "fix_output": "done: 3"
           }
         ],
         "summary": [
-          "Quote \"$f\" for file names",
-          "while read for whole lines",
-          "{1..10} or (( )) for counting",
-          "> empties the file first",
-          "Temp file, then mv on success"
+          "Empty glob loops once: nullglob",
+          "Pipe loses variables: use < <()",
+          "ssh in read loops: add -n",
+          "((0)) fails under set -e"
         ],
-        "question": "Does your backup script write straight to the final file, or to a temp file?"
+        "question": "Comment your score out of 4, and the level that got you."
       },
-      "media": "data/images/post-50-262380.pdf",
-      "scheduled_time": "15:00"
+      "scheduled_time": "15:00",
+      "reserved_slot": [
+        "2026-12-19",
+        "15:00"
+      ],
+      "media": "data/images/post-50-262380.pdf"
     }
   ],
   "last_reminder_date": null,
@@ -2156,7 +2209,7 @@
     "1": 4,
     "2": 4,
     "3": 2,
-    "4": 5
+    "4": 6
   },
   "reminders": {
     "2026-12-18": [
@@ -2164,5 +2217,6 @@
     ]
   },
   "today_draft": 30,
-  "visual_index_series": 1
+  "visual_index_series": 1,
+  "force_visual": "chat"
 }

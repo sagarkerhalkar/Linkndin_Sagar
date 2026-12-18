@@ -1218,6 +1218,8 @@ def rewrite_requested(cfg, state):
                 d.pop("photo_seed", None)
                 render(cfg, d, state=state)
                 save_state(state)
+                if it.get("quiet"):
+                    continue
                 slot = d.get("reserved_slot")
                 send_draft(d, note="✅ Aapka chuna hua version. " + (f"Approve dabao, {nice_date(slot[0])} {slot[1]} ko "
                                                                       "jayega.\n\n" if slot else "\n\n"))
@@ -1228,6 +1230,10 @@ def rewrite_requested(cfg, state):
                     d["reserved_slot"] = [d["scheduled_date"], d.get("scheduled_time") or cfg["post_time"]]
                 d["status"], d["scheduled_date"] = "pending", None
                 save_state(state)
+        for it in items.get("resend_after", []):  # after set_text above, so he sees the final version
+            d = find_draft(state, it["id"])
+            if d and d["status"] == "pending":
+                send_draft(d, note=it.get("note", ""))
         for it in items.get("change", []):
             d = find_draft(state, it["id"])
             if d and d["status"] in ("pending", "approved"):

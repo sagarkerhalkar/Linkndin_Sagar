@@ -1,0 +1,20 @@
+{
+ "set_text": [
+  {
+   "id": 49,
+   "text": "GitHub retired five Copilot models on 14 December. If your code review uses one of them, the AI reviewing your pull requests may have changed this week, and nobody told you.\n\nHere's how I'd explain it to a junior engineer 👇\n\n1️⃣ Check first. One command shows if your config uses an old model:\ngrep -rnE \"kimi-k3|haiku-4.5|grok-4.6\" .github/\n→ review.yml:14: model: kimi-k3\n\n2️⃣ Two very different outcomes:\n✅ Kimi K3 is retired today. The job fails. Annoying, but you see it and fix it.\n⚠️ Grok 4.6: GitHub quietly switches Business and Enterprise orgs to Grok 4.7. Nothing fails. Nobody is told.\n\n3️⃣ The quiet one is the risky one. A new reviewer can miss a bug the old one caught, like a missing \"does this student own this record?\" check. Tests still pass, the PR looks clean, and the hole goes live.\n\n4️⃣ A simple test before you trust it: put 5 bugs you already know about into a test branch, run the old and the new model, and count what each one finds.\n\nA model name in your config is a dependency with an expiry date.\n\nDid your team test the new model, or did it just switch?\n\n#GitHubCopilot #AI #CodeReview #DevOps #SoftwareEngineering #AppSec #TechLeadership #CTO #Technology",
+   "quiet": true
+  }
+ ],
+ "resend_after": [
+  {
+   "id": 50,
+   "note": "🎮 Day 5, new game-quiz version (swipe carousel). Approve karo to 19 Dec 3 PM ko jayega. Abhi kuch bhi scheduled nahi hai.\n\n"
+  },
+  {
+   "id": 49,
+   "note": "💬 Aaj ki regular post, naya chat-comic format, simple words. Approve karo to aaj 3 PM ko jayegi.\n\n"
+  }
+ ],
+ "rewrite": []
+}

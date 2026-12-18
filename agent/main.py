@@ -399,6 +399,24 @@ def lane_slot(cfg, state, day, t):
     return cand
 
 
+def make_lane_draft(cfg, state, lane, iso, t, note=""):
+    state.setdefault("lane_done", {})[f"{iso}:{lane['key']}"] = True
+    keys = lane["topics"]
+    i = state.setdefault("lane_index", {}).get(lane["key"], 0)
+    state["lane_index"][lane["key"]] = i + 1
+    topic = next((dict(x) for x in cfg["topics"] if x["key"] == keys[i % len(keys)]), None)
+    if not topic:
+        return None
+    topic["brief"] = f"{topic['brief']} LANE: {lane['brief']}"
+    try:
+        return new_draft(cfg, state, topic=topic, slot=(iso, t), lane=lane["key"], note=note)
+    except Exception as e:
+        traceback.print_exc()
+        telegram.send_text(f"⚠️ {lane['key']} draft fail hua, dobara try karunga: {str(e)[:150]}")
+        state["lane_done"].pop(f"{iso}:{lane['key']}", None)
+        return None
+
+
 def ensure_daily_lanes(cfg, state):
     """3 posts a day: the learning series (its own slot) + one post per lane in cfg['daily_lanes']
     (IT leadership, IT news). Each lane gets one draft per day with its slot reserved; nothing posts unapproved."""
@@ -417,25 +435,13 @@ def ensure_daily_lanes(cfg, state):
                 continue
             t = lane_slot(cfg, state, day, lane["time"])
             state["lane_done"][f"{iso}:{lane['key']}"] = True  # once per day, even if he rejects it
-            if not t:
-                continue
-            keys = lane["topics"]
-            i = state.setdefault("lane_index", {}).get(lane["key"], 0)
-            state["lane_index"][lane["key"]] = i + 1
-            topic = next((dict(x) for x in cfg["topics"] if x["key"] == keys[i % len(keys)]), None)
-            if not topic:
-                continue
-            topic["brief"] = f"{topic['brief']} LANE: {lane['brief']}"
-            try:
-                d = new_draft(cfg, state, topic=topic, slot=(iso, t), lane=lane["key"])
-            except Exception:
-                traceback.print_exc()
-                continue
+            if t:
+                make_lane_draft(cfg, state, lane, iso, t)
         state["lane_done"] = {k: v for k, v in state["lane_done"].items() if k[:10] >= (now.date() - timedelta(days=3)).isoformat()}
         save_state(state)
 
 
-def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None):
+def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note=""):
     every = cfg.get("series_every", 0)
     state["draft_counter"] = state.get("draft_counter", 0) + 1
     if not topic_hint and every and state["draft_counter"] % every == 0:
@@ -483,9 +489,8 @@ def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None):
     render(cfg, d, state=state)
     state["drafts"].append(d)
     save_state(state)
-    note = ""
     if slot:
-        note = f"🗓️ {lane.replace('_', ' ').title() if lane else 'Post'} · approve karo to {nice_date(slot[0])} {slot[1]} ko jayega.\n\n"
+        note = note + f"🗓️ {lane.replace('_', ' ').title() if lane else 'Post'} · approve karo to {nice_date(slot[0])} {slot[1]} ko jayega.\n\n"
     send_draft(d, note=note)
     return d
 
@@ -1242,6 +1247,10 @@ def rewrite_requested(cfg, state):
                 d["status"], d["scheduled_date"] = "rejected", None
                 d.pop("reserved_slot", None)
                 save_state(state)
+        for it in items.get("lane_draft", []):  # make one lane's draft for a day right now
+            lane = next((l for l in cfg.get("daily_lanes", []) if l["key"] == it["lane"]), None)
+            if lane:
+                make_lane_draft(cfg, state, lane, it["date"], it.get("time") or lane["time"], it.get("note", ""))
         for it in items.get("reserve", []):  # pending draft -> the slot it goes to once approved
             d = find_draft(state, it["id"])
             if d and d["status"] == "pending":

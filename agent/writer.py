@@ -44,6 +44,11 @@ context, then the meat as a scannable list when it fits (✅ checklist lines, 1�
 niche tags people follow (#DevOps #Kubernetes #CloudComputing #Linux #CyberSecurity #ITInfrastructure ...).
 No links in the body.
 
+Make it EASY to understand (his strongest feedback): simple everyday words, short sentences, no jargon without a
+plain explanation right after it. EVERY point gets a concrete example: a real command and what it prints, a real
+config line, a real number, or a one-line everyday comparison ("like a shopping list you tick line by line").
+A reader with 1 year of experience should follow every line; a senior should still learn something.
+
 What he has taught you from earlier feedback (follow closely):
 {learnings}
 
@@ -66,6 +71,17 @@ VISUAL_SPECS = {
     "notebook": 'a handwritten one-pager: {"type":"notebook","title":"max 9 words","intro":"max 20 words","left_title":'
                 '"max 3 words","left":["max 9 words", ...4-6],"right_title":"max 3 words","right":["max 9 words", '
                 '...4-6],"checklist":["max 7 words", ...3-5]}',
+    "carousel": 'a swipeable PDF carousel (cover with his photo, one idea per slide, recap slide): {"type":"carousel",'
+                '"label":"max 4 words","title":"max 7 words","highlight":"max 8 words","subtitle":"max 7 words",'
+                '"slides":[{"title":"max 6 words","simple":"the idea in plain everyday English a beginner gets on first '
+                'read, max 28 words","example":"a real, correct command (1-3 short lines) or a real config/situation",'
+                '"output":"what that command really prints (1-4 short lines), or what happens","analogy":"one everyday '
+                'real-life comparison, max 18 words"}] with 5-7 slides,"summary":["max 7 words", ...4-6],"question":'
+                '"one specific question, max 16 words"}',
+    "gif": 'an animated terminal GIF (commands type themselves, output appears): {"type":"gif","title":"max 6 words",'
+           '"steps":[{"cmd":"one real, correct command, max 48 chars","output":"its real output, 1-4 short lines '
+           'max 48 chars each","note":"what this step shows, in plain words, max 9 words"}] with 3-5 steps that '
+           'tell one small story (problem → find → fix),"final":"one punchy closing line, max 8 words"}',
     "cover": 'a bold photo cover (his real photo is added below the text): {"type":"cover","label":"max 3 words",'
              '"title":"the big claim, max 7 words","highlight":"a quoted myth or key line, max 8 words","subtitle":'
              '"max 7 words"}',
@@ -412,8 +428,11 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         f"This episode's topic (stay exactly on it): {topic}.",
         f"STYLE for this version: {style_name}. {style_how}",
         "This series teaches (it's the one place he teaches). Audience: engineers worldwide, from students to working "
-        "sysadmins. Write like a senior engineer's high-signal post, not a school lesson: no analogies about "
-        "buildings/keys/rooms, no 'think of it like', no cheerleading, emojis only as list markers (✅, 1️⃣), no 'comment done', no 'follow the "
+        "sysadmins. He said the wording was hard to understand, so: SIMPLE everyday words and short sentences; explain "
+        "every term in plain words the first time it appears; EVERY point = plain explanation + a real example (the "
+        "exact command AND what it prints, or a real file/situation). A short real-life comparison is welcome when it "
+        "makes a point click (an office/IT situation, not a children's story). Write like a senior engineer helping a "
+        "junior colleague, not a school lesson: no cheerleading, emojis only as list markers (✅, 1️⃣), no 'comment done', no 'follow the "
         "series', no 'try this today' homework framing, no engagement bait. Every line must teach something exact and "
         "correct. Real commands with real flags and real output where useful (plain text, no code fences, no column "
         "alignment). 150-260 words.",

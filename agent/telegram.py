@@ -39,6 +39,15 @@ def send_photo(path, caption=""):
     r.raise_for_status()
 
 
+def send_file(path, caption=""):
+    """Carousel PDF as a document, GIF as an animation, so he sees exactly what will be posted."""
+    method, field = ("sendAnimation", "animation") if str(path).lower().endswith(".gif") else ("sendDocument", "document")
+    with open(path, "rb") as f:
+        r = requests.post(_url(method), data={"chat_id": chat_id(), "caption": caption[:1000]},
+                          files={field: f}, timeout=120)
+    r.raise_for_status()
+
+
 def send_buttons(text, rows):
     """rows = [[(label, callback_data), ...], ...] shown as tap buttons under the message."""
     import json

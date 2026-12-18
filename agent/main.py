@@ -6,6 +6,7 @@
 Nothing is ever posted without your approval.
 """
 import os
+from pathlib import Path
 import sys
 import traceback
 
@@ -45,7 +46,15 @@ def draft_caption(d):
 
 
 def send_draft(d, note=""):
-    if d.get("image"):
+    if d.get("media") and (ROOT / d["media"]).exists():
+        kind = "🎞️ Swipeable carousel (PDF)" if d["media"].endswith(".pdf") else "🎬 Animated GIF"
+        try:
+            telegram.send_file(ROOT / d["media"], f"{draft_caption(d)} · {kind}")
+        except Exception:
+            traceback.print_exc()
+            if d.get("image"):
+                telegram.send_photo(ROOT / d["image"], draft_caption(d))
+    elif d.get("image"):
         telegram.send_photo(ROOT / d["image"], draft_caption(d))
     else:
         note = "📝 Text-only post (no image, like many top creators do; tap Change photo to add one)\n\n" + note
@@ -60,9 +69,10 @@ def send_draft(d, note=""):
 
 def render(cfg, d, extra="", state=None, new_photo=False):
     """Post picture: your real photo on a professional background (default), or AI / card modes."""
-    old = d.get("image")
-    if old and (ROOT / old).exists():
-        (ROOT / old).unlink()  # keep the repo small
+    for old in (d.get("image"), d.get("media")):
+        if old and (ROOT / old).exists():
+            (ROOT / old).unlink()  # keep the repo small
+    d.pop("media", None)
     if state is not None:
         photos.ensure_rated(state, photos.all_photos(cfg), writer.rate_photo)
     if state is not None and (new_photo or not d.get("photo") or not (ROOT / d["photo"]).exists()):
@@ -90,8 +100,10 @@ def render(cfg, d, extra="", state=None, new_photo=False):
         ph = ROOT / d["photo"] if d.get("photo") else None
         if isinstance(d.get("visual"), dict) and d["visual"].get("type") and not new_photo:
             try:
-                visuals.render_visual(path, d["visual"], cfg["name"], cfg["title"], ph)
+                out = visuals.render_visual(path, d["visual"], cfg["name"], cfg["title"], ph)
                 d["image"] = str(path.relative_to(ROOT))
+                if out and str(out).endswith((".pdf", ".gif")):
+                    d["media"] = str(Path(out).relative_to(ROOT))
                 return
             except Exception:
                 traceback.print_exc()  # fall back to the older designs
@@ -208,12 +220,14 @@ def too_similar(data, state):
     return False
 
 
-SERIES_VISUALS = ["table", "grid", "notebook", "roadmap"]
-POST_VISUALS = ["cover", "notebook", "table", "acronym", "roadmap", "grid"]
+SERIES_VISUALS = ["carousel", "table", "gif", "grid", "carousel", "notebook", "gif", "roadmap"]
+POST_VISUALS = ["carousel", "cover", "gif", "notebook", "table", "carousel", "acronym", "roadmap", "gif", "grid"]
 
 
 def next_visual(state, kind="post"):
     """Rotate the image design so two posts in a row never look the same."""
+    if state.get("force_visual"):
+        return state.pop("force_visual")
     lst = SERIES_VISUALS if kind == "series" else POST_VISUALS
     key = f"visual_index_{kind}"
     i = state.get(key, 0)
@@ -733,8 +747,9 @@ def cleanup_old(cfg, state, days=7):
         f = ROOT / "data" / "analysis" / f"post-{d['id']:03d}.md"
         if f.exists():
             f.unlink()
-        if d.get("image") and (ROOT / d["image"]).exists():
-            (ROOT / d["image"]).unlink()
+        for k in ("image", "media"):
+            if d.get(k) and (ROOT / d[k]).exists():
+                (ROOT / d[k]).unlink()
     from datetime import date as _date
     for f in list((ROOT / "data" / "analysis").glob("nexttoppers-*.md")) + \
             list((ROOT / "data" / "analysis").glob("linkedin-*.md")):
@@ -744,8 +759,9 @@ def cleanup_old(cfg, state, days=7):
         except ValueError:
             pass
     for d in drafts_with(state, "rejected"):
-        if d.get("image") and (ROOT / d["image"]).exists():
-            (ROOT / d["image"]).unlink()
+        for k in ("image", "media"):
+            if d.get(k) and (ROOT / d[k]).exists():
+                (ROOT / d[k]).unlink()
 
 
 def analyze_posts(cfg, state):
@@ -1201,6 +1217,8 @@ def rewrite_requested(cfg, state):
             d = find_draft(state, it["id"])
             if d and d["status"] in ("pending", "approved"):
                 try:
+                    if it.get("visual"):
+                        state["force_visual"] = it["visual"]
                     change_draft(cfg, state, d, it["instructions"])
                 except Exception:
                     traceback.print_exc()
@@ -1236,8 +1254,8 @@ def replace_posted(cfg, state):
                 d.pop("photo_seed", None)
                 render(cfg, d, state=state)
                 linkedin.delete_post(d["posted_urn"])
-                urn = linkedin.create_post(d["text"], ROOT / d["image"] if d.get("image") else None,
-                                         f"{cfg['name']} - {d['subject']}")
+                urn = linkedin.create_post(d["text"], post_file(d), f"{cfg['name']} - {d['subject']}",
+                                           doc_title=(d.get("visual") or {}).get("title") or d.get("headline"))
                 d["old_urns"] = d.get("old_urns", []) + [d["posted_urn"]]
                 d["posted_urn"], d["posted_at"] = urn, now_local(cfg).isoformat(timespec="minutes")
                 telegram.send_text(f"♻️ Reposted #{i} {d['subject']} with the new image:\n"
@@ -1250,6 +1268,14 @@ def replace_posted(cfg, state):
         save_state(state)
 
 
+def post_file(d):
+    """What goes on LinkedIn: the carousel PDF / animated GIF when there is one, else the still image."""
+    for k in ("media", "image"):
+        if d.get(k) and (ROOT / d[k]).exists():
+            return ROOT / d[k]
+    return None
+
+
 def publish_due(cfg, state, only=None):
     if state.get("paused") and not only:  # he paused posting; only an explicit "post now" goes out
         return
@@ -1260,8 +1286,8 @@ def publish_due(cfg, state, only=None):
         key=lambda d: slot_of(cfg, d))
     for d in due[:1]:  # one post per run; the next one goes a few seconds later
         try:
-            urn = linkedin.create_post(d["text"], ROOT / d["image"] if d.get("image") else None,
-                                         f"{cfg['name']} - {d['subject']}")
+            urn = linkedin.create_post(d["text"], post_file(d), f"{cfg['name']} - {d['subject']}",
+                                           doc_title=(d.get("visual") or {}).get("title") or d.get("headline"))
             d["status"], d["posted_urn"] = "posted", urn
             d["posted_at"] = now.isoformat(timespec="minutes")
             if d.get("series"):

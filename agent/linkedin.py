@@ -41,6 +41,19 @@ def upload_image(owner, path):
     return value["image"]
 
 
+def upload_document(owner, path):
+    """PDF carousel (LinkedIn shows each page as a swipeable slide)."""
+    r = requests.post(f"{BASE}/documents?action=initializeUpload", headers=_headers(),
+                      json={"initializeUploadRequest": {"owner": owner}}, timeout=30)
+    r.raise_for_status()
+    value = r.json()["value"]
+    with open(path, "rb") as f:
+        up = requests.put(value["uploadUrl"], data=f.read(),
+                          headers={"Authorization": f"Bearer {env('LINKEDIN_ACCESS_TOKEN')}"}, timeout=180)
+    up.raise_for_status()
+    return value["document"]
+
+
 def _commentary(text):
     """Escape LinkedIn 'little text' markup characters, but keep #hashtags clickable."""
     out = []
@@ -55,9 +68,14 @@ def _commentary(text):
     return "".join(out)
 
 
-def create_post(text, image_path, alt_text):
+def create_post(text, image_path, alt_text, doc_title=None):
+    """image_path may be a .jpg/.png, an animated .gif (Images API) or a .pdf carousel (Documents API)."""
     author = person_urn()
-    image_urn = upload_image(author, image_path) if image_path else None
+    is_doc = bool(image_path) and str(image_path).lower().endswith(".pdf")
+    if is_doc:
+        image_urn = upload_document(author, image_path)
+    else:
+        image_urn = upload_image(author, image_path) if image_path else None
     body = {
         "author": author,
         "commentary": _commentary(text),
@@ -66,7 +84,9 @@ def create_post(text, image_path, alt_text):
         "lifecycleState": "PUBLISHED",
         "isReshareDisabledByAuthor": False,
     }
-    if image_urn:
+    if image_urn and is_doc:
+        body["content"] = {"media": {"title": (doc_title or alt_text)[:400], "id": image_urn}}
+    elif image_urn:
         body["content"] = {"media": {"altText": alt_text[:4000], "id": image_urn}}
     r = requests.post(f"{BASE}/posts", headers=_headers(), json=body, timeout=60)
     if r.status_code >= 400:

@@ -391,4 +391,180 @@ def render_visual(out, v, name, role, photo):
                         v.get("right_title", "What works"), v.get("right", []), v.get("checklist", []), name, role, photo)
     if t == "cover":
         return cover(out, v.get("label", ""), v["title"], v.get("highlight", ""), v.get("subtitle", ""), name, role, photo)
+    if t == "carousel":
+        return carousel(out, v, name, role, photo)
+    if t == "gif":
+        return terminal_gif(out, v, name, role, photo)
     raise ValueError(f"unknown visual type {t}")
+
+
+# 7. swipeable carousel (LinkedIn document post): cover + one idea per slide with a real example + summary
+def _terminal(d, x0, y0, x1, cmd, output, max_h):
+    """Dark terminal box: $ command, then its real output. Returns bottom y."""
+    cl = [c for c in (cmd or "").splitlines() if c.strip()]
+    lines = [(("$ " if i == 0 else "  ") + c, (134, 239, 172)) for i, c in enumerate(cl)]
+    lines += [(o, (226, 232, 240)) for o in (output or "").splitlines()]
+    size = 30
+    while size > 18:
+        f = MONO(size, bold=False)
+        lh = size * 1.45
+        if len(lines) * lh + 90 <= max_h and all(d.textlength(t, font=f) <= x1 - x0 - 60 for t, _ in lines):
+            break
+        size -= 1
+    f = MONO(size, bold=False)
+    lh = size * 1.45
+    n = max(1, int((max_h - 90) // lh))
+    lines = lines[:n]
+    h = int(len(lines) * lh + 90)
+    d.rounded_rectangle([x0, y0, x1, y0 + h], radius=22, fill=(15, 23, 42))
+    for k, c in enumerate([(248, 113, 113), (250, 204, 21), (74, 222, 128)]):
+        d.ellipse([x0 + 26 + k * 30, y0 + 22, x0 + 44 + k * 30, y0 + 40], fill=c)
+    y = y0 + 64
+    for t, col in lines:
+        d.text((x0 + 30, y), clip(d, t, f, x1 - x0 - 60), font=f, fill=col)
+        y += lh
+    return y0 + h
+
+
+def _footer(img, d, photo, name, role, page, total):
+    y = H - 132
+    name_card(img, d, photo, name, role, y, x0=60, x1=W - 260)
+    d.rounded_rectangle([W - 230, y + 22, W - 60, y + 82], radius=30, fill=NAVY)
+    d.text((W - 145, y + 52), f"{page}/{total} →" if page < total else f"{page}/{total}", font=MONO(28),
+           fill=(255, 255, 255), anchor="mm")
+
+
+def carousel_slide(s, k, total, name, role, photo, color):
+    img = Image.new("RGB", (W, H), (248, 250, 252))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 16], fill=color)
+    d.ellipse([60, 60, 150, 150], fill=color)
+    d.text((105, 105), str(k), font=F("Bold", 48), fill=(255, 255, 255), anchor="mm")
+    tf, tl, ts = wrap_fit(d, s.get("title", ""), lambda z: F("Bold", z), W - 240, 140, 58, 36, 1.1)
+    y = 70
+    for l in tl:
+        d.text((180, y), l, font=tf, fill=INK)
+        y += ts * 1.1
+    y = max(y, 170) + 30
+    # in simple words
+    sf, sl, ss = wrap_fit(d, s.get("simple", ""), lambda z: F("Medium", z), W - 200, 230, 38, 26, 1.35)
+    bh = int(len(sl) * ss * 1.35 + 80)
+    d.rounded_rectangle([60, y, W - 60, y + bh], radius=22, fill=(255, 255, 255), outline=mix(color, (255, 255, 255), 0.35), width=3)
+    d.text((90, y + 18), "IN SIMPLE WORDS", font=F("Bold", 22), fill=color)
+    yy = y + 56
+    for l in sl:
+        d.text((90, yy), l, font=sf, fill=INK)
+        yy += ss * 1.35
+    y += bh + 30
+    # example
+    if s.get("example") or s.get("output"):
+        d.text((60, y), "EXAMPLE", font=F("Bold", 22), fill=color)
+        y = _terminal(d, 60, y + 36, W - 60, s.get("example", ""), s.get("output", ""), H - 170 - y - 36 - (150 if s.get("analogy") else 0)) + 26
+    # real-life comparison
+    if s.get("analogy") and y < H - 300:
+        af, al, as_ = wrap_fit(d, "💡 " + s["analogy"], lambda z: F("SemiBold", z), W - 200, H - 180 - y - 50, 32, 22, 1.3)
+        ah = int(len(al) * as_ * 1.3 + 40)
+        d.rounded_rectangle([60, y, W - 60, y + ah], radius=20, fill=mix(color, (255, 255, 255), 0.12))
+        yy = y + 20
+        for l in al:
+            d.text((90, yy), l.replace("💡 ", ""), font=af, fill=INK)
+            yy += as_ * 1.3
+    _footer(img, d, photo, name, role, k + 1, total)
+    return img
+
+
+def carousel_end(summary, question, name, role, photo, total):
+    img = Image.new("RGB", (W, H), (10, 14, 28))
+    d = ImageDraw.Draw(img)
+    gold = (234, 179, 8)
+    d.text((W // 2, 110), "QUICK RECAP", font=F("Bold", 64), fill=gold, anchor="mt")
+    y = 230
+    for i, s in enumerate(summary[:7]):
+        f, ls, sz = wrap_fit(d, s, lambda z: F("SemiBold", z), W - 260, 110, 38, 26, 1.25)
+        d.text((90, y), "✓", font=MONO(40), fill=(74, 222, 128))
+        for l in ls:
+            d.text((150, y), l, font=f, fill=(255, 255, 255))
+            y += sz * 1.25
+        y += 26
+    if question:
+        y += 20
+        qf, ql, qs = wrap_fit(d, question, lambda z: F("Bold", z), W - 200, H - 200 - y - 60, 40, 26, 1.25)
+        h = int(len(ql) * qs * 1.25 + 50)
+        d.rounded_rectangle([60, y, W - 60, y + h], radius=24, outline=gold, width=3)
+        yy = y + 25
+        for l in ql:
+            d.text((W // 2, yy), l, font=qf, fill=gold, anchor="mt")
+            yy += qs * 1.25
+    y = H - 132
+    name_card(img, d, photo, name, role, y, x0=60, x1=W - 60, dark=True)
+    return img
+
+
+def carousel(out, v, name, role, photo):
+    """Saves the cover as `out` (jpg preview) and all pages as out.pdf. Returns the pdf path."""
+    slides = [s for s in v.get("slides", []) if s.get("title")][:8]
+    total = len(slides) + 2
+    cover(out, v.get("label", "Swipe →"), v["title"], v.get("highlight", ""), v.get("subtitle", ""), name, role, photo,
+          page=f"1/{total}  ·  swipe to read  >>")
+    pages = [Image.open(out).convert("RGB")]
+    for k, s in enumerate(slides, 1):
+        pages.append(carousel_slide(s, k, total, name, role, photo, COLORS[(k - 1) % len(COLORS)]))
+    pages.append(carousel_end(v.get("summary", []), v.get("question", ""), name, role, photo, total))
+    pdf = Path(out).with_suffix(".pdf")
+    pages[0].save(pdf, save_all=True, append_images=pages[1:], resolution=150)
+    return pdf
+
+
+# 8. animated terminal GIF: commands type themselves, output appears, plain-English note under each step
+def terminal_gif(out, v, name, role, photo):
+    S = 1080
+    steps = [s for s in v.get("steps", []) if s.get("cmd")][:5]
+    base = Image.new("RGB", (S, S), (241, 245, 249))
+    d = ImageDraw.Draw(base)
+    tf = fit_font(d, v.get("title", ""), lambda z: F("Bold", z), S - 120, 56, 30)
+    d.text((S // 2, 50), v.get("title", ""), font=tf, fill=NAVY, anchor="mt")
+    tx0, ty0, tx1, ty1 = 50, 140, S - 50, S - 300
+    d.rounded_rectangle([tx0, ty0, tx1, ty1], radius=24, fill=(15, 23, 42))
+    for k, c in enumerate([(248, 113, 113), (250, 204, 21), (74, 222, 128)]):
+        d.ellipse([tx0 + 26 + k * 30, ty0 + 22, tx0 + 44 + k * 30, ty0 + 40], fill=c)
+    name_card(base, d, photo, name, role, S - 130, x0=50, x1=S - 50)
+    f = MONO(26, bold=False)
+    lh = 38
+    maxl = int((ty1 - ty0 - 80) // lh)
+    frames, durs = [], []
+    shown = []  # (text, colour)
+
+    def frame(note, cursor_line=None, hold=90):
+        img = base.copy()
+        dd = ImageDraw.Draw(img)
+        lines = (shown + ([cursor_line] if cursor_line else []))[-maxl:]
+        y = ty0 + 64
+        for t, col in lines:
+            dd.text((tx0 + 30, y), clip(dd, t, f, tx1 - tx0 - 60), font=f, fill=col)
+            y += lh
+        if note:
+            nf, nl, ns = wrap_fit(dd, note, lambda z: F("SemiBold", z), S - 140, 120, 36, 24, 1.25)
+            yy = ty1 + 24
+            for l in nl:
+                dd.text((S // 2, yy), l, font=nf, fill=INK, anchor="mt")
+                yy += ns * 1.25
+        frames.append(img.convert("P", palette=Image.ADAPTIVE, colors=200))
+        durs.append(hold)
+
+    for s in steps:
+        cmd = "$ " + s["cmd"].splitlines()[0]
+        note = s.get("note", "")
+        n = max(3, min(10, len(cmd) // 4))
+        for i in range(1, n + 1):
+            frame(note, (cmd[: len(cmd) * i // n] + "_", (134, 239, 172)), 70)
+        shown.append((cmd, (134, 239, 172)))
+        for o in (s.get("output") or "").splitlines()[:6]:
+            shown.append((o, (226, 232, 240)))
+        frame(note, None, 2600)
+        shown.append(("", (0, 0, 0)))
+    frame(v.get("final", ""), None, 3500)
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    gif = Path(out).with_suffix(".gif")
+    frames[0].save(gif, save_all=True, append_images=frames[1:], duration=durs, loop=0, optimize=False)
+    frames[-1].convert("RGB").save(out, quality=92)  # still preview
+    return gif

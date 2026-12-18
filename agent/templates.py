@@ -208,3 +208,81 @@ def series_card(out, series_name, ep, total, headline, commands, name, title, ph
             yy += 64
     _name_tag(img, d, photo, name, title, M, H - 190, (245, 247, 250), (140, 150, 168), acc, av=96)
     return _save(img, out)
+
+
+def MONO(size, bold=False):
+    from PIL import ImageFont
+    from .leader import FONTS
+    return ImageFont.truetype(str(FONTS / f"JetBrainsMono-{'Bold' if bold else 'Medium'}.ttf"), size)
+
+
+CARD_COLORS = [(37, 99, 235), (16, 185, 129), (234, 88, 12), (147, 51, 234), (220, 38, 38), (8, 145, 178),
+               (202, 138, 4), (219, 39, 119)]
+
+
+def infographic_card(out, title, subtitle, cards, name, title_line, photo, label=""):
+    """Dense DevOps cheat-sheet infographic: header, grid of cards (command + meaning), small photo + name."""
+    bg, ink, sub = (246, 248, 252), (15, 23, 42), (71, 85, 105)
+    img = Image.new("RGB", (W, H), bg)
+    d = ImageDraw.Draw(img)
+    # header band (height follows the content)
+    tf, tl, ts = _fit(d, title, "Bold", W - 60 - 230, 60, 38, 2)
+    hh = (74 if label else 50) + len(tl) * int(ts * 1.15) + (44 if subtitle else 0) + 30
+    hh = max(hh, 200)
+    d.rectangle([0, 0, W, hh], fill=(15, 23, 42))
+    if label:
+        d.text((60, 38), label.upper(), font=F("SemiBold", 24), fill=(96, 165, 250))
+    y = 74 if label else 50
+    for l in tl:
+        d.text((60, y), l, font=tf, fill=(255, 255, 255))
+        y += int(ts * 1.15)
+    if subtitle:
+        sf, sl, ss = _fit(d, subtitle, "Regular", W - 60 - 230, 26, 20, 1)
+        d.text((60, y + 8), sl[0], font=sf, fill=(165, 180, 200))
+    # small photo + name, top right
+    av = 92
+    if photo and Path(photo).exists():
+        face = face_avatar(photo, av)
+        d.ellipse([W - 60 - av - 4, 40 - 4, W - 60 + 4, 40 + av + 4], fill=(96, 165, 250))
+        img.paste(face, (W - 60 - av, 40), face)
+    nf = F("SemiBold", 22)
+    d.text((W - 60 - av // 2, 40 + av + 12), name.split()[0], font=nf, fill=(255, 255, 255), anchor="mt")
+    # grid
+    cards = [c for c in cards if c.get("title")][:8]
+    cols = 2
+    rows = max(1, (len(cards) + 1) // 2)
+    gx, gy, gap = 44, hh + 30, 22
+    cw = (W - 2 * gx - gap) // cols
+    ch = (H - gy - 80 - gap * (rows - 1)) // rows
+    for i, c in enumerate(cards):
+        col, row = i % cols, i // cols
+        x0, y0 = gx + col * (cw + gap), gy + row * (ch + gap)
+        accent = CARD_COLORS[i % len(CARD_COLORS)]
+        d.rounded_rectangle([x0, y0, x0 + cw, y0 + ch], radius=18, fill=(255, 255, 255), outline=(226, 232, 240), width=2)
+        d.rounded_rectangle([x0, y0, x0 + cw, y0 + 10], radius=5, fill=accent)
+        # command line in mono on a tinted strip
+        cmd = c["title"]
+        size = 30
+        while size > 18 and d.textlength(cmd, font=MONO(size, True)) > cw - 48:
+            size -= 2
+        mf = MONO(size, True)
+        d.rounded_rectangle([x0 + 18, y0 + 28, x0 + cw - 18, y0 + 28 + size + 26], radius=10,
+                            fill=_mix(accent, (255, 255, 255), 0.10))
+        d.text((x0 + 30, y0 + 28 + 12), cmd if d.textlength(cmd, font=mf) <= cw - 60 else cmd[:40] + "…",
+               font=mf, fill=_mix(accent, (0, 0, 0), 0.8))
+        by = y0 + 28 + size + 26 + 16
+        avail = ch - (by - y0) - 16
+        bs = 29
+        while bs >= 17:
+            bf = F("Regular", bs)
+            from .leader import _wrap
+            bl = _wrap(d, c.get("body", ""), bf, cw - 52)
+            if len(bl) * int(bs * 1.35) <= avail:
+                break
+            bs -= 1
+        for l in bl[: max(1, avail // int(bs * 1.35))]:
+            d.text((x0 + 26, by), l, font=bf, fill=sub)
+            by += int(bs * 1.35)
+    # footer
+    d.text((60, H - 58), f"{name} · {title_line}", font=F("Medium", 22), fill=(100, 116, 139))
+    return _save(img, out)

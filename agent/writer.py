@@ -56,6 +56,9 @@ POST_SCHEMA_HINT = """Return ONLY a JSON object inside <post_json></post_json> t
 "statement": the single most quotable line of the post, max 22 words (used as a big-quote image),
 "big_number": one real number from the post with its unit, max 8 characters (e.g. "40%", "$3.2M", "11 ms"), or "",
 "big_number_label": what that number is, max 10 words, or "",
+"cards": list of 6-8 infographic cards for the image, each {"title": a real command, flag or short concept (max 30
+  characters), "body": what it does / why it matters, precise, max 90 characters}; technically correct and
+  consistent with the post,
 "points": list of exactly 3 very short key points for the image (max 6 words each),
 "viral_tip": one or two short lines for Sagar (Hinglish ok): best time/way to boost this post, e.g. who to tag
   or what to reply in the first comment,
@@ -394,8 +397,9 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
          if next_topic else "This is the last episode: one closing line on what to learn next."),
         "8-12 hashtags with global reach (#Linux #DevOps #ShellScripting #Bash #SysAdmin #CloudComputing "
         "#LearnDevOps #TechCareers #SoftwareEngineering ... as relevant).",
-        "For the image: headline = the episode title (max 7 words); points = exactly 3 real commands from the post "
-        "(max 32 characters each); subline = one sentence on what the reader will be able to do.",
+        "For the image (a cheat-sheet infographic): headline = a sharp title for this episode (max 6 words); subline = "
+        "one line on what it covers; cards = 8 cards, each a real command/pattern from this episode and exactly what "
+        "it does. Every command must be correct for bash on Linux. points = 3 of those commands.",
     ]
     if SERIES_REFERENCE.exists():
         parts.append("Quality bar (three Day-2 posts in different styles; match this density and precision for "
@@ -423,6 +427,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         data.setdefault(k, [])
     data.setdefault("subline", "")
     data.setdefault("viral_tip", "")
+    data.setdefault("cards", [])
     data["series_style"] = style_name
     return data
 

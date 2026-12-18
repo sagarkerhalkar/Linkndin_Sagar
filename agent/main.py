@@ -93,6 +93,12 @@ def render(cfg, d, extra="", state=None, new_photo=False):
             return
         if style == "none":
             style = d["image_style"] = "photo"
+        if style == "series" and d.get("series") and len(d.get("cards") or []) >= 4:
+            sr = d["series"]
+            templates.infographic_card(path, d["headline"], d.get("subline", ""), d["cards"], cfg["name"], cfg["title"],
+                                       ph, label=f"{sr['name'].replace(' from Zero', '')} · Day {sr['ep']}/{sr['total']}")
+            d["image"] = str(path.relative_to(ROOT))
+            return
         if style == "series" and d.get("series"):
             sr = d["series"]
             templates.series_card(path, sr["name"], sr["ep"], sr["total"], d["headline"], d.get("points") or [],
@@ -230,9 +236,13 @@ def write_episode(cfg, state, pos, change_request=None, current_text=None):
     """Write a series episode; when he didn't like earlier versions, use a new style and make sure it's different."""
     name, ep, total, topic, prev, nxt = series_episodes(cfg)[pos]
     avoid = episode_versions(state, pos) + ([current_text] if current_text else [])
-    style = state.setdefault("series_style", {}).get(str(pos), (pos * 2) % len(writer.SERIES_STYLES))
+    n = len(writer.SERIES_STYLES)
+    styles = state.setdefault("series_style", {})
+    style = styles.get(str(pos), pos % n)
     if avoid:
         style += 1
+    if str(pos - 1) in styles and style % n == styles[str(pos - 1)] % n:
+        style += 1  # never the same style two days in a row
     data = None
     for _ in range(2):
         state["series_style"][str(pos)] = style
@@ -241,7 +251,9 @@ def write_episode(cfg, state, pos, change_request=None, current_text=None):
                                         avoid_texts=avoid)
         if not avoid or max(writer.similarity(data["text"], t) for t in avoid) < 0.45:
             break
-        style += 1  # still too close to a version he didn't like: try a different style
+        style += 1
+        if str(pos - 1) in styles and style % n == styles[str(pos - 1)] % n:
+            style += 1  # still too close to a version he didn't like: try a different style
     return data
 
 

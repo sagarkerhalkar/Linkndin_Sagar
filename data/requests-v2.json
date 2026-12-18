@@ -1,0 +1,4 @@
+{"change": [
+  {"id": 51, "visual": "chat", "quiet": true, "instructions": "Rewrite in VERY simple words, short (120-180 words). Do NOT claim anything his team did (no 'our runbook', 'we changed', 'our on-call'). Keep the real news (security firms turning away breach victims, AI-assisted attacks) and give his view as an IT manager: what he would check first and why, with one concrete example. Chat comic: a junior engineer asks, Sagar answers simply."},
+  {"id": 52, "visual": "carousel", "quiet": true, "instructions": "Rewrite as a simple, useful IT news post (130-200 words) about the Kubernetes 1.38 release. Explain in plain words what a feature gate is and what changed, with one real example and what an engineer should check before upgrading. Do NOT claim his team did anything ('we put', 'we're holding'); write 'I'd check...' instead. Only facts from the official Kubernetes release blog."}],
+ "rewrite": []}

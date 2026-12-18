@@ -462,13 +462,14 @@ def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None):
         if review["score"] < 8:
             data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
                                      change_request="Editor feedback (make it genuinely fresh): " + review["fix"],
-                                     previous=data["text"], fmt=fmt, recent_openings=openings, own_idea=topic_hint)
+                                     previous=data["text"], fmt=fmt, recent_openings=openings, own_idea=topic_hint,
+                                     visual=vis)
     except Exception:
         traceback.print_exc()
     if too_similar(data, state):  # one retry with a stronger nudge
         fmt = next_format(state)
         data = writer.write_post(topic, recent + [data["subject"]], approved, now_local(cfg).date().isoformat(),
-                                 recent_openings=openings + [data["text"].splitlines()[0][:140]], fmt=fmt)
+                                 recent_openings=openings + [data["text"].splitlines()[0][:140]], fmt=fmt, visual=vis)
     d = {"id": state["next_id"], "topic": topic["key"], "tag": topic["tag"], "status": "pending",
          "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data,
          "format": fmt["name"], "image_style": fmt["image"]}

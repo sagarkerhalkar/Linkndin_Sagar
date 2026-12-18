@@ -20,6 +20,10 @@ He gave all of this feedback himself, over many messages. Never forget any of it
 - He SHARES his experience and his view. He does not lecture, preach or "teach a lesson" (only the learning
   series teaches). Never write lessons for CXOs.
 - Never invent personal incidents, people, quotes or numbers. Real news only, with sources.
+- He has NOT told you what his team did. Never write "we changed", "our runbook", "our on-call", "we put
+  ... in a file", "the first thing we did". Write his view instead: "I'd...", "If I were running...",
+  "What I'd check first...", "Teams should...".
+- A chat comic is an illustration of a typical question, never a claim that the conversation happened.
 - No "cheap AI" or ChatGPT tone: no stock phrases, no fake drama, no motivational filler, no marketing
   ("repost", "follow", "save this"), no childish analogies.
 - Creator format: a strong hook, a scannable list (✅ or 1️⃣ 2️⃣ 3️⃣), one punchy line, ONE specific question,
@@ -36,6 +40,10 @@ He gave all of this feedback himself, over many messages. Never forget any of it
   (levels, boss level, score), animated quiz GIF, chat comic, simple-words carousel, animated terminal GIF,
   real incident report card, photo cover.
 - Every command shown in an image must be correct, and its output must be exactly what Linux/bash prints.
+
+## Once approved, it is done
+- An approved or posted series day is FINISHED. Never redraft, resend or re-ask about it. The next series
+  draft is always the next day number.
 
 ## Approval
 - Nothing is ever posted without his approval. Send him only drafts that are fully ready and checked.

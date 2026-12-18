@@ -1048,7 +1048,7 @@
       "id": 30,
       "topic": "networking",
       "tag": "NETWORKING",
-      "status": "posted",
+      "status": "deleted",
       "created": "2026-12-12T19:50+05:30",
       "scheduled_date": "2026-12-18",
       "feedback": [],
@@ -1074,8 +1074,8 @@
       "theme": "light",
       "image": "data/images/post-30-551357.jpg",
       "scheduled_time": "15:00",
-      "posted_urn": "urn:li:share:7539623534952681472",
-      "posted_at": "2026-12-18T15:02+05:30"
+      "posted_at": "2026-12-18T15:02+05:30",
+      "deleted_urn": "urn:li:share:7539623534952681472"
     },
     {
       "id": 31,

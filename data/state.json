@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569595,
+  "telegram_offset": 83569596,
   "next_id": 51,
   "topic_index": 38,
   "drafts": [
@@ -1821,9 +1821,9 @@
       "id": 50,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 5",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-18T12:28+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-19",
       "feedback": [
         "Redo Day 5 (loops) in a DIFFERENT style from Day 4 (not the '3 beliefs/assumptions' list). Richer and more useful for engineers worldwide, every command correct, with 8 infographic cards.",
         "Redo Day 5 (bash loops) to the standard of the top DevOps creators he showed: strong hook, a scannable list of real loop patterns, one punchy line, one question; rich cheat-sheet image. Different from earlier versions.",
@@ -1853,10 +1853,6 @@
         "total": 10,
         "pos": 4
       },
-      "reserved_slot": [
-        "2026-12-18",
-        "13:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 262380,
       "theme": "light",
@@ -1966,7 +1962,8 @@
         ],
         "question": "Does your backup script write straight to the final file, or to a temp file?"
       },
-      "media": "data/images/post-50-262380.pdf"
+      "media": "data/images/post-50-262380.pdf",
+      "scheduled_time": "15:00"
     }
   ],
   "last_reminder_date": null,
@@ -1999,7 +1996,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 30,
+      "approved": 31,
       "rejected": 24
     }
   },

@@ -1825,24 +1825,25 @@
       "created": "2026-12-18T12:28+05:30",
       "scheduled_date": null,
       "feedback": [
-        "Redo Day 5 (loops) in a DIFFERENT style from Day 4 (not the '3 beliefs/assumptions' list). Richer and more useful for engineers worldwide, every command correct, with 8 infographic cards."
+        "Redo Day 5 (loops) in a DIFFERENT style from Day 4 (not the '3 beliefs/assumptions' list). Richer and more useful for engineers worldwide, every command correct, with 8 infographic cards.",
+        "Redo Day 5 (bash loops) to the standard of the top DevOps creators he showed: strong hook, a scannable list of real loop patterns, one punchy line, one question; rich cheat-sheet image. Different from earlier versions."
       ],
-      "subject": "Carriage loop backup fix",
-      "headline": "Why Your Backup Loop Skipped Directories",
-      "subline": "while-read loops, hidden \\r characters, missing final newlines, and archive checks",
-      "statement": "wc -l counts newlines, not lines. A list with no final newline loses its last entry without a single error.",
-      "big_number": "2 of 3",
-      "big_number_label": "paths wc -l counts when the last newline is missing",
+      "subject": "Loopexit bash interview questions",
+      "headline": "Bash Loops: Three Interview Traps",
+      "subline": "Exit codes, brace expansion, unsafe filenames, and a backup loop that reports failures",
+      "statement": "A bash loop reports the exit status of its last iteration, not the worst one.",
+      "big_number": "$? = 0",
+      "big_number_label": "exit status after earlier iterations failed",
       "points": [
-        "cat -A before looping",
-        "read -r with IFS= always",
-        "Verify every archive with tar -tzf"
+        "Loop status = last iteration",
+        "Brace expansion runs before variables",
+        "Use -print0 with read -d ''"
       ],
-      "viral_tip": "Post 19 Dec 8:00 AM IST. First comment mein poochho: 'Aapki list file Windows pe kabhi edit hui hai? cat -A chala ke dekho, kya dikha?' Isse log apna output paste karenge.",
-      "scene": "standing at a glass whiteboard in a small meeting room, marker in hand, sketching a while-read loop with ^M circled in red, rolled-up sleeves on a light blue shirt, focused half-smile towards the camera",
-      "text": "Linux Shell Scripting · Day 5/10\n/etc/nginx is right there on disk, and the backup loop still prints: tar: /etc/nginx\\r: Cannot stat: No such file or directory\n\nHere's the loop:\nwhile read dir; do\n  tar -czf \"$dest/$(basename \"$dir\").tar.gz\" \"$dir\"\ndone < backup-dirs.txt\n\nFirst, look at the bytes instead of the rendered text:\ncat -A backup-dirs.txt\n/etc/nginx^M$\n/var/lib/mysql-dumps^M$\n/var/www/app\n\nEach ^M is a carriage return. Someone edited the list on Windows, so every path ends in an invisible \\r, and tar reads it as part of the filename.\n\nThe last line is the quieter problem. It has no $, which means no final newline, so read returns false on it and the loop body never runs. /var/www/app was never backed up, and nothing printed an error about it.\n\nwc -l confirms it:\nwc -l backup-dirs.txt\n2 backup-dirs.txt\nThree paths, two newlines.\n\nThe fixed loop:\nwhile IFS= read -r dir || [[ -n $dir ]]; do\n  dir=${dir%$'\\r'}\n  [[ -z $dir || $dir == \\#* ]] && continue\n  tar -czf \"$dest/$(basename \"$dir\").tar.gz\" \"$dir\"\ndone < backup-dirs.txt\n\nIFS= keeps leading spaces and -r keeps backslashes. The || test catches the unterminated last line, and ${dir%$'\\r'} strips the carriage return. Blank lines and # comments get skipped.\n\nAfter that, a for loop checks that each archive actually opens:\nfor f in \"$dest\"/*.tar.gz; do\n  tar -tzf \"$f\" >/dev/null || echo \"broken: $f\"\ndone\n\nThese days I run cat -A on any file a loop reads, and I compare the number of archives against the number of paths I expected to back up.\n\nDay 6: functions, arguments ($1, $@), and making scripts reusable.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #CloudComputing #LearnDevOps #SoftwareEngineering #TechCareers",
+      "viral_tip": "Subah 8 AM IST pe post karo. First comment mein khud ek follow-up daalo: 'Bonus: for loop ke andar set -e kab kaam nahi karta?' Isse replies aayenge.",
+      "scene": "Seated at a wooden table in a quiet Bengaluru office meeting room, light grey shirt with sleeves rolled, laptop open to a terminal, explaining something to a junior engineer across the table, focused and friendly mood.",
+      "text": "Linux Shell Scripting · Day 5/10\nThree tar runs fail, the fourth succeeds, and $? still reads 0. A bash for loop returns the exit status of its last iteration and nothing else.\n\nHere are three loop questions that come up in DevOps and SysAdmin interviews, each with a command you can run to prove the answer.\n\n1️⃣ What exit code does a for loop return?\nWhatever the last command in its body returned.\nfor f in /nope /etc/hostname; do cat \"$f\" >/dev/null; done; echo $?\ncat: /nope: No such file or directory\n0\n\n2️⃣ Why doesn't for i in {1..$n} count to n?\nBrace expansion happens before variable expansion, so bash never sees a number.\nn=5; echo {1..$n} → {1..5}\nUse for ((i=1; i<=n; i++)) instead.\n\n3️⃣ How do you loop over filenames containing spaces or newlines?\nHave find emit NUL-separated output, read it with -d '', and feed the loop through process substitution so it runs in your current shell rather than a subshell:\nwhile IFS= read -r -d '' f; do gzip \"$f\"; done < <(find /var/log/app -name '*.log' -print0)\nTo see why it matters, try this in an empty directory:\ntouch $'jan\\nreport.log'; ls | wc -l → 2\nfind . -type f -print0 | grep -zc . → 1\n\nAnd a backup loop that doesn't let the question 1 behaviour swallow a failure:\ndest=/backup/$(date +%F); mkdir -p \"$dest\"; failed=0\nfor dir in /etc/nginx /etc/ssh /var/www/app; do\n  tar -czf \"$dest/${dir//\\//_}.tar.gz\" \"$dir\" || { echo \"FAILED: $dir\" >&2; failed=1; }\ndone\nexit \"$failed\"\n\n${dir//\\//_} turns /etc/nginx into _etc_nginx, so two directories with the same basename can't overwrite each other's archive. Every directory still gets attempted, and a single failure makes the job exit 1.\n\nIf one of these came up in your interview, what did they ask next?\n\nDay 6: functions, arguments ($1, $@), and making scripts reusable.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #LearnDevOps #CloudComputing #TechCareers",
       "sources": [],
-      "series_style": "broken → fixed",
+      "series_style": "interview-ready",
       "format": "series",
       "image_style": "series",
       "series": {
@@ -1860,42 +1861,133 @@
       "theme": "light",
       "image": "data/images/post-50-262380.jpg",
       "old_texts": [
-        "Linux Shell Scripting · Day 5/10\nPut ssh inside a while-read loop over a host list and it can hit the first server, silently skip the rest, and still exit 0.\n\nHere are three assumptions about bash loops that lead to bugs like that.\n\n1. \"for f in $(ls *.log) loops over my files.\"\nThe command substitution splits on spaces, so \"jan report.log\" turns into two iterations, jan and report.log. Let the glob build the list instead:\nshopt -s nullglob\nfor f in /var/log/app/*.log; do gzip \"$f\"; done\nWithout nullglob, an empty directory gives you one pass with the literal string /var/log/app/*.log.\n\n2. \"A counter inside a piped loop keeps its value.\"\ncount=0; cat hosts.txt | while read -r h; do count=$((count+1)); done; echo $count\nThat prints 0. Each side of a pipe runs in a subshell, and the increments vanish when the subshell exits. Redirect the file into the loop:\nwhile IFS= read -r h; do count=$((count+1)); done < hosts.txt\n\n3. \"while read only reads from the file.\"\nEvery command inside the loop shares that stdin, and ssh will happily read it, eating the rest of hosts.txt on the first host. ssh -n \"$h\" uptime hands it /dev/null instead.\n\nHere's a backup script that puts this together:\n#!/usr/bin/env bash\nset -euo pipefail\ndest=/backup/$(date +%F)\nmkdir -p \"$dest\"\nfor dir in /etc/nginx /var/www/app; do\n  tar -czf \"$dest/$(basename \"$dir\").tar.gz\" \"$dir\"\ndone\nfind /backup -mindepth 1 -maxdepth 1 -type d -mtime +7 -print\n\nCheck what find prints before deleting anything. When the list looks right, swap -print for -exec rm -rf {} +.\n\nDay 6 covers functions, arguments ($1, $@), and writing scripts you can reuse.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #CloudComputing #LearnDevOps #SoftwareEngineering"
+        "Linux Shell Scripting · Day 5/10\nPut ssh inside a while-read loop over a host list and it can hit the first server, silently skip the rest, and still exit 0.\n\nHere are three assumptions about bash loops that lead to bugs like that.\n\n1. \"for f in $(ls *.log) loops over my files.\"\nThe command substitution splits on spaces, so \"jan report.log\" turns into two iterations, jan and report.log. Let the glob build the list instead:\nshopt -s nullglob\nfor f in /var/log/app/*.log; do gzip \"$f\"; done\nWithout nullglob, an empty directory gives you one pass with the literal string /var/log/app/*.log.\n\n2. \"A counter inside a piped loop keeps its value.\"\ncount=0; cat hosts.txt | while read -r h; do count=$((count+1)); done; echo $count\nThat prints 0. Each side of a pipe runs in a subshell, and the increments vanish when the subshell exits. Redirect the file into the loop:\nwhile IFS= read -r h; do count=$((count+1)); done < hosts.txt\n\n3. \"while read only reads from the file.\"\nEvery command inside the loop shares that stdin, and ssh will happily read it, eating the rest of hosts.txt on the first host. ssh -n \"$h\" uptime hands it /dev/null instead.\n\nHere's a backup script that puts this together:\n#!/usr/bin/env bash\nset -euo pipefail\ndest=/backup/$(date +%F)\nmkdir -p \"$dest\"\nfor dir in /etc/nginx /var/www/app; do\n  tar -czf \"$dest/$(basename \"$dir\").tar.gz\" \"$dir\"\ndone\nfind /backup -mindepth 1 -maxdepth 1 -type d -mtime +7 -print\n\nCheck what find prints before deleting anything. When the list looks right, swap -print for -exec rm -rf {} +.\n\nDay 6 covers functions, arguments ($1, $@), and writing scripts you can reuse.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #CloudComputing #LearnDevOps #SoftwareEngineering",
+        "Linux Shell Scripting · Day 5/10\n/etc/nginx is right there on disk, and the backup loop still prints: tar: /etc/nginx\\r: Cannot stat: No such file or directory\n\nHere's the loop:\nwhile read dir; do\n  tar -czf \"$dest/$(basename \"$dir\").tar.gz\" \"$dir\"\ndone < backup-dirs.txt\n\nFirst, look at the bytes instead of the rendered text:\ncat -A backup-dirs.txt\n/etc/nginx^M$\n/var/lib/mysql-dumps^M$\n/var/www/app\n\nEach ^M is a carriage return. Someone edited the list on Windows, so every path ends in an invisible \\r, and tar reads it as part of the filename.\n\nThe last line is the quieter problem. It has no $, which means no final newline, so read returns false on it and the loop body never runs. /var/www/app was never backed up, and nothing printed an error about it.\n\nwc -l confirms it:\nwc -l backup-dirs.txt\n2 backup-dirs.txt\nThree paths, two newlines.\n\nThe fixed loop:\nwhile IFS= read -r dir || [[ -n $dir ]]; do\n  dir=${dir%$'\\r'}\n  [[ -z $dir || $dir == \\#* ]] && continue\n  tar -czf \"$dest/$(basename \"$dir\").tar.gz\" \"$dir\"\ndone < backup-dirs.txt\n\nIFS= keeps leading spaces and -r keeps backslashes. The || test catches the unterminated last line, and ${dir%$'\\r'} strips the carriage return. Blank lines and # comments get skipped.\n\nAfter that, a for loop checks that each archive actually opens:\nfor f in \"$dest\"/*.tar.gz; do\n  tar -tzf \"$f\" >/dev/null || echo \"broken: $f\"\ndone\n\nThese days I run cat -A on any file a loop reads, and I compare the number of archives against the number of paths I expected to back up.\n\nDay 6: functions, arguments ($1, $@), and making scripts reusable.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #CloudComputing #LearnDevOps #SoftwareEngineering #TechCareers"
       ],
       "cards": [
         {
+          "title": "for f in /etc/*.conf",
+          "body": "Glob builds the list. Spaces in names stay intact when you quote \"$f\"",
+          "type": ""
+        },
+        {
+          "title": "for ((i=1; i<=n; i++))",
+          "body": "Counts to a variable. {1..$n} cannot, because brace expansion runs first",
+          "type": ""
+        },
+        {
+          "title": "n=5; echo {1..$n}",
+          "body": "Prints {1..5} literally. Bash never sees a number range",
+          "type": ""
+        },
+        {
           "title": "while IFS= read -r line",
-          "body": "Reads each line exactly: IFS= keeps leading spaces, -r keeps backslashes"
+          "body": "Reads lines exactly: IFS= keeps leading spaces, -r keeps backslashes",
+          "type": ""
         },
         {
-          "title": "|| [[ -n $line ]]",
-          "body": "Still runs the body for a last line that has no trailing newline"
+          "title": "read -r -d '' f",
+          "body": "Reads NUL-separated names from find -print0, newlines in names included",
+          "type": ""
         },
         {
-          "title": "${line%$'\\r'}",
-          "body": "Strips one trailing carriage return left by a Windows editor"
+          "title": "done < <(find ... -print0)",
+          "body": "Process substitution feeds the loop without a pipe, so variables survive",
+          "type": ""
         },
         {
-          "title": "cat -A file",
-          "body": "Shows ^M for each carriage return and $ at every line end"
+          "title": "cmd || failed=1",
+          "body": "Records each failure and keeps looping. A bare loop returns only the last status",
+          "type": ""
         },
         {
-          "title": "wc -l file",
-          "body": "Counts newline characters, so a missing final newline makes it one short"
-        },
-        {
-          "title": "done < list.txt",
-          "body": "Feeds the file into the loop directly, with no pipe and no subshell"
-        },
-        {
-          "title": "for f in \"$dest\"/*.tar.gz",
-          "body": "The glob builds the file list; quoting keeps names with spaces intact"
-        },
-        {
-          "title": "tar -tzf \"$f\" >/dev/null",
-          "body": "Reads the whole archive silently; a non-zero exit means corrupt or truncated"
+          "title": "${dir//\\//_}",
+          "body": "Turns /etc/nginx into _etc_nginx so archive names never collide",
+          "type": ""
         }
-      ]
+      ],
+      "visual": {
+        "type": "table",
+        "title": "Bash Loops Cheat Sheet",
+        "subtitle": "15 loop patterns for scripts that run on real servers",
+        "rows": [
+          {
+            "cmd": "for over glob",
+            "purpose": "Loop over files, spaces safe",
+            "example": "for f in /etc/*.conf; do wc -l \"$f\"; done"
+          },
+          {
+            "cmd": "C-style for",
+            "purpose": "Count up to a variable",
+            "example": "for ((i=1; i<=n; i++)); do echo $i; done"
+          },
+          {
+            "cmd": "brace trap",
+            "purpose": "Shows {1..$n} never expands",
+            "example": "n=5; echo {1..$n}"
+          },
+          {
+            "cmd": "seq range",
+            "purpose": "Numeric range from variables",
+            "example": "for i in $(seq 1 \"$n\"); do echo $i; done"
+          },
+          {
+            "cmd": "while read",
+            "purpose": "Read input line by line, exactly",
+            "example": "while IFS= read -r h; do echo \"$h\"; done"
+          },
+          {
+            "cmd": "mapfile",
+            "purpose": "Load file lines into an array",
+            "example": "mapfile -t hosts < hosts.txt"
+          },
+          {
+            "cmd": "find -print0",
+            "purpose": "NUL-separated names, newline safe",
+            "example": "find /var/log -name '*.log' -print0"
+          },
+          {
+            "cmd": "read -d ''",
+            "purpose": "Read one NUL-terminated name",
+            "example": "while IFS= read -r -d '' f; do :; done"
+          },
+          {
+            "cmd": "process substitution",
+            "purpose": "Feed loop, keep variables in shell",
+            "example": "done < <(find /var/log -print0)"
+          },
+          {
+            "cmd": "until",
+            "purpose": "Repeat until command succeeds",
+            "example": "until ping -c1 db; do sleep 2; done"
+          },
+          {
+            "cmd": "retry with break",
+            "purpose": "Five attempts, stop on success",
+            "example": "for i in {1..5}; do make && break; done"
+          },
+          {
+            "cmd": "continue",
+            "purpose": "Skip temp files in a loop",
+            "example": "[[ $f == *.tmp ]] && continue"
+          },
+          {
+            "cmd": "nullglob",
+            "purpose": "Empty glob gives zero iterations",
+            "example": "shopt -s nullglob"
+          },
+          {
+            "cmd": "failure flag",
+            "purpose": "Keep looping, remember any failure",
+            "example": "tar -czf a.tgz \"$d\" || failed=1"
+          },
+          {
+            "cmd": "polling loop",
+            "purpose": "Check disk every minute",
+            "example": "while true; do df -h /; sleep 60; done"
+          }
+        ]
+      }
     }
   ],
   "last_reminder_date": null,
@@ -2088,12 +2180,13 @@
     "1": 4,
     "2": 4,
     "3": 2,
-    "4": 3
+    "4": 4
   },
   "reminders": {
     "2026-12-18": [
       10
     ]
   },
-  "today_draft": 30
+  "today_draft": 30,
+  "visual_index_series": 1
 }

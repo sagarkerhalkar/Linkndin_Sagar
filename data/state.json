@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569599,
+  "telegram_offset": 83569601,
   "next_id": 53,
   "topic_index": 38,
   "drafts": [
@@ -2067,9 +2067,9 @@
       "id": 51,
       "topic": "it_leadership_team",
       "tag": "IT LEADERSHIP",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-18T14:07+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-18",
       "feedback": [
         "Rewrite in VERY simple words, short (120-180 words). Do NOT claim anything his team did (no 'our runbook', 'we changed', 'our on-call'). Keep the real news (security firms turning away breach victims, AI-assisted attacks) and give his view as an IT manager: what he would check first and why, with one concrete example. Chat comic: a junior engineer asks, Sagar answers simply."
       ],
@@ -2124,10 +2124,6 @@
       "format": "prediction",
       "image_style": "stat",
       "lane": "it_leadership",
-      "reserved_slot": [
-        "2026-12-18",
-        "17:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 545801,
       "theme": "dark",
@@ -2165,15 +2161,16 @@
             "text": "Got it. The experts are the second shift, and the person on call is the first."
           }
         ]
-      }
+      },
+      "scheduled_time": "17:00"
     },
     {
       "id": 52,
       "topic": "devops_news",
       "tag": "TECH NEWS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-18T14:10+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-18",
       "feedback": [],
       "subject": "Kubernetes 1.38 simple",
       "headline": "Kubernetes 1.38 in simple words",
@@ -2229,10 +2226,6 @@
       "format": "short take",
       "image_style": "leader",
       "lane": "it_news",
-      "reserved_slot": [
-        "2026-12-18",
-        "18:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "theme": "dark",
       "image": "data/images/post-52-703839.jpg",
@@ -2283,7 +2276,8 @@
         "question": "Pod-level limits or per-container limits: which will you use?"
       },
       "photo_seed": 703839,
-      "media": "data/images/post-52-703839.pdf"
+      "media": "data/images/post-52-703839.pdf",
+      "scheduled_time": "18:00"
     }
   ],
   "last_reminder_date": null,
@@ -2316,7 +2310,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 33,
+      "approved": 35,
       "rejected": 24
     }
   },

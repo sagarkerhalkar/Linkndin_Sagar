@@ -48,5 +48,25 @@
 "t": "18 Dec 14:37",
 "who": "bot",
 "text": "📰 IT News post (checked, facts from the official Kubernetes blog). Approve karo to aaj 6 PM ko jayega.\n\nDraft #52 · Kubernetes 1.38 simple\n\nKubernetes 1.38 is out (16 December, \"The Lotus of the Heart\"). It has 69 changes: 12 are now stable, 28 moved to beta and 29 are new.\n\nHere's the one I'd look at first, in simple words 👇\n\n✅ Pod-level resources are now stable. Until now you set CPU and memory for each container. Now you can give the whole Pod one shared limit, and the containers inside share it:\nspec:\n  resources:\n    limits:\n      cpu: \"2\"\n      memory: 2Gi\n\n✅ In-place Pod-level resize is stable too. You can change a Pod's CPU and memory without recreating it.\n\n✅ Both are on by default on Linux nodes.\n\n⚠️ If your nodes use swap in LimitedSwap mode, the release notes ask you to read the swap change before you upgrade.\n\nWhat I'd check first is which version my nodes are on:\nkubectl get nodes\nNAME     STATUS   ROLES    AGE   VERSION\nnode-1   Ready    <none>   40d   v1.37.2\n\nResizing a busy app without a restart is a real win for production.\n\nWill you move to pod-level limits, or keep limits per container?\n\n#Kubernetes #CloudNative #DevOps #SRE #PlatformEngineering #CloudComputing #K8s #TechNews #Technology #Containers\n\nSources:\nhttps://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/\n\n🚀 Viral tip: Post karo 6 PM IST. First comment mein poori 12-gate list paste karo (removed-gates.txt ka content), engineers copy karenge aur reply karenge. Kisi platform engineer friend"
+},
+{
+"t": "18 Dec 14:45",
+"who": "sagar",
+"text": "[tapped button] approve:51"
+},
+{
+"t": "18 Dec 14:45",
+"who": "bot",
+"text": "✅ Scheduled:\n#51 Firstshift breach hours chat → Fri 18 Dec 17:00"
+},
+{
+"t": "18 Dec 14:45",
+"who": "sagar",
+"text": "[tapped button] approve:52"
+},
+{
+"t": "18 Dec 14:46",
+"who": "bot",
+"text": "✅ Scheduled:\n#52 Kubernetes 1.38 simple → Fri 18 Dec 18:00"
 }
 ]

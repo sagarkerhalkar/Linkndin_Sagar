@@ -220,8 +220,8 @@ def too_similar(data, state):
     return False
 
 
-SERIES_VISUALS = ["quiz", "chat", "carousel", "gif", "quiz", "table", "chat", "carousel", "gif", "roadmap"]
-POST_VISUALS = ["incident", "chat", "carousel", "quiz", "cover", "gif", "incident", "chat", "notebook", "carousel"]
+SERIES_VISUALS = ["quiz", "chat", "carousel", "quiz_gif", "gif"]
+POST_VISUALS = ["incident", "chat", "carousel", "quiz", "chat", "cover"]
 
 
 def next_visual(state, kind="post"):

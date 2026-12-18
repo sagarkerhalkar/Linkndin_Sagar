@@ -410,7 +410,9 @@ def render_visual(out, v, name, role, photo):
     if t == "chat":
         return chat(out, v, name, role, photo)
     if t == "quiz":
-        return quiz(out, v, name, role, photo)
+        return game_quiz(out, v, name, role, photo)
+    if t == "quiz_gif":
+        return quiz_gif(out, v, name, role, photo)
     if t == "incident":
         return incident(out, v, name, role, photo)
     raise ValueError(f"unknown visual type {t}")
@@ -828,3 +830,233 @@ def incident(out, v, name, role, photo):
         y += bh + 20
     name_card(img, d, photo, name, role, H - 130)
     return _save(img, out)
+
+
+# 12. quiz as a game: levels, difficulty bars, score, boss level, scoreboard; plus an animated countdown GIF
+GAME_BG = (11, 16, 32)
+LEVELS = [("LEVEL 1", "EASY", (74, 222, 128)), ("LEVEL 2", "MEDIUM", (56, 189, 248)),
+          ("LEVEL 3", "HARD", (251, 146, 60)), ("BOSS LEVEL", "ONLY THE BEST", (248, 113, 113))]
+
+
+def _level(k, n):
+    return LEVELS[-1] if k == n else LEVELS[min(k - 1, len(LEVELS) - 2)]
+
+
+def _game_bg():
+    img = Image.new("RGB", (W, H), GAME_BG)
+    d = ImageDraw.Draw(img)
+    for x in range(0, W, 54):
+        for y in range(0, H, 54):
+            d.point((x, y), fill=(40, 50, 80))
+    return img, d
+
+
+def _game_footer(img, d, photo, name, role, page, total):
+    y = H - 132
+    if not page:
+        name_card(img, d, photo, name, role, y, x0=60, x1=W - 60, dark=True)
+        return
+    name_card(img, d, photo, name, role, y, x0=60, x1=W - 260, dark=True)
+    d.rounded_rectangle([W - 230, y + 22, W - 60, y + 82], radius=30, fill=(250, 204, 21))
+    d.text((W - 145, y + 52), f"{page}/{total} →" if page < total else f"{page}/{total}", font=MONO(28), fill=GAME_BG,
+           anchor="mm")
+
+
+def _game_header(d, k, n, col, label, sub):
+    d.rounded_rectangle([60, 56, 60 + d.textlength(label, font=F("Bold", 34)) + 50, 118], radius=14, fill=col)
+    d.text((85, 87), label, font=F("Bold", 34), fill=GAME_BG, anchor="lm")
+    # difficulty bar
+    for i in range(4):
+        d.rounded_rectangle([W - 60 - (4 - i) * 52, 70, W - 60 - (4 - i) * 52 + 40, 104], radius=6,
+                            fill=col if i < min(k, 4) else (40, 50, 80))
+    d.text((W - 60, 128), sub, font=F("Bold", 22), fill=col, anchor="ra")
+
+
+def _gq(q, k, n, page, total, name, role, photo, reveal=None, countdown=None):
+    lv, sub, col = _level(k, n)
+    img, d = _game_bg()
+    _game_header(d, k, n, col, lv, sub)
+    qf, ql, qs = wrap_fit(d, q["question"], lambda z: F("Bold", z), W - 120, 140, 50, 30, 1.2)
+    y = 170
+    for l in ql:
+        d.text((60, y), l, font=qf, fill=(255, 255, 255))
+        y += qs * 1.2
+    y += 16
+    code = q.get("code", "")
+    if q.get("line_numbers"):
+        code = "\n".join(f"{i + 1:>2}  {c}" for i, c in enumerate(code.splitlines()))
+        y = _terminal(d, 60, y, W - 60, "", code, 420)
+    else:
+        y = _terminal(d, 60, y, W - 60, code, "", 420)
+    y += 26
+    opts = q.get("options", [])[:4]
+    gap = 18
+    bw = (W - 120 - gap) // 2
+    bh = min(200, (H - 330 - y) // 2 - gap)
+    for i, o in enumerate(opts):
+        x = 60 + (i % 2) * (bw + gap)
+        yy = y + (i // 2) * (bh + gap)
+        right = reveal is not None and i == q.get("answer")
+        wrong = reveal is not None and i != q.get("answer")
+        fill = (22, 163, 74) if right else (30, 41, 59) if wrong else (30, 41, 59)
+        d.rounded_rectangle([x, yy, x + bw, yy + bh], radius=22, fill=fill,
+                            outline=(74, 222, 128) if right else col, width=4 if not wrong else 2)
+        d.ellipse([x + 20, yy + bh / 2 - 30, x + 80, yy + bh / 2 + 30], fill=(250, 204, 21) if not wrong else (71, 85, 105))
+        d.text((x + 50, yy + bh / 2), "ABCD"[i], font=F("Bold", 32), fill=GAME_BG, anchor="mm")
+        of, ol, os_ = wrap_fit(d, o, lambda z: MONO(z), bw - 120, bh - 20, 34, 18, 1.25)
+        oy = yy + bh / 2 - len(ol) * os_ * 1.25 / 2
+        for l in ol:
+            d.text((x + 100, oy), l, font=of, fill=(255, 255, 255) if not wrong else (148, 163, 184),
+                   features=["-calt", "-liga"])
+            oy += os_ * 1.25
+    y += 2 * (bh + gap)
+    if countdown is not None:
+        d.ellipse([W // 2 - 70, y + 10, W // 2 + 70, y + 150], outline=(250, 204, 21), width=8)
+        d.text((W // 2, y + 80), f"{countdown}", font=F("Bold", 84), fill=(250, 204, 21), anchor="mm")
+    elif reveal is not None:
+        d.text((W // 2, y + 6), f"ANSWER: {'ABCD'[q.get('answer', 0)]}", font=F("Bold", 56), fill=(74, 222, 128), anchor="mt")
+        y += 80
+        rf, rl, rs = wrap_fit(d, reveal, lambda z: F("SemiBold", z), W - 140, H - 160 - y - 20, 38, 22, 1.25)
+        yy = y + 10
+        for l in rl:
+            d.text((W // 2, yy), l, font=rf, fill=(255, 255, 255), anchor="mt")
+            yy += rs * 1.25
+    else:
+        d.text((W // 2, y + 30), "Comment your answer, then swipe  >>", font=F("Bold", 32), fill=(250, 204, 21),
+               anchor="mt")
+    if page:
+        _game_footer(img, d, photo, name, role, page, total)
+    else:
+        name_card(img, d, photo, name, role, H - 132, x0=60, x1=W - 60, dark=True)
+    return img
+
+
+def _ga(q, k, n, page, total, name, role, photo):
+    lv, sub, col = _level(k, n)
+    img, d = _game_bg()
+    _game_header(d, k, n, col, lv, "ANSWER")
+    ans = q.get("answer", 0)
+    opts = q.get("options", [])
+    d.text((W // 2, 170), f"+1 POINT if you said {'ABCD'[ans]}", font=F("Bold", 58), fill=(74, 222, 128), anchor="mt")
+    if ans < len(opts):
+        of = fit_font(d, opts[ans], lambda z: MONO(z), W - 200, 44, 22)
+        d.rounded_rectangle([60, 260, W - 60, 350], radius=20, fill=(22, 163, 74))
+        d.text((W // 2, 305), opts[ans], font=of, fill=(255, 255, 255), anchor="mm", features=["-calt", "-liga"])
+    y = 390
+    d.rounded_rectangle([60, y, W - 60, y + 330], radius=22, fill=(30, 41, 59), outline=(250, 204, 21), width=3)
+    d.text((90, y + 22), "THE TRAP", font=F("Bold", 26), fill=(250, 204, 21))
+    wf, wl, ws = wrap_fit(d, q.get("why", ""), lambda z: F("Medium", z), W - 180, 250, 38, 24, 1.35)
+    yy = y + 66
+    for l in wl:
+        d.text((90, yy), l, font=wf, fill=(255, 255, 255))
+        yy += ws * 1.35
+    y += 360
+    if q.get("fix"):
+        d.text((60, y), "THE RIGHT WAY", font=F("Bold", 26), fill=(74, 222, 128))
+        _terminal(d, 60, y + 44, W - 60, q["fix"], q.get("fix_output", ""), H - 180 - y - 44)
+    _game_footer(img, d, photo, name, role, page, total)
+    return img
+
+
+def _game_cover(v, n, total, name, role, photo):
+    img, d = _game_bg()
+    d.text((W // 2, 90), v.get("label", "").upper(), font=F("Bold", 30), fill=(148, 163, 184), anchor="mt")
+    tf, tl, ts = wrap_fit(d, v["title"].upper(), lambda z: F("Bold", z), W - 120, 300, 120, 60, 1.0)
+    y = 160
+    for l in tl:
+        d.text((W // 2, y), l, font=tf, fill=(250, 204, 21), anchor="mt")
+        y += ts
+    sf, sl, ss = wrap_fit(d, v.get("subtitle", ""), lambda z: F("SemiBold", z), W - 160, 120, 40, 26, 1.25)
+    y += 20
+    for l in sl:
+        d.text((W // 2, y), l, font=sf, fill=(255, 255, 255), anchor="mt")
+        y += ss * 1.25
+    y += 40
+    for k in range(1, n + 1):
+        lv, sub, col = _level(k, n)
+        d.rounded_rectangle([200, y, W - 200, y + 74], radius=37, outline=col, width=4)
+        d.text((240, y + 37), lv, font=F("Bold", 32), fill=col, anchor="lm")
+        d.text((W - 240, y + 37), sub, font=F("SemiBold", 24), fill=(203, 213, 225), anchor="rm")
+        y += 92
+    y += 20
+    d.rounded_rectangle([W // 2 - 260, y, W // 2 + 260, y + 84], radius=42, fill=(250, 204, 21))
+    d.text((W // 2, y + 42), "PRESS START  >>", font=F("Bold", 36), fill=GAME_BG, anchor="mm")
+    _game_footer(img, d, photo, name, role, 1, total)
+    return img
+
+
+def _game_end(v, n, total, name, role, photo):
+    img, d = _game_bg()
+    d.text((W // 2, 90), "YOUR SCORE", font=F("Bold", 72), fill=(250, 204, 21), anchor="mt")
+    ranks = v.get("ranks") or [f"{n}/{n}  Bash ninja. Teach your team", f"{n - 1}/{n}  Senior level. One trap away",
+                              f"{max(n - 2, 1)}/{n}  Getting there. Save this post",
+                              f"0/{n}  Perfect time to start. Follow the series"]
+    y = 220
+    cols = [(74, 222, 128), (56, 189, 248), (251, 146, 60), (248, 113, 113)]
+    for i, r in enumerate(ranks[:4]):
+        sc, _, txt = r.partition("  ")
+        d.rounded_rectangle([60, y, W - 60, y + 110], radius=22, fill=(30, 41, 59))
+        d.text((110, y + 55), sc, font=F("Bold", 48), fill=cols[i], anchor="lm")
+        tf = fit_font(d, txt, lambda z: F("SemiBold", z), W - 380, 34, 22)
+        d.text((300, y + 55), txt, font=tf, fill=(255, 255, 255), anchor="lm")
+        y += 130
+    y += 30
+    if v.get("summary"):
+        d.text((60, y), "TODAY'S 4 TRAPS", font=F("Bold", 26), fill=(148, 163, 184))
+        y += 44
+        for s in v["summary"][:4]:
+            d.text((60, y), "✓", font=MONO(32), fill=(74, 222, 128))
+            d.text((110, y), clip(d, s, F("SemiBold", 32), W - 170), font=F("SemiBold", 32), fill=(255, 255, 255))
+            y += 50
+    if v.get("question"):
+        qf, ql, qs = wrap_fit(d, v["question"], lambda z: F("Bold", z), W - 200, H - 190 - y - 40, 38, 24, 1.25)
+        y += 24
+        h = int(len(ql) * qs * 1.25 + 40)
+        d.rounded_rectangle([60, y, W - 60, y + h], radius=22, outline=(250, 204, 21), width=3)
+        yy = y + 20
+        for l in ql:
+            d.text((W // 2, yy), l, font=qf, fill=(250, 204, 21), anchor="mt")
+            yy += qs * 1.25
+    _game_footer(img, d, photo, name, role, total, total)
+    return img
+
+
+def game_quiz(out, v, name, role, photo):
+    qs = [q for q in v.get("questions", []) if q.get("question")][:4]
+    n = len(qs)
+    total = 2 * n + 2
+    pages = [_game_cover(v, n, total, name, role, photo)]
+    p = 2
+    for k, q in enumerate(qs, 1):
+        pages.append(_gq(q, k, n, p, total, name, role, photo))
+        pages.append(_ga(q, k, n, p + 1, total, name, role, photo))
+        p += 2
+    pages.append(_game_end(v, n, total, name, role, photo))
+    pages[0].save(out, quality=95)
+    pdf = Path(out).with_suffix(".pdf")
+    pages[0].save(pdf, save_all=True, append_images=pages[1:], resolution=150)
+    return pdf
+
+
+def quiz_gif(out, v, name, role, photo):
+    """Animated version: each question, a 5-4-3-2-1 countdown, then the right answer lights up green."""
+    qs = [q for q in v.get("questions", []) if q.get("question")][:4]
+    n = len(qs)
+    frames, durs = [], []
+
+    def add(img, ms):
+        im = img.resize((864, 1080), Image.LANCZOS)
+        frames.append(im.convert("P", palette=Image.ADAPTIVE, colors=200))
+        durs.append(ms)
+
+    add(_game_cover(v, n, 0, name, role, photo), 2500)
+    for k, q in enumerate(qs, 1):
+        for c in (5, 4, 3, 2, 1):
+            add(_gq(q, k, n, 0, 0, name, role, photo, countdown=c), 1000)
+        short = q.get("short_why") or q.get("why", "").split(". ")[0] + "."
+        add(_gq(q, k, n, 0, 0, name, role, photo, reveal=short), 4000)
+    add(_game_end(v, n, 0, name, role, photo), 4000)
+    gif = Path(out).with_suffix(".gif")
+    frames[0].save(gif, save_all=True, append_images=frames[1:], duration=durs, loop=0, optimize=False)
+    frames[0].convert("RGB").save(out, quality=92)
+    return gif

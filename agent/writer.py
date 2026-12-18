@@ -88,14 +88,18 @@ VISUAL_SPECS = {
             '"junior" or "senior","text":"max 30 plain words","code":"optional real command + its real output, max 4 '
             'short lines"}] 5-6 messages, alternating, ending with the junior summing up the lesson in one line}. '
             'Never present it as a real conversation that happened; it is an illustration',
-    "quiz": 'a swipeable quiz carousel: question slide then answer slide. Either "Guess the output" (real command, '
-            'options = possible outputs) or "Find the bug" (a 3-6 line script with line_numbers true, options = '
-            '"Line N"): {"type":"quiz","label":"max 4 words","title":"Guess the output / Find the bug / Which one is '
-            'right?","subtitle":"max 12 words","questions":[{"question":"max 14 words","code":"real code","line_numbers":'
-            'false,"options":["max 22 chars" x4],"answer":index 0-3,"why":"plain-English reason, max 40 words",'
-            '"fix":"the correct command","fix_output":"its real output or empty"}] 3-4 questions,"summary":["max 7 '
-            'words" 3-4],"question":"one fun specific question"}. Run every example in your head: outputs must be '
-            'exactly what bash prints',
+    "quiz": 'a GAME-style swipe quiz (levels 1-3 + boss level, score, scoreboard at the end): question slide then '
+            'answer slide. Either "Guess the output" (real command, options = possible outputs) or "Find the bug" (a 3-6 '
+            'line script with line_numbers true, options = "Line N"): {"type":"quiz","label":"e.g. Shell Scripting · '
+            'Day 7/10","title":"max 4 punchy words, e.g. Beat the boss level","subtitle":"max 12 words","questions":'
+            '[{"question":"max 12 words","code":"real code","line_numbers":false,"options":["max 18 chars" x4],'
+            '"answer":index 0-3,"why":"the trap in plain English, max 40 words","short_why":"one line, max 10 words",'
+            '"fix":"the correct command","fix_output":"its real output or empty"}] exactly 4 questions from easy to a '
+            'surprising boss question,"summary":["max 6 words" x4],"question":"ask them to comment their score"}. Run '
+            'every example in your head: outputs must be exactly what bash prints, and the right answer must be the '
+            'surprising one at least twice',
+    "quiz_gif": 'SAME JSON as the quiz but "type":"quiz_gif" (it becomes an animated GIF: each question, a 5-second '
+                'countdown, then the answer lights up green with short_why)',
     "incident": 'an incident report card, ONLY for a real public outage/breach from the news (if the post is not '
                 'about one, return the "chat" format instead): {"type":"incident","date":"e.g. 20 OCT 2025 · AWS '
                 'us-east-1","title":"max 10 words","stats":[{"value":"max 8 chars","label":"max 7 words"}] x3,'

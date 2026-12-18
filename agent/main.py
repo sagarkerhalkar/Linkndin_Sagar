@@ -1295,9 +1295,11 @@ def rewrite_requested(cfg, state):
             if d and d["status"] == "pending":
                 d.setdefault("old_texts", []).append(d["text"])
                 d["text"] = writer.ensure_hashtags(it["text"], d.get("topic", ""))
-                for k in ("subject", "headline", "subline", "points"):
+                for k in ("subject", "headline", "subline", "points", "visual", "sources"):
                     if k in it:
                         d[k] = it[k]
+                if it.get("visual"):
+                    d["image_style"] = "leader"
                 d.pop("photo_seed", None)
                 render(cfg, d, state=state)
                 save_state(state)

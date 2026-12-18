@@ -225,12 +225,19 @@ def too_similar(data, state):
     return False
 
 
-SERIES_VISUALS = ["quiz", "gif", "carousel", "chat", "quiz_gif"]
-POST_VISUALS = ["carousel", "incident", "chat", "cover", "gif", "carousel", "chat", "cover"]
+SERIES_VISUALS = ["quiz", "blocks:cheat_code", "gif", "blocks:myth_fact", "carousel", "blocks:flowchart", "chat",
+                  "blocks:qa", "quiz_gif", "blocks:before_after", "blocks:story_slides", "blocks:do_dont"]
+POST_VISUALS = ["blocks:before_after", "chat", "blocks:stat_card", "blocks:decision_tree", "incident", "blocks:timeline",
+                "blocks:quote_card", "carousel", "blocks:bar_chart", "blocks:checklist", "cover", "blocks:mind_map",
+                "blocks:qa", "blocks:three_pillars", "blocks:poster", "blocks:story_slides", "blocks:scorecard",
+                "blocks:do_dont", "blocks:myth_fact", "blocks:flowchart"]
 
 
 def visual_family(t):
-    """quiz and quiz_gif look alike to him; treat them as one format."""
+    """quiz and quiz_gif look alike to him; treat them as one format. 'blocks:x' counts as family x."""
+    t = t or ""
+    if t.startswith("blocks:"):
+        t = t.split(":", 1)[1]
     return {"quiz_gif": "quiz"}.get(t, t)
 
 
@@ -239,7 +246,7 @@ def recent_visuals(state, n=4):
     live = [d for d in state["drafts"] if d["status"] in ("posted", "approved", "pending") and isinstance(d.get("visual"), dict)]
     live.sort(key=lambda d: (d.get("scheduled_date") or (d.get("reserved_slot") or [""])[0] or d.get("created", "")[:10],
                              d.get("scheduled_time") or (d.get("reserved_slot") or ["", ""])[1] or ""), reverse=True)
-    return [visual_family(d["visual"].get("type")) for d in live[:n]]
+    return [visual_family(d["visual"].get("family") or d["visual"].get("type")) for d in live[:n]]
 
 
 def next_visual(state, kind="post", exclude_id=None):
@@ -570,6 +577,8 @@ def change_draft(cfg, state, d, instructions, new_format=False, quiet=False):
                                          previous=data["text"], fmt=fmt, recent_openings=openings, visual=vis)
         except Exception:
             traceback.print_exc()
+    if vis and not isinstance(data.get("visual"), dict):
+        d.pop("visual", None)  # never keep the old design when a new one was asked for
     d.update(data)
     if fmt:
         d["format"], d["image_style"] = fmt["name"], fmt["image"]

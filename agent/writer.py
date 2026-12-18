@@ -113,6 +113,21 @@ VISUAL_SPECS = {
              '"max 7 words"}',
 }
 
+BLOCKS_SPEC = ('a designed infographic built from blocks (you choose the layout; the colours/fonts are picked by the '
+    'design engine): {"type":"blocks","family":"<the family>","label":"max 3 words","title":"max 7 words",'
+    '"subtitle":"max 12 words or empty","blocks":[ 2-4 blocks ]} OR for a swipeable carousel {"type":"blocks",'
+    '"family":...,"label":...,"title":...,"subtitle":...,"hook":"cover line, max 10 words","pages":[{"title":"max 6 '
+    'words","blocks":[1-3 blocks]}] 4-6 pages}. Block kinds: {"kind":"text","text"} | {"kind":"callout","text":"max 18 '
+    'words"} | {"kind":"list","style":"check|cross|arrow|number","items":["max 9 words" x3-8]} | {"kind":"stat",'
+    '"value":"a REAL number from the post, max 7 chars","label":"max 8 words"} | {"kind":"compare","left":{"title":'
+    '"max 2 words","items":[...]},"right":{"title":...,"items":[...]}} | {"kind":"steps","items":["max 8 words" x4-7]} | '
+    '{"kind":"code","cmd":"real command","output":"its real output"} | {"kind":"quote","text":"max 20 words","by":'
+    '"name or empty"} | {"kind":"qa","q":"max 10 words","a":"max 25 plain words"} | {"kind":"timeline","items":[{"time":'
+    '"max 8 chars","text":"max 10 words"}]} | {"kind":"bars","items":[{"label":"max 4 words","value":number,"shown":'
+    '"e.g. 40%"}]} | {"kind":"tree","root":"max 10 words","branches":[{"label":"max 4 words","leaf":"max 12 words"}]} | '
+    '{"kind":"grid","items":[{"title":"max 3 words","text":"max 14 words"}] 3 or 6}. Only real facts from the post; '
+    'simple words.')
+
 POST_SCHEMA_HINT = """Return ONLY a JSON object inside <post_json></post_json> tags with keys:
 "subject": 2-5 word subject; its FIRST word must be unique and meaningful (used for approval commands),
 "headline": image headline, max 8 words, punchy,
@@ -336,6 +351,35 @@ ENDINGS = [
 ]
 
 
+def visual_spec(visual):
+    """'blocks:<family>' = the design engine with a suggested family; else a fixed template."""
+    if visual and visual.startswith("blocks:"):
+        from .design import FAMILIES
+        fam = visual.split(":", 1)[1]
+        return f"{BLOCKS_SPEC} Use the family \"{fam}\": {FAMILIES.get(fam, '')}."
+    return VISUAL_SPECS[visual]
+
+
+def ensure_visual(data, visual):
+    """If Claude forgot the image JSON, ask once just for it, so the image always matches the requested format."""
+    if not visual:
+        return data
+    if not isinstance(data.get("visual"), dict):
+        try:
+            data["visual"] = parse_json_obj(_call(
+                "You design LinkedIn infographics. Reply with one JSON object only.",
+                [{"role": "user", "content": "Post:\n\n" + data["text"] + "\n\nCreate the image JSON for this post. It must "
+                 "show the SAME story and points, with only facts from the post: " + visual_spec(visual)}],
+                max_tokens=6000, effort="medium"))
+        except Exception:
+            data.pop("visual", None)
+            return data
+    if visual.startswith("blocks:") and isinstance(data.get("visual"), dict):
+        data["visual"]["type"] = "blocks"
+        data["visual"]["family"] = visual.split(":", 1)[1]
+    return data
+
+
 def write_post(topic, recent_subjects, approved_examples, today, change_request=None, previous=None,
                recent_openings=None, fmt=None, own_idea="", visual=None):
     import random
@@ -385,7 +429,7 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
     if visual:
         parts.append(f"Also add a key \"visual\" for the post image. It must show the SAME story and points as this "
                      f"post (never a different topic or a generic quiz), and every fact and command must be correct: "
-                     f"{VISUAL_SPECS[visual]}")
+                     f"{visual_spec(visual)}")
     parts.append(POST_SCHEMA_HINT)
     tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 6}]
     text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}], tools=tools)
@@ -399,6 +443,7 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
     except Exception:
         pass
     data["text"] = viral_hook(data["text"])
+    data = ensure_visual(data, visual)
     for k in ("text", "headline", "subline"):
         data[k] = respectful(data[k])
     data["text"] = ensure_hashtags(data["text"], topic.get("key", ""))
@@ -553,7 +598,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
     if visual:
         parts.append(f"Also add a key \"visual\" for the post image (a rich infographic like top DevOps creators "
                      f"post), covering THIS episode in depth; every command must be correct for bash on Linux: "
-                     f"{VISUAL_SPECS[visual]}")
+                     f"{visual_spec(visual)}")
     parts.append(POST_SCHEMA_HINT)
     text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}])
     m = re.search(r"<post_json>(.*?)</post_json>", text, re.S)
@@ -566,6 +611,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
     except Exception:
         pass
     data["text"] = viral_hook(data["text"])
+    data = ensure_visual(data, visual)
     data["text"] = ensure_hashtags(respectful(data["text"]), "devops_tools", minimum=8)
     for k in ("sources", "points"):
         data.setdefault(k, [])

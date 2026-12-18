@@ -409,6 +409,9 @@ def render_visual(out, v, name, role, photo):
         return terminal_gif(out, v, name, role, photo)
     if t == "chat":
         return chat(out, v, name, role, photo)
+    if t == "blocks":
+        from .design import render_blocks
+        return render_blocks(out, v, name, role, photo, seed=str(out))
     if t == "quiz":
         return game_quiz(out, v, name, role, photo)
     if t == "quiz_gif":

@@ -400,19 +400,34 @@ def render_visual(out, v, name, role, photo):
 
 # 7. swipeable carousel (LinkedIn document post): cover + one idea per slide with a real example + summary
 def _terminal(d, x0, y0, x1, cmd, output, max_h):
-    """Dark terminal box: $ command, then its real output. Returns bottom y."""
+    """Dark terminal box: $ command, then its real output; long lines wrap instead of shrinking. Returns bottom y."""
     cl = [c for c in (cmd or "").splitlines() if c.strip()]
-    lines = [(("$ " if i == 0 else "  ") + c, (134, 239, 172)) for i, c in enumerate(cl)]
-    lines += [(o, (226, 232, 240)) for o in (output or "").splitlines()]
-    size = 30
-    while size > 18:
+    raw = [(("$ " if i == 0 else "  ") + c, (134, 239, 172)) for i, c in enumerate(cl)]
+    raw += [(o, (226, 232, 240)) for o in (output or "").splitlines()]
+    inner = x1 - x0 - 60
+
+    def wrap(f):
+        out = []
+        for t, col in raw:
+            while d.textlength(t, font=f) > inner:
+                cut = len(t)
+                while cut > 1 and d.textlength(t[:cut], font=f) > inner:
+                    cut -= 1
+                sp = t.rfind(" ", 0, cut)
+                cut = sp if sp > 8 else cut
+                out.append((t[:cut], col))
+                t = "    " + t[cut:].lstrip()
+            out.append((t, col))
+        return out
+
+    size = 34
+    while True:
         f = MONO(size, bold=False)
         lh = size * 1.45
-        if len(lines) * lh + 90 <= max_h and all(d.textlength(t, font=f) <= x1 - x0 - 60 for t, _ in lines):
+        lines = wrap(f)
+        if len(lines) * lh + 90 <= max_h or size <= 20:
             break
         size -= 1
-    f = MONO(size, bold=False)
-    lh = size * 1.45
     n = max(1, int((max_h - 90) // lh))
     lines = lines[:n]
     h = int(len(lines) * lh + 90)
@@ -421,7 +436,7 @@ def _terminal(d, x0, y0, x1, cmd, output, max_h):
         d.ellipse([x0 + 26 + k * 30, y0 + 22, x0 + 44 + k * 30, y0 + 40], fill=c)
     y = y0 + 64
     for t, col in lines:
-        d.text((x0 + 30, y), clip(d, t, f, x1 - x0 - 60), font=f, fill=col)
+        d.text((x0 + 30, y), clip(d, t, f, inner), font=f, fill=col, features=["-calt", "-liga"])
         y += lh
     return y0 + h
 
@@ -447,7 +462,7 @@ def carousel_slide(s, k, total, name, role, photo, color):
         y += ts * 1.1
     y = max(y, 170) + 30
     # in simple words
-    sf, sl, ss = wrap_fit(d, s.get("simple", ""), lambda z: F("Medium", z), W - 200, 230, 38, 26, 1.35)
+    sf, sl, ss = wrap_fit(d, s.get("simple", ""), lambda z: F("Medium", z), W - 200, 260, 44, 28, 1.35)
     bh = int(len(sl) * ss * 1.35 + 80)
     d.rounded_rectangle([60, y, W - 60, y + bh], radius=22, fill=(255, 255, 255), outline=mix(color, (255, 255, 255), 0.35), width=3)
     d.text((90, y + 18), "IN SIMPLE WORDS", font=F("Bold", 22), fill=color)
@@ -462,7 +477,7 @@ def carousel_slide(s, k, total, name, role, photo, color):
         y = _terminal(d, 60, y + 36, W - 60, s.get("example", ""), s.get("output", ""), H - 170 - y - 36 - (150 if s.get("analogy") else 0)) + 26
     # real-life comparison
     if s.get("analogy") and y < H - 300:
-        af, al, as_ = wrap_fit(d, "💡 " + s["analogy"], lambda z: F("SemiBold", z), W - 200, H - 180 - y - 50, 32, 22, 1.3)
+        af, al, as_ = wrap_fit(d, "💡 " + s["analogy"], lambda z: F("SemiBold", z), W - 200, H - 180 - y - 50, 38, 24, 1.3)
         ah = int(len(al) * as_ * 1.3 + 40)
         d.rounded_rectangle([60, y, W - 60, y + ah], radius=20, fill=mix(color, (255, 255, 255), 0.12))
         yy = y + 20
@@ -540,7 +555,7 @@ def terminal_gif(out, v, name, role, photo):
         lines = (shown + ([cursor_line] if cursor_line else []))[-maxl:]
         y = ty0 + 64
         for t, col in lines:
-            dd.text((tx0 + 30, y), clip(dd, t, f, tx1 - tx0 - 60), font=f, fill=col)
+            dd.text((tx0 + 30, y), clip(dd, t, f, tx1 - tx0 - 60), font=f, fill=col, features=["-calt", "-liga"])
             y += lh
         if note:
             nf, nl, ns = wrap_fit(dd, note, lambda z: F("SemiBold", z), S - 140, 120, 36, 24, 1.25)

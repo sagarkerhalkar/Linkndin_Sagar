@@ -553,8 +553,11 @@ def render_animated(out, v, name, role, photo, seed=""):
             elif b.get("kind") in ("callout", "list") and k < n:
                 b["_ghost"] = True  # keeps its space so the layout never jumps
         page = render_page(L, v.get("title", ""), v.get("subtitle", ""), v.get("label", ""), vv, name, role, photo)
-        frames.append(page.resize((864, 1080), Image.LANCZOS).convert("P", palette=Image.ADAPTIVE, colors=128))
+        frames.append(page.resize((864, 1080), Image.LANCZOS).convert("RGB"))
         durs.append(900 if k == 0 else 1300 if k < n else 5000)
+    # one shared 256-colour palette from the final frame (keeps his face natural, no posterised skin)
+    pal = frames[-1].quantize(colors=256, method=Image.Quantize.MEDIANCUT)
+    frames = [f.quantize(palette=pal, dither=Image.Dither.FLOYDSTEINBERG) for f in frames]
     gif = Path(out).with_suffix(".gif")
     Path(out).parent.mkdir(parents=True, exist_ok=True)
     frames[0].save(gif, save_all=True, append_images=frames[1:], duration=durs, loop=0, optimize=False)

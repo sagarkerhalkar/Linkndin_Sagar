@@ -605,7 +605,7 @@ def terminal_gif(out, v, name, role, photo):
             for l in nl:
                 dd.text((S // 2, yy), l, font=nf, fill=INK, anchor="mt")
                 yy += ns * 1.25
-        frames.append(img.convert("P", palette=Image.ADAPTIVE, colors=200))
+        frames.append(img.convert("RGB").quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG))
         durs.append(hold)
 
     for s in steps:
@@ -1051,7 +1051,7 @@ def quiz_gif(out, v, name, role, photo):
 
     def add(img, ms):
         im = img.resize((864, 1080), Image.LANCZOS)
-        frames.append(im.convert("P", palette=Image.ADAPTIVE, colors=200))
+        frames.append(im.convert("RGB").quantize(colors=256, method=Image.Quantize.MEDIANCUT, dither=Image.Dither.FLOYDSTEINBERG))
         durs.append(ms)
 
     add(_game_cover(v, n, 0, name, role, photo), 2500)

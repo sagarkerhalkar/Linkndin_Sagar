@@ -22,6 +22,7 @@ model: "claude-opus-5-5"
 #         studio background with light/colour fixed. Your face is never changed. 
 # ai:     AI-generated new scene (free models did NOT keep your face - not recommended)
 # card:   designed card with headline + your photo
+avatar_photo: "assets/photos/photo-002.jpg"   # clear headshot used in the small photo + name card on every image
 photo_mode: leader
 card_theme: auto   # auto = alternate light/dark, or light / dark
 # Optional paid alternative: set a GEMINI_API_KEY secret to use Google Gemini instead.

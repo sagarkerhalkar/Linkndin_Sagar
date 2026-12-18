@@ -105,7 +105,8 @@ def render(cfg, d, extra="", state=None, new_photo=False):
         ph = ROOT / d["photo"] if d.get("photo") else None
         if isinstance(d.get("visual"), dict) and d["visual"].get("type") and not new_photo:
             try:
-                out = visuals.render_visual(path, d["visual"], cfg["name"], cfg["title"], ph)
+                av = ROOT / cfg["avatar_photo"] if cfg.get("avatar_photo") else ph  # clear face for the small name card
+                out = visuals.render_visual(path, d["visual"], cfg["name"], cfg["title"], av if av and av.exists() else ph)
                 d["image"] = str(path.relative_to(ROOT))
                 if out and str(out).endswith((".pdf", ".gif")):
                     d["media"] = str(Path(out).relative_to(ROOT))

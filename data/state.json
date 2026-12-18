@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569599,
-  "next_id": 51,
+  "next_id": 53,
   "topic_index": 38,
   "drafts": [
     {
@@ -1786,9 +1786,9 @@
       "id": 49,
       "topic": "software_dev",
       "tag": "SOFTWARE DEVELOPMENT",
-      "status": "approved",
+      "status": "rejected",
       "created": "2026-12-18T10:50+05:30",
-      "scheduled_date": "2026-12-20",
+      "scheduled_date": null,
       "feedback": [
         "He wants a fresh new version in the new chat-comic format: a colleague asks a simple question about this news and Sagar answers in plain words with one concrete example. Simple words, his own view, no lecture, no invented personal stories.",
         "Fresh new version in the chat-comic format: a colleague asks simple questions about this GitHub Copilot model retirement news and Sagar answers in plain everyday words with one concrete example. Short, simple, his own view, no lecture, no invented personal stories."
@@ -2059,9 +2059,157 @@
       "scheduled_time": "15:00",
       "media": "data/images/post-50-262380.pdf",
       "reserved_slot": [
-        "2026-12-19",
-        "15:00"
+        "2026-12-18",
+        "16:00"
       ]
+    },
+    {
+      "id": 51,
+      "topic": "it_leadership_team",
+      "tag": "IT LEADERSHIP",
+      "status": "pending",
+      "created": "2026-12-18T14:07+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Retainerqueue first 48 hours",
+      "headline": "Our runbook stops at \"call the retainer\"",
+      "subline": "Why I expect our own team to run the first day of a breach",
+      "statement": "A retainer usually promises that someone will answer the phone. It does not promise that someone will start the work.",
+      "big_number": "6 hours",
+      "big_number_label": "Responder delay in the drill I haven't run yet",
+      "cards": [
+        {
+          "title": "\"Call the retainer\"",
+          "body": "The one runbook line with nothing written for the hours before experts start work"
+        },
+        {
+          "title": "30% to 100%",
+          "body": "Rise in October breaches that firms reported to Reuters, compared with a year earlier"
+        },
+        {
+          "title": "81 servers, 13 hours",
+          "body": "Infrawatch: one AI-assisted operator backdoored 65 US government bodies, 9-10 Dec"
+        },
+        {
+          "title": "Acknowledge ≠ on site",
+          "body": "Sowell: many retainers promise a time to answer the call, not a team on site"
+        },
+        {
+          "title": "--groups <quarantine-sg>",
+          "body": "Moves an EC2 machine into a firewall group that allows no traffic in or out"
+        },
+        {
+          "title": "Tracked connections",
+          "body": "A session the attacker already has open can survive the group swap, so check it"
+        },
+        {
+          "title": "Six-hour drill",
+          "body": "Cameron Brown's idea: the expert answers at once, but no investigator for 6 hours"
+        },
+        {
+          "title": "2 am authority",
+          "body": "Isolating one server is easy to allow. Taking a live platform offline is harder"
+        }
+      ],
+      "points": [
+        "Retainers answer calls, not start work",
+        "Our team runs the first day",
+        "Six-hour drill not run yet"
+      ],
+      "viral_tip": "Post 18 Dec 9 AM IST. First comment me AWS ka tracked-connection wala point thoda detail me daalo, seniors wahi pe reply karenge. Usse zyada valuable comment kuch nahi hoga.",
+      "scene": "Sagar seated at a meeting-room table late in the evening with a printed runbook and a pen, open-collar shirt, looking down at the page with a thoughtful expression, whiteboard with a hand-drawn timeline behind him",
+      "text": "Our incident runbook says \"call the retainer\" and then jumps straight to the part where an outside expert is working on our systems. Nothing covers the hours in between.\n\nI spotted the gap after reading an InformationWeek piece from 17 December. Jeff Sowell, founder of BlueRadius Cyber, puts it bluntly: \"Your provider's other clients become your competition for the same people.\" He also notes that many retainers guarantee how quickly someone answers the call and say nothing about when a team shows up on site.\n\nMy prediction for the next 12 to 24 months: most mid-size companies will get through the first day of a serious breach with their own people, and the outside experts will arrive as the second shift.\n\nThe demand data already leans that way. In a Reuters survey, several security firms reported 30% to 100% more breaches in October than a year earlier. Sygnia's CEO said that on 29 October alone his firm turned away as many victims as it had from January to June. Then on 9 and 10 December, according to Infrawatch, a single AI-assisted operator planted backdoors on 81 US government servers across 65 organisations in under 13 hours. Once one bug gets hit that widely, every client of the same responder is on the phone in the same week.\n\nSo the first thing we changed was who gets to make the call, and tooling barely came into it. On-call can now isolate an AWS machine without waiting for me. In practice that means moving it into a quarantine security group, a firewall group that allows no traffic in or out:\n\naws ec2 modify-instance-attribute --instance-id <id> --groups <quarantine-sg-id>\n\nThe AWS docs had a catch I didn't expect: a connection the attacker already has open can stay alive after the swap. Treat the group change as the opening move of isolation, with more work still to come.\n\nThe second change is still on my list. Cameron Brown of Ariel Re suggests a drill in which the expert answers straight away but nobody qualified can join for six hours. We haven't run it yet. When we do, the first thing I'll watch for is whether anyone reads past the \"call the retainer\" line.\n\nWhat I haven't settled is how far the 2 am authority should reach. Cutting off one web server is an easy yes. Taking down the live class platform in the middle of an exam rush on one engineer's judgement is something I'm not ready to sign off on.\n\nIf your on-call can take production down without a manager, where exactly did you draw that line?\n\n#IncidentResponse #CyberSecurity #TechLeadership #Technology #Innovation #Leadership #AI #DigitalTransformation",
+      "sources": [
+        "https://www.informationweek.com/incident-response/how-cios-can-avoid-the-incident-response-bottleneck",
+        "https://www.itnews.com.au/news/overwhelmed-cyber-firms-turn-away-hack-victims-630750",
+        "https://www.businessinsurance.com/overwhelmed-cyber-firms-turn-away-hack-victims-as-ai-powered-attacks-surge/",
+        "https://www.insurancebusinessmag.com/us/news/cyber/chinesespeaking-aiassisted-hackers-breach-nasa-energy-department-and-dozens-of-public-agencies-601047.aspx",
+        "https://magica.com/news/researchers-report-ai-assisted-intrusions-us-government-servers"
+      ],
+      "format": "prediction",
+      "image_style": "stat",
+      "lane": "it_leadership",
+      "reserved_slot": [
+        "2026-12-18",
+        "17:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 545801,
+      "theme": "dark",
+      "image": "data/images/post-51-545801.jpg"
+    },
+    {
+      "id": 52,
+      "topic": "devops_news",
+      "tag": "TECH NEWS",
+      "status": "pending",
+      "created": "2026-12-18T14:10+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Gatesweep Kubernetes 1.38 removals",
+      "headline": "Kubernetes 1.38 deleted 12 feature switches",
+      "subline": "The features stay. A kubelet still setting a removed switch won't start.",
+      "statement": "We hold 1.38 until that line prints nothing on every node.",
+      "big_number": "12",
+      "big_number_label": "feature gates removed in Kubernetes 1.38",
+      "cards": [
+        {
+          "title": "Kubernetes 1.38",
+          "body": "Released 16 Dec 2026. 69 enhancements: 12 to Stable, 28 to Beta, 29 new Alpha."
+        },
+        {
+          "title": "NodeSwap gate",
+          "body": "Swap support stays on for good. The on/off switch for it is gone in 1.38."
+        },
+        {
+          "title": "DynamicResourceAllocation",
+          "body": "DRA has been GA and locked on since v1.35. Its switch is now removed."
+        },
+        {
+          "title": "Removed gate still set",
+          "body": "If a kubelet or control-plane config still sets one, the component won't start."
+        },
+        {
+          "title": "removed-gates.txt",
+          "body": "One file, one gate name per line: all 12 from the 1.38 release notes."
+        },
+        {
+          "title": "grep -rnwFf",
+          "body": "-F treats names as plain text, -f reads them from the file, -w matches whole words only."
+        },
+        {
+          "title": "/etc/kubernetes /var/lib/kubelet",
+          "body": "Default kubeadm config paths. Check your own if you set kubelet flags elsewhere."
+        },
+        {
+          "title": "Empty output = go",
+          "body": "If grep prints nothing on every node, the upgrade can proceed."
+        }
+      ],
+      "points": [
+        "Features stay, switches are gone",
+        "One grep checks all 12",
+        "Upgrade waits for empty output"
+      ],
+      "viral_tip": "Post karo 6 PM IST. First comment mein poori 12-gate list paste karo (removed-gates.txt ka content), engineers copy karenge aur reply karenge. Kisi platform engineer friend ko tag karo jo self-managed clusters chalata hai.",
+      "scene": "Sagar seated at a wooden workbench in a small on-prem server room, rack lights glowing behind him, grey henley with sleeves pushed up, laptop open on a terminal, looking at the camera with a calm, focused half-smile.",
+      "text": "Kubernetes 1.38 kept NodeSwap and DynamicResourceAllocation but deleted the feature gates that turn them on.\n\nThey're 2 of the 12 gates the 16 December release removed, according to the Kubernetes blog. If a kubelet's config still sets any of them, that kubelet won't start.\n\nWe put all 12 names in one file and check every node with a single line:\ngrep -rnwFf removed-gates.txt /etc/kubernetes /var/lib/kubelet\n\nWe're holding 1.38 until that prints nothing on every node.\n\n#Kubernetes #SRE #PlatformEngineering #DevOps #TechNews #CloudComputing #Technology #Innovation",
+      "sources": [
+        "https://kubernetes.io/blog/2026/12/16/kubernetes-v1-38-release/",
+        "https://raw.githubusercontent.com/kubernetes/kubernetes/master/CHANGELOG/CHANGELOG-1.38.md",
+        "https://www.kubernetes.dev/resources/release/"
+      ],
+      "format": "short take",
+      "image_style": "quote",
+      "lane": "it_news",
+      "reserved_slot": [
+        "2026-12-18",
+        "18:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 221649,
+      "theme": "light",
+      "image": "data/images/post-52-221649.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -2224,14 +2372,14 @@
     ]
   },
   "paused": false,
-  "format_index": 32,
+  "format_index": 34,
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-14T19:10+05:30",
   "stats_api_blocked_at": "2026-12-14T19:10+05:30",
   "series_pos": 5,
   "nt_analysis_date": "2026-12-14",
   "nt_insights": "- Founded in November 2023, Next Toppers had its founders' existing YouTube audiences to build on, with reportedly little paid acquisition (secondary source, unverified).\n- It runs many YouTube channels, including Clips (154.8K subscribers, 1,536 videos), Outliers (14K) and 11th Humanities (22M+ views). Subscriber counts come from third-party trackers.\n- Company claims, unverified, are 1M+ learners and downloads and a 4.4★ Play Store rating from 60K+ reviews (June 2025 press release).\n- Digraj Sir was honoured at the ABP SmartEd Conclave (June 2025) and Times Power Icons'25 (March 2025).\n- Instagram and Facebook counts and recent video views could not be verified, so don't cite specific numbers for them.",
-  "draft_counter": 4,
+  "draft_counter": 6,
   "his_messages": [
     "Next draft",
     "#38 goes on 15 dec not 14 dec",
@@ -2263,5 +2411,15 @@
     ]
   },
   "today_draft": 30,
-  "visual_index_series": 1
+  "visual_index_series": 1,
+  "hold_sends": true,
+  "lane_done": {
+    "2026-12-18:it_leadership": true,
+    "2026-12-18:it_news": true
+  },
+  "lane_index": {
+    "it_leadership": 1,
+    "it_news": 1
+  },
+  "visual_index_post": 2
 }

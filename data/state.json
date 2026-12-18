@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569597,
+  "telegram_offset": 83569598,
   "next_id": 51,
   "topic_index": 38,
   "drafts": [
@@ -2198,7 +2198,8 @@
     "Give me draft",
     "Day 5 post darft",
     "Give me day 5 post",
-    "You given day for post I want day 5 in the picture you given day 4"
+    "You given day for post I want day 5 in the picture you given day 4",
+    "Draft 48 image"
   ],
   "learned_date": "2026-12-18",
   "series_style": {

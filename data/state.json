@@ -1,7 +1,7 @@
 {
-  "telegram_offset": 83569591,
-  "next_id": 49,
-  "topic_index": 37,
+  "telegram_offset": 83569592,
+  "next_id": 50,
+  "topic_index": 38,
   "drafts": [
     {
       "id": 1,
@@ -1662,9 +1662,9 @@
       "id": 46,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 4",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-16T15:32+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-19",
       "feedback": [],
       "subject": "Conditions cheat sheet Day4",
       "headline": "Bash Conditions, Tests and Exit Codes",
@@ -1690,14 +1690,11 @@
         "total": 10,
         "pos": 3
       },
-      "reserved_slot": [
-        "2026-12-17",
-        "11:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 372835,
       "theme": "light",
-      "image": "data/images/post-46-372835.jpg"
+      "image": "data/images/post-46-372835.jpg",
+      "scheduled_time": "15:00"
     },
     {
       "id": 47,
@@ -1778,6 +1775,41 @@
       "scheduled_time": "15:00",
       "posted_urn": "urn:li:share:7539260628792856576",
       "posted_at": "2026-12-17T15:00+05:30"
+    },
+    {
+      "id": 49,
+      "topic": "software_dev",
+      "tag": "SOFTWARE DEVELOPMENT",
+      "status": "pending",
+      "created": "2026-12-18T10:50+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Silence copilot model swap",
+      "headline": "When your review bot stops seeing things",
+      "subline": "GitHub retired Copilot models this week. Losing coverage worries me more than the swap.",
+      "statement": "If the replacement stops flagging that pattern, nothing breaks. We just stop hearing about it.",
+      "big_number": "6",
+      "big_number_label": "Copilot models GitHub put on retirement notice",
+      "points": [
+        "Grep every hard-coded model name",
+        "A missing comment looks like clean code",
+        "Replay merged PRs through both models"
+      ],
+      "viral_tip": "Post karo 8 AM IST Monday ko. First comment mein grep wala command code block mein daalo aur poochho kisne apne repos mein run kiya, kitne model IDs nikle.",
+      "scene": "Seated at a wooden table in a small Bengaluru-style meeting room with a laptop showing a terminal, light grey kurta-style shirt, leaning forward with a thoughtful half-smile, warm late-morning light.",
+      "text": "This week I'm running grep -rnE \"haiku|flash|grok|kimi\" .github/ infra/ across our repos, because I honestly don't know how many places we've hard-coded a model name.\n\nThe trigger was GitHub's 13 November changelog. It listed six Copilot models to retire on 14 December, Claude Haiku 4.5, Gemini 3.8 Flash and Grok 4.6 among them. Later reports say five were removed on Monday, with Kimi K3 following today.\n\nChanging the string is the easy part. What worries me is one specific bug: a query that drops its batch filter and returns marks for every student instead of one class. It compiles and passes tests on seed data, so the only real defence is someone reading the diff. Say the replacement model scores higher on benchmarks but no longer flags that pattern. Nothing fails, and we simply stop hearing about it.\n\nI don't know yet how to measure that kind of silence. My first rough attempt is to replay a month of merged PRs through both models and diff their comments, with the obvious catch that a missing comment looks exactly like a clean diff. I'll post the results either way.\n\n#GitHubCopilot #DevOps #AIAgents #SoftwareEngineering #Programming #Developers #Technology #Innovation",
+      "sources": [
+        "https://windowsforum.com/news/github-copilot-retires-six-models-on-december-14-replacements-and-admin-policy-checks.452259/",
+        "https://www.neoteo.com/en/github-says-five-copilot-models-were-deprecated-kimi-k3-is-scheduled-for-dec-18",
+        "https://codepick.dev/en/guides/copilot-december-model-deprecation/",
+        "https://dev.to/epifive/github-copilot-model-deprecations-on-dec-14-2026-what-to-switch-to-138b"
+      ],
+      "format": "text only",
+      "image_style": "none",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 882820,
+      "theme": "dark",
+      "image": null
     }
   ],
   "last_reminder_date": null,
@@ -1810,7 +1842,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 29,
+      "approved": 30,
       "rejected": 22
     }
   },
@@ -1940,14 +1972,14 @@
     ]
   },
   "paused": false,
-  "format_index": 31,
+  "format_index": 32,
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-14T19:10+05:30",
   "stats_api_blocked_at": "2026-12-14T19:10+05:30",
   "series_pos": 4,
   "nt_analysis_date": "2026-12-14",
   "nt_insights": "- Founded in November 2023, Next Toppers had its founders' existing YouTube audiences to build on, with reportedly little paid acquisition (secondary source, unverified).\n- It runs many YouTube channels, including Clips (154.8K subscribers, 1,536 videos), Outliers (14K) and 11th Humanities (22M+ views). Subscriber counts come from third-party trackers.\n- Company claims, unverified, are 1M+ learners and downloads and a 4.4★ Play Store rating from 60K+ reviews (June 2025 press release).\n- Digraj Sir was honoured at the ABP SmartEd Conclave (June 2025) and Times Power Icons'25 (March 2025).\n- Instagram and Facebook counts and recent video views could not be verified, so don't cite specific numbers for them.",
-  "draft_counter": 3,
+  "draft_counter": 4,
   "his_messages": [
     "Next draft",
     "#38 goes on 15 dec not 14 dec",

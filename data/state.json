@@ -1614,7 +1614,8 @@
       "posted_at": "2026-12-16T11:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 45,
@@ -1734,7 +1735,10 @@
       "image": "data/images/post-47-354922.jpg",
       "scheduled_time": "11:00",
       "posted_urn": "urn:li:share:7539200236464783361",
-      "posted_at": "2026-12-17T11:00+05:30"
+      "posted_at": "2026-12-17T11:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 48,

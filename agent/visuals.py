@@ -1,0 +1,394 @@
+"""Rich LinkedIn visuals in the style of top DevOps/IT creators (cheat-sheet table, command grid, roadmap,
+acronym, notebook one-pager, photo cover). Every image carries his small photo + name card. Real face only."""
+from pathlib import Path
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+
+from .leader import FONTS, F, _wrap, face_avatar
+
+W, H = 1080, 1350
+NAVY = (17, 32, 84)
+INK = (15, 23, 42)
+SUB = (71, 85, 105)
+COLORS = [(37, 99, 235), (22, 163, 74), (234, 88, 12), (147, 51, 234), (220, 38, 38), (8, 145, 178), (202, 138, 4),
+          (219, 39, 119), (79, 70, 229), (13, 148, 136)]
+
+
+def MONO(size, bold=True):
+    return ImageFont.truetype(str(FONTS / f"JetBrainsMono-{'Bold' if bold else 'Medium'}.ttf"), size)
+
+
+def HAND(size):
+    return ImageFont.truetype(str(FONTS / "PatrickHand-Regular.woff"), size)
+
+
+def mix(a, b, k):
+    return tuple(int(x * k + y * (1 - k)) for x, y in zip(a, b))
+
+
+def fit_font(d, text, maker, max_w, size, min_size):
+    while size > min_size and d.textlength(text, font=maker(size)) > max_w:
+        size -= 1
+    return maker(size)
+
+
+def clip(d, text, font, max_w):
+    if d.textlength(text, font=font) <= max_w:
+        return text
+    while text and d.textlength(text + "…", font=font) > max_w:
+        text = text[:-1]
+    return text + "…"
+
+
+def wrap_fit(d, text, maker, max_w, max_h, size, min_size, line=1.3):
+    while size >= min_size:
+        f = maker(size)
+        lines = _wrap(d, text, f, max_w)
+        if len(lines) * size * line <= max_h:
+            return f, lines, size
+        size -= 1
+    f = maker(min_size)
+    lines = _wrap(d, text, f, max_w)
+    n = max(1, int(max_h // (min_size * line)))
+    if len(lines) > n:
+        lines = lines[:n]
+        lines[-1] = clip(d, lines[-1] + "…", f, max_w)
+    return f, lines, min_size
+
+
+def name_card(img, d, photo, name, title, y, x0=90, x1=W - 90, dark=False):
+    """Rounded card with his small round photo, name and title (like top creators sign their visuals)."""
+    h = 104
+    fill = (30, 41, 59) if dark else (255, 255, 255)
+    d.rounded_rectangle([x0, y, x1, y + h], radius=22, fill=fill, outline=(203, 213, 225) if not dark else (71, 85, 105),
+                        width=2)
+    av = 76
+    ax = x0 + 18
+    if photo and Path(photo).exists():
+        face = face_avatar(photo, av)
+        d.ellipse([ax - 3, y + 14 - 3, ax + av + 3, y + 14 + av + 3], fill=(37, 99, 235))
+        img.paste(face, (ax, y + 14), face)
+    tx = ax + av + 24
+    d.text((tx, y + 16), name, font=F("Bold", 34), fill=(255, 255, 255) if dark else INK)
+    d.text((tx, y + 60), clip(d, title, F("Regular", 22), x1 - tx - 20), font=F("Regular", 22),
+           fill=(148, 163, 184) if dark else SUB)
+    return y + h
+
+
+def _save(img, out):
+    Path(out).parent.mkdir(parents=True, exist_ok=True)
+    img.save(out, quality=95)
+    return out
+
+
+def _title(d, title, subtitle, y=50, color=NAVY, pill=True):
+    tf = fit_font(d, title.upper(), lambda s: F("Bold", s), W - 120, 62, 34)
+    d.text((W // 2, y), title.upper(), font=tf, fill=color, anchor="mt")
+    y += tf.size + 22
+    if subtitle:
+        sf = F("Medium", 24)
+        sw = d.textlength(subtitle, font=sf)
+        if pill:
+            d.rounded_rectangle([W // 2 - sw / 2 - 24, y, W // 2 + sw / 2 + 24, y + 44], radius=22,
+                                outline=mix(color, (255, 255, 255), 0.5), width=2)
+        d.text((W // 2, y + 22), subtitle, font=sf, fill=SUB, anchor="mm")
+        y += 64
+    return y
+
+
+# 1. cheat-sheet table: COMMAND | PURPOSE | EXAMPLE
+def table(out, title, subtitle, rows, name, role, photo):
+    img = Image.new("RGB", (W, H), (244, 247, 253))
+    d = ImageDraw.Draw(img)
+    y = _title(d, title, subtitle)
+    rows = [r for r in rows if r.get("cmd")][:18]
+    x0, x1 = 40, W - 40
+    c1, c2, c3 = x0 + 20, x0 + 250, x0 + 560
+    d.rounded_rectangle([x0, y, x1, y + 52], radius=12, fill=NAVY)
+    for x, t in ((c1 + 40, "COMMAND"), (c2, "PURPOSE"), (c3 + 30, "EXAMPLE")):
+        d.text((x, y + 26), t, font=F("Bold", 22), fill=(255, 255, 255), anchor="lm")
+    y += 62
+    avail = H - y - 150
+    rh = min(96, avail // max(len(rows), 1))
+    k = rh / 66
+    for i, r in enumerate(rows):
+        col = COLORS[i % len(COLORS)]
+        ry = y + i * rh
+        if i % 2 == 0:
+            d.rectangle([x0, ry, x1, ry + rh - 4], fill=(255, 255, 255))
+        cy = ry + (rh - 4) // 2
+        b = int(15 * min(k, 1.3))
+        d.rounded_rectangle([c1, cy - b, c1 + 2 * b, cy + b], radius=7, fill=col)
+        d.text((c1 + b, cy), r["cmd"].strip()[0].upper(), font=F("Bold", int(18 * min(k, 1.3))), fill=(255, 255, 255), anchor="mm")
+        cf = fit_font(d, r["cmd"], lambda s: MONO(s), c2 - c1 - 60, int(26 * min(k, 1.25)), 16)
+        d.text((c1 + 44, cy), r["cmd"], font=cf, fill=mix(col, (0, 0, 0), 0.75), anchor="lm")
+        pf, pl, ps = wrap_fit(d, r.get("purpose", ""), lambda s: F("Regular", s), c3 - c2 - 20, rh - 10, int(22 * min(k, 1.3)), 15, 1.15)
+        py = cy - len(pl) * ps * 1.15 / 2
+        for l in pl:
+            d.text((c2, py), l, font=pf, fill=SUB)
+            py += ps * 1.15
+        eh = int(21 * min(k, 1.3))
+        d.rounded_rectangle([c3, cy - eh, x1 - 14, cy + eh], radius=8, fill=(13, 17, 23))
+        ef = fit_font(d, r.get("example", ""), lambda s: MONO(s, False), x1 - 14 - c3 - 28, int(21 * min(k, 1.2)), 13)
+        d.text((c3 + 14, cy), clip(d, r.get("example", ""), ef, x1 - c3 - 40), font=ef, fill=(134, 239, 172), anchor="lm")
+    name_card(img, d, photo, name, role, H - 130)
+    return _save(img, out)
+
+
+# 2. big command grid in coloured sections
+def grid(out, title, subtitle, sections, name, role, photo, tips=None):
+    img = Image.new("RGB", (W, H), (248, 250, 252))
+    d = ImageDraw.Draw(img)
+    d.rectangle([0, 0, W, 170], fill=(15, 23, 42))
+    tf = fit_font(d, title, lambda s: F("Bold", s), W - 80, 58, 32)
+    d.text((W // 2, 36), title, font=tf, fill=(250, 204, 21), anchor="mt")
+    if subtitle:
+        d.text((W // 2, 36 + tf.size + 18), subtitle, font=F("SemiBold", 26), fill=(255, 255, 255), anchor="mt")
+    sections = [s for s in sections if s.get("items")][:9]
+    cols = 3
+    rows = (len(sections) + cols - 1) // cols
+    gx, gy, gap = 24, 190, 14
+    bottom = H - 150 - (70 if tips else 0)
+    cw = (W - 2 * gx - gap * (cols - 1)) // cols
+    ch = (bottom - gy - gap * (rows - 1)) // max(rows, 1)
+    n = 1
+    for i, s in enumerate(sections):
+        col = COLORS[i % len(COLORS)]
+        x0, y0 = gx + (i % cols) * (cw + gap), gy + (i // cols) * (ch + gap)
+        d.rounded_rectangle([x0, y0, x0 + cw, y0 + ch], radius=12, fill=mix(col, (255, 255, 255), 0.07),
+                            outline=mix(col, (255, 255, 255), 0.5), width=2)
+        d.rounded_rectangle([x0, y0, x0 + cw, y0 + 40], radius=12, fill=col)
+        d.rectangle([x0, y0 + 28, x0 + cw, y0 + 40], fill=col)
+        hf = fit_font(d, f"{i + 1}. {s['title']}", lambda z: F("SemiBold", z), cw - 20, 21, 14)
+        d.text((x0 + 12, y0 + 20), f"{i + 1}. {s['title']}", font=hf, fill=(255, 255, 255), anchor="lm")
+        items = s["items"][:10]
+        lh = min(34, (ch - 54) // max(len(items), 1))
+        for j, it in enumerate(items):
+            cmd, mean = (it[0], it[1]) if isinstance(it, (list, tuple)) else (it.get("cmd", ""), it.get("meaning", ""))
+            iy = y0 + 50 + j * lh
+            d.text((x0 + 10, iy), f"{n}", font=F("Medium", 15), fill=SUB)
+            cf = MONO(max(13, min(18, lh - 12)))
+            d.text((x0 + 42, iy), cmd, font=cf, fill=mix(col, (0, 0, 0), 0.7))
+            cwid = d.textlength(cmd, font=cf)
+            mf = F("Regular", max(12, min(16, lh - 14)))
+            d.text((x0 + 48 + cwid, iy + 1), clip(d, "– " + mean, mf, cw - 58 - cwid), font=mf, fill=SUB)
+            n += 1
+    if tips:
+        ty = bottom + 10
+        d.rounded_rectangle([gx, ty, W - gx, ty + 56], radius=12, fill=(254, 243, 199), outline=(250, 204, 21), width=2)
+        tf2 = fit_font(d, "Tip: " + tips, lambda z: F("Medium", z), W - 2 * gx - 30, 22, 14)
+        d.text((gx + 16, ty + 28), "Tip: " + tips, font=tf2, fill=INK, anchor="lm")
+    name_card(img, d, photo, name, role, H - 130)
+    return _save(img, out)
+
+
+# 3. roadmap with numbered steps on a road
+def roadmap(out, title, subtitle, steps, name, role, photo, note=""):
+    img = Image.new("RGB", (W, H), (255, 255, 255))
+    d = ImageDraw.Draw(img)
+    tf, tl, ts = wrap_fit(d, title, lambda s: F("Bold", s), W - 120, 150, 58, 36, 1.1)
+    y = 40
+    for l in tl:
+        d.text((60, y), l, font=tf, fill=INK)
+        y += ts * 1.1
+    if subtitle:
+        d.text((60, y + 6), "> " + subtitle, font=F("Medium", 24), fill=(37, 99, 235))
+        y += 48
+    steps = steps[:7]
+    top, bottom = y + 20, H - 150 - (70 if note else 0)
+    sh = (bottom - top) // max(len(steps), 1)
+    rx = 120
+    d.line([rx, top + 10, rx, bottom - 10], fill=(55, 65, 81), width=34)
+    for yy in range(int(top) + 20, int(bottom) - 10, 40):
+        d.line([rx, yy, rx, yy + 18], fill=(255, 255, 255), width=4)
+    for i, s in enumerate(steps):
+        col = COLORS[i % len(COLORS)]
+        cy = top + i * sh + sh // 2
+        d.ellipse([rx - 36, cy - 36, rx + 36, cy + 36], fill=(255, 255, 255), outline=col, width=6)
+        d.text((rx, cy), str(i + 1), font=F("Bold", 34), fill=col, anchor="mm")
+        bx0, bx1 = rx + 64, W - 50
+        bh = sh - 18
+        d.rounded_rectangle([bx0, cy - bh // 2, bx1, cy + bh // 2], radius=16, fill=mix(col, (255, 255, 255), 0.06),
+                            outline=col, width=3)
+        d.text((bx0 + 22, cy - bh // 2 + 12), s.get("title", "").upper(), font=F("Bold", 30), fill=col)
+        items = s.get("items", [])[:6]
+        half = (len(items) + 1) // 2
+        for k, it in enumerate(items):
+            colx = bx0 + 22 + (k // half) * ((bx1 - bx0 - 40) // 2) if len(items) > 3 else bx0 + 22
+            row = k % half if len(items) > 3 else k
+            step = max(28, min(40, (bh - 70) // max(min(len(items), 3), 1)))
+            iy = cy - bh // 2 + 56 + row * step
+            if iy + 24 > cy + bh // 2:
+                continue
+            itf = fit_font(d, "• " + it, lambda z: F("Regular", z), (bx1 - bx0 - 60) // (2 if len(items) > 3 else 1),
+                           min(28, step - 6), 14)
+            d.text((colx, iy), "• " + it, font=itf, fill=SUB)
+    if note:
+        ny = bottom + 8
+        d.rounded_rectangle([50, ny, W - 50, ny + 56], radius=10, fill=(30, 58, 138))
+        nf = fit_font(d, "> " + note, lambda z: F("SemiBold", z), W - 140, 26, 15)
+        d.text((W // 2, ny + 28), "> " + note, font=nf, fill=(255, 255, 255), anchor="mm")
+    name_card(img, d, photo, name, role, H - 130)
+    return _save(img, out)
+
+
+# 4. acronym (e.g. LEADER, SCALE, DEPLOY)
+def acronym(out, letters, name, role, photo, title=""):
+    img = Image.new("RGB", (W, H), (244, 243, 238))
+    d = ImageDraw.Draw(img)
+    y = 30
+    if title:
+        tf = fit_font(d, title, lambda s: F("Bold", s), W - 100, 44, 28)
+        d.text((W // 2, y), title, font=tf, fill=(15, 94, 89), anchor="mt")
+        y += tf.size + 24
+    letters = letters[:7]
+    rh = (H - 150 - y) // max(len(letters), 1)
+    for i, L in enumerate(letters):
+        ry = y + i * rh
+        d.line([40, ry, W - 40, ry], fill=(214, 211, 200), width=2)
+        d.text((110, ry + rh // 2), L["word"][0].upper(), font=F("Bold", min(120, int(rh * 0.75))), fill=(15, 94, 89),
+               anchor="mm")
+        d.line([210, ry + 12, 210, ry + rh - 12], fill=(214, 211, 200), width=2)
+        d.text((250, ry + 18), L["word"], font=F("Bold", min(48, int(rh * 0.3))), fill=(15, 94, 89))
+        bf, bl, bs = wrap_fit(d, L.get("text", ""), lambda s: F("Regular", s), W - 300, rh - int(rh * 0.3) - 40, 26, 16)
+        by = ry + 26 + min(48, int(rh * 0.3))
+        for l in bl:
+            d.text((250, by), l, font=bf, fill=(55, 65, 81))
+            by += bs * 1.3
+    name_card(img, d, photo, name, role, H - 130)
+    return _save(img, out)
+
+
+# 5. handwritten notebook one-pager
+def notebook(out, title, intro, left_title, left, right_title, right, checklist, name, role, photo):
+    paper = (252, 252, 249)
+    img = Image.new("RGB", (W, H), paper)
+    d = ImageDraw.Draw(img)
+    for yy in range(60, H - 140, 34):
+        d.line([0, yy, W, yy], fill=(226, 232, 240), width=1)
+    d.line([90, 0, 90, H], fill=(252, 165, 165), width=2)
+    blue, red, green = (30, 64, 175), (185, 28, 28), (21, 128, 61)
+    tf, tl, ts = wrap_fit(d, title, HAND, W - 160, 120, 64, 40, 1.05)
+    y = 40
+    for l in tl:
+        d.text((120, y), l, font=tf, fill=blue)
+        y += ts * 1.05
+    d.line([120, y + 4, 120 + min(560, d.textlength(tl[0], font=tf)), y + 4], fill=red, width=4)
+    y += 22
+    if intro:
+        f, ls_, s = wrap_fit(d, intro, HAND, W - 170, 80, 32, 24, 1.15)
+        for l in ls_:
+            d.text((120, y), l, font=f, fill=INK)
+            y += s * 1.15
+    y += 16
+    colw = (W - 170) // 2
+    d.text((120, y), left_title, font=HAND(36), fill=red)
+    d.text((120 + colw + 20, y), right_title, font=HAND(36), fill=green)
+    y += 46
+    d.line([120, y, W - 50, y], fill=INK, width=2)
+    ytop = y
+    yl = yr = y + 12
+    hf = HAND(27)
+    for it in left[:6]:
+        for k, l in enumerate(_wrap(d, "• " + it, hf, colw - 20)[:3]):
+            d.text((124, yl), l, font=hf, fill=INK)
+            yl += 31
+        yl += 6
+    for it in right[:6]:
+        for k, l in enumerate(_wrap(d, "• " + it, hf, colw - 30)[:3]):
+            d.text((120 + colw + 20, yr), l, font=hf, fill=INK)
+            yr += 31
+        yr += 6
+    y = max(yl, yr) + 10
+    d.line([120 + colw + 5, ytop, 120 + colw + 5, y], fill=INK, width=2)
+    y += 30
+    if checklist:
+        d.text((120, y), "Before you hit Post", font=HAND(36), fill=green)
+        y += 48
+        for it in checklist[:6]:
+            if y > H - 190:
+                break
+            d.rectangle([124, y + 6, 146, y + 28], outline=INK, width=2)
+            d.text((160, y), clip(d, it, HAND(28), W - 220), font=HAND(28), fill=INK)
+            y += 38
+    name_card(img, d, photo, name, role, H - 130)
+    return _save(img, out)
+
+
+# 6. photo cover: his cut-out photo + bold headline (dark & gold)
+def cover(out, top_label, headline, highlight, sub, name, role, photo, page=""):
+    bg = (10, 14, 28)
+    gold = (234, 179, 8)
+    img = Image.new("RGB", (W, H), bg)
+    glow = Image.new("L", (W // 4, H // 4), 0)
+    ImageDraw.Draw(glow).ellipse([40, 150, 230, 330], fill=150)
+    img = Image.composite(Image.new("RGB", (W, H), (60, 48, 12)), img, glow.filter(ImageFilter.GaussianBlur(25)).resize((W, H)))
+    d = ImageDraw.Draw(img)
+    for x in range(0, W, 90):
+        d.line([x, 0, x, H], fill=(18, 24, 42), width=1)
+    y = 60
+    if top_label:
+        lf = F("SemiBold", 26)
+        lw = d.textlength(top_label.upper(), font=lf)
+        d.rounded_rectangle([W / 2 - lw / 2 - 26, y, W / 2 + lw / 2 + 26, y + 50], radius=25, outline=gold, width=2)
+        d.text((W // 2, y + 25), top_label.upper(), font=lf, fill=gold, anchor="mm")
+        y += 80
+    hf, hl, hs = wrap_fit(d, headline.upper(), lambda s: F("Bold", s), W - 120, 260, 84, 46, 1.05)
+    for l in hl:
+        d.text((W // 2, y), l, font=hf, fill=(255, 255, 255), anchor="mt")
+        y += hs * 1.05
+    if highlight:
+        gf, gl, gs = wrap_fit(d, highlight, lambda s: F("Bold", s), W - 140, 150, 56, 34, 1.1)
+        y += 10
+        for l in gl:
+            d.text((W // 2, y), l, font=gf, fill=gold, anchor="mt")
+            y += gs * 1.1
+    if sub:
+        sf = fit_font(d, sub, lambda s: F("SemiBold", s), W - 140, 34, 22)
+        d.text((W // 2, y + 12), sub, font=sf, fill=(226, 232, 240), anchor="mt")
+        y += 60
+    # his photo, background removed, bottom centre
+    if photo and Path(photo).exists():
+        try:
+            from rembg import new_session, remove
+            im = ImageOps.exif_transpose(Image.open(photo)).convert("RGB")
+            cut = remove(im, session=new_session("u2net_human_seg"))
+            bbox = cut.getbbox()
+            cut = cut.crop(bbox)
+            ph = int(H - y - 120)
+            pw = int(cut.width * ph / cut.height)
+            if pw > W - 120:
+                pw = W - 120
+                ph = int(cut.height * pw / cut.width)
+            cut = cut.resize((pw, ph), Image.LANCZOS)
+            img.paste(cut, ((W - pw) // 2, H - ph - 100), cut)
+        except Exception:
+            av = 300
+            face = face_avatar(photo, av)
+            img.paste(face, ((W - av) // 2, H - av - 160), face)
+    d = ImageDraw.Draw(img)
+    d.rounded_rectangle([W // 2 - 260, H - 120, W // 2 + 260, H - 60], radius=30, fill=gold)
+    nf = fit_font(d, f"{name} · {role.split('|')[0].strip()}", lambda s: F("Bold", s), 480, 26, 16)
+    d.text((W // 2, H - 90), f"{name} · {role.split('|')[0].strip()}", font=nf, fill=bg, anchor="mm")
+    if page:
+        d.text((W // 2, H - 30), page, font=F("Medium", 22), fill=(148, 163, 184), anchor="mm")
+    return _save(img, out)
+
+
+def render_visual(out, v, name, role, photo):
+    """v = {'type': ..., ...} as written by the writer."""
+    t = v.get("type")
+    if t == "table":
+        return table(out, v["title"], v.get("subtitle", ""), v.get("rows", []), name, role, photo)
+    if t == "grid":
+        return grid(out, v["title"], v.get("subtitle", ""), v.get("sections", []), name, role, photo, v.get("tip"))
+    if t == "roadmap":
+        return roadmap(out, v["title"], v.get("subtitle", ""), v.get("steps", []), name, role, photo, v.get("note", ""))
+    if t == "acronym":
+        return acronym(out, v.get("letters", []), name, role, photo, v.get("title", ""))
+    if t == "notebook":
+        return notebook(out, v["title"], v.get("intro", ""), v.get("left_title", "What I see"), v.get("left", []),
+                        v.get("right_title", "What works"), v.get("right", []), v.get("checklist", []), name, role, photo)
+    if t == "cover":
+        return cover(out, v.get("label", ""), v["title"], v.get("highlight", ""), v.get("subtitle", ""), name, role, photo)
+    raise ValueError(f"unknown visual type {t}")

@@ -34,10 +34,12 @@ These make text read as cheap AI. Never use them:
   "spoiler", "hot take", "in a world where", "at the end of the day", "the real question is", "I'm thrilled".
 - Patterns: three-item lists for rhythm, every line a one-sentence paragraph, a dramatic one-word line, rhetorical
   question after rhetorical question, a moral at the end, "Most people think X. But Y." openings, em-dash chains,
-  emoji bullets, ALL CAPS, "Agree?" endings, motivational filler, marketing calls to action (repost/follow/save).
+  ALL CAPS, "Agree?" endings, motivational filler, marketing calls to action (repost/follow/save).
 
-Format: 120-260 words unless the format says otherwise. Paragraphs of 1-3 sentences, varied. At most one short
-list, only when the content is a list. End as instructed, then one line of 8-12 hashtags mixing global reach tags
+Format (modelled on the posts he admires from top DevOps/IT creators): a strong first line, 1-2 short lines of
+context, then the meat as a scannable list when it fits (✅ checklist lines, 1️⃣ 2️⃣ 3️⃣ numbered steps, or
+"X → what it does" lines; 4-8 items, each one concrete), then one punchy line, then ONE specific question.
+120-260 words unless the format says otherwise. Emojis only as list markers, never decoration. End as instructed, then one line of 8-12 hashtags mixing global reach tags
 (#Technology #AI #Leadership #DigitalTransformation #Innovation), executive tags (#CTO #CIO #TechLeadership) and
 niche tags people follow (#DevOps #Kubernetes #CloudComputing #Linux #CyberSecurity #ITInfrastructure ...).
 No links in the body.
@@ -48,6 +50,26 @@ What he has taught you from earlier feedback (follow closely):
 How his recent posts performed (lean towards what works):
 {performance}
 """
+
+VISUAL_SPECS = {
+    "table": 'a cheat-sheet table: {"type":"table","title":"max 5 words","subtitle":"e.g. 12 commands every DevOps '
+             'engineer needs","rows":[{"cmd":"short command name","purpose":"max 7 words","example":"a real, correct '
+             'full command line, max 42 chars"}] with 10-16 rows}',
+    "grid": 'a big command grid: {"type":"grid","title":"max 5 words","subtitle":"e.g. 54 commands · 9 sections",'
+            '"sections":[{"title":"max 3 words","items":[["cmd","meaning max 4 words"], ...6 items]}] with 6-9 '
+            'sections,"tip":"one practical tip, max 12 words"}',
+    "roadmap": 'a numbered roadmap: {"type":"roadmap","title":"max 9 words","subtitle":"max 9 words","steps":'
+               '[{"title":"max 3 words","items":["max 4 words", ...2-4 items]}] with 5-7 steps,"note":"one punchy '
+               'line, max 9 words"}',
+    "acronym": 'an acronym explainer: {"type":"acronym","title":"e.g. What makes an IT team SCALE","letters":[{"word":'
+               '"word starting with that letter","text":"max 16 words"}] spelling a real 4-7 letter word}',
+    "notebook": 'a handwritten one-pager: {"type":"notebook","title":"max 9 words","intro":"max 20 words","left_title":'
+                '"max 3 words","left":["max 9 words", ...4-6],"right_title":"max 3 words","right":["max 9 words", '
+                '...4-6],"checklist":["max 7 words", ...3-5]}',
+    "cover": 'a bold photo cover (his real photo is added below the text): {"type":"cover","label":"max 3 words",'
+             '"title":"the big claim, max 7 words","highlight":"a quoted myth or key line, max 8 words","subtitle":'
+             '"max 7 words"}',
+}
 
 POST_SCHEMA_HINT = """Return ONLY a JSON object inside <post_json></post_json> tags with keys:
 "subject": 2-5 word subject; its FIRST word must be unique and meaningful (used for approval commands),
@@ -252,7 +274,7 @@ ENDINGS = [
 
 
 def write_post(topic, recent_subjects, approved_examples, today, change_request=None, previous=None,
-               recent_openings=None, fmt=None, own_idea=""):
+               recent_openings=None, fmt=None, own_idea="", visual=None):
     import random
     parts = [f"Today is {today}. Write one LinkedIn post.",
              f"Topic area: {topic['brief']}"]
@@ -297,6 +319,9 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
         parts.append("He asked to change this draft:\n\n" + previous +
                      f"\n\nHis change request (may be Hinglish): {change_request}\nRewrite it accordingly. Keep the SAME "
                      "subject and topic and improve the content (unless he explicitly names a different topic).")
+    if visual:
+        parts.append(f"Also add a key \"visual\" for the post image, built from the post's own content (every fact and "
+                     f"command must be correct): {VISUAL_SPECS[visual]}")
     parts.append(POST_SCHEMA_HINT)
     tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 6}]
     text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}], tools=tools)
@@ -332,7 +357,7 @@ def polish(text):
               "not by AI. Keep every fact, number, source claim, the stance and the hashtag line. Keep length within "
               "10%. Remove AI tells: stock phrases ('here's the thing', 'it's not X, it's Y', 'let that sink in', "
               "'game-changer', 'leverage', 'navigate'), rhythm-only three-item lists, chains of one-line paragraphs, "
-              "dramatic one-word lines, em-dash chains, emoji bullets, morals at the end, generic questions. Vary "
+              "dramatic one-word lines, em-dash chains, morals at the end, generic questions. Keep ✅/1️⃣ list markers if present. Vary "
               "sentence length naturally. Make the first line sharper and more specific if you can. "
               "Return ONLY the edited post text.\n\nPOST:\n" + text)
     out = _call("You are a world-class LinkedIn editor for senior tech people. You make writing human and specific.",
@@ -378,7 +403,7 @@ SERIES_REFERENCE = Path(__file__).resolve().parent.parent / "assets" / "series" 
 
 
 def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, today, change_request=None,
-                      previous=None, style_index=0, avoid_texts=None):
+                      previous=None, style_index=0, avoid_texts=None, visual="table"):
     """One episode of his learning series. Here teaching IS the point (he asked for it)."""
     style_name, style_how = SERIES_STYLES[style_index % len(SERIES_STYLES)]
     short = series_name.replace(" from Zero", "")
@@ -388,7 +413,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         f"STYLE for this version: {style_name}. {style_how}",
         "This series teaches (it's the one place he teaches). Audience: engineers worldwide, from students to working "
         "sysadmins. Write like a senior engineer's high-signal post, not a school lesson: no analogies about "
-        "buildings/keys/rooms, no 'think of it like', no cheerleading, no emojis, no 'comment done', no 'follow the "
+        "buildings/keys/rooms, no 'think of it like', no cheerleading, emojis only as list markers (✅, 1️⃣), no 'comment done', no 'follow the "
         "series', no 'try this today' homework framing, no engagement bait. Every line must teach something exact and "
         "correct. Real commands with real flags and real output where useful (plain text, no code fences, no column "
         "alignment). 150-260 words.",
@@ -411,6 +436,10 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         parts.append("Earlier versions of THIS episode that he did NOT like. Yours must be clearly different: a "
                      "different hook, different structure, different examples and commands where possible, no "
                      "reused sentences:\n\n" + "\n\n=====\n\n".join(t[:1500] for t in avoid_texts[-4:]))
+    if visual:
+        parts.append(f"Also add a key \"visual\" for the post image (a rich infographic like top DevOps creators "
+                     f"post), covering THIS episode in depth; every command must be correct for bash on Linux: "
+                     f"{VISUAL_SPECS[visual]}")
     parts.append(POST_SCHEMA_HINT)
     text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}])
     m = re.search(r"<post_json>(.*?)</post_json>", text, re.S)

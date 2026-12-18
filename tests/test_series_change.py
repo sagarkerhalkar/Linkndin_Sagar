@@ -27,7 +27,7 @@ class SeriesChangeTest(unittest.TestCase):
             setattr(mod, name, fn)
 
     def fake_series(self, name, ep, total, topic, prev, nxt, today, change_request=None, previous=None,
-                    style_index=0, avoid_texts=None):
+                    style_index=0, avoid_texts=None, visual=None):
         self.avoid = avoid_texts
         self.calls.append((name, ep, topic, change_request))
         return {"subject": f"Day {ep} better", "headline": "h", "subline": "", "points": [], "sources": [],
@@ -95,7 +95,7 @@ class RejectVariesTest(unittest.TestCase):
         seen = []
 
         def fake(name, ep, total, topic, prev, nxt, today, change_request=None, previous=None, style_index=0,
-                 avoid_texts=None):
+                 avoid_texts=None, visual=None):
             seen.append((style_index, list(avoid_texts or [])))
             # first attempt copies an old version, second is new
             text = (avoid_texts or ["x"])[0] if len(seen) == 1 else "Completely different post about namei and x bits"

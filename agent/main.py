@@ -9,7 +9,7 @@ import os
 import sys
 import traceback
 
-from . import aiphoto, creator, hfphoto, image, leader, linkedin, photos, studio, telegram, templates, writer
+from . import aiphoto, creator, hfphoto, image, leader, linkedin, photos, studio, telegram, templates, visuals, writer
 from .common import (IMAGES_DIR, ROOT, drafts_with, find_draft, load_config, load_state, next_free_slot, plan_days, slot_of,
                      nice_date, now_local, past_time, save_state)
 
@@ -88,6 +88,13 @@ def render(cfg, d, extra="", state=None, new_photo=False):
         theme = d.get("theme", "light") if theme == "auto" else theme
         style = d.get("image_style", "leader")
         ph = ROOT / d["photo"] if d.get("photo") else None
+        if isinstance(d.get("visual"), dict) and d["visual"].get("type") and not new_photo:
+            try:
+                visuals.render_visual(path, d["visual"], cfg["name"], cfg["title"], ph)
+                d["image"] = str(path.relative_to(ROOT))
+                return
+            except Exception:
+                traceback.print_exc()  # fall back to the older designs
         if style == "none" and not new_photo:
             d["image"] = None
             return
@@ -201,6 +208,19 @@ def too_similar(data, state):
     return False
 
 
+SERIES_VISUALS = ["table", "grid", "notebook", "roadmap"]
+POST_VISUALS = ["cover", "notebook", "table", "acronym", "roadmap", "grid"]
+
+
+def next_visual(state, kind="post"):
+    """Rotate the image design so two posts in a row never look the same."""
+    lst = SERIES_VISUALS if kind == "series" else POST_VISUALS
+    key = f"visual_index_{kind}"
+    i = state.get(key, 0)
+    state[key] = i + 1
+    return lst[i % len(lst)]
+
+
 def next_format(state):
     import random
     best = (state.get("strategy") or {}).get("best_formats") or []
@@ -248,7 +268,7 @@ def write_episode(cfg, state, pos, change_request=None, current_text=None):
         state["series_style"][str(pos)] = style
         data = writer.write_series_post(name, ep, total, topic, prev, nxt, now_local(cfg).date().isoformat(),
                                         change_request=change_request, previous=current_text, style_index=style,
-                                        avoid_texts=avoid)
+                                        avoid_texts=avoid, visual=next_visual(state, "series"))
         if not avoid or max(writer.similarity(data["text"], t) for t in avoid) < 0.45:
             break
         style += 1
@@ -359,8 +379,9 @@ def new_draft(cfg, state, topic_hint=""):
     openings = [d["text"].splitlines()[0][:140] for d in state["drafts"][-15:] if d.get("text")]
     approved = []  # old approved posts all had one shape; don't copy it
     fmt = next_format(state)
+    vis = next_visual(state)
     data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
-                             recent_openings=openings, fmt=fmt, own_idea=topic_hint)
+                             recent_openings=openings, fmt=fmt, own_idea=topic_hint, visual=vis)
     recent_texts = [x["text"] for x in state["drafts"][-12:] if x.get("text")]
     try:  # tough editor: is this genuinely fresh compared with his recent posts? if not, rewrite once
         review = writer.editor_check(data["text"], recent_texts)

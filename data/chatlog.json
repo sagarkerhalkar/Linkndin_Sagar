@@ -158,5 +158,15 @@
 "t": "18 Dec 16:46",
 "who": "bot",
 "text": "🌳 #53 naya design (decision tree, chat comic nahi). Kal 9 AM. Approve karo to post hoga.\n\nDraft #53 · Mergetree Copilot switch decision\n\nA reviewer asks \"why cache this for 10 minutes?\" and the agent quietly changes 10 to 5.\nThat is exactly why one Copilot switch stays off for me.\n\n1️⃣ Failed Actions run: yes. If CI prints \"npm ci can only install packages when your package.json and package-lock.json ... are in sync\", the fix is routine.\n2️⃣ Merge conflict: yes. Two people changed the same lines of requirements.txt and Git marks the clash with <<<<<<< HEAD. Picking which lines survive is clerical work, about as hard as merging two people's edits to a shared calendar.\n3️⃣ Copilot's own review: yes. A bot flagged a missing await, so a bot can add it.\n4️⃣ A teammate's review: no. Say a reviewer asks \"why cache this for 10 minutes?\" If the author replies \"the timetable only changes once a day\", I know they understand the data. If the agent quietly pushes a commit changing 10 to 5, I've learned nothing about what the author understands.\n5️⃣ Code scanning alert: not yet. Suppose CodeQL flags path traversal, where a user sends ../../etc/passwd and reads a file outside the allowed folder. The real fix checks that the final resolved path stays inside that folder. The weak fix strips \"../\" in a single pass, which means \"....//\" collapses right back into \"../\". I don't yet know which of those the agent writes.\n\nGitHub's own docs say Agent Merge does not remove the need for human review,"
+},
+{
+"t": "18 Dec 16:50",
+"who": "sagar",
+"text": "[tapped button] approve:53"
+},
+{
+"t": "18 Dec 16:51",
+"who": "bot",
+"text": "✅ Scheduled:\n#53 Mergetree Copilot switch decision → Sat 19 Dec 09:00"
 }
 ]

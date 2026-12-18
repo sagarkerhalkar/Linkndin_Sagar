@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569602,
+  "telegram_offset": 83569603,
   "next_id": 54,
   "topic_index": 39,
   "drafts": [
@@ -2289,9 +2289,9 @@
       "id": 53,
       "topic": "nexttoppers",
       "tag": "NEXT TOPPERS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-18T15:02+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-19",
       "feedback": [
         "Keep this exact topic and wording style, but the image must show the SAME story: a chat comic where the senior asks 'why is retry set to 5 here?', the junior explains, and Sagar's point that the agent should not answer human review questions for the junior. Simple words. Keep the strong opening.",
         "Same topic and the same strong opening, but NOT a chat comic this time (he wants every post to look different). Use the bold photo cover: big claim on top, one key line highlighted. Simple words; keep the facts.",
@@ -2395,14 +2395,11 @@
       "format": "new thing + how I'd use it",
       "image_style": "terminal",
       "lane": "it_leadership",
-      "reserved_slot": [
-        "2026-12-19",
-        "09:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 782589,
       "theme": "dark",
-      "image": "data/images/post-53-782589.jpg"
+      "image": "data/images/post-53-782589.jpg",
+      "scheduled_time": "09:00"
     }
   ],
   "last_reminder_date": null,
@@ -2435,7 +2432,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 35,
+      "approved": 36,
       "rejected": 24
     }
   },

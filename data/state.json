@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569596,
+  "telegram_offset": 83569597,
   "next_id": 51,
   "topic_index": 38,
   "drafts": [
@@ -1855,9 +1855,9 @@
       "id": 50,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 5",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-18T12:28+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-19",
       "feedback": [
         "Redo Day 5 (loops) in a DIFFERENT style from Day 4 (not the '3 beliefs/assumptions' list). Richer and more useful for engineers worldwide, every command correct, with 8 infographic cards.",
         "Redo Day 5 (bash loops) to the standard of the top DevOps creators he showed: strong hook, a scannable list of real loop patterns, one punchy line, one question; rich cheat-sheet image. Different from earlier versions.",
@@ -2012,10 +2012,6 @@
         "question": "Comment your score out of 4, and the level that got you."
       },
       "scheduled_time": "15:00",
-      "reserved_slot": [
-        "2026-12-19",
-        "15:00"
-      ],
       "media": "data/images/post-50-262380.pdf"
     }
   ],
@@ -2049,7 +2045,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 31,
+      "approved": 32,
       "rejected": 24
     }
   },

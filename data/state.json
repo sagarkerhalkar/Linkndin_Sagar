@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569598,
+  "telegram_offset": 83569599,
   "next_id": 51,
   "topic_index": 38,
   "drafts": [
@@ -1786,9 +1786,9 @@
       "id": 49,
       "topic": "software_dev",
       "tag": "SOFTWARE DEVELOPMENT",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-18T10:50+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-20",
       "feedback": [
         "He wants a fresh new version in the new chat-comic format: a colleague asks a simple question about this news and Sagar answers in plain words with one concrete example. Simple words, his own view, no lecture, no invented personal stories.",
         "Fresh new version in the chat-comic format: a colleague asks simple questions about this GitHub Copilot model retirement news and Sagar answers in plain everyday words with one concrete example. Short, simple, his own view, no lecture, no invented personal stories."
@@ -1893,7 +1893,8 @@
       "old_texts": [
         "If your Copilot code review pins Kimi K3, the job starts failing today. If it pinned Grok 4.6, it has been running on Grok 4.7 since 14 December and probably nobody noticed.\n\nGitHub retired five Copilot models that day. Kimi K3 follows today, 18 Dec, after GitHub moved its date. A teammate asking me about it would get roughly this.\n\n💬 \"Will our stuff break?\"\n→ Depends on which model you've configured, so check that first:\ngrep -rnE \"kimi-k3|haiku-4.5|grok-4.6\" .github/\nYou'll get output like review.yml:14: model: kimi-k3\n\n💬 \"Why does the model matter?\"\n→ For Grok 4.6, Haiku 4.5 and three others, GitHub says Business and Enterprise orgs get the replacement turned on by default, so Grok 4.6 becomes Grok 4.7 without anyone opening a PR. Kimi K3 is different. GitHub's November notice listed its replacement as \"to be announced\", and reports say Kimi K3.1 Pro, out since 15 Dec, needs an admin to enable it.\n\n💬 \"Isn't a failing job worse?\"\n→ I'd take the failing job every time. A red pipeline gets fixed by lunch, while a quiet swap leaves you with a reviewer nobody has tested.\n\n💬 \"What could the new one miss?\"\n→ Say a PR changes GET /results/:id and drops the check that the student owns that id. The tests still pass, but now any logged-in student can read anyone's marks. If the new model misses that, the PR looks clean and nothing anywhere throws an error.\n\n💬 \"So what would you do?\"\n→ Plant 5 bugs we already know about in a test branch and run both models against it. If the new one finds fewer, it isn't reviewing our code yet. A model name in config is a dependency with an expiry date, and I'd test the swap the way I'd test a database upgrade.\n\nIf your org let the Grok 4.7 swap through without a test like that, I'm curious what convinced you it was safe.\n\n#GitHubCopilot #AI #CodeReview #DevOps #SoftwareEngineering #AppSec #TechLeadership #CTO #Technology"
       ],
-      "photo_seed": 471378
+      "photo_seed": 471378,
+      "scheduled_time": "15:00"
     },
     {
       "id": 50,
@@ -2093,7 +2094,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 32,
+      "approved": 33,
       "rejected": 24
     }
   },

@@ -225,17 +225,39 @@ def too_similar(data, state):
     return False
 
 
-SERIES_VISUALS = ["quiz", "chat", "carousel", "quiz_gif", "gif"]
-POST_VISUALS = ["chat", "carousel", "incident", "cover", "chat", "carousel"]
+SERIES_VISUALS = ["quiz", "gif", "carousel", "chat", "quiz_gif"]
+POST_VISUALS = ["carousel", "incident", "chat", "cover", "gif", "carousel", "chat", "cover"]
 
 
-def next_visual(state, kind="post"):
-    """Rotate the image design so two posts in a row never look the same."""
-    if state.get("force_visual"):
-        return state.pop("force_visual")
+def visual_family(t):
+    """quiz and quiz_gif look alike to him; treat them as one format."""
+    return {"quiz_gif": "quiz"}.get(t, t)
+
+
+def recent_visuals(state, n=4):
+    """Formats of the posts around now (posted, approved, pending), newest first, across all 3 daily slots."""
+    live = [d for d in state["drafts"] if d["status"] in ("posted", "approved", "pending") and isinstance(d.get("visual"), dict)]
+    live.sort(key=lambda d: (d.get("scheduled_date") or (d.get("reserved_slot") or [""])[0] or d.get("created", "")[:10],
+                             d.get("scheduled_time") or (d.get("reserved_slot") or ["", ""])[1] or ""), reverse=True)
+    return [visual_family(d["visual"].get("type")) for d in live[:n]]
+
+
+def next_visual(state, kind="post", exclude_id=None):
+    """Hard rule (his words: 'if one is like this, the next must be different'): the new post's format must differ
+    from the last 3 posts across all daily slots, so the 3 posts of a day never share a format."""
+    forced = state.pop("force_visual", None)
     lst = SERIES_VISUALS if kind == "series" else POST_VISUALS
+    others = [d for d in state["drafts"] if d.get("id") != exclude_id]
+    avoid = set(recent_visuals({"drafts": others}, 3))
+    if forced and visual_family(forced) not in avoid:
+        return forced
     key = f"visual_index_{kind}"
     i = state.get(key, 0)
+    for k in range(len(lst)):
+        cand = lst[(i + k) % len(lst)]
+        if visual_family(cand) not in avoid:
+            state[key] = i + k + 1
+            return cand
     state[key] = i + 1
     return lst[i % len(lst)]
 
@@ -526,7 +548,7 @@ def change_draft(cfg, state, d, instructions, new_format=False, quiet=False):
     topic = next((t for t in cfg["topics"] if t["key"] == d["topic"]), cfg["topics"][0])
     recent, approved = build_context(state)
     fmt = next_format(state) if new_format else None
-    vis = next_visual(state) if (new_format or state.get("force_visual") or d.get("visual")) else None
+    vis = next_visual(state, exclude_id=d["id"]) if (new_format or state.get("force_visual") or d.get("visual")) else None
     if vis and fmt and fmt.get("image") == "none":
         fmt = None  # the new designs need an image
     openings = [x["text"].splitlines()[0][:140] for x in state["drafts"][-15:] if x.get("text") and x is not d]

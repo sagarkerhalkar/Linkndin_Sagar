@@ -104,7 +104,7 @@ VISUAL_SPECS = {
     "quiz_gif": 'SAME JSON as the quiz but "type":"quiz_gif" (it becomes an animated GIF: each question, a 5-second '
                 'countdown, then the answer lights up green with short_why)',
     "incident": 'an incident report card, ONLY for a real public outage/breach from the news (if the post is not '
-                'about one, return the "chat" format instead): {"type":"incident","date":"e.g. 20 OCT 2025 · AWS '
+                'about one, return the "cover" format instead): {"type":"incident","date":"e.g. 20 OCT 2025 · AWS '
                 'us-east-1","title":"max 10 words","stats":[{"value":"max 8 chars","label":"max 7 words"}] x3,'
                 '"timeline":[{"time":"e.g. 2:25 AM","event":"max 10 plain words"}] 5-6 events from the official '
                 'report,"cause":"root cause in simple words, max 45 words","lesson":["max 9 words" x3]}',

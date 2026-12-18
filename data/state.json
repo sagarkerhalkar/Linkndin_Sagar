@@ -2070,61 +2070,56 @@
       "status": "pending",
       "created": "2026-12-18T14:07+05:30",
       "scheduled_date": null,
-      "feedback": [],
-      "subject": "Retainerqueue first 48 hours",
-      "headline": "Our runbook stops at \"call the retainer\"",
-      "subline": "Why I expect our own team to run the first day of a breach",
-      "statement": "A retainer usually promises that someone will answer the phone. It does not promise that someone will start the work.",
-      "big_number": "6 hours",
-      "big_number_label": "Responder delay in the drill I haven't run yet",
+      "feedback": [
+        "Rewrite in VERY simple words, short (120-180 words). Do NOT claim anything his team did (no 'our runbook', 'we changed', 'our on-call'). Keep the real news (security firms turning away breach victims, AI-assisted attacks) and give his view as an IT manager: what he would check first and why, with one concrete example. Chat comic: a junior engineer asks, Sagar answers simply."
+      ],
+      "subject": "Firstshift breach hours chat",
+      "headline": "Experts are busy. The first hours are yours.",
+      "subline": "When breach firms are full, your on-call engineer is the first responder.",
+      "statement": "Outside experts are the second shift. Your on-call engineer is the first.",
+      "big_number": "81",
+      "big_number_label": "US government servers backdoored in under 13 hours",
       "cards": [
         {
-          "title": "\"Call the retainer\"",
-          "body": "The one runbook line with nothing written for the hours before experts start work"
+          "title": "Security group",
+          "body": "A firewall list on an AWS server that decides which traffic can get in and which can get out."
         },
         {
-          "title": "30% to 100%",
-          "body": "Rise in October breaches that firms reported to Reuters, compared with a year earlier"
+          "title": "modify-instance-attribute",
+          "body": "With --groups, it replaces every security group on the server with the ones you name."
         },
         {
-          "title": "81 servers, 13 hours",
-          "body": "Infrawatch: one AI-assisted operator backdoored 65 US government bodies, 9-10 Dec"
+          "title": "Quarantine group",
+          "body": "A group with no rules at all. Delete the default 'allow all outbound' rule, or traffic still gets out."
         },
         {
-          "title": "Acknowledge ≠ on site",
-          "body": "Sowell: many retainers promise a time to answer the call, not a team on site"
-        },
-        {
-          "title": "--groups <quarantine-sg>",
-          "body": "Moves an EC2 machine into a firewall group that allows no traffic in or out"
-        },
-        {
-          "title": "Tracked connections",
-          "body": "A session the attacker already has open can survive the group swap, so check it"
-        },
-        {
-          "title": "Six-hour drill",
-          "body": "Cameron Brown's idea: the expert answers at once, but no investigator for 6 hours"
+          "title": "Already-open connections",
+          "body": "AWS docs: a tracked connection that's already open can survive a group change. That's step one, not the finish."
         },
         {
           "title": "2 am authority",
-          "body": "Isolating one server is easy to allow. Taking a live platform offline is harder"
+          "body": "Know who can cut off a hacked server without waking a manager. Waiting gives the attacker free time."
+        },
+        {
+          "title": "Black October",
+          "body": "Reuters: most of 16 firms it surveyed reported 30% to 100% more breaches in October."
         }
       ],
       "points": [
-        "Retainers answer calls, not start work",
-        "Our team runs the first day",
-        "Six-hour drill not run yet"
+        "Breach firms are turning victims away",
+        "Decide who isolates at 2 am",
+        "Swapping the group is step one"
       ],
-      "viral_tip": "Post 18 Dec 9 AM IST. First comment me AWS ka tracked-connection wala point thoda detail me daalo, seniors wahi pe reply karenge. Usse zyada valuable comment kuch nahi hoga.",
-      "scene": "Sagar seated at a meeting-room table late in the evening with a printed runbook and a pen, open-collar shirt, looking down at the page with a thoughtful expression, whiteboard with a hand-drawn timeline behind him",
-      "text": "Our incident runbook says \"call the retainer\" and then jumps straight to the part where an outside expert is working on our systems. Nothing covers the hours in between.\n\nI spotted the gap after reading an InformationWeek piece from 17 December. Jeff Sowell, founder of BlueRadius Cyber, puts it bluntly: \"Your provider's other clients become your competition for the same people.\" He also notes that many retainers guarantee how quickly someone answers the call and say nothing about when a team shows up on site.\n\nMy prediction for the next 12 to 24 months: most mid-size companies will get through the first day of a serious breach with their own people, and the outside experts will arrive as the second shift.\n\nThe demand data already leans that way. In a Reuters survey, several security firms reported 30% to 100% more breaches in October than a year earlier. Sygnia's CEO said that on 29 October alone his firm turned away as many victims as it had from January to June. Then on 9 and 10 December, according to Infrawatch, a single AI-assisted operator planted backdoors on 81 US government servers across 65 organisations in under 13 hours. Once one bug gets hit that widely, every client of the same responder is on the phone in the same week.\n\nSo the first thing we changed was who gets to make the call, and tooling barely came into it. On-call can now isolate an AWS machine without waiting for me. In practice that means moving it into a quarantine security group, a firewall group that allows no traffic in or out:\n\naws ec2 modify-instance-attribute --instance-id <id> --groups <quarantine-sg-id>\n\nThe AWS docs had a catch I didn't expect: a connection the attacker already has open can stay alive after the swap. Treat the group change as the opening move of isolation, with more work still to come.\n\nThe second change is still on my list. Cameron Brown of Ariel Re suggests a drill in which the expert answers straight away but nobody qualified can join for six hours. We haven't run it yet. When we do, the first thing I'll watch for is whether anyone reads past the \"call the retainer\" line.\n\nWhat I haven't settled is how far the 2 am authority should reach. Cutting off one web server is an easy yes. Taking down the live class platform in the middle of an exam rush on one engineer's judgement is something I'm not ready to sign off on.\n\nIf your on-call can take production down without a manager, where exactly did you draw that line?\n\n#IncidentResponse #CyberSecurity #TechLeadership #Technology #Innovation #Leadership #AI #DigitalTransformation",
+      "viral_tip": "18 Dec 6 PM IST slot ke liye perfect hai (news post). First comment mein AWS security group wala catch daalo: 'Default outbound allow-all rule hatana mat bhoolna.' Engineers isi pe reply karte hain.",
+      "scene": "sitting at a small round table in a quiet office war-room at night, laptop open showing a terminal, light blue shirt with sleeves rolled up, explaining calmly to a younger colleague beside him, warm desk lamp light",
+      "text": "On 29 October, Sygnia turned away as many hacked companies in a single day as it had from January to June, according to Reuters. Then on 9 and 10 December, Infrawatch reports, one AI-assisted attacker put backdoors on 81 US government servers in under 13 hours.\n\nThis is the sort of conversation I'd expect to have with a junior engineer right now (an illustration, not a real chat):\n\n🧑‍💻 Junior: \"If we get hacked, we just call the outside experts, right?\"\n🙋 Sagar: \"Yes. But in a week like this, they might reach you hours later, and those first hours are on you.\"\n\n🧑‍💻 Junior: \"So what would you check first?\"\n🙋 Sagar: \"Who's allowed to cut off a hacked server at 2 am without waking a manager. If the answer is nobody, the attacker gets that time for free.\"\n\n🧑‍💻 Junior: \"How do you cut it off on AWS?\"\n🙋 Sagar: \"Move it into a security group (a firewall list) with every rule removed, inbound and outbound:\naws ec2 modify-instance-attribute --instance-id i-0a1b2c3d4e5f67890 --groups sg-0f1e2d3c4b5a69788\nThere's a catch. The AWS docs say a connection that's already open can survive the swap, so treat this as step one, not the finish.\"\n\nI think of outside experts as the second shift. Your on-call engineer is the first, and when the response firms are turning people away, the first shift may be on its own for a while.\n\nWhich systems can your on-call engineer switch off at 2 am without asking anyone?\n\n#CyberSecurity #IncidentResponse #AWS #DevOps #TechLeadership #CTO #Leadership #Technology #AI",
       "sources": [
-        "https://www.informationweek.com/incident-response/how-cios-can-avoid-the-incident-response-bottleneck",
         "https://www.itnews.com.au/news/overwhelmed-cyber-firms-turn-away-hack-victims-630750",
         "https://www.businessinsurance.com/overwhelmed-cyber-firms-turn-away-hack-victims-as-ai-powered-attacks-surge/",
-        "https://www.insurancebusinessmag.com/us/news/cyber/chinesespeaking-aiassisted-hackers-breach-nasa-energy-department-and-dozens-of-public-agencies-601047.aspx",
-        "https://magica.com/news/researchers-report-ai-assisted-intrusions-us-government-servers"
+        "https://pymnts.com/cybersecurity/2026/cybersecurity-firms-turn-down-work-as-breeches-jump-100percent",
+        "https://magica.com/news/researchers-report-ai-assisted-intrusions-us-government-servers",
+        "https://fourweekmba.com/ai-agent-backdoored-81-us-government-servers-in-13-hours/",
+        "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/security-group-connection-tracking.html"
       ],
       "format": "prediction",
       "image_style": "stat",
@@ -2136,7 +2131,41 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 545801,
       "theme": "dark",
-      "image": "data/images/post-51-545801.jpg"
+      "image": "data/images/post-51-545801.jpg",
+      "visual": {
+        "type": "chat",
+        "channel": "oncall-help",
+        "title": "\"We just call the outside experts, right?\"",
+        "junior": "Junior engineer",
+        "junior_initials": "JE",
+        "messages": [
+          {
+            "from": "junior",
+            "text": "If we get hacked, we just call the outside breach experts, right?"
+          },
+          {
+            "from": "senior",
+            "text": "Yes, call them. But Reuters says some firms turned victims away in October. They may reach you hours later. The first hours are yours."
+          },
+          {
+            "from": "junior",
+            "text": "So what would you check first?"
+          },
+          {
+            "from": "senior",
+            "text": "Who is allowed to cut off a hacked server at 2 am without waking a manager. If nobody is, the attacker gets free time."
+          },
+          {
+            "from": "senior",
+            "text": "On AWS, move it into a security group with every rule removed, in and out. Open connections can survive this, so it's only step one.",
+            "code": "$ aws ec2 modify-instance-attribute \\\n  --instance-id i-0a1b2c3d4e5f67890 \\\n  --groups sg-0f1e2d3c4b5a69788\n(no output means it worked)"
+          },
+          {
+            "from": "junior",
+            "text": "Got it. The experts are the second shift, and the person on call is the first."
+          }
+        ]
+      }
     },
     {
       "id": 52,
@@ -2410,7 +2439,7 @@
       10
     ]
   },
-  "today_draft": 30,
+  "today_draft": 51,
   "visual_index_series": 1,
   "hold_sends": true,
   "lane_done": {

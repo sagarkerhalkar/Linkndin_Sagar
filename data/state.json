@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569604,
+  "telegram_offset": 83569605,
   "next_id": 56,
   "topic_index": 39,
   "drafts": [
@@ -2487,9 +2487,9 @@
       "id": 55,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 6",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-19T15:16+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-20",
       "feedback": [],
       "subject": "Funcargs Day 6 bash",
       "headline": "Bash Functions That Survive Real Input",
@@ -2591,14 +2591,11 @@
         "total": 10,
         "pos": 5
       },
-      "reserved_slot": [
-        "2026-12-20",
-        "13:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 412724,
       "theme": "dark",
-      "image": "data/images/post-55-412724.jpg"
+      "image": "data/images/post-55-412724.jpg",
+      "scheduled_time": "13:00"
     }
   ],
   "last_reminder_date": null,
@@ -2631,7 +2628,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 38,
+      "approved": 39,
       "rejected": 24
     }
   },

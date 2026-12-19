@@ -228,5 +228,20 @@
 "t": "19 Dec 15:00",
 "who": "bot",
 "text": "📊 #48 \"Svcmon vCenter key rotation\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 48 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "19 Dec 15:15",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #50 Loopquiz bash boss level\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7539989191422627840/"
+},
+{
+"t": "19 Dec 15:16",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-55-412724.jpg] 📝 Draft #55 · Funcargs Day 6 bash"
+},
+{
+"t": "19 Dec 15:16",
+"who": "bot",
+"text": "🎓 Learning series: Linux Shell Scripting from Zero, Day 6/10 · approve karo to Sun 20 Dec 13:00 ko jayega\n\nDraft #55 · Funcargs Day 6 bash\n\nLinux Shell Scripting · Day 6/10\n1 filename in, 2 files out: \"Q3 report.pdf\" became Q3 and report.pdf.\nThe fix is two characters, and you should grep your production scripts for it.\n\nFour before → after pairs:\n\n1️⃣ Same echo pasted everywhere → one function\nlog() { echo \"[$(date +%T)] $1\"; }\nlog \"backup started\" → [08:00:01] backup started\nIf you want a different format later, you change one line and every call picks it up.\n\n2️⃣ for f in $@ → for f in \"$@\"\nshow() { for f in $@; do echo \"$f\"; done; }\nshow \"Q3 report.pdf\" prints:\nQ3\nreport.pdf\nSwitch to \"$@\" and you get one line, Q3 report.pdf, because the quotes keep each argument whole.\n\n3️⃣ rm -rf \"/tmp/$1\" → check first\nCall that with no argument and it runs rm -rf \"/tmp/\", which takes everything in /tmp with it.\n[ $# -eq 0 ] && { echo \"usage: clean <dir>\"; return 1; }\n$# is the argument count, so when it's zero the function prints usage and stops.\n\n4️⃣ name=test → local name=test\nname=prod\nset_env() { name=test; }\nset_env; echo $name → test\nAdd local inside the function and it prints prod. Without it, the function quietly overwrites a variable the rest of your script depends on.\n\nIn 2 and 3 the logic is fine and the input is what breaks it: a space in a filename, an argument nobody passed. If you have scripts running in production, grep them for an unquoted $@.\n\nDay 7: Text superpowers"
 }
 ]

@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569604,
-  "next_id": 55,
+  "next_id": 56,
   "topic_index": 39,
   "drafts": [
     {
@@ -1907,7 +1907,7 @@
       "id": 50,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 5",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-18T12:28+05:30",
       "scheduled_date": "2026-12-19",
       "feedback": [
@@ -2065,7 +2065,9 @@
       },
       "scheduled_time": "15:15",
       "photo_seed": 679423,
-      "media": "data/images/post-50-679423.pdf"
+      "media": "data/images/post-50-679423.pdf",
+      "posted_urn": "urn:li:ugcPost:7539989191422627840",
+      "posted_at": "2026-12-19T15:15+05:30"
     },
     {
       "id": 51,
@@ -2480,6 +2482,123 @@
       "theme": "light",
       "image": "data/images/post-54-387372.jpg",
       "scheduled_time": "18:00"
+    },
+    {
+      "id": 55,
+      "topic": "devops_tools",
+      "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 6",
+      "status": "pending",
+      "created": "2026-12-19T15:16+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Funcargs Day 6 bash",
+      "headline": "Bash Functions That Survive Real Input",
+      "subline": "Functions, $1, \"$@\", $# and local: four before → after fixes",
+      "statement": "The logic in a script is rarely what breaks. The input is.",
+      "big_number": "2 files",
+      "big_number_label": "What one filename becomes with unquoted $@",
+      "cards": [
+        {
+          "title": "log() { echo \"$1\"; }",
+          "body": "Defines a function: a named block of commands you can call again and again"
+        },
+        {
+          "title": "$1",
+          "body": "The first argument passed to the function or script. $2 is the second"
+        },
+        {
+          "title": "\"$@\"",
+          "body": "All arguments, each kept whole. \"Q3 report.pdf\" stays one item"
+        },
+        {
+          "title": "$@ (no quotes)",
+          "body": "All arguments, split on spaces. \"Q3 report.pdf\" becomes Q3 and report.pdf"
+        },
+        {
+          "title": "$#",
+          "body": "How many arguments were passed. 0 means the caller gave nothing"
+        },
+        {
+          "title": "[ $# -eq 0 ] && return 1",
+          "body": "Stops the function early when no argument was given"
+        },
+        {
+          "title": "local name=test",
+          "body": "Variable lives only inside the function and won't overwrite the script's own"
+        },
+        {
+          "title": "date +%T",
+          "body": "Prints the time as HH:MM:SS, handy inside a reusable log() function"
+        }
+      ],
+      "points": [
+        "Always quote \"$@\"",
+        "Check $# before rm",
+        "Use local inside functions"
+      ],
+      "viral_tip": "1 PM IST pe post karo. First comment mein yeh likho: \"Bonus: : \\\"${1:?usage: clean <dir>}\\\" is a one-line guard that stops the script if $1 is empty.\" Seniors isko discuss karenge.",
+      "scene": "Sagar seated at a wooden desk in a quiet meeting room with a whiteboard behind him showing a hand-drawn bash function, light blue formal shirt with sleeves folded, pen in hand, explaining calmly to camera.",
+      "text": "Linux Shell Scripting · Day 6/10\n1 filename in, 2 files out: \"Q3 report.pdf\" became Q3 and report.pdf.\nThe fix is two characters, and you should grep your production scripts for it.\n\nFour before → after pairs:\n\n1️⃣ Same echo pasted everywhere → one function\nlog() { echo \"[$(date +%T)] $1\"; }\nlog \"backup started\" → [08:00:01] backup started\nIf you want a different format later, you change one line and every call picks it up.\n\n2️⃣ for f in $@ → for f in \"$@\"\nshow() { for f in $@; do echo \"$f\"; done; }\nshow \"Q3 report.pdf\" prints:\nQ3\nreport.pdf\nSwitch to \"$@\" and you get one line, Q3 report.pdf, because the quotes keep each argument whole.\n\n3️⃣ rm -rf \"/tmp/$1\" → check first\nCall that with no argument and it runs rm -rf \"/tmp/\", which takes everything in /tmp with it.\n[ $# -eq 0 ] && { echo \"usage: clean <dir>\"; return 1; }\n$# is the argument count, so when it's zero the function prints usage and stops.\n\n4️⃣ name=test → local name=test\nname=prod\nset_env() { name=test; }\nset_env; echo $name → test\nAdd local inside the function and it prints prod. Without it, the function quietly overwrites a variable the rest of your script depends on.\n\nIn 2 and 3 the logic is fine and the input is what breaks it: a space in a filename, an argument nobody passed. If you have scripts running in production, grep them for an unquoted $@.\n\nDay 7: Text superpowers with grep, sed and awk.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #LearnDevOps #CloudComputing #SoftwareEngineering #TechCareers",
+      "sources": [],
+      "visual": {
+        "type": "blocks",
+        "family": "notes",
+        "label": "Day 6/10",
+        "title": "Functions and arguments, done right",
+        "subtitle": "Four before → after fixes for reusable bash",
+        "blocks": [
+          {
+            "kind": "list",
+            "style": "arrow",
+            "items": [
+              "$1 → first argument",
+              "$@ unquoted → splits on spaces",
+              "\"$@\" → every argument kept whole",
+              "$# → number of arguments",
+              "local → variable stays inside function"
+            ]
+          },
+          {
+            "kind": "code",
+            "cmd": "show() { for f in $@; do echo \"$f\"; done; }; show \"Q3 report.pdf\"",
+            "output": "Q3\nreport.pdf"
+          },
+          {
+            "kind": "code",
+            "cmd": "name=prod; set_env() { local name=test; }; set_env; echo $name",
+            "output": "prod"
+          },
+          {
+            "kind": "qa",
+            "q": "What if clean is called with no argument?",
+            "a": "rm -rf \"/tmp/$1\" becomes rm -rf \"/tmp/\". Check [ $# -eq 0 ] first and stop."
+          }
+        ]
+      },
+      "series_style": "before / after",
+      "blueprint": {
+        "hook": "number",
+        "body": "timeline",
+        "closing": "their_setup",
+        "voice": "punchy",
+        "length": "medium"
+      },
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "Linux Shell Scripting from Zero",
+        "ep": 6,
+        "total": 10,
+        "pos": 5
+      },
+      "reserved_slot": [
+        "2026-12-20",
+        "13:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 412724,
+      "theme": "dark",
+      "image": "data/images/post-55-412724.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -2646,7 +2765,7 @@
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-14T19:10+05:30",
   "stats_api_blocked_at": "2026-12-14T19:10+05:30",
-  "series_pos": 5,
+  "series_pos": 6,
   "nt_analysis_date": "2026-12-14",
   "nt_insights": "- Founded in November 2023, Next Toppers had its founders' existing YouTube audiences to build on, with reportedly little paid acquisition (secondary source, unverified).\n- It runs many YouTube channels, including Clips (154.8K subscribers, 1,536 videos), Outliers (14K) and 11th Humanities (22M+ views). Subscriber counts come from third-party trackers.\n- Company claims, unverified, are 1M+ learners and downloads and a 4.4★ Play Store rating from 60K+ reviews (June 2025 press release).\n- Digraj Sir was honoured at the ABP SmartEd Conclave (June 2025) and Times Power Icons'25 (March 2025).\n- Instagram and Facebook counts and recent video views could not be verified, so don't cite specific numbers for them.",
   "draft_counter": 9,
@@ -2674,7 +2793,8 @@
     "1": 4,
     "2": 4,
     "3": 2,
-    "4": 6
+    "4": 6,
+    "5": 5
   },
   "reminders": {
     "2026-12-19": [
@@ -2682,7 +2802,7 @@
     ]
   },
   "today_draft": 51,
-  "visual_index_series": 1,
+  "visual_index_series": 2,
   "hold_sends": false,
   "lane_done": {
     "2026-12-18:it_leadership": true,

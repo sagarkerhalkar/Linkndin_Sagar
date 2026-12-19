@@ -288,5 +288,45 @@
 "t": "19 Dec 17:10",
 "who": "bot",
 "text": "🗓️ Sunday Fun · approve karo to Sun 20 Dec 11:00 ko jayega.\n\nDraft #58 · Floorcount Linux 7.4 AI triage\n\nLinus's \"just delete it\" answer to AI bug reports won't make it past January.\nThe kernel's own git log shows why.\n\nThe numbers explain why he's tired. By Linus's own count, almost 20,000 commits landed in the 7.4 merge window (the two weeks when new code is allowed in), more than any merge window before it. XenoSpectrum then counted how many commits in the official repo carry an \"Assisted-by:\" line, the note saying an AI helped. If you want to check their figures on any clone, these are the two commands I'd use, with the numbers they return:\n\ngit log --no-merges --oneline v7.3..v7.4-rc1 | wc -l\n18591\ngit log --no-merges -i --grep='^Assisted-by:' --oneline v7.3..v7.4-rc1 | wc -l\n3008\n\nThat's 16.2%, up from 8.2% in 7.3, and it undercounts. Since 3 August the tag just says \"Assisted-by: LLM\" without naming the model. The rule that made people add it at all left mainline on 20 October, in the middle of that same merge window. Treat 16.2% as a floor.\n\nOn triage, my view is that an AI finding a bug shouldn't move the report up the queue, and it shouldn't get the report deleted either. If I were sorting, a report with a reproducer (steps that make the bug happen again) and a tested patch would go in today's pile. One that's only a model's guess would wait behind the human reports, however alarming its wording. Deleting AI reports gets you through a two-week holiday. At 3,008 tagg"
+},
+{
+"t": "19 Dec 17:10",
+"who": "sagar",
+"text": "[tapped button] reject:56"
+},
+{
+"t": "19 Dec 17:10",
+"who": "bot",
+"text": "🗑️ Rejected: #56. Naya draft bana raha hoon..."
+},
+{
+"t": "19 Dec 17:14",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-59-193250.jpg] 📝 Draft #59 · Lockfile HashiCorp CI breach"
+},
+{
+"t": "19 Dec 17:14",
+"who": "bot",
+"text": "Draft #59 · Lockfile HashiCorp CI breach\n\nStop letting CI run terraform init -upgrade for now.\nHashiCorp's signing keys may be in someone else's hands. One committed file makes a swapped binary fail.\n\nIn practice that advice means one file: .terraform.lock.hcl. It records the exact provider version along with its checksums, which act as a fingerprint for the download. Once it's committed, terraform init prints \"Reusing previous version of hashicorp/aws from the dependency lock file\", and a swapped binary fails the check. The exposure comes from CI running init -upgrade. That pulls the newest version your \"~> 5.0\" line allows, and it could be signed with keys that may now be in someone else's hands. HashiCorp itself warns that recording fresh checksums for a new version doesn't make that version trustworthy.\n\nMy view: pinning is the right default for production, and until HashiCorp finishes rotating its keys I'd freeze every automatic provider bump. What I haven't settled is the cost. A pinned file also holds back real security fixes until someone reviews the bump, and in a busy week nobody does. My next experiment is a weekly provider-bump PR that a person has to read, with the lock-file diff at the top. I want to see whether those reviews actually happen or just pile up, and I'll report back.\n\n#Terraform #SupplyChainSecurity #DevOps #Kubernetes #PlatformEngineering #Technology #Innovation #Leadership\n\nSources:\nhttps://thehackernews.com/2026/12/hashicorp-urges-users-to-pause."
+},
+{
+"t": "19 Dec 17:14",
+"who": "sagar",
+"text": "[tapped button] approve:57"
+},
+{
+"t": "19 Dec 17:14",
+"who": "bot",
+"text": "✅ Scheduled:\n#57 Vitekeys token rotation view → Sun 20 Dec 18:00"
+},
+{
+"t": "19 Dec 17:14",
+"who": "sagar",
+"text": "[tapped button] approve:58"
+},
+{
+"t": "19 Dec 17:15",
+"who": "bot",
+"text": "✅ Scheduled:\n#58 Floorcount Linux 7.4 AI triage → Sun 20 Dec 11:00"
 }
 ]

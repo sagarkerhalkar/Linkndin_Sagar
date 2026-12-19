@@ -68,9 +68,11 @@ def _commentary(text):
     return "".join(out)
 
 
-def create_post(text, image_path, alt_text, doc_title=None):
+def create_post(text, image_path, alt_text, doc_title=None, poll=None):
     """image_path may be a .jpg/.png, an animated .gif (Images API) or a .pdf carousel (Documents API)."""
     author = person_urn()
+    if poll:  # native poll: no media allowed with it
+        image_path = None
     is_doc = bool(image_path) and str(image_path).lower().endswith(".pdf")
     if is_doc:
         image_urn = upload_document(author, image_path)
@@ -88,6 +90,11 @@ def create_post(text, image_path, alt_text, doc_title=None):
         body["content"] = {"media": {"title": (doc_title or alt_text)[:400], "id": image_urn}}
     elif image_urn:
         body["content"] = {"media": {"altText": alt_text[:4000], "id": image_urn}}
+    if poll:
+        opts = [o if isinstance(o, str) else o.get("text", "") for o in poll.get("options", [])]
+        body["content"] = {"poll": {"question": poll["question"][:140],
+                                    "options": [{"text": o[:30]} for o in opts if o][:4],
+                                    "settings": {"duration": "THREE_DAYS"}}}
     r = requests.post(f"{BASE}/posts", headers=_headers(), json=body, timeout=60)
     if r.status_code >= 400:
         raise RuntimeError(f"LinkedIn error {r.status_code}: {r.text[:500]}")

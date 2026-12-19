@@ -104,7 +104,7 @@ topics:
     news: true
   - key: nexttoppers
     tag: "NEXT TOPPERS"
-    brief: "Next Toppers, but from a NEW angle every time (never the generic 'what great teachers taught me', never lecturing): e.g. the IT/infra behind live classes for many students, scaling for exam-season traffic, a day in the IT team, a specific achievement, launch, result or milestone found by web search, ESPECIALLY from Next Toppers' own YouTube, Instagram and Facebook pages (recent videos, announcements, student results). Names are optional: keep it simple; only when a founder really fits, write 'Digraj Sir', 'Shobhit Sir' or 'Prashant Sir'. Sagar works at Next Toppers as IT Manager. Never invent facts or numbers."
+    brief: "THIS POST IS ABOUT NEXT TOPPERS: say 'Next Toppers' in the first 2 lines and keep it the main subject (not a general tech post with one mention). Ideas: a recent launch, batch, live class, Parcham meetup, student result or milestone from their YouTube/Instagram/Facebook (web search, real facts only), the IT behind it, what it takes to serve lakhs of students, proud-team moments. Next Toppers, from a NEW angle every time (never the generic 'what great teachers taught me', never lecturing): e.g. the IT/infra behind live classes for many students, scaling for exam-season traffic, a day in the IT team, a specific achievement, launch, result or milestone found by web search, ESPECIALLY from Next Toppers' own YouTube, Instagram and Facebook pages (recent videos, announcements, student results). Names are optional: keep it simple; only when a founder really fits, write 'Digraj Sir', 'Shobhit Sir' or 'Prashant Sir'. Sagar works at Next Toppers as IT Manager. Never invent facts or numbers."
     news: true
 
 # Extra context about you and Next Toppers that the writer should know (edit freely)
@@ -125,7 +125,7 @@ daily_lanes:
   - key: it_leadership
     time: "09:00"
     brief: "IT LEADERSHIP post. His own view as an IT Manager on leading IT: people, teams, decisions, culture. No finance."
-    topics: [it_leadership_team, nexttoppers, it_leadership_ai, it_leadership_ops, it_leadership_security]
+    topics: [nexttoppers, it_leadership_team, nexttoppers, it_leadership_ai, nexttoppers, it_leadership_ops, nexttoppers, it_leadership_security]   # Next Toppers every other day
   - key: it_news
     time: "18:00"
     brief: "IT NEWS post. One real piece of IT news from the last few days (with sources) explained simply, plus his view. No finance."

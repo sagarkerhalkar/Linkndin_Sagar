@@ -33,7 +33,9 @@ HEAD_FONTS = ["sans", "mono", "hand"]
 BACKGROUNDS = ["plain", "dots", "grid", "stripes", "glow", "corners"]
 CARDS = ["rounded", "outline", "sharp", "shadow"]
 HEADERS = ["band", "leftbar", "center", "pill"]
-TOTAL_LOOKS = len(PALETTES) * len(HEAD_FONTS) * len(BACKGROUNDS) * len(CARDS) * len(HEADERS)
+FRAMES = ["none", "thin", "double", "brackets"]
+DECOR = ["none", "topstrip", "sidestrip", "cornertri"]
+TOTAL_LOOKS = len(PALETTES) * len(HEAD_FONTS) * len(BACKGROUNDS) * len(CARDS) * len(HEADERS) * len(FRAMES) * len(DECOR)
 
 FAMILIES = {  # suggested block mixes; Claude composes the actual layout
     "stat_card": "one huge real number (stat) + what it means (callout) + 3-item list",
@@ -59,6 +61,7 @@ FAMILIES = {  # suggested block mixes; Claude composes the actual layout
     "animated_timeline": "ANIMATED (set \"animate\": true): a timeline block whose events appear one by one",
     "fun_puzzle": "Sunday fun: a riddle or puzzle (qa block with the answer hidden as 'Answer in comments' or on page 2)",
     "fun_facts": "Sunday fun: 4-6 surprising but TRUE tech facts as a grid or list, light and playful",
+    "poll_preview": "preview of a LinkedIn poll: the question as title, a list of the 2-4 options",
     "tech_meme": "Sunday fun: a text meme layout using compare (e.g. 'What I tell the manager' vs 'What actually happened'), clean, never mean",
 }
 
@@ -72,9 +75,9 @@ def pick_look(seed_text=""):
     recent_pal = [h.split("|")[0] for h in hist[-3:]]
     for _ in range(500):
         look = (rng.randrange(len(PALETTES)), rng.choice(HEAD_FONTS), rng.choice(BACKGROUNDS), rng.choice(CARDS),
-                rng.choice(HEADERS))
+                rng.choice(HEADERS), rng.choice(FRAMES), rng.choice(DECOR))
         key = "|".join(map(str, look))
-        if key not in hist[-80:] and str(look[0]) not in recent_pal:
+        if key not in hist and str(look[0]) not in recent_pal:  # never the same look twice (last 200 posts)
             break
     hist = (hist + [key])[-200:]
     STATE_FILE.parent.mkdir(parents=True, exist_ok=True)
@@ -86,7 +89,8 @@ class Look:
     def __init__(self, look):
         p = PALETTES[look[0]]
         self.name, self.bg, self.surface, self.ink, self.sub, self.acc, self.acc2 = p
-        self.font, self.bgstyle, self.card, self.header = look[1:]
+        self.font, self.bgstyle, self.card, self.header = look[1:5]
+        self.frame, self.decor = (look[5:7] if len(look) >= 7 else ("none", "none"))
         self.dark = sum(self.bg) < 300
         self.notes = False
 
@@ -135,6 +139,26 @@ def _background(L):
     elif L.bgstyle == "corners":
         d.ellipse([-260, -260, 150, 150], fill=L.acc)
         d.ellipse([W - 200, H - 420, W + 240, H + 20], fill=L.acc2)
+    d = ImageDraw.Draw(img)
+    if L.bgstyle != "paper":
+        if L.decor == "topstrip":
+            d.rectangle([0, 0, W, 12], fill=L.acc)
+            d.rectangle([0, 12, W // 3, 18], fill=L.acc2)
+        elif L.decor == "sidestrip":
+            d.rectangle([0, 0, 14, H], fill=L.acc)
+            d.rectangle([14, 0, 20, H // 3], fill=L.acc2)
+        elif L.decor == "cornertri":
+            d.polygon([(W - 90, 0), (W, 0), (W, 90)], fill=L.acc)
+            d.polygon([(0, H), (0, H - 60), (60, H)], fill=L.acc2)
+        if L.frame == "thin":
+            d.rectangle([24, 24, W - 24, H - 24], outline=L.sub, width=2)
+        elif L.frame == "double":
+            d.rectangle([20, 20, W - 20, H - 20], outline=L.acc, width=3)
+            d.rectangle([30, 30, W - 30, H - 30], outline=L.sub, width=1)
+        elif L.frame == "brackets":
+            for (x, y, dx, dy) in ((24, 24, 1, 1), (W - 24, 24, -1, 1), (24, H - 24, 1, -1), (W - 24, H - 24, -1, -1)):
+                d.line([x, y, x + 70 * dx, y], fill=L.acc, width=5)
+                d.line([x, y, x, y + 70 * dy], fill=L.acc, width=5)
     return img
 
 

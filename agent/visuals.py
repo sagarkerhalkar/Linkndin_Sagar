@@ -418,6 +418,14 @@ def render_visual(out, v, name, role, photo):
         return quiz_gif(out, v, name, role, photo)
     if t == "incident":
         return incident(out, v, name, role, photo)
+    if t == "poll":  # preview card for Telegram (and the fallback image if LinkedIn refuses the poll)
+        from .design import render_blocks
+        opts = [o if isinstance(o, str) else o.get("text", "") for o in v.get("options", [])][:4]
+        pv = {"type": "blocks", "family": "poll_preview", "label": v.get("label") or "QUICK POLL",
+              "title": v.get("question", ""), "subtitle": v.get("subtitle") or "Vote, then tell me why in the comments",
+              "blocks": [{"kind": "grid", "items": [{"title": f"Option {'ABCD'[i]}", "text": o} for i, o in enumerate(opts)]},
+                         {"kind": "callout", "text": "Vote in the poll below this post"}]}
+        return render_blocks(out, pv, name, role, photo, seed=str(out))
     raise ValueError(f"unknown visual type {t}")
 
 

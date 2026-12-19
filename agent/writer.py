@@ -108,6 +108,11 @@ VISUAL_SPECS = {
                 'us-east-1","title":"max 10 words","stats":[{"value":"max 8 chars","label":"max 7 words"}] x3,'
                 '"timeline":[{"time":"e.g. 2:25 AM","event":"max 10 plain words"}] 5-6 events from the official '
                 'report,"cause":"root cause in simple words, max 45 words","lesson":["max 9 words" x3]}',
+    "poll": 'a NATIVE LinkedIn poll (people vote right inside the post, which LinkedIn pushes to more people): '
+            '{"type":"poll","label":"max 3 words","question":"max 120 chars, a real choice IT people have opinions on, '
+            'or a which-is-right question about the post","options":["max 28 chars" x 3-4],"subtitle":"max 8 words"}. '
+            'The post text sets up the question in simple words, does NOT give away the answer, and ends by asking '
+            'people to vote and comment why',
     "cover": 'a bold photo cover (his real photo is added below the text): {"type":"cover","label":"max 3 words",'
              '"title":"the big claim, max 7 words","highlight":"a quoted myth or key line, max 8 words","subtitle":'
              '"max 7 words"}',

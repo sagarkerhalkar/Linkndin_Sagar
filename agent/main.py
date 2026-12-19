@@ -226,12 +226,17 @@ def too_similar(data, state):
     return False
 
 
-SERIES_VISUALS = ["blocks:animated_flow", "blocks:notes", "quiz", "blocks:cheat_code", "gif", "blocks:myth_fact", "carousel", "blocks:flowchart", "chat",
-                  "blocks:qa", "quiz_gif", "blocks:before_after", "blocks:story_slides", "blocks:do_dont"]
-POST_VISUALS = ["blocks:animated_flow", "blocks:notes", "blocks:animated_timeline", "blocks:animated_tree", "blocks:before_after", "chat", "blocks:stat_card", "blocks:decision_tree", "incident", "blocks:timeline",
-                "blocks:quote_card", "carousel", "blocks:bar_chart", "blocks:checklist", "cover", "blocks:mind_map",
-                "blocks:qa", "blocks:three_pillars", "blocks:poster", "blocks:story_slides", "blocks:scorecard",
-                "blocks:do_dont", "blocks:myth_fact", "blocks:flowchart"]
+# Every other post moves or asks for a vote (GIF animation / native poll); almost all looks come from the design
+# engine (73,728 looks x 25 families, never the same look twice). Fixed templates are kept to a few.
+SERIES_VISUALS = ["gif", "blocks:notes", "blocks:animated_flow", "blocks:cheat_code", "poll", "blocks:myth_fact",
+                  "quiz_gif", "blocks:qa", "blocks:animated_tree", "blocks:before_after", "gif", "blocks:do_dont",
+                  "blocks:animated_timeline", "blocks:flowchart", "poll", "blocks:story_slides", "quiz", "chat"]
+POST_VISUALS = ["blocks:animated_flow", "blocks:before_after", "poll", "blocks:stat_card", "blocks:animated_timeline",
+                "blocks:decision_tree", "quiz_gif", "blocks:myth_fact", "blocks:animated_tree", "blocks:notes", "poll",
+                "blocks:story_slides", "blocks:animated_flow", "blocks:checklist", "chat", "blocks:bar_chart",
+                "blocks:animated_timeline", "blocks:mind_map", "poll", "blocks:do_dont", "blocks:animated_tree",
+                "blocks:qa", "quiz_gif", "blocks:three_pillars", "blocks:poster", "blocks:scorecard", "blocks:quote_card"]
+NO_REPEAT = 6  # a format can't come back within the last 6 posts (2 days)
 
 
 def visual_family(t):
@@ -256,7 +261,7 @@ def next_visual(state, kind="post", exclude_id=None):
     forced = state.pop("force_visual", None)
     lst = SERIES_VISUALS if kind == "series" else POST_VISUALS
     others = [d for d in state["drafts"] if d.get("id") != exclude_id]
-    avoid = set(recent_visuals({"drafts": others}, 3))
+    avoid = set(recent_visuals({"drafts": others}, NO_REPEAT))
     if forced and visual_family(forced) not in avoid:
         return forced
     key = f"visual_index_{kind}"
@@ -1455,8 +1460,16 @@ def publish_due(cfg, state, only=None):
         key=lambda d: slot_of(cfg, d))
     for d in due[:1]:  # one post per run; the next one goes a few seconds later
         try:
-            urn = linkedin.create_post(d["text"], post_file(d), f"{cfg['name']} - {d['subject']}",
-                                           doc_title=(d.get("visual") or {}).get("title") or d.get("headline"))
+            v = d.get("visual") or {}
+            poll = v if v.get("type") == "poll" and v.get("question") and len(v.get("options") or []) >= 2 else None
+            try:
+                urn = linkedin.create_post(d["text"], post_file(d), f"{cfg['name']} - {d['subject']}",
+                                           doc_title=v.get("title") or d.get("headline"), poll=poll)
+            except RuntimeError as e:
+                if not poll:
+                    raise
+                print("Poll post refused, posting with the poll card image instead:", e)
+                urn = linkedin.create_post(d["text"], post_file(d), f"{cfg['name']} - {d['subject']}")
             d["status"], d["posted_urn"] = "posted", urn
             d["posted_at"] = now.isoformat(timespec="minutes")
             if d.get("series"):
@@ -1479,7 +1492,7 @@ def remind(cfg, state):
     """A post must go out every day: until today's post is approved, keep asking (every 2 hours)."""
     now = now_local(cfg)
     today = now.date().isoformat()
-    if state.get("paused") or today_covered(cfg, state):
+    if state.get("paused"):
         return
     due = [h for h in REMIND_HOURS if now.hour >= h]
     if not due:
@@ -1488,6 +1501,21 @@ def remind(cfg, state):
     if due[-1] in sent:
         return
     state["reminders"] = {today: sent + [due[-1]]}
+    # every daily slot (leadership, series, news) whose draft is still waiting gets re-sent until he approves it
+    tomorrow = (now.date() + __import__("datetime").timedelta(days=1)).isoformat()
+    waiting = [x for x in drafts_with(state, "pending") if (x.get("reserved_slot") or [""])[0] and
+               (x.get("reserved_slot") or [""])[0] <= (tomorrow if now.hour >= 18 else today)]
+    if waiting:
+        save_state(state)
+        n = len(state["reminders"][today])
+        for x in sorted(waiting, key=lambda x: tuple(x["reserved_slot"]))[:3]:
+            send_draft(x, note=f"⏰ Reminder {n}: ye draft abhi approve nahi hua "
+                               f"({nice_date(x['reserved_slot'][0])} {x['reserved_slot'][1]} slot). "
+                               "✅ Approve = post hoga, ✏️ Change = isi ko better, ❌ Reject = naya draft.\n\n")
+        return
+    if today_covered(cfg, state):
+        save_state(state)
+        return
     d = current_draft(cfg, state)
     if not d:
         save_state(state)

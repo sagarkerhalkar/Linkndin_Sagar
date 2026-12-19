@@ -1331,6 +1331,9 @@ def rewrite_requested(cfg, state):
             if d and d["status"] == "pending":
                 d["reserved_slot"] = [it["date"], it["time"]]
                 save_state(state)
+        for it in items.get("approve_by_owner", []):  # only when he chose it himself (decision card / his message)
+            do_actions(cfg, state, [{"action": "approve", "ids": [it["id"]], "instructions": "",
+                                     "date": it.get("date", ""), "time": it.get("time", "")}], "")
         for _ in range(items.get("series", 0)):
             try:
                 series_draft(cfg, state)

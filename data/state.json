@@ -2290,7 +2290,10 @@
       "media": "data/images/post-52-703839.pdf",
       "scheduled_time": "18:00",
       "posted_urn": "urn:li:ugcPost:7539668292429357056",
-      "posted_at": "2026-12-18T18:00+05:30"
+      "posted_at": "2026-12-18T18:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 53,
@@ -2414,7 +2417,7 @@
       "id": 54,
       "topic": "cloud",
       "tag": "CLOUD",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-18T17:03+05:30",
       "scheduled_date": "2026-12-19",
       "feedback": [],
@@ -2484,7 +2487,9 @@
       "photo_seed": 387372,
       "theme": "light",
       "image": "data/images/post-54-387372.jpg",
-      "scheduled_time": "18:00"
+      "scheduled_time": "18:00",
+      "posted_urn": "urn:li:share:7540030695616909312",
+      "posted_at": "2026-12-19T18:00+05:30"
     },
     {
       "id": 55,
@@ -3317,7 +3322,8 @@
   "reminders": {
     "2026-12-19": [
       14,
-      16
+      16,
+      18
     ]
   },
   "today_draft": 51,

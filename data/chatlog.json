@@ -348,5 +348,15 @@
 "t": "19 Dec 17:17",
 "who": "bot",
 "text": "✅ #59 pehle se scheduled hai: Sun 20 Dec 09:00"
+},
+{
+"t": "19 Dec 18:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #54 Boostcheck MANA driver line\nhttps://www.linkedin.com/feed/update/urn:li:share:7540030695616909312/"
+},
+{
+"t": "19 Dec 18:00",
+"who": "bot",
+"text": "🔍 Post analysis #52 Kubernetes 1.38 simple\n\n**Hinglish summary:** Timely aur useful post hai, but hook generic hai aur swap wali warning adhoori hai.\n\n## Score\n- **Hook: 5/10.** \"K8s 1.38 is out, 69 changes\" reads like a changelog. The real hook (resize without restart) is buried.\n- **Value: 7/10.** The YAML snippet and plain explanation are helpful. The swap line says \"read it\" but not what changed.\n- **Originality: 5/10.** Most people post release roundups this week. Your angle of \"the one I'd check first\" helps a little.\n- **Reach potential: 6/10.** The topic is timely and has a clear closing question, but the opening won't stop the scroll.\n\n## What worked\n- You picked one feature instead of listing all 69.\n- The YAML is short and readable.\n- The closing question invites real practitioner debate.\n\n## What to improve\n- Open with the pain: *\"Resizing a Pod used to mean restarting it. Not anymore.\"*\n- Explain the swap change in one line, or drop it.\n- Add requests, not just limits. Seniors will notice they are missing.\n- The `kubectl get nodes` block adds little. Use the space for a resize command instead.\n- No analytics exist for this post or your others, so no comparison is possible.\n\n## Hashtags\nTen is too many. #Technology, #TechNews and #CloudComputing are broad and add noise. Use 4–5 instead: **#Kubernetes #DevOps #SRE #PlatformEngineering #CloudNative**.\n\n## Next post idea\n**\"I resized a running Pod's CPU. Restart count: 0.\"** Run a live demo on a 1.38 cluster: apply p"
 }
 ]

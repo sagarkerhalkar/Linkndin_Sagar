@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569605,
-  "next_id": 56,
+  "next_id": 59,
   "topic_index": 39,
   "drafts": [
     {
@@ -2170,7 +2170,10 @@
       },
       "scheduled_time": "17:00",
       "posted_urn": "urn:li:share:7539653219451396097",
-      "posted_at": "2026-12-18T17:00+05:30"
+      "posted_at": "2026-12-18T17:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 52,
@@ -2596,6 +2599,443 @@
       "theme": "dark",
       "image": "data/images/post-55-412724.jpg",
       "scheduled_time": "13:00"
+    },
+    {
+      "id": 56,
+      "topic": "nexttoppers",
+      "tag": "NEXT TOPPERS",
+      "status": "pending",
+      "created": "2026-12-19T17:03+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Seqcheck Abhay live stream",
+      "headline": "HTTP 200 doesn't mean the video plays",
+      "subline": "Abhay 2027 live classes: why I trust a moving playlist counter over curl",
+      "statement": "A 200 tells me the door is open, nothing more. A live class is healthy only while the counter keeps moving.",
+      "big_number": "90 min",
+      "big_number_label": "Length of each Abhay 2027 live class",
+      "cards": [
+        {
+          "title": "curl -I <class link>",
+          "body": "Prints HTTP/2 200 if the web page answers. Can't tell whether the video is stuck."
+        },
+        {
+          "title": "HTTP/2 200",
+          "body": "Means the server replied OK. A frozen player inside the page still returns 200."
+        },
+        {
+          "title": ".m3u8 playlist",
+          "body": "A live stream's list of short video pieces. Players reload it to get new pieces."
+        },
+        {
+          "title": "#EXT-X-MEDIA-SEQUENCE",
+          "body": "Counter in a live HLS playlist. It goes up as new video pieces arrive."
+        },
+        {
+          "title": "Same number 15 s later",
+          "body": "No new video pieces are arriving, even if the page itself loads fine."
+        },
+        {
+          "title": "Headless browser test",
+          "body": "Closer to what a student sees, but heavier, slower, and breaks when the player UI changes."
+        },
+        {
+          "title": "Known blind spot",
+          "body": "A rising counter proves video pieces exist. It can't tell you whether the teacher's mic is on."
+        }
+      ],
+      "points": [
+        "200 means page, not video",
+        "Watch the sequence counter move",
+        "Counter can't hear the mic"
+      ],
+      "viral_tip": "Post 9 AM IST. First comment mein Abhay batch ka official page mat daalo; uski jagah poochho ki kisi ne LL-HLS ya DASH pe same check kiya hai kya. Streaming/SRE engineers isi pe reply karte hain.",
+      "scene": "Sagar seated at a monitoring desk in a bright Indian ed-tech office during a live class, a laptop showing a terminal next to a muted video player, light blue shirt with sleeves rolled up, leaning forward, focused and calm.",
+      "text": "A live class can die 20 minutes in and our health check would still say fine.\nNo ticket, no alert. Just a teacher talking to a shrinking room.\n\nIf that happened 20 minutes into a class, students wouldn't raise a ticket. They'd refresh a couple of times and give up, and the teacher would keep talking to a shrinking room without knowing it. Every 5th class in this batch is a doubt-solving session, which is exactly where lost minutes hurt most.\n\nThe check I trust more uses the playlist file (.m3u8) a live stream publishes. It lists short video pieces, and a counter in it goes up for as long as the stream is alive:\n\ncurl -s <stream>/index.m3u8 | grep MEDIA-SEQUENCE\n#EXT-X-MEDIA-SEQUENCE:4812\n\n(4812 is just an example.) Run it again 15 seconds later. If it still says 4812, no new video is arriving, even though the page loads fine.\n\nI considered a headless browser that actually plays the video. It's closer to what a student sees, but it's heavier and slower, and it breaks every time someone changes the player screen. Two curl calls are cheap enough to run every minute, so I went with those.\n\nThe counter has a limit, though. It proves video pieces are being produced. It can't tell me whether the teacher's mic is on.\n\nSo for now, I read a 200 as \"the door is open\" and nothing more. During a 90-minute live class, the only green signal I accept is a counter that keeps moving.\n\n#LiveStreaming #SiteReliability #EdTech #Education #NextToppers #Technology #Innovation",
+      "visual": {
+        "type": "blocks",
+        "family": "myth_fact",
+        "label": "Live class checks",
+        "title": "HTTP 200 doesn't mean video plays",
+        "subtitle": "Abhay 2027: two 90-minute Class 10 live classes daily",
+        "blocks": [
+          {
+            "kind": "compare",
+            "left": {
+              "title": "MYTH",
+              "style": "cross",
+              "items": [
+                "curl -I says 200, class is fine",
+                "Page loads, so video plays",
+                "Students will report a frozen stream"
+              ]
+            },
+            "right": {
+              "title": "FACT",
+              "style": "check",
+              "items": [
+                "200 only means the page answered",
+                "Player can freeze while page loads",
+                "Students refresh and quietly drop off"
+              ]
+            }
+          },
+          {
+            "kind": "code",
+            "cmd": "curl -s <stream>/index.m3u8 | grep MEDIA-SEQUENCE",
+            "output": "#EXT-X-MEDIA-SEQUENCE:4812"
+          },
+          {
+            "kind": "callout",
+            "text": "Same number 15 seconds later means no new video is arriving. (4812 is an example.)"
+          },
+          {
+            "kind": "stat",
+            "value": "90 min",
+            "label": "Each Abhay 2027 live class"
+          }
+        ]
+      },
+      "sources": [
+        "https://nexttoppers.com/courses/10TH-Abhay-Batch-2027-264",
+        "https://www.youtube.com/watch?v=4d4NTDLzcog",
+        "https://digrajsinghrajput.com/blog/abhay-batch-2026-27-kab-aayega-next-toppers-class-10"
+      ],
+      "format": "behind the scenes",
+      "image_style": "terminal",
+      "blueprint": {
+        "hook": "question_gap",
+        "body": "story_analogy",
+        "closing": "next_day",
+        "voice": "mentor",
+        "length": "short"
+      },
+      "lane": "it_leadership",
+      "reserved_slot": [
+        "2026-12-20",
+        "09:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 956207,
+      "theme": "light",
+      "image": "data/images/post-56-956207.jpg"
+    },
+    {
+      "id": 57,
+      "topic": "security_infra",
+      "tag": "IT SECURITY",
+      "status": "pending",
+      "created": "2026-12-19T17:06+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Vitekeys token rotation view",
+      "headline": "Patched Vite. Stolen tokens still work.",
+      "subline": "CVE-2026-140097: mass scanning from 5 December. Upgrading doesn't revoke anything.",
+      "statement": "Upgrading Vite is the easy half. A stolen token keeps working until someone revokes it.",
+      "big_number": "5 Dec",
+      "big_number_label": "Mass scanning of Vite dev servers began (VulnCheck)",
+      "cards": [
+        {
+          "title": "CVE-2026-140097",
+          "body": "Vite dev server flaw. Attackers can run code on servers exposed to the network."
+        },
+        {
+          "title": "Fixed versions",
+          "body": "6.4.6, 7.3.8, 8.1.7, 8.2.5, 8.3.7. Vite 4.x and 5.x get no patch."
+        },
+        {
+          "title": "--host / server.host",
+          "body": "Opens the dev server to the network. Only exposed servers can be attacked."
+        },
+        {
+          "title": "ss -ltnp | grep 5173",
+          "body": "127.0.0.1:5173 means local only. *:5173 or 0.0.0.0:5173 means the network can reach it."
+        },
+        {
+          "title": "What was taken",
+          "body": ".env files, kubeconfigs, and Claude Code and Codex tokens (Help Net Security)."
+        },
+        {
+          "title": "Patch ≠ clean",
+          "body": "An upgrade blocks new break-ins. Tokens already stolen keep working until they're revoked."
+        },
+        {
+          "title": "AI tokens first",
+          "body": "Researchers say the payload grabbed AI tool tokens first. They're rarely on rotation lists."
+        }
+      ],
+      "points": [
+        "Exposed only with --host",
+        "Patching doesn't revoke tokens",
+        "Revoke AI tool tokens"
+      ],
+      "viral_tip": "Post at 6 PM IST. In the first comment, add the fixed versions list and the ss command so people can check quickly. A DevSecOps or AppSec lead in your network will probably reply with how their team revokes AI tool tokens.",
+      "scene": "Sagar at a dark home-office desk late in the evening, laptop terminal glowing, grey hoodie over a collared shirt, leaning forward with a thoughtful frown, sticky note reading 'revoke' on the monitor edge.",
+      "text": "Before: a hit dev laptop meant rotating AWS keys.\nNow: the payload went for Claude Code and Codex tokens first, and I rarely see those on a rotation list.\n\nWhat I keep getting asked is when a laptop that ran a vulnerable version counts as clean again.\n\nStart with exposure. A dev server is only reachable if it was started with --host, the flag that opens it to the network. The first thing I'd run is ss -ltnp | grep 5173. If you see 127.0.0.1:5173, only that laptop can reach it. If you see *:5173, anyone on the network can.\n\nUpgrading is the easy half. Help Net Security reports the implants took .env files, kubeconfigs, and Claude Code and Codex tokens, and none of those stop working because you bumped Vite.\n\nThe AI tokens worry me most. Researchers say the payload went for them first, yet I rarely see them on a rotation list next to AWS keys. A kubeconfig at least has an owner who knows how to revoke it.\n\nSo who on your team actually revokes AI tool tokens today? If you think I've got this wrong, one line on why is plenty.\n\n#CyberSecurity #DevSecOps #SecretsManagement #InfoSec #ZeroTrust #Technology #Innovation #Leadership",
+      "visual": {
+        "type": "blocks",
+        "family": "animated_tree",
+        "animate": true,
+        "label": "Vite CVE-2026-140097",
+        "title": "Patched laptop, still-valid stolen tokens",
+        "subtitle": "Mass scanning began 5 December, according to VulnCheck",
+        "blocks": [
+          {
+            "kind": "tree",
+            "root": "Did this laptop run Vite with --host?",
+            "branches": [
+              {
+                "label": "No, localhost only",
+                "leaf": "Not reachable from outside. Upgrade Vite anyway."
+              },
+              {
+                "label": "Yes, *:5173",
+                "leaf": "Upgrade to 6.4.6, 7.3.8, 8.1.7, 8.2.5 or 8.3.7"
+              },
+              {
+                "label": "Already upgraded",
+                "leaf": "Stolen tokens still work. Revoke them."
+              },
+              {
+                "label": "Revoke first",
+                "leaf": "Claude Code and Codex tokens, then kubeconfigs and .env"
+              }
+            ]
+          },
+          {
+            "kind": "code",
+            "cmd": "ss -ltnp | grep 5173",
+            "output": "LISTEN 0 511 *:5173 *:* users:((\"node\",pid=4121,fd=23))"
+          },
+          {
+            "kind": "callout",
+            "text": "Upgrading is the easy half. A stolen token keeps working until someone revokes it."
+          }
+        ]
+      },
+      "sources": [
+        "https://helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited",
+        "https://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication",
+        "https://thecybersecguru.com/news/vite-cve-2026-140097-sw-rpc-credential-theft/",
+        "https://dev.to/alanwest/vite-cve-2026-140097-exploited-how-to-check-your-version-no-patch-for-4-or-5-34oa",
+        "https://labs.cloudsecurityalliance.org/research/csa-research-note-vite-dev-server-credential-harvesting-2026/"
+      ],
+      "format": "open question",
+      "image_style": "quote",
+      "blueprint": {
+        "hook": "before_after",
+        "body": "myth_fact",
+        "closing": "takeaway",
+        "voice": "curious",
+        "length": "medium"
+      },
+      "lane": "it_news",
+      "reserved_slot": [
+        "2026-12-20",
+        "18:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 84749,
+      "theme": "dark",
+      "image": "data/images/post-57-84749.jpg",
+      "media": "data/images/post-57-84749.gif"
+    },
+    {
+      "id": 58,
+      "topic": "fun_tech",
+      "tag": "SUNDAY FUN",
+      "status": "pending",
+      "created": "2026-12-19T17:10+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Floorcount Linux 7.4 AI triage",
+      "headline": "16.2% of Linux 7.4 commits admit AI",
+      "subline": "Linus says ignore the LLM noise. Proof should decide, not the source.",
+      "statement": "Where a bug report came from tells me nothing. The reproducer tells me everything.",
+      "big_number": "16.2%",
+      "big_number_label": "Linux 7.4 merge-window commits tagged Assisted-by",
+      "cards": [
+        {
+          "title": "Merge window",
+          "body": "The two weeks when new code can enter a kernel release. 7.4 had the biggest one ever."
+        },
+        {
+          "title": "git log --no-merges",
+          "body": "Leaves out merge commits. XenoSpectrum counted 18,591 commits in v7.3..v7.4-rc1"
+        },
+        {
+          "title": "--grep='^Assisted-by:' -i",
+          "body": "Finds commits with an Assisted-by line at the start of a line, any case. 3,008 in 7.4"
+        },
+        {
+          "title": "| wc -l",
+          "body": "Counts the lines. With --oneline, every commit prints one line, so you get the total"
+        },
+        {
+          "title": "8.2% → 16.2%",
+          "body": "The share of AI-tagged commits doubled between the 7.3 and 7.4 merge windows (XenoSpectrum)"
+        },
+        {
+          "title": "Assisted-by: LLM",
+          "body": "Since 3 August the tag no longer names the model. It just says LLM"
+        },
+        {
+          "title": "20 Oct 2026",
+          "body": "The rule that required the tag left mainline in the 7.4 window, so 16.2% is a minimum"
+        },
+        {
+          "title": "Reproducer",
+          "body": "Steps that make the bug happen again. That should move a report up the queue, not the source"
+        }
+      ],
+      "points": [
+        "AI-tagged commits doubled to 16.2%",
+        "16.2% is a minimum",
+        "Proof jumps the queue, not source"
+      ],
+      "viral_tip": "Sunday 10-11 AM IST is best. In the first comment, paste both git commands so people can try them on their own clone, and ask kernel people whether 3,008 matches their count.",
+      "scene": "Sagar in a quiet home study on a Sunday morning, grey half-sleeve henley, laptop open with a terminal of git log output, holding a cup of chai and looking thoughtfully at the screen, soft window light.",
+      "text": "Linus's \"just delete it\" answer to AI bug reports won't make it past January.\nThe kernel's own git log shows why.\n\nThe numbers explain why he's tired. By Linus's own count, almost 20,000 commits landed in the 7.4 merge window (the two weeks when new code is allowed in), more than any merge window before it. XenoSpectrum then counted how many commits in the official repo carry an \"Assisted-by:\" line, the note saying an AI helped. If you want to check their figures on any clone, these are the two commands I'd use, with the numbers they return:\n\ngit log --no-merges --oneline v7.3..v7.4-rc1 | wc -l\n18591\ngit log --no-merges -i --grep='^Assisted-by:' --oneline v7.3..v7.4-rc1 | wc -l\n3008\n\nThat's 16.2%, up from 8.2% in 7.3, and it undercounts. Since 3 August the tag just says \"Assisted-by: LLM\" without naming the model. The rule that made people add it at all left mainline on 20 October, in the middle of that same merge window. Treat 16.2% as a floor.\n\nOn triage, my view is that an AI finding a bug shouldn't move the report up the queue, and it shouldn't get the report deleted either. If I were sorting, a report with a reproducer (steps that make the bug happen again) and a tested patch would go in today's pile. One that's only a model's guess would wait behind the human reports, however alarming its wording. Deleting AI reports gets you through a two-week holiday. At 3,008 tagged commits in one window, it isn't a policy. I'd sort on whether there's a reproducer and ignore where the report came from.\n\n#LinuxKernel #OpenSource #AI #Technology #Innovation #Leadership #DigitalTransformation #FutureOfWork",
+      "sources": [
+        "https://phoronix.com/news/Linux-7.4-rc7-Released",
+        "https://xenospectrum.com/en/linux-74-ai-assisted-commits/",
+        "https://www.phoronix.com/news/Linux-7.4-Massive-Window",
+        "https://magica.com/news/linux-7-4-torvalds-ai-fixes-merge-window",
+        "https://cybernews.com/tech/linus-torvalds-holidays/"
+      ],
+      "visual": {
+        "type": "blocks",
+        "family": "fun_puzzle",
+        "label": "Sunday kernel puzzle",
+        "title": "How many 7.4 commits admit AI?",
+        "subtitle": "Two git commands, one record merge window, one surprising floor",
+        "hook": "Guess the share before you swipe",
+        "pages": [
+          {
+            "title": "Your guess first",
+            "blocks": [
+              {
+                "kind": "qa",
+                "q": "What share of 7.4 merge-window commits say Assisted-by?",
+                "a": "Answer on page 2"
+              },
+              {
+                "kind": "quote",
+                "text": "Just ignore that LLM noise for the season. Just delete it.",
+                "by": "Linus Torvalds, 7.4-rc7"
+              }
+            ]
+          },
+          {
+            "title": "The answer, by count",
+            "blocks": [
+              {
+                "kind": "code",
+                "cmd": "git log --no-merges --oneline v7.3..v7.4-rc1 | wc -l",
+                "output": "18591"
+              },
+              {
+                "kind": "code",
+                "cmd": "git log --no-merges -i --grep='^Assisted-by:' --oneline v7.3..v7.4-rc1 | wc -l",
+                "output": "3008"
+              },
+              {
+                "kind": "callout",
+                "text": "Counts by XenoSpectrum on the official repo. 3,008 out of 18,591 is 16.2%."
+              }
+            ]
+          },
+          {
+            "title": "Doubled in one release",
+            "blocks": [
+              {
+                "kind": "bars",
+                "items": [
+                  {
+                    "label": "7.3 merge window",
+                    "value": 8.2,
+                    "shown": "8.2%"
+                  },
+                  {
+                    "label": "7.4 merge window",
+                    "value": 16.2,
+                    "shown": "16.2%"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "Why 16.2% is a floor",
+            "blocks": [
+              {
+                "kind": "timeline",
+                "items": [
+                  {
+                    "time": "3 Aug",
+                    "text": "Tag changed to plain 'Assisted-by: LLM'"
+                  },
+                  {
+                    "time": "20 Oct",
+                    "text": "Rule requiring the tag left mainline"
+                  },
+                  {
+                    "time": "13 Dec",
+                    "text": "Linus: ignore LLM noise for the season"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "title": "My triage rule",
+            "blocks": [
+              {
+                "kind": "compare",
+                "left": {
+                  "title": "Today's pile",
+                  "items": [
+                    "Has a reproducer",
+                    "Has a tested patch",
+                    "From a human or an AI"
+                  ]
+                },
+                "right": {
+                  "title": "Waits its turn",
+                  "items": [
+                    "Only a model's guess",
+                    "No steps to repeat it",
+                    "Scary wording only"
+                  ]
+                }
+              },
+              {
+                "kind": "callout",
+                "text": "Where a bug report came from tells me nothing. The reproducer tells me everything."
+              }
+            ]
+          }
+        ]
+      },
+      "format": "this vs that",
+      "image_style": "leader",
+      "blueprint": {
+        "hook": "prediction",
+        "body": "decision",
+        "closing": "score",
+        "voice": "friendly",
+        "length": "long"
+      },
+      "lane": "sunday_fun",
+      "reserved_slot": [
+        "2026-12-20",
+        "11:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 98207,
+      "theme": "light",
+      "image": "data/images/post-58-98207.jpg",
+      "media": "data/images/post-58-98207.pdf"
     }
   ],
   "last_reminder_date": null,
@@ -2758,14 +3198,14 @@
     ]
   },
   "paused": false,
-  "format_index": 37,
+  "format_index": 40,
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-14T19:10+05:30",
   "stats_api_blocked_at": "2026-12-14T19:10+05:30",
   "series_pos": 6,
   "nt_analysis_date": "2026-12-14",
   "nt_insights": "- Founded in November 2023, Next Toppers had its founders' existing YouTube audiences to build on, with reportedly little paid acquisition (secondary source, unverified).\n- It runs many YouTube channels, including Clips (154.8K subscribers, 1,536 videos), Outliers (14K) and 11th Humanities (22M+ views). Subscriber counts come from third-party trackers.\n- Company claims, unverified, are 1M+ learners and downloads and a 4.4★ Play Store rating from 60K+ reviews (June 2025 press release).\n- Digraj Sir was honoured at the ABP SmartEd Conclave (June 2025) and Times Power Icons'25 (March 2025).\n- Instagram and Facebook counts and recent video views could not be verified, so don't cite specific numbers for them.",
-  "draft_counter": 9,
+  "draft_counter": 12,
   "his_messages": [
     "Next draft",
     "#38 goes on 15 dec not 14 dec",
@@ -2806,11 +3246,15 @@
     "2026-12-18:it_leadership": true,
     "2026-12-18:it_news": true,
     "2026-12-19:it_leadership": true,
-    "2026-12-19:it_news": true
+    "2026-12-19:it_news": true,
+    "2026-12-20:it_leadership": true,
+    "2026-12-20:it_news": true,
+    "2026-12-20:sunday_fun": true
   },
   "lane_index": {
-    "it_leadership": 2,
-    "it_news": 2
+    "it_leadership": 3,
+    "it_news": 3,
+    "sunday_fun": 1
   },
-  "visual_index_post": 5
+  "visual_index_post": 9
 }

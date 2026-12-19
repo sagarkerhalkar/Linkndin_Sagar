@@ -338,5 +338,15 @@
 "t": "19 Dec 17:16",
 "who": "bot",
 "text": "✅ Scheduled:\n#59 Lockfile HashiCorp CI breach → Sun 20 Dec 09:00"
+},
+{
+"t": "19 Dec 17:17",
+"who": "sagar",
+"text": "[tapped button] approve:59"
+},
+{
+"t": "19 Dec 17:17",
+"who": "bot",
+"text": "✅ #59 pehle se scheduled hai: Sun 20 Dec 09:00"
 }
 ]

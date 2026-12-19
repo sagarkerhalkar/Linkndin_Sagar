@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569608,
+  "telegram_offset": 83569611,
   "next_id": 60,
   "topic_index": 40,
   "drafts": [
@@ -3036,9 +3036,9 @@
       "id": 59,
       "topic": "devops_tools",
       "tag": "DEVOPS TOOLS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-19T17:14+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-20",
       "feedback": [],
       "subject": "Lockfile HashiCorp CI breach",
       "headline": "HashiCorp said: pause auto-upgrades. Then what?",
@@ -3116,10 +3116,7 @@
       "photo_seed": 193250,
       "theme": "dark",
       "image": "data/images/post-59-193250.jpg",
-      "reserved_slot": [
-        "2026-12-20",
-        "09:00"
-      ]
+      "scheduled_time": "09:00"
     }
   ],
   "last_reminder_date": null,
@@ -3152,7 +3149,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 41,
+      "approved": 42,
       "rejected": 25
     }
   },

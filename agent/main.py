@@ -10,7 +10,7 @@ from pathlib import Path
 import sys
 import traceback
 
-from . import aiphoto, creator, hfphoto, image, leader, linkedin, photos, studio, telegram, templates, visuals, writer
+from . import aiphoto, content, creator, hfphoto, image, leader, linkedin, photos, studio, telegram, templates, visuals, writer
 from .common import (IMAGES_DIR, ROOT, drafts_with, find_draft, load_config, load_state, next_free_slot, plan_days, slot_of,
                      nice_date, now_local, past_time, save_state)
 
@@ -211,6 +211,14 @@ def build_context(state):
     return recent, approved
 
 
+def fresh_content(state, kind="post", new=True, lock=None):
+    """Text-side no-repeat (his words: 'content is repeating'): a blueprint not used recently + his worn phrases."""
+    texts = [x["text"] for x in state["drafts"][-12:] if x.get("text") and x["status"] in ("posted", "approved", "pending")]
+    bp = content.pick_blueprint(kind, lock=lock) if new else None
+    writer.CONTENT.update(bp=bp, banned=content.repeated_phrases(texts))
+    return bp
+
+
 def too_similar(data, state):
     """True if the new draft's opening or subject is too close to a recent one."""
     from difflib import SequenceMatcher
@@ -318,16 +326,21 @@ def write_episode(cfg, state, pos, change_request=None, current_text=None):
     if str(pos - 1) in styles and style % n == styles[str(pos - 1)] % n:
         style += 1  # never the same style two days in a row
     data = None
+    vis = next_visual(state, "series")
+    bp = fresh_content(state, "series", lock={"closing": "score"} if vis in ("quiz", "quiz_gif", "poll") else None)
     for _ in range(2):
         state["series_style"][str(pos)] = style
         data = writer.write_series_post(name, ep, total, topic, prev, nxt, now_local(cfg).date().isoformat(),
                                         change_request=change_request, previous=current_text, style_index=style,
-                                        avoid_texts=avoid, visual=next_visual(state, "series"))
+                                        avoid_texts=avoid, visual=vis)
         if not avoid or max(writer.similarity(data["text"], t) for t in avoid) < 0.45:
             break
         style += 1
         if str(pos - 1) in styles and style % n == styles[str(pos - 1)] % n:
             style += 1  # still too close to a version he didn't like: try a different style
+    if bp:
+        content.record(bp)
+        data["blueprint"] = {k: v[0] for k, v in bp.items()}
     return data
 
 
@@ -504,6 +517,7 @@ def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note=
     approved = []  # old approved posts all had one shape; don't copy it
     fmt = next_format(state)
     vis = next_visual(state)
+    bp = fresh_content(state, "post", lock={"closing": "vote"} if vis == "poll" else None)
     data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
                              recent_openings=openings, fmt=fmt, own_idea=topic_hint, visual=vis)
     recent_texts = [x["text"] for x in state["drafts"][-12:] if x.get("text")]
@@ -522,7 +536,10 @@ def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note=
                                  recent_openings=openings + [data["text"].splitlines()[0][:140]], fmt=fmt, visual=vis)
     d = {"id": state["next_id"], "topic": topic["key"], "tag": topic["tag"], "status": "pending",
          "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data,
-         "format": fmt["name"], "image_style": fmt["image"]}
+         "format": fmt["name"], "image_style": fmt["image"],
+         "blueprint": {k: v[0] for k, v in bp.items()} if bp else None}
+    if bp:
+        content.record(bp)
     if lane:
         d["lane"] = lane
     if slot:
@@ -560,6 +577,7 @@ def change_series_draft(cfg, state, d, instructions):
 
 
 def change_draft(cfg, state, d, instructions, new_format=False, quiet=False):
+    fresh_content(state, new=False)  # same draft, same story: only the worn-phrase ban applies
     if d.get("series"):
         return change_series_draft(cfg, state, d, instructions)
     topic = next((t for t in cfg["topics"] if t["key"] == d["topic"]), cfg["topics"][0])

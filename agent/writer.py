@@ -348,6 +348,36 @@ def ensure_hashtags(text, topic_key, minimum=8):
     return text.rstrip() + ("\n\n" if not have else " ") + add
 
 
+CONTENT = {"bp": None, "banned": []}  # set by main per draft: blueprint (content.py) + phrases that already repeat
+
+
+def _content_rules(skip_body=False):
+    from . import content
+    out = []
+    if CONTENT.get("bp"):
+        out.append(content.instructions(CONTENT["bp"], skip_body=skip_body))
+    if CONTENT.get("banned"):
+        out.append("These phrases already appeared again and again in his recent posts. Readers notice. Do NOT use "
+                   "any of them or close variants: " + " | ".join(CONTENT["banned"]))
+    return out
+
+
+def scrub_repeats(text):
+    """Last check: if the draft still uses 2+ of his worn-out phrases, reword just those sentences."""
+    from . import content
+    found = content.hits(text, CONTENT.get("banned") or [])
+    if len(found) < 2:
+        return text
+    try:
+        out = _call("You are a careful editor. Return only the edited post text.",
+                    [{"role": "user", "content": "Reword ONLY the sentences that contain these overused phrases, "
+                      "keeping every fact, the meaning, the first line, the length and the hashtag line exactly: "
+                      + " | ".join(found) + "\n\nPOST:\n\n" + text}], max_tokens=4000, effort="medium").strip()
+        return out if len(out) > len(text) * 0.6 else text
+    except Exception:
+        return text
+
+
 ENDINGS = [
     "End with a specific question about the reader's own setup or experience.",
     "End with a plain statement of where he stands now. No question.",
@@ -400,7 +430,14 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
                      "7 days in this area (a release, an outage, a price change, a vulnerability, research, a launch). "
                      "Name it, put the source URL in sources, and give his own take on it. If nothing real is found, "
                      "use a specific moment from his own work instead. Never write generic evergreen advice.")
-    parts.append(random.choice(ENDINGS) + f" Use {random.choice([8, 9, 10, 11, 12])} hashtags (global + niche mix).")
+    if CONTENT.get("bp") and not previous:
+        parts.append(f"Use {random.choice([5, 6, 7, 8])} hashtags: niche ones that fit THIS post, not the same set as "
+                     "last time, never #Technology #Innovation #Leadership.")
+    else:
+        parts.append(random.choice(ENDINGS) + f" Use {random.choice([8, 9, 10, 11, 12])} hashtags (global + niche mix).")
+    if not previous:
+        parts += _content_rules()
+        fmt = None  # the blueprint replaces the old fixed format list
     if fmt:
         fmt_text = fmt["how"] if isinstance(fmt, dict) else fmt
         parts.append(f"Post format for this one (must follow, including its length): {fmt_text}.")
@@ -449,7 +486,7 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
         data["text"] = polish(data["text"])
     except Exception:
         pass
-    data["text"] = viral_hook(data["text"])
+    data["text"] = scrub_repeats(viral_hook(data["text"]))
     data = ensure_visual(data, visual)
     for k in ("text", "headline", "subline"):
         data[k] = respectful(data[k])
@@ -508,10 +545,14 @@ def viral_hook(text):
     prompt = ("This is the opening of a LinkedIn post (what readers see before '...see more'):\n\n" + head +
               "\n\nThe full post, for facts only:\n\n" + text +
               "\n\nWrite 5 alternative openings (max 2 short lines, max 200 characters in total, simple words) that "
-              "make an engineer stop scrolling and tap 'see more'. Use these proven patterns, one each: "
-              "1) a surprising real number or result from the post, 2) a relatable pain every engineer has felt, "
-              "3) a contrarian but true claim, 4) a challenge ('4 loops. Most people get #3 wrong.'), "
-              "5) a curiosity gap that the post answers. Line 2 must leave an open loop so they need to click. "
+              "make an engineer stop scrolling and tap 'see more'. " + (
+                  f"ALL 5 must use this opening style (his last posts used other styles, so don't drift back to a "
+                  f"number-first opening unless this style asks for it): {CONTENT['bp']['hook'][1]}. "
+                  if CONTENT.get("bp") else
+                  "Use these proven patterns, one each: "
+                  "1) a surprising real number or result from the post, 2) a relatable pain every engineer has felt, "
+                  "3) a contrarian but true claim, 4) a challenge ('4 loops. Most people get #3 wrong.'), "
+                  "5) a curiosity gap that the post answers. ") + "Line 2 must leave an open loop so they need to click. "
               "Only facts that are in the post; no invented stories, no clickbait lies, no emojis, no hashtags, "
               "no 'here's the thing', no questions to the reader in line 1. Pick the strongest as best (0-4) and "
               "return it as opening.")
@@ -592,6 +633,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         "one line on what it covers; cards = 8 cards, each a real command/pattern from this episode and exactly what "
         "it does. Every command must be correct for bash on Linux. points = 3 of those commands.",
     ]
+    parts += _content_rules(skip_body=True)
     if SERIES_REFERENCE.exists():
         parts.append("Quality bar (three Day-2 posts in different styles; match this density and precision for "
                      "THIS episode, never copy them):\n\n" + SERIES_REFERENCE.read_text())
@@ -617,9 +659,9 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         data["text"] = polish(data["text"])
     except Exception:
         pass
-    data["text"] = viral_hook(data["text"])
+    data["text"] = scrub_repeats(viral_hook(data["text"]))
     data = ensure_visual(data, visual)
-    data["text"] = ensure_hashtags(respectful(data["text"]), "devops_tools", minimum=8)
+    data["text"] = ensure_hashtags(respectful(data["text"]), "devops_tools", minimum=6)
     for k in ("sources", "points"):
         data.setdefault(k, [])
     data.setdefault("subline", "")

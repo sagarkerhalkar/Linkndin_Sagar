@@ -1742,7 +1742,8 @@
       "posted_at": "2026-12-17T11:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 48,

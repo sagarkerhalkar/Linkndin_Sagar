@@ -1,44 +1,29 @@
 # What Sagar likes (learned from feedback)
 
 - **Line 1 is the only hook that counts:** Open with a confession, a number, a dated moment or a real bug ("I approved a 40-file PR in six minutes", "69 seconds", `[ 2 > 10 ]` says true). Never open with a series label, "Yesterday we…", setup, an opinion, an abstract line, a bare question or "notes from the last few weeks".
-- **Scheduling is exact:** Use his exact IST date and time and never move a slot. "15 Dec 8 AM" means 08:00 IST on 15 Dec. It never means 15:00, 11:00 or 14 Dec, and the date must not be read as a time. Restate the slot in every confirmation. Default to about 8 AM IST, spread posts out and avoid weekend nights. For "kal kon kon si post jayegi", list each post with its slot.
+- **Scheduling is exact:** Use his exact IST date and time and never move a slot. "15 Dec 8 AM" means 08:00 IST on 15 Dec. Never read the date as a time. Restate the slot in every confirmation. Default to about 8 AM IST, spread posts out and avoid weekend nights. For "kal kon kon si post jayegi", list each post with its slot.
 - **Plain words:** Use simple everyday words, short sentences and no jargon. Explain technical news simply. If he says a post is hard to understand, simplify it further.
-- **Voice:** Write in first person as Sagar, an IT Manager running real infrastructure. Sound humble, confident and peer-like, and show honest limits and a buyer's doubt. Self-confessions and "I changed my mind" frames score highest.
+- **Voice:** Write in first person as Sagar, an IT Manager running real infrastructure. Sound humble, confident and peer-like, with honest limits and a buyer's doubt. Self-confessions and "I changed my mind" frames score highest.
 - **Never invent:** Use only his real moments. Don't make up stories or team actions such as "our runbook" or "our on-call". If there is no real moment, give his view: what he would check first, why, and one concrete example.
-- **Every post needs:** One clear opinion with reasoning, one concrete technical detail (config, driver, cost, outage, credentials or trade-off), and the fix. Back it with a real number from his work. Label vendor numbers as the vendor's claims.
-- **Challenge the hidden assumption:** Name and question the comfortable belief behind the issue ("internal = safe", "healthy disk = tested restore"). Give a clear decision rule, such as when to switch tools or when an agent may merge, plus one quotable line.
-- **Formats rotate:** Consecutive posts must never share the same look. Keep one focused idea per post, short and scannable.
-  - Choose from a chat-comic, a bold photo cover (a big claim with one highlighted line), a decision tree, a brief checklist, a cheat sheet, a before → after contrast, or Monday-morning questions.
-  - Don't default to a chat-comic.
-  - Avoid an instructional tone, stacked tips and framework name-drops.
-- **Chat-comic (news and AI topics):** A junior engineer asks simple questions, or a senior questions a junior. Sagar answers plainly with one example. Keep it to about 120–180 words, with accurate facts and no lecture.
-- **Freshness:** Build on something real from the last 7 days (cite the source) or on a specific moment from his work. News older than 1–2 weeks hurts reach. Pair a time-bound hook with a durable takeaway.
-- **Niche or widely covered topics need a personal reframe:** This covers CVEs, breaches, GitOps, DORA, pricing, tutorials, SRE alerting, Prometheus, FinOps, DNS, GPUs, drivers and cron. Each needs a relatable story, a chat-comic or a visual hook, plus proof.
-- **Shell series ("Linux Shell Scripting from Zero"):**
-  - Match top DevOps creators. Keep each episode standalone and on its day's topic.
-  - Use a sharp hook, a real production trap, the exact command with real output, and a simple real-life comparison.
-  - Never revisit navigation, files, permissions, chmod, the directory x bit or keycard and building analogies. Flat basics and isolated gotchas get rejected.
-  - Rotate formats: carousel, cheat-sheet image, infographic card set, interview questions, or a game-quiz with levels and a boss level.
-  - Close with one punchy line and one question.
-- **Day numbers must match:** When he asks for "Day N", the draft, the series label and the image must all say Day N. Never reuse the previous day's label.
+- **Every post needs:** One clear opinion with reasoning, one concrete technical detail (config, driver, cost, outage, credentials or trade-off), the fix, and a real number from his work. Label vendor numbers as the vendor's claims.
+- **Challenge the hidden assumption:** Name and question the comfortable belief ("internal = safe", "healthy disk = tested restore"). Give a clear decision rule, such as when to switch tools or when an agent may merge, plus one quotable line.
+- **Formats rotate:** Consecutive posts never share the same look. Choose from a chat-comic, a bold photo cover with one highlighted line, a decision tree, a brief checklist, a cheat sheet, a before → after contrast, or Monday-morning questions. Don't default to a chat-comic. Keep one focused idea per post, short and scannable. Avoid an instructional tone, stacked tips and framework name-drops.
+- **Chat-comic (news and AI topics):** A junior asks simple questions, or a senior questions a junior. Sagar answers plainly with one example. Keep it to about 120–180 words, with accurate facts and no lecture.
+- **Freshness:** Build on something real from the last 7 days (cite the source) or on a specific work moment. News older than 1–2 weeks hurts reach. Pair a time-bound hook with a durable takeaway.
+- **Niche or widely covered topics need a personal reframe:** This covers CVEs, breaches, GitOps, DORA, pricing, tutorials, alerting, Prometheus, FinOps, DNS, GPUs, drivers and cron. Each needs a relatable story, a chat-comic or a visual hook, plus proof.
+- **Shell series ("Linux Shell Scripting from Zero"):** Match top DevOps creators. Keep each episode standalone and on its day's topic. Use a sharp hook, a real production trap, the exact command with real output, and a simple real-life comparison. Never revisit navigation, files, permissions, chmod, the directory x bit, or keycard and building analogies. Flat basics and isolated gotchas get rejected. Close with one punchy line and one question.
+- **Shell series formats:** Rotate between a carousel, a cheat-sheet image, an infographic card set, interview questions, and a game-quiz with levels and a boss level. The game-quiz with a boss level is approved and proven (Loopquiz bash boss level).
 - **Endings:** End with a specific question about the reader's own experience, and vary its shape. "Comment done" or "comment your score" is fine on beginner series posts only.
 - **Avoid:** "lesson", "teach", "leaders should", preaching, generic takeaways, marketing tone, hype hooks, "repost/follow/save" lines, and thanking people by name.
 - **Hashtags:** Use 3 at most. Make them specific to the post and globally friendly. Never use generic, broad or local tags.
-- **Proofread:** Check that every command, output, closing line, image text, day number and slot is complete and correct. Also check for buried punchlines, missing numbers, an unstated change of mind, excess tags, word count and truncated final lines.
-- **Edit and redo requests:**
-  - For a targeted change, keep the topic, facts, wording style and opening, and change only what he asks. This includes switching to a named format or changing only the image.
-  - For "dubara bana", "redesign" or "fresh new version", rebuild from scratch with a new angle, hook, structure and ending.
-  - Keep the same slot and never recycle earlier rewrites.
-- **Images:**
-  - The image must match the post's format and story, with the same characters, dialogue, claim and point.
-  - A decision-tree image reuses the post's own answers.
-  - For a new image, keep the wording identical. For a text fix, change only that text. For a redesign, create a new scene suited to Indian audiences.
-  - Retired scenes: podium, standing desk, server aisle with tablet, traffic-graph wall, and Pune co-working desk.
+- **Proofread:** Check that every command, output, closing line, image text and slot is complete and correct. For "Day N", the draft, the series label and the image must all say Day N, never the previous day's label. Also check for buried punchlines, missing numbers, an unstated change of mind, excess tags, word count and truncated final lines.
+- **Edit and redo requests:** For a targeted change, keep the topic, facts, wording style and opening, and change only what he asks, such as a named format or only the image. For "dubara bana", "redesign" or "fresh new version", rebuild from scratch with a new angle, hook, structure and ending. Keep the same slot and never recycle earlier rewrites.
+- **Images:** The image matches the post's format and story, with the same characters, dialogue, claim and point. A decision-tree image reuses the post's own answers. For a new image, keep the wording identical. For a text fix, change only that text. For a redesign, create a new scene suited to Indian audiences. Retired scenes: podium, standing desk, server aisle with tablet, traffic-graph wall, and Pune co-working desk.
 - **Replies to him:** Keep replies short and in Hinglish. On "next draft", "give me draft" or "Day N post", send the full draft immediately. Write the posts themselves in professional English.
 - **Topics in play:**
   - Observability.
-  - Infra security and access: service accounts, key rotation, vCenter, the first hours of a breach and AI attacks.
-  - AI agent guardrails and code review: the human owns the PR, answers review questions and decides when an agent may fix or merge.
+  - Infra security and access: service accounts, key rotation, vCenter, the first hours of a breach, and AI attacks.
+  - AI agent guardrails and code review: the human owns the PR and decides when an agent may fix or merge.
   - AI dev-tool switch decisions.
   - CI/CD supply chain and IaC.
   - Kubernetes.
@@ -47,6 +32,6 @@
   - Hardware longevity.
   - Linux and shell.
   - Engineering culture and ownership.
-- **Toppers posts:** Show the hands-on IT behind a fast-growing ed-tech (exam-day spikes, live classes, failover, cloud plus on-prem). Give 2–3 concrete details useful to CXOs and keep it light and human. Avoid "invisible technology" clichés. Mention Digraj Sir, Shobhit Sir and Prashant Sir respectfully, only where it fits.
-- **Strong posts to emulate:** Boostcheck MANA driver line, Mergetree Copilot switch decision, Approved in six minutes, Kubernetes 1.38 simple, Firstshift breach chat, Svcmon vCenter key rotation, Redirect trap Day 4, Inode interview questions, Shebang first script interview, Loopquiz boss level, Loops before-after, SLO 9 pm outage, NAS unfinished upload, Drift production truth, Switches outlive servers, Rollback rehearsal, OpenTofu licence risk, and PR security agents.
+- **Toppers posts:** Show the hands-on IT behind a fast-growing ed-tech, such as exam-day spikes, live classes, failover, and cloud plus on-prem. Give 2–3 concrete details useful to CXOs and keep it light and human. Avoid "invisible technology" clichés. Mention Digraj Sir, Shobhit Sir and Prashant Sir respectfully, and only where it fits.
+- **Strong posts to emulate:** Boostcheck MANA driver line, Mergetree Copilot switch decision, Approved in six minutes, Kubernetes 1.38 simple, Firstshift breach chat, Svcmon vCenter key rotation, Redirect trap Day 4, Inode interview questions, Shebang first script interview, Loopquiz bash boss level, Loops before-after, SLO 9 pm outage, NAS unfinished upload, Drift production truth, Switches outlive servers, Rollback rehearsal, OpenTofu licence risk, and PR security agents.
 - **Rejected angles (reuse only with a fresh take):** Promtool disk, Platform mindset, K8s upgrade debt, Terraform saved plan, NVMe wear, Hypervisor exit, Egress bill, Rental GPU, Agent identity badge, Runner pricing, Gateway hard stop, Noout console trust, Prefill decode split, Modelswap text-only, Cronpath trap, Exitcode/Conditions cheat sheet Day 4, and "3 beliefs" lists.

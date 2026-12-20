@@ -2850,7 +2850,7 @@
       "id": 58,
       "topic": "fun_tech",
       "tag": "SUNDAY FUN",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-19T17:10+05:30",
       "scheduled_date": "2026-12-20",
       "feedback": [],
@@ -3038,7 +3038,9 @@
       "theme": "light",
       "image": "data/images/post-58-98207.jpg",
       "media": "data/images/post-58-98207.pdf",
-      "scheduled_time": "11:00"
+      "scheduled_time": "11:00",
+      "posted_urn": "urn:li:ugcPost:7540287410299953152",
+      "posted_at": "2026-12-20T11:00+05:30"
     },
     {
       "id": 59,

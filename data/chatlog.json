@@ -368,5 +368,10 @@
 "t": "20 Dec 09:00",
 "who": "bot",
 "text": "🔍 Post analysis #53 Mergetree Copilot switch decision\n\n*Hinglish summary: Hook solid hai, examples real hain, bas hook ko body mein repeat mat karo aur hashtags kam karo.*\n\n## Score\n- **Hook: 8/10.** \"Agent quietly changes 10 to 5\" is concrete and a little unsettling. It stops the scroll.\n- **Value: 8/10.** It gives a clear yes/no/not-yet rule per switch. The \"....//\" bypass is a real, teachable detail.\n- **Originality: 8/10.** Most posts say \"AI is great\" or \"AI is risky.\" Yours is a per-feature policy with reasons.\n- **Reach potential: 6/10.** It is dense and long, and the 12 hashtags dilute it. No numbers are available to compare yet.\n\n## What worked\n- Each switch gets one real artifact (the npm error, `<<<<<<< HEAD`, the missing await), which builds credibility fast.\n- Point 4 has a human insight: review questions reveal who understands the system.\n- It ends with a public experiment, which gives people a reason to follow.\n\n## What to improve\n- The hook is repeated almost word for word in point 4. Cut one, or make the hook a question instead.\n- Point 5 is the strongest part but sits last. Consider leading with it.\n- Double-check that \"Agent Merge\" is GitHub's exact feature name before people quote it.\n- A terminal image fits, but a simple 5-row yes/no table image would be saved and shared more.\n\n## Hashtags\nTwelve is too many, and #Technology, #Innovation and #Leadership are noise. Use 4–5 instead: **#GitHubCopilot #CodeReview #AppSec #AIAgents #EngineeringManagement**.\n\n#"
+},
+{
+"t": "20 Dec 11:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #58 Floorcount Linux 7.4 AI triage\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7540287410299953152/"
 }
 ]

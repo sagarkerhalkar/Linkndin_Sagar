@@ -1,32 +1,46 @@
 # What Sagar likes (learned from feedback)
 
-- **Line 1 is the only hook that counts:** Open with a confession, a number, a dated moment or a real bug ("I approved a 40-file PR in six minutes", "69 seconds", `[ 2 > 10 ]` says true, "Zero error messages"). With several numbers, lead with the strongest. For release news, lead with the one change that matters ("resize a pod without a restart"), never a changelog line. Never open with a series label, "Yesterday we…", setup, an opinion, an abstract line or a bare question. A sharp number followed by a skeptical line ("I'm not planning anything around it") works well. State the hook once only.
-- **Scheduling is exact:** Use his exact IST date and time and never move a slot. "15 Dec 8 AM" means 08:00 IST on 15 Dec, not 15:00 and not a proposed 11:00. His latest stated slot wins. Restate the slot in every confirmation. For "kal kon kon si post jayegi", list each post with its slot.
-- **Default slots are weekday mornings:** With no slot given, use about 8 AM IST on a weekday and spread posts out. If he picks a weekend or off-hour slot, keep it and flag the reach risk in one short line.
+- **Line 1 is the only hook that counts:** Open with a confession, a number, a dated moment or a real bug ("I approved a 40-file PR in six minutes", "69 seconds", `[ 2 > 10 ]` says true). If there are several numbers, lead with the strongest. For release news, lead with the one change that matters, never a changelog line. A sharp number followed by a skeptical line works well. Never open with a series label, "Yesterday we…", setup, an opinion, an abstract line or a bare question. State the hook once.
+- **Scheduling is exact:** Use his exact IST date and time and never move a slot. "15 Dec 8 AM" means 08:00 IST on 15 Dec, not 15:00 and not a proposed 11:00. His latest stated slot wins. Restate the slot in every confirmation. For "kal kon kon si post jayegi", list each post with its slot. With no slot given, default to about 8 AM IST on a weekday and spread posts out. If he picks a weekend or off-hour slot, keep it and flag the reach risk in one line.
 - **Voice:** Write in first person as Sagar, an IT Manager running real infrastructure. Be humble, confident and peer-like, with honest limits and a buyer's doubt. Self-confessions and "I changed my mind" frames score highest.
-- **Never invent:** Use only his real moments, with no made-up stories or team actions like "our runbook" or "our on-call". With no real moment, give his view: what he would check first, why, and one concrete example (the Vitekeys model).
-- **Every post needs:** One clear opinion with reasoning, one concrete technical detail, the fix, an honest caveat and a real number from his work. Label vendor numbers as vendor claims, for example "a synthetic load run in the vendor's lab". Any warning must say exactly what changed and what to do.
-- **Question the headline:** Skepticism scores high on originality, so challenge the vendor's claim or the comfortable belief ("internal = safe", "pinned = trusted", "one shared key is fine", a vendor's end-to-end GPU benchmark). Give a clear decision rule and one quotable line. Prefer fresh frames over "AI is great/risky", and avoid weak prediction framing.
+- **Never invent:** Use only his real moments, with no made-up stories or team actions like "our runbook" or "our on-call". With no real moment, give his view instead: what he would check first, why, and one concrete example (the Vitekeys model).
+- **Every post needs:**
+  - One clear opinion with reasoning.
+  - One concrete technical detail.
+  - The fix.
+  - An honest caveat.
+  - A real number from his work.
+  - Vendor numbers labelled as vendor claims.
+  - For any warning, exactly what changed and what to do.
+- **Question the headline:** Challenge the vendor claim or the comfortable belief ("internal = safe", "pinned = trusted", "one shared key is fine"). Give a clear decision rule and one quotable line. Avoid "AI is great/risky" and weak prediction framing.
+- **Short, plain, broad:** Keep one focused idea, short sentences, simple words and a scannable layout, and cut repeats. Use one short runnable command at most (like `ethtool -i`), never a long code block. Give niche topics a plain business angle on risk, time or cost so CTOs follow. Simplify further if he says a post is hard to follow.
 - **Hashtags:** Use 3 at most, and fewer is better. Make them specific and globally friendly, never generic or local. Eight tags killed reach on Boostcheck.
-- **Short and broad beats dense and niche:** Keep one focused idea, short sentences and a scannable layout, and cut repeats. Niche topics need a plain business angle on risk, time or cost to widen reach.
-- **Plain words and one command:** Use simple words and no jargon, and simplify further if he says a post is hard to follow. Use one short runnable command at most (like `ethtool -i`) instead of a long code block, and keep CTOs in mind.
-- **Freshness:** Build on something from the last 7 days (cite it) or a specific work moment, since news older than 1–2 weeks hurts reach. Pair a time-bound hook with a durable takeaway. Tie breaches and supply-chain news to what he would check in his own CI. Widely covered topics need a personal reframe or visual hook plus proof.
-- **Formats rotate:** Consecutive posts never share a look. Choose from a chat-comic, a bold photo cover with one highlighted line, a decision tree, a brief checklist, a cheat sheet, a before → after contrast, or Monday-morning questions. Don't default to the chat-comic. Avoid an instructional tone, stacked tips and framework name-drops.
-- **Chat-comic:** A junior asks or a senior questions. Sagar answers plainly with one example in about 120–180 words, with accurate facts and no lecture.
+- **Freshness:** Build on news from the last 7 days (cite it) or a specific work moment, since anything older than 1–2 weeks hurts reach. Pair a time-bound hook with a durable takeaway. Tie breach and supply-chain news to what he would check in his own CI. Widely covered topics need a personal reframe or visual hook plus proof.
+- **Formats rotate:** Consecutive posts never share a look.
+  - Options are a chat-comic, a bold photo cover with one highlighted line, a decision tree, a brief checklist, a cheat sheet, a before → after contrast, or Monday-morning questions.
+  - Don't default to the chat-comic. When you do use it, a junior asks or a senior questions, and Sagar answers plainly with one example in 120–180 words.
+  - Avoid an instructional tone, stacked tips and framework name-drops.
 - **Endings:** End with a varied, specific question about the reader's own experience that a CTO can also answer. "Comment done" is fine on beginner series posts only.
 - **Avoid:** "lesson", "teach", "leaders should", preaching, generic takeaways, marketing or hype tone, "repost/follow/save" lines, and thanking people by name.
-- **Edit vs redo:** For a targeted change, keep everything else and change only what he asks. For "dubara bana", "redesign" or "fresh new version", rebuild with a new angle, hook, structure and ending. Keep the same slot and never recycle earlier rewrites.
-- **Proofread:** Check that every command, output, closing line, image text, slot and Day N label is complete and correct. Also check for buried or repeated hooks, half-finished warnings, missing numbers, excess tags, word count and truncated lines.
-- **Images:** The image matches the post's format, characters, dialogue, claim and answers. For a new image, keep the wording identical. For a text fix, change only that text. For a redesign, create a new Indian-audience scene. Retired scenes: podium, standing desk, server aisle with tablet, traffic-graph wall, and Pune co-working desk.
-- **Replies to him:** Keep replies short and in Hinglish. On "next draft", "Day N post" or "Draft N image", send the full item immediately without questions. Write the posts themselves in professional English.
-- **Shell series ("Linux Shell Scripting from Zero"):** Each episode is standalone, with no recap. Use a sharp hook, real production traps (`uniq` without `sort`, `ssh` eating stdin), the exact command with real output, a simple real-life comparison, one punchy line and one question. Never revisit navigation, files, permissions, chmod, the directory x bit, or keycard and building analogies. Flat basics and isolated gotchas get rejected.
-- **Shell series formats:** Rotate between a carousel, a cheat-sheet image, an infographic card set, interview questions and a game-quiz with a boss level. The models are Loopquiz, Funcargs Day 6 and Uniqsort.
+- **Edit vs redo:**
+  - For a targeted change, keep everything else and change only what he asks.
+  - For "dubara bana", "redesign" or "fresh new version", rebuild with a new angle, hook, structure and ending. Keep the same slot and never recycle earlier rewrites.
+- **Proofread:** Check every command, output, closing line, image text, slot and Day N label. The Day number in the image must match the post. Also check for buried or repeated hooks, half-finished warnings, missing numbers, excess tags, word count and truncated lines.
+- **Images:**
+  - Match the post's format, characters, dialogue, claim and Day label.
+  - For a new image, keep the wording identical. For a text fix, change only that text. For a redesign, create a new Indian-audience scene.
+  - Retired scenes are the podium, standing desk, server aisle with tablet, traffic-graph wall and Pune co-working desk.
+- **Replies to him:** Keep replies short and in Hinglish. On "next draft", "Day N post" or "Draft N image", send the full item immediately with no questions. Write the posts themselves in professional English.
+- **Shell series ("Linux Shell Scripting from Zero"):** Each episode is standalone, with no recap.
+  - Each needs a sharp hook, a real production trap (`uniq` without `sort`, `ssh` eating stdin), the exact command with real output, a simple real-life comparison, one punchy line and one question.
+  - Never revisit navigation, files, permissions, chmod, the directory x bit, or keycard and building analogies. Flat basics and isolated gotchas get rejected.
+- **Shell series formats:** Rotate between a carousel, a cheat-sheet image, an infographic card set, interview questions and a game-quiz with a boss level. The models are Loopquiz, Funcargs Day 6, Uniqsort, Redirect trap Day 4, and the Inode and Shebang interview posts.
 - **Topics in play:**
   - Observability.
-  - Infra security and access: service accounts, shared agent keys and revocation gaps, key rotation, vCenter, breach first hours, and AI attacks.
+  - Infra security and access: service accounts, shared agent keys, revocation gaps, key rotation, vCenter, breach first hours, and AI attacks.
   - AI agent guardrails and code review, where the human owns the PR.
   - AI dev-tool switch decisions and triage.
-  - AI/GPU infrastructure and network fabric claims.
+  - AI/GPU infrastructure and fabric claims.
   - CI/CD supply chain and IaC.
   - Kubernetes.
   - Cloud VM networking and drivers.
@@ -41,15 +55,12 @@
   - Lockfile HashiCorp CI breach.
   - Floorcount Linux 7.4.
   - Vitekeys.
-  - Boostcheck MANA driver line, for its hook and skepticism, with the tags and structure tightened.
-  - Mergetree Copilot switch, in its shorter version.
+  - Boostcheck MANA driver line (with tighter tags).
+  - Mergetree Copilot switch (short version).
   - Approved in six minutes.
-  - Kubernetes 1.38 simple, with YAML only.
+  - Kubernetes 1.38 simple.
   - Firstshift breach chat.
   - Svcmon vCenter.
-  - Redirect trap Day 4.
-  - Inode and Shebang interview questions.
-  - Loops before-after.
   - SLO 9 pm outage.
   - NAS unfinished upload.
   - Drift production truth.
@@ -74,7 +85,7 @@
   - Modelswap text-only.
   - Cronpath trap.
   - Exitcode/Conditions Day 4.
-  - Shell basics.
+  - Shell basics and navigation/permissions.
   - Seqcheck Abhay live stream.
   - Changelog roundups.
   - "3 beliefs" lists.

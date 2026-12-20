@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569612,
-  "next_id": 60,
+  "next_id": 61,
   "topic_index": 40,
   "drafts": [
     {
@@ -2498,7 +2498,7 @@
       "id": 55,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 6",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-19T15:16+05:30",
       "scheduled_date": "2026-12-20",
       "feedback": [],
@@ -2606,7 +2606,9 @@
       "photo_seed": 412724,
       "theme": "dark",
       "image": "data/images/post-55-412724.jpg",
-      "scheduled_time": "13:00"
+      "scheduled_time": "13:00",
+      "posted_urn": "urn:li:share:7540317588288000000",
+      "posted_at": "2026-12-20T13:00+05:30"
     },
     {
       "id": 56,
@@ -3129,6 +3131,123 @@
       "scheduled_time": "09:00",
       "posted_urn": "urn:li:ugcPost:7540257193799970816",
       "posted_at": "2026-12-20T09:00+05:30"
+    },
+    {
+      "id": 60,
+      "topic": "devops_tools",
+      "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 7",
+      "status": "pending",
+      "created": "2026-12-20T13:00+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Uniqsort adjacent duplicates trap",
+      "headline": "uniq Lies Without sort",
+      "subline": "Why uniq -c miscounts logs, and the pipeline that counts them right",
+      "statement": "uniq only compares a line with the one right above it. Sort first, or your counts are wrong.",
+      "big_number": "3",
+      "big_number_label": "real hits from 10.0.0.5, after sorting",
+      "cards": [
+        {
+          "title": "uniq -c ips.txt",
+          "body": "Counts repeats only when equal lines sit next to each other"
+        },
+        {
+          "title": "sort ips.txt | uniq -c",
+          "body": "Sort groups equal lines first, so uniq counts every repeat"
+        },
+        {
+          "title": "sort -rn",
+          "body": "Sorts by number (n), biggest first (r). Puts top counts on top"
+        },
+        {
+          "title": "sort -u",
+          "body": "Same as sort | uniq: unique lines, no counts"
+        },
+        {
+          "title": "awk '{print $1}' access.log",
+          "body": "Prints field 1 of each line, the client IP in nginx logs"
+        },
+        {
+          "title": "awk '$9 == 404' access.log",
+          "body": "Keeps lines whose 9th field (status code) is 404"
+        },
+        {
+          "title": "head -5",
+          "body": "Shows only the first 5 lines of the result"
+        },
+        {
+          "title": "... | sort | uniq -c | sort -rn",
+          "body": "The standard 'who hits us most' pattern for any log column"
+        }
+      ],
+      "points": [
+        "uniq checks neighbours only",
+        "sort before uniq -c",
+        "sort -rn shows top first"
+      ],
+      "viral_tip": "1 PM IST pe post karo. First comment mein ek bonus line daalo: cut -d' ' -f1 access.log bhi awk '{print $1}' jaisa IP nikalta hai, log format simple ho toh.",
+      "scene": "Sagar seated at a desk in a quiet evening office, dark polo shirt, one hand on the keyboard, turning towards the camera with a calm half smile, a terminal glowing on the monitor behind him.",
+      "text": "Linux Shell Scripting · Day 7/10\ncat access.log | uniq -c\nIf you skip one step first, one IP hammering your server looks like a crowd of small visitors.\n\nTiny demo:\nprintf '10.0.0.5\\n10.0.0.9\\n10.0.0.5\\n10.0.0.5\\n' > ips.txt\n\nuniq -c ips.txt\n1 10.0.0.5\n1 10.0.0.9\n2 10.0.0.5\n\nsort ips.txt | uniq -c\n3 10.0.0.5\n1 10.0.0.9\n\nSo sort first, which puts equal lines next to each other, and then let uniq count them. Think of a receptionist who only notices a repeat visitor when they happen to be standing back-to-back in the queue.\n\nOn a real server, this is how I'd pull the top IPs hitting 404 pages in an nginx log:\nawk '$9 == 404 {print $1}' access.log | sort | uniq -c | sort -rn | head -5\n\n✅ awk keeps lines where field 9 (status code) is 404 and prints field 1 (client IP)\n✅ sort puts equal IPs next to each other\n✅ uniq -c counts each group\n✅ sort -rn puts the biggest count first (n = numbers, r = reverse)\n\nThe demo understates how bad this gets on real logs. They're written in time order, so a single noisy IP is scattered across thousands of lines. Drop that first sort and it looks like a crowd of small visitors instead of one client hammering you.\n\nDay 8: pipes, redirection, stdin/stdout/stderr, xargs and tee.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #LearnDevOps #CloudComputing #TechCareers #SoftwareEngineering",
+      "sources": [],
+      "visual": {
+        "type": "blocks",
+        "family": "animated_flow",
+        "animate": true,
+        "label": "Day 7/10",
+        "title": "Why uniq miscounts your logs",
+        "subtitle": "uniq only checks the line right above",
+        "blocks": [
+          {
+            "kind": "code",
+            "cmd": "uniq -c ips.txt",
+            "output": "1 10.0.0.5\n1 10.0.0.9\n2 10.0.0.5"
+          },
+          {
+            "kind": "code",
+            "cmd": "sort ips.txt | uniq -c",
+            "output": "3 10.0.0.5\n1 10.0.0.9"
+          },
+          {
+            "kind": "steps",
+            "items": [
+              "awk keeps 404 lines, prints IP",
+              "sort puts equal IPs together",
+              "uniq -c counts each group",
+              "sort -rn puts biggest first",
+              "head -5 shows the top five"
+            ]
+          },
+          {
+            "kind": "callout",
+            "text": "Logs are in time order. Without sort, one noisy IP looks like many small visitors."
+          }
+        ]
+      },
+      "series_style": "one concept, deep",
+      "blueprint": {
+        "hook": "mistake",
+        "body": "table_text",
+        "closing": "tag_friend",
+        "voice": "mentor",
+        "length": "medium"
+      },
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "Linux Shell Scripting from Zero",
+        "ep": 7,
+        "total": 10,
+        "pos": 6
+      },
+      "reserved_slot": [
+        "2026-12-21",
+        "13:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 834708,
+      "theme": "light",
+      "image": "data/images/post-60-834708.jpg",
+      "media": "data/images/post-60-834708.gif"
     }
   ],
   "last_reminder_date": null,
@@ -3295,7 +3414,7 @@
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-14T19:10+05:30",
   "stats_api_blocked_at": "2026-12-14T19:10+05:30",
-  "series_pos": 6,
+  "series_pos": 7,
   "nt_analysis_date": "2026-12-14",
   "nt_insights": "- Founded in November 2023, Next Toppers had its founders' existing YouTube audiences to build on, with reportedly little paid acquisition (secondary source, unverified).\n- It runs many YouTube channels, including Clips (154.8K subscribers, 1,536 videos), Outliers (14K) and 11th Humanities (22M+ views). Subscriber counts come from third-party trackers.\n- Company claims, unverified, are 1M+ learners and downloads and a 4.4★ Play Store rating from 60K+ reviews (June 2025 press release).\n- Digraj Sir was honoured at the ABP SmartEd Conclave (June 2025) and Times Power Icons'25 (March 2025).\n- Instagram and Facebook counts and recent video views could not be verified, so don't cite specific numbers for them.",
   "draft_counter": 13,
@@ -3324,7 +3443,8 @@
     "2": 4,
     "3": 2,
     "4": 6,
-    "5": 5
+    "5": 5,
+    "6": 0
   },
   "reminders": {
     "2026-12-20": [
@@ -3333,7 +3453,7 @@
     ]
   },
   "today_draft": 51,
-  "visual_index_series": 2,
+  "visual_index_series": 3,
   "hold_sends": false,
   "lane_done": {
     "2026-12-18:it_leadership": true,

@@ -373,5 +373,20 @@
 "t": "20 Dec 11:00",
 "who": "bot",
 "text": "🚀 Posted on LinkedIn: #58 Floorcount Linux 7.4 AI triage\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7540287410299953152/"
+},
+{
+"t": "20 Dec 13:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #55 Funcargs Day 6 bash\nhttps://www.linkedin.com/feed/update/urn:li:share:7540317588288000000/"
+},
+{
+"t": "20 Dec 13:00",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-60-834708.gif] 📝 Draft #60 · Uniqsort adjacent duplicates trap · 🎬 Animated GIF"
+},
+{
+"t": "20 Dec 13:00",
+"who": "bot",
+"text": "🎓 Learning series: Linux Shell Scripting from Zero, Day 7/10 · approve karo to Mon 21 Dec 13:00 ko jayega\n\nDraft #60 · Uniqsort adjacent duplicates trap\n\nLinux Shell Scripting · Day 7/10\ncat access.log | uniq -c\nIf you skip one step first, one IP hammering your server looks like a crowd of small visitors.\n\nTiny demo:\nprintf '10.0.0.5\\n10.0.0.9\\n10.0.0.5\\n10.0.0.5\\n' > ips.txt\n\nuniq -c ips.txt\n1 10.0.0.5\n1 10.0.0.9\n2 10.0.0.5\n\nsort ips.txt | uniq -c\n3 10.0.0.5\n1 10.0.0.9\n\nSo sort first, which puts equal lines next to each other, and then let uniq count them. Think of a receptionist who only notices a repeat visitor when they happen to be standing back-to-back in the queue.\n\nOn a real server, this is how I'd pull the top IPs hitting 404 pages in an nginx log:\nawk '$9 == 404 {print $1}' access.log | sort | uniq -c | sort -rn | head -5\n\n✅ awk keeps lines where field 9 (status code) is 404 and prints field 1 (client IP)\n✅ sort puts equal IPs next to each other\n✅ uniq -c counts each group\n✅ sort -rn puts the biggest count first (n = numbers, r = reverse)\n\nThe demo understates how bad this gets on real logs. They're written in time order, so a single noisy IP is scattered across thousands of lines. Drop that first sort and it looks like a crowd of small visitors instead of one client hammering you.\n\nDay 8: pipes, redirection, stdin/stdout/stderr, xargs and tee.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #LearnDevOps #CloudComputing #TechCareers #SoftwareEngineering\n\n🚀 Viral tip"
 }
 ]

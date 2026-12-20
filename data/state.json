@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569619,
+  "telegram_offset": 83569620,
   "next_id": 63,
   "topic_index": 40,
   "drafts": [
@@ -3418,9 +3418,9 @@
       "id": 62,
       "topic": "ai_infra",
       "tag": "AI INFRASTRUCTURE",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-20T17:06+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-21",
       "feedback": [],
       "subject": "Fabric E2E B200 doubt",
       "headline": "1,000 B200s: one fabric or many?",
@@ -3509,14 +3509,11 @@
         "length": "short"
       },
       "lane": "it_news",
-      "reserved_slot": [
-        "2026-12-21",
-        "18:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 220000,
       "theme": "light",
-      "image": "data/images/post-62-220000.jpg"
+      "image": "data/images/post-62-220000.jpg",
+      "scheduled_time": "18:00"
     }
   ],
   "last_reminder_date": null,
@@ -3549,7 +3546,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 43,
+      "approved": 44,
       "rejected": 25
     }
   },

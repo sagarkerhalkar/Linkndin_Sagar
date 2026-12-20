@@ -523,5 +523,15 @@
 "t": "20 Dec 18:00",
 "who": "bot",
 "text": "🔍 Post analysis #54 Boostcheck MANA driver line\n\nHinglish summary: Hook aur skepticism dono solid hain, bas hashtags aur structure thoda tight karna hai.\n\n## Score\n- **Hook: 8/10.** A sharp number followed by \"I'm not planning anything around it\" creates real curiosity.\n- **Value: 8/10.** The `ethtool -i` check is something readers can run today.\n- **Originality: 9/10.** Most posts repeat Microsoft's headline. You question it instead.\n- **Reach potential: 5/10.** It's niche, has a code block, and the 8 hashtags dilute the targeting.\n\n## What worked\n- It's honest. You call it \"a synthetic load run in the vendor's lab\" and don't hide that.\n- The `mana` vs `mlx5_core` distinction is genuinely useful.\n- The golden-image catch is a real-world trap many teams will hit.\n- Your test plan (4k random writes, QD1, 10 minutes, before and after) shows a clear method.\n\n## What to improve\n- The order is confusing. Paragraph 2 jumps to drivers before you explain where 0.6 ms comes from. Put the \"fine print\" paragraph second.\n- You never define \"Boost.\" Say \"Azure Boost\" once.\n- The image stat pushes the very number you doubt. Show the `ethtool` output instead.\n- End with a question, for example \"Anyone checked their fleet for mana?\", to invite comments.\n- No numbers are available for this post or the others, so there's nothing to compare against yet.\n\n## Hashtags\n#AWS, #Innovation, #Leadership and #AI are off-topic or too generic, and they hurt targeting. Use 4–5 instead: **#Azure #Linux #Cl"
+},
+{
+"t": "20 Dec 19:13",
+"who": "sagar",
+"text": "[tapped button] approve:62"
+},
+{
+"t": "20 Dec 19:13",
+"who": "bot",
+"text": "✅ Scheduled:\n#62 Fabric E2E B200 doubt → Mon 21 Dec 18:00"
 }
 ]

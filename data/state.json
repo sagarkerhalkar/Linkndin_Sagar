@@ -2297,7 +2297,8 @@
       "posted_at": "2026-12-18T18:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 53,
@@ -2496,7 +2497,10 @@
       "image": "data/images/post-54-387372.jpg",
       "scheduled_time": "18:00",
       "posted_urn": "urn:li:share:7540030695616909312",
-      "posted_at": "2026-12-19T18:00+05:30"
+      "posted_at": "2026-12-19T18:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 55,
@@ -2739,7 +2743,7 @@
       "id": 57,
       "topic": "security_infra",
       "tag": "IT SECURITY",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-19T17:06+05:30",
       "scheduled_date": "2026-12-20",
       "feedback": [],
@@ -2850,7 +2854,9 @@
       "theme": "dark",
       "image": "data/images/post-57-84749.jpg",
       "media": "data/images/post-57-84749.gif",
-      "scheduled_time": "18:00"
+      "scheduled_time": "18:00",
+      "posted_urn": "urn:li:share:7540393080382808064",
+      "posted_at": "2026-12-20T18:00+05:30"
     },
     {
       "id": 58,
@@ -3714,7 +3720,8 @@
       10,
       12,
       14,
-      16
+      16,
+      18
     ]
   },
   "today_draft": 51,

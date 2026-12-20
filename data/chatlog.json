@@ -488,5 +488,40 @@
 "t": "20 Dec 17:06",
 "who": "bot",
 "text": "🗓️ It News · approve karo to Mon 21 Dec 18:00 ko jayega.\n\nDraft #62 · Fabric E2E B200 doubt\n\nE2E Networks just turned on its second NVIDIA B200 cluster, and it passed multi-node training runs before launch.\nThe one number I care about isn't in the news.\n\nThat matters more to me than the GPU count. A training job spread across many servers runs at the speed of its slowest link, a bit like a group call stuck waiting on the one person with bad Wi-Fi.\n\nI haven't tested it yet. I'd start by booking two nodes and running all_reduce_perf from NVIDIA's nccl-tests, then compare the busbw figure (how fast the GPUs swap data) against the same run on a cloud I already know.\n\nInference is easy to try, since BlazeInfer speaks the OpenAI API format and only the base_url changes. Training is a different decision, and I won't commit until I've seen that two-node number myself.\n\n#AIInfrastructure #NVIDIA #MLOps #HPC #GenerativeAI #GPU #Technology #Innovation\n\nSources:\nhttps://apacnewsnetwork.com/2026/12/e2e-networks-adds-1000-nvidia-b200-gpus-here-is-what-powers-its-ai-push/\nhttps://www.sahi.com/news/e2e-networks-activates-second-nvidia-b200-cluster-across-tir-blazeinfer-and-jarvislabs-ai\nhttps://www.kotakneo.com/news/stocks/e2e-networks-strengthens-its-ai-cloud-business-by-adding-over-1000-nvidia-blackwell-gpus-across-three-platforms/\nhttps://www.datacenterdynamics.com/en/news/e2e-networks-acquires-1024-nvidia-b200-gpu-cluster-for-chennai-data-center/\n\n🚀 Viral tip: Tuesday 8 AM IST best raheg"
+},
+{
+"t": "20 Dec 18:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #57 Vitekeys token rotation view\nhttps://www.linkedin.com/feed/update/urn:li:share:7540393080382808064/"
+},
+{
+"t": "20 Dec 18:00",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-61-665438.pdf] 📝 Draft #61 · Revokegap shared agent keys · 🎞️ Swipeable carousel (PDF)"
+},
+{
+"t": "20 Dec 18:00",
+"who": "bot",
+"text": "⏰ Reminder 5: ye draft abhi approve nahi hua (Mon 21 Dec 09:00 slot). ✅ Approve = post hoga, ✏️ Change = isi ko better, ❌ Reject = naya draft.\n\nDraft #61 · Revokegap shared agent keys\n\n\"Agent access is plumbing the vendor will sort out.\" That's wrong.\nFirms slow to cut it off had 3x the incidents. The fix wasn't what I expected.\n\nA year ago I thought the hard part of AI adoption was picking the tool. Choose Copilot or Claude Code, train people, write a usage policy, done. I treated access as plumbing the vendor would sort out.\n\nOnly 21.4% of firms are in that fast group. I don't lean on the data too hard, since RSA sells identity tools, the answers are self-reported, and firms that revoke quickly are probably better run overall. Still, the pattern matches what I'd expect.\n\nMy current view is that shared keys are the real problem, and having no owner is a symptom of them. Picture two bots and three people all using one GitHub token. Switching off one bot breaks everyone, so nobody switches it off and nobody owns it. Give each agent its own identity and the owner question mostly answers itself. On AWS, aws iam list-access-keys --user-name ai-pr-reviewer shows each key's Status and CreateDate, which makes a key that's been active for 200 days easy to spot.\n\nThe counterpoint I take seriously is that 40 agents with their own keys means 40 long-lived secrets to rotate. Short-lived tokens might beat per-agent keys altogether, for example GitHub Actions OIDC into an AWS role that exp"
+},
+{
+"t": "20 Dec 18:00",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-62-220000.jpg] 📝 Draft #62 · Fabric E2E B200 doubt"
+},
+{
+"t": "20 Dec 18:00",
+"who": "bot",
+"text": "⏰ Reminder 5: ye draft abhi approve nahi hua (Mon 21 Dec 18:00 slot). ✅ Approve = post hoga, ✏️ Change = isi ko better, ❌ Reject = naya draft.\n\nDraft #62 · Fabric E2E B200 doubt\n\nE2E Networks just turned on its second NVIDIA B200 cluster, and it passed multi-node training runs before launch.\nThe one number I care about isn't in the news.\n\nThat matters more to me than the GPU count. A training job spread across many servers runs at the speed of its slowest link, a bit like a group call stuck waiting on the one person with bad Wi-Fi.\n\nI haven't tested it yet. I'd start by booking two nodes and running all_reduce_perf from NVIDIA's nccl-tests, then compare the busbw figure (how fast the GPUs swap data) against the same run on a cloud I already know.\n\nInference is easy to try, since BlazeInfer speaks the OpenAI API format and only the base_url changes. Training is a different decision, and I won't commit until I've seen that two-node number myself.\n\n#AIInfrastructure #NVIDIA #MLOps #HPC #GenerativeAI #GPU #Technology #Innovation\n\nSources:\nhttps://apacnewsnetwork.com/2026/12/e2e-networks-adds-1000-nvidia-b200-gpus-here-is-what-powers-its-ai-push/\nhttps://www.sahi.com/news/e2e-networks-activates-second-nvidia-b200-cluster-across-tir-blazeinfer-and-jarvislabs-ai\nhttps://www.kotakneo.com/news/stocks/e2e-networks-strengthens-its-ai-cloud-business-by-adding-over-1000-nvidia-blackwell-gpus-across-three-platforms/\nhttps://www.datacenterdynamics.com/en/news/e2e-networks-acquires-1024-nvid"
+},
+{
+"t": "20 Dec 18:00",
+"who": "bot",
+"text": "📊 #52 \"Kubernetes 1.38 simple\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 52 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "20 Dec 18:00",
+"who": "bot",
+"text": "🔍 Post analysis #54 Boostcheck MANA driver line\n\nHinglish summary: Hook aur skepticism dono solid hain, bas hashtags aur structure thoda tight karna hai.\n\n## Score\n- **Hook: 8/10.** A sharp number followed by \"I'm not planning anything around it\" creates real curiosity.\n- **Value: 8/10.** The `ethtool -i` check is something readers can run today.\n- **Originality: 9/10.** Most posts repeat Microsoft's headline. You question it instead.\n- **Reach potential: 5/10.** It's niche, has a code block, and the 8 hashtags dilute the targeting.\n\n## What worked\n- It's honest. You call it \"a synthetic load run in the vendor's lab\" and don't hide that.\n- The `mana` vs `mlx5_core` distinction is genuinely useful.\n- The golden-image catch is a real-world trap many teams will hit.\n- Your test plan (4k random writes, QD1, 10 minutes, before and after) shows a clear method.\n\n## What to improve\n- The order is confusing. Paragraph 2 jumps to drivers before you explain where 0.6 ms comes from. Put the \"fine print\" paragraph second.\n- You never define \"Boost.\" Say \"Azure Boost\" once.\n- The image stat pushes the very number you doubt. Show the `ethtool` output instead.\n- End with a question, for example \"Anyone checked their fleet for mana?\", to invite comments.\n- No numbers are available for this post or the others, so there's nothing to compare against yet.\n\n## Hashtags\n#AWS, #Innovation, #Leadership and #AI are off-topic or too generic, and they hurt targeting. Use 4–5 instead: **#Azure #Linux #Cl"
 }
 ]

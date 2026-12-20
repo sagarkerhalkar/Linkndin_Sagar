@@ -533,5 +533,15 @@
 "t": "20 Dec 19:13",
 "who": "bot",
 "text": "✅ Scheduled:\n#62 Fabric E2E B200 doubt → Mon 21 Dec 18:00"
+},
+{
+"t": "20 Dec 19:13",
+"who": "sagar",
+"text": "[tapped button] approve:61"
+},
+{
+"t": "20 Dec 19:14",
+"who": "bot",
+"text": "✅ Scheduled:\n#61 Revokegap shared agent keys → Mon 21 Dec 09:00"
 }
 ]

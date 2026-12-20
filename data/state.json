@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569619,
-  "next_id": 61,
+  "next_id": 63,
   "topic_index": 40,
   "drafts": [
     {
@@ -2176,7 +2176,8 @@
       "posted_at": "2026-12-18T17:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 52,
@@ -3248,6 +3249,268 @@
       "image": "data/images/post-60-834708.jpg",
       "media": "data/images/post-60-834708.gif",
       "scheduled_time": "13:00"
+    },
+    {
+      "id": 61,
+      "topic": "it_leadership_ai",
+      "tag": "AI LEADERSHIP",
+      "status": "pending",
+      "created": "2026-12-20T17:03+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Revokegap shared agent keys",
+      "headline": "70% vs 22%: the AI revoke gap",
+      "subline": "How fast you can switch off an agent says more than which tool",
+      "statement": "Shared keys are the real problem. \"No owner\" is just the symptom.",
+      "big_number": "70%",
+      "big_number_label": "slow-revoke firms that had an agent incident",
+      "cards": [
+        {
+          "title": "70% vs 22%",
+          "body": "Incident rate: firms needing over a week to revoke vs firms acting within an hour (RSA)"
+        },
+        {
+          "title": "21.4%",
+          "body": "Share of firms that can fully revoke an AI agent's access in under an hour, per RSA"
+        },
+        {
+          "title": "Vendor survey",
+          "body": "RSA sells identity tools and answers are self-reported. Read the numbers with some doubt."
+        },
+        {
+          "title": "Shared key",
+          "body": "One token for bots and people: switching off one bot breaks everyone, so nobody does it"
+        },
+        {
+          "title": "One identity per agent",
+          "body": "When each key has one name on it, you can see who owns it"
+        },
+        {
+          "title": "aws iam list-access-keys",
+          "body": "Lists a user's keys with Status and CreateDate, so old active keys stand out"
+        },
+        {
+          "title": "Short-lived tokens",
+          "body": "GitHub Actions OIDC into an AWS role: credentials expire after 1 hour by default"
+        },
+        {
+          "title": "Open call",
+          "body": "Laptop coding agents: give them their own identity, or let them use the developer's?"
+        }
+      ],
+      "points": [
+        "Tool choice was the easy part",
+        "Shared keys block fast shut-off",
+        "Short-lived tokens may beat both"
+      ],
+      "viral_tip": "Weekday 9 AM IST pe post karo. First comment mein RSA report ka naam aur '2,551 respondents, 9 countries' daalo, aur IAM/DevSecOps walon se laptop-agent identity wale sawal pe unki rai poochho.",
+      "scene": "Sagar seated at a small round meeting table in a bright Indian office meeting room, light grey shirt with sleeves rolled up, sketching a key-and-arrow diagram on a notepad, thoughtful half-smile, whiteboard softly blurred behind him",
+      "text": "\"Agent access is plumbing the vendor will sort out.\" That's wrong.\nFirms slow to cut it off had 3x the incidents. The fix wasn't what I expected.\n\nA year ago I thought the hard part of AI adoption was picking the tool. Choose Copilot or Claude Code, train people, write a usage policy, done. I treated access as plumbing the vendor would sort out.\n\nOnly 21.4% of firms are in that fast group. I don't lean on the data too hard, since RSA sells identity tools, the answers are self-reported, and firms that revoke quickly are probably better run overall. Still, the pattern matches what I'd expect.\n\nMy current view is that shared keys are the real problem, and having no owner is a symptom of them. Picture two bots and three people all using one GitHub token. Switching off one bot breaks everyone, so nobody switches it off and nobody owns it. Give each agent its own identity and the owner question mostly answers itself. On AWS, aws iam list-access-keys --user-name ai-pr-reviewer shows each key's Status and CreateDate, which makes a key that's been active for 200 days easy to spot.\n\nThe counterpoint I take seriously is that 40 agents with their own keys means 40 long-lived secrets to rotate. Short-lived tokens might beat per-agent keys altogether, for example GitHub Actions OIDC into an AWS role that expires after one hour by default.\n\nI still haven't decided whether a coding agent on a developer's laptop should get its own identity or use the developer's. And if you think shared keys are fine for agents, I'd genuinely like to hear the argument.\n\n#AIAgents #IdentitySecurity #CyberSecurity #DevSecOps #IAM #AWS #ITInfrastructure #CIO #CTO #TechLeadership #AI #Leadership",
+      "sources": [
+        "https://helpnetsecurity.com/2026/12/11/rsa-ai-agent-security-risk-report",
+        "https://securityboulevard.com/2026/12/rsa-research-nearly-80-of-organizations-need-more-than-an-hour-to-stop-a-compromised-agent/",
+        "https://www.techzine.eu/news/security/146285/companies-struggle-to-safely-disable-ai-agents/",
+        "https://www.cybersecurity-insiders.com/rsa-research-finds-nearly-80-of-organizations-struggle-to-quickly-contain-compromised-ai-agents/"
+      ],
+      "visual": {
+        "type": "blocks",
+        "family": "story_slides",
+        "label": "AI rollout view",
+        "title": "How I changed my mind",
+        "subtitle": "From picking the tool to owning the keys",
+        "hook": "70% vs 22%: the gap that changed my view",
+        "pages": [
+          {
+            "title": "What I believed",
+            "blocks": [
+              {
+                "kind": "text",
+                "text": "A year ago I thought picking the AI tool was the hard part."
+              },
+              {
+                "kind": "callout",
+                "text": "Choose the tool, train people, write a policy, done. Access felt like plumbing."
+              }
+            ]
+          },
+          {
+            "title": "What changed my mind",
+            "blocks": [
+              {
+                "kind": "text",
+                "text": "RSA surveyed 2,551 IT and security leaders. Report out 7 December."
+              },
+              {
+                "kind": "callout",
+                "text": "Over a week to revoke: 70% had incidents. Within an hour: 22%."
+              }
+            ]
+          },
+          {
+            "title": "My doubt",
+            "blocks": [
+              {
+                "kind": "text",
+                "text": "RSA sells identity tools, and the answers are self-reported."
+              },
+              {
+                "kind": "callout",
+                "text": "Only 21.4% revoke in under an hour. Fast firms may simply be better run."
+              }
+            ]
+          },
+          {
+            "title": "Where I am now",
+            "blocks": [
+              {
+                "kind": "text",
+                "text": "Shared keys are the real problem. No owner is the symptom."
+              },
+              {
+                "kind": "code",
+                "cmd": "aws iam list-access-keys --user-name ai-pr-reviewer",
+                "output": "Lists each key with its Status and CreateDate"
+              }
+            ]
+          },
+          {
+            "title": "Counterpoint and open call",
+            "blocks": [
+              {
+                "kind": "text",
+                "text": "40 agents with their own keys means 40 secrets to rotate."
+              },
+              {
+                "kind": "callout",
+                "text": "Short-lived OIDC tokens may be better. Should laptop agents get their own identity?"
+              }
+            ]
+          }
+        ]
+      },
+      "format": "changed my mind",
+      "image_style": "photo",
+      "blueprint": {
+        "hook": "myth",
+        "body": "qa",
+        "closing": "try_it",
+        "voice": "direct",
+        "length": "long"
+      },
+      "lane": "it_leadership",
+      "reserved_slot": [
+        "2026-12-21",
+        "09:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 665438,
+      "theme": "dark",
+      "image": "data/images/post-61-665438.jpg",
+      "media": "data/images/post-61-665438.pdf"
+    },
+    {
+      "id": 62,
+      "topic": "ai_infra",
+      "tag": "AI INFRASTRUCTURE",
+      "status": "pending",
+      "created": "2026-12-20T17:06+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Fabric E2E B200 doubt",
+      "headline": "1,000 B200s: one fabric or many?",
+      "subline": "E2E's second B200 cluster is live. The two-node test comes first.",
+      "statement": "A training job across many servers moves at the speed of its slowest link.",
+      "big_number": "1,000+",
+      "big_number_label": "NVIDIA B200 GPUs in E2E's second cluster",
+      "cards": [
+        {
+          "title": "HGX B200",
+          "body": "NVIDIA's 8-GPU server board. E2E's second cluster is built from these systems."
+        },
+        {
+          "title": "InfiniBand fabric",
+          "body": "Fast network that links GPU servers. One slow link slows the whole training job."
+        },
+        {
+          "title": "One fabric or many sites?",
+          "body": "Not stated in the coverage. This decides how big one training job can grow."
+        },
+        {
+          "title": "nccl-tests",
+          "body": "NVIDIA's open-source tests. They measure how fast GPUs share data with each other."
+        },
+        {
+          "title": "all_reduce_perf",
+          "body": "nccl-tests binary. Run it across 2 nodes with mpirun to test the link between servers."
+        },
+        {
+          "title": "busbw column",
+          "body": "Bus bandwidth in GB/s. Compare it with the same run on a cloud you already know."
+        },
+        {
+          "title": "base_url",
+          "body": "BlazeInfer uses the OpenAI API format, so an inference trial only needs a new endpoint."
+        }
+      ],
+      "points": [
+        "Ask: one fabric or several?",
+        "Two-node all_reduce_perf first",
+        "Inference yes, training not yet"
+      ],
+      "viral_tip": "Tuesday 8 AM IST best rahega. First comment me poochho: 'Kisi ne E2E ya kisi Indian GPU cloud pe nccl-tests chalaya hai? busbw kitna aaya?' Engineers apne real numbers share karenge.",
+      "scene": "Sitting at a plain wooden table in a quiet Bengaluru cafe in the early morning, wearing a grey henley, laptop open with a terminal on screen, looking at the screen with a calm, slightly sceptical expression.",
+      "text": "E2E Networks just turned on its second NVIDIA B200 cluster, and it passed multi-node training runs before launch.\nThe one number I care about isn't in the news.\n\nThat matters more to me than the GPU count. A training job spread across many servers runs at the speed of its slowest link, a bit like a group call stuck waiting on the one person with bad Wi-Fi.\n\nI haven't tested it yet. I'd start by booking two nodes and running all_reduce_perf from NVIDIA's nccl-tests, then compare the busbw figure (how fast the GPUs swap data) against the same run on a cloud I already know.\n\nInference is easy to try, since BlazeInfer speaks the OpenAI API format and only the base_url changes. Training is a different decision, and I won't commit until I've seen that two-node number myself.\n\n#AIInfrastructure #NVIDIA #MLOps #HPC #GenerativeAI #GPU #Technology #Innovation",
+      "sources": [
+        "https://apacnewsnetwork.com/2026/12/e2e-networks-adds-1000-nvidia-b200-gpus-here-is-what-powers-its-ai-push/",
+        "https://www.sahi.com/news/e2e-networks-activates-second-nvidia-b200-cluster-across-tir-blazeinfer-and-jarvislabs-ai",
+        "https://www.kotakneo.com/news/stocks/e2e-networks-strengthens-its-ai-cloud-business-by-adding-over-1000-nvidia-blackwell-gpus-across-three-platforms/",
+        "https://www.datacenterdynamics.com/en/news/e2e-networks-acquires-1024-nvidia-b200-gpu-cluster-for-chennai-data-center/"
+      ],
+      "visual": {
+        "type": "blocks",
+        "family": "checklist",
+        "label": "IT News",
+        "title": "E2E's 1,000+ B200s: my checks first",
+        "subtitle": "Second NVIDIA HGX B200 cluster went live on 17 December",
+        "blocks": [
+          {
+            "kind": "list",
+            "style": "check",
+            "items": [
+              "Ask: one InfiniBand fabric or several sites?",
+              "Ask: how big can one job get?",
+              "Book two B200 nodes",
+              "Run all_reduce_perf from NVIDIA nccl-tests",
+              "Read busbw: how fast GPUs swap data",
+              "Compare busbw with a cloud I know",
+              "Inference trial: change only the base_url",
+              "Training: no until two-node number is in"
+            ]
+          },
+          {
+            "kind": "callout",
+            "text": "A training job across many servers moves at the speed of its slowest link."
+          }
+        ]
+      },
+      "format": "text only",
+      "image_style": "leader",
+      "blueprint": {
+        "hook": "plain_news",
+        "body": "checklist",
+        "closing": "next_day",
+        "voice": "friendly",
+        "length": "short"
+      },
+      "lane": "it_news",
+      "reserved_slot": [
+        "2026-12-21",
+        "18:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 220000,
+      "theme": "light",
+      "image": "data/images/post-62-220000.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -3410,14 +3673,14 @@
     ]
   },
   "paused": false,
-  "format_index": 41,
+  "format_index": 43,
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-14T19:10+05:30",
   "stats_api_blocked_at": "2026-12-14T19:10+05:30",
   "series_pos": 7,
   "nt_analysis_date": "2026-12-14",
   "nt_insights": "- Founded in November 2023, Next Toppers had its founders' existing YouTube audiences to build on, with reportedly little paid acquisition (secondary source, unverified).\n- It runs many YouTube channels, including Clips (154.8K subscribers, 1,536 videos), Outliers (14K) and 11th Humanities (22M+ views). Subscriber counts come from third-party trackers.\n- Company claims, unverified, are 1M+ learners and downloads and a 4.4★ Play Store rating from 60K+ reviews (June 2025 press release).\n- Digraj Sir was honoured at the ABP SmartEd Conclave (June 2025) and Times Power Icons'25 (March 2025).\n- Instagram and Facebook counts and recent video views could not be verified, so don't cite specific numbers for them.",
-  "draft_counter": 13,
+  "draft_counter": 15,
   "his_messages": [
     "Next draft",
     "#38 goes on 15 dec not 14 dec",
@@ -3464,12 +3727,14 @@
     "2026-12-19:it_news": true,
     "2026-12-20:it_leadership": true,
     "2026-12-20:it_news": true,
-    "2026-12-20:sunday_fun": true
+    "2026-12-20:sunday_fun": true,
+    "2026-12-21:it_leadership": true,
+    "2026-12-21:it_news": true
   },
   "lane_index": {
-    "it_leadership": 3,
-    "it_news": 3,
+    "it_leadership": 4,
+    "it_news": 4,
     "sunday_fun": 1
   },
-  "visual_index_post": 11
+  "visual_index_post": 14
 }

@@ -463,5 +463,30 @@
 "t": "20 Dec 15:15",
 "who": "bot",
 "text": "🔍 Post analysis #50 Loopquiz bash boss level\n\n*Hinglish summary: Game wala format solid hai aur bugs bilkul real hain, bas hashtags kam karo aur weekday pe post karo.*\n\n## Score\n- **Hook: 8/10**: \"Zero error messages\" plus a challenge creates curiosity and makes people want to swipe.\n- **Value: 9/10**: All 4 traps are accurate production bugs (literal `*.bak`, the subshell `count=0`, `ssh` eating stdin, `((count++))` killing `set -e`).\n- **Originality: 8/10**: A gamified quiz with a boss level stands out from typical \"loop syntax\" carousels.\n- **Reach potential: 6/10**: It went out Saturday at 15:15 IST, which is 4:45am in New York, during the holiday slowdown.\n\n## What worked\n- Asking for a score out of 4 in the comments is an easy, low-effort way to get comments.\n- The short notes on glob, pipe and `set -e` let beginners play without boring seniors.\n- The Day 5/10 label and the Day 6 teaser build a habit of following the series.\n\n## What to improve\n- Post Tuesday to Thursday, 18:30–20:00 IST, to catch the EU morning and US early risers.\n- The post body is long. Cut it to the hook, one sample level and the call to action, and let the slides carry the code.\n- Pin a comment with your own \"I lost to the boss level once\" story to start the thread.\n- No analytics are available for this or your other posts, so track comment counts by hand to compare.\n\n## Hashtags\nEight is too many, and #CloudComputing and #TechCareers are broad and off-topic. Use 4–5: **#Linux #Bash #DevOps #SRE #"
+},
+{
+"t": "20 Dec 17:00",
+"who": "bot",
+"text": "📊 #51 \"Firstshift breach hours chat\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 51 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "20 Dec 17:03",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-61-665438.pdf] 📝 Draft #61 · Revokegap shared agent keys · 🎞️ Swipeable carousel (PDF)"
+},
+{
+"t": "20 Dec 17:03",
+"who": "bot",
+"text": "🗓️ It Leadership · approve karo to Mon 21 Dec 09:00 ko jayega.\n\nDraft #61 · Revokegap shared agent keys\n\n\"Agent access is plumbing the vendor will sort out.\" That's wrong.\nFirms slow to cut it off had 3x the incidents. The fix wasn't what I expected.\n\nA year ago I thought the hard part of AI adoption was picking the tool. Choose Copilot or Claude Code, train people, write a usage policy, done. I treated access as plumbing the vendor would sort out.\n\nOnly 21.4% of firms are in that fast group. I don't lean on the data too hard, since RSA sells identity tools, the answers are self-reported, and firms that revoke quickly are probably better run overall. Still, the pattern matches what I'd expect.\n\nMy current view is that shared keys are the real problem, and having no owner is a symptom of them. Picture two bots and three people all using one GitHub token. Switching off one bot breaks everyone, so nobody switches it off and nobody owns it. Give each agent its own identity and the owner question mostly answers itself. On AWS, aws iam list-access-keys --user-name ai-pr-reviewer shows each key's Status and CreateDate, which makes a key that's been active for 200 days easy to spot.\n\nThe counterpoint I take seriously is that 40 agents with their own keys means 40 long-lived secrets to rotate. Short-lived tokens might beat per-agent keys altogether, for example GitHub Actions OIDC into an AWS role that expires after one hour by default.\n\nI still haven't decided whether a coding agent "
+},
+{
+"t": "20 Dec 17:06",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-62-220000.jpg] 📝 Draft #62 · Fabric E2E B200 doubt"
+},
+{
+"t": "20 Dec 17:06",
+"who": "bot",
+"text": "🗓️ It News · approve karo to Mon 21 Dec 18:00 ko jayega.\n\nDraft #62 · Fabric E2E B200 doubt\n\nE2E Networks just turned on its second NVIDIA B200 cluster, and it passed multi-node training runs before launch.\nThe one number I care about isn't in the news.\n\nThat matters more to me than the GPU count. A training job spread across many servers runs at the speed of its slowest link, a bit like a group call stuck waiting on the one person with bad Wi-Fi.\n\nI haven't tested it yet. I'd start by booking two nodes and running all_reduce_perf from NVIDIA's nccl-tests, then compare the busbw figure (how fast the GPUs swap data) against the same run on a cloud I already know.\n\nInference is easy to try, since BlazeInfer speaks the OpenAI API format and only the base_url changes. Training is a different decision, and I won't commit until I've seen that two-node number myself.\n\n#AIInfrastructure #NVIDIA #MLOps #HPC #GenerativeAI #GPU #Technology #Innovation\n\nSources:\nhttps://apacnewsnetwork.com/2026/12/e2e-networks-adds-1000-nvidia-b200-gpus-here-is-what-powers-its-ai-push/\nhttps://www.sahi.com/news/e2e-networks-activates-second-nvidia-b200-cluster-across-tir-blazeinfer-and-jarvislabs-ai\nhttps://www.kotakneo.com/news/stocks/e2e-networks-strengthens-its-ai-cloud-business-by-adding-over-1000-nvidia-blackwell-gpus-across-three-platforms/\nhttps://www.datacenterdynamics.com/en/news/e2e-networks-acquires-1024-nvidia-b200-gpu-cluster-for-chennai-data-center/\n\n🚀 Viral tip: Tuesday 8 AM IST best raheg"
 }
 ]

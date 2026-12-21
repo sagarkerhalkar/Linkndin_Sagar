@@ -2419,7 +2419,8 @@
       "posted_at": "2026-12-19T09:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 54,
@@ -3140,7 +3141,10 @@
       "image": "data/images/post-59-193250.jpg",
       "scheduled_time": "09:00",
       "posted_urn": "urn:li:ugcPost:7540257193799970816",
-      "posted_at": "2026-12-20T09:00+05:30"
+      "posted_at": "2026-12-20T09:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 60,
@@ -3260,7 +3264,7 @@
       "id": 61,
       "topic": "it_leadership_ai",
       "tag": "AI LEADERSHIP",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-20T17:03+05:30",
       "scheduled_date": "2026-12-21",
       "feedback": [],
@@ -3409,7 +3413,9 @@
       "theme": "dark",
       "image": "data/images/post-61-665438.jpg",
       "media": "data/images/post-61-665438.pdf",
-      "scheduled_time": "09:00"
+      "scheduled_time": "09:00",
+      "posted_urn": "urn:li:ugcPost:7540619598530940928",
+      "posted_at": "2026-12-21T09:00+05:30"
     },
     {
       "id": 62,

@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569629,
-  "next_id": 64,
+  "next_id": 66,
   "topic_index": 40,
   "drafts": [
     {
@@ -3642,6 +3642,226 @@
       "theme": "dark",
       "image": "data/images/post-63-786915.jpg",
       "scheduled_time": "13:00"
+    },
+    {
+      "id": 64,
+      "topic": "nexttoppers",
+      "tag": "NEXT TOPPERS",
+      "status": "pending",
+      "created": "2026-12-21T17:02+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Launchpeak Abhay capacity prediction",
+      "headline": "2.1M views in 21 days is an average",
+      "subline": "Next Toppers' launch week shows why the daily average hides the peak",
+      "statement": "A 21-day average treats the first evening and day 20 as the same day. They aren't.",
+      "big_number": "2.1M",
+      "big_number_label": "views on the least-watched free Class 10 class",
+      "cards": [
+        {
+          "title": "echo $((2100000 / 21))",
+          "body": "Prints 100000. That's views per day averaged over 21 days, not the launch-week peak."
+        },
+        {
+          "title": "1–3 Dec uploads",
+          "body": "All the free Class 10 first classes went live within three days, so the load arrives together."
+        },
+        {
+          "title": "Average vs peak",
+          "body": "An average spreads the load over three weeks. Launch week sends it through the same few evenings."
+        },
+        {
+          "title": "First 72 hours",
+          "body": "The window I'd size for. Most of the pressure on sign-in and enrolment sits here."
+        },
+        {
+          "title": "Login + OTP path",
+          "body": "OTP is the one-time SMS code. YouTube carries the video, so this is the part that can break."
+        },
+        {
+          "title": "k6 run --vus 5000 test.js",
+          "body": "k6 load test: 5000 virtual users hit your script's endpoints at once. Point it at login first."
+        },
+        {
+          "title": "Owner per alert",
+          "body": "Who answers which alert, and who can call a rollback, gets decided before launch day."
+        }
+      ],
+      "points": [
+        "Averages hide launch-week peaks",
+        "Load-test login, not video",
+        "Size for the first 72 hours"
+      ],
+      "viral_tip": "Post kar ke first comment mein likho: 'YouTube views app load ka sahi proxy hai ya nahi? Aapka view?' Then reply to every SRE/edtech comment in the first hour. Monday 9 AM IST is good.",
+      "scene": "Seated at a wooden table in a bright Next Toppers studio control room with a dimmed lecture set visible through the glass behind him, light grey shirt with rolled sleeves, leaning forward over a notebook, calm and focused",
+      "text": "2.1M views in 21 days on our least-watched first class. That's 100,000 a day.\nIt's also the wrong number to plan capacity around.\n\nMy prediction for the next 12–24 months is that Indian edtech IT teams will stop planning around daily averages and plan around the first 72 hours after a launch instead. I have two reasons. Board-exam batches across the industry launch in the same late-November window, so every platform peaks in the same week. And YouTube already carries the video load, which means what breaks is what we own: sign-in, the OTP step (the one-time code sent by SMS) and the enrolment page.\n\nAt Next Toppers I'm treating launch week as its own plan. I'd load test the login and enrolment path at launch scale rather than the video player, with something like k6 run --vus 5000 test.js to send 5,000 simulated users at it at once. The people side is part of the plan too. Before launch day, we agree who owns each alert and who can call a rollback without waiting for a meeting.\n\nI haven't settled whether views per day is even the right lens. A view counts a student once. Launch-week app load is that same student reloading the batch page over and over.\n\nIf your platform has launch spikes, do you size for unique users, or for how many requests each user fires in the first hour?\n\n#EdTech #SRE #CapacityPlanning #Education #NextToppers #Technology #Innovation #Leadership",
+      "sources": [
+        "https://www.youtube.com/@nexttoppers23",
+        "https://vidiq.com/youtube-stats/channel/nexttoppers23/"
+      ],
+      "visual": {
+        "type": "chat",
+        "channel": "launch-week-capacity",
+        "title": "\"Should we plan capacity around 100,000 views a day?\"",
+        "junior": "Junior engineer",
+        "junior_initials": "JE",
+        "disclaimer": "Illustrative conversation, not a real exchange",
+        "messages": [
+          {
+            "from": "junior",
+            "text": "Our least-watched first class got 2.1M views in 21 days. That's 100,000 a day. Do we size capacity for that?"
+          },
+          {
+            "from": "senior",
+            "text": "That's the wrong number. Plan for the first 72 hours after a launch. Board-exam batches across the industry launch in the same late-November window, so everyone peaks together."
+          },
+          {
+            "from": "junior",
+            "text": "So we load test the video player at launch scale?"
+          },
+          {
+            "from": "senior",
+            "text": "No. YouTube already carries the video. What breaks is what we own: sign-in, the OTP step and enrolment. Also agree who owns each alert and who can call a rollback.",
+            "code": "k6 run --vus 5000 test.js\n# 5,000 simulated users hit login + enrolment at once"
+          },
+          {
+            "from": "junior",
+            "text": "Got it: plan for launch week, test what we own, and remember a view counts a student once, but that student keeps reloading."
+          }
+        ]
+      },
+      "format": "prediction",
+      "image_style": "stat",
+      "blueprint": {
+        "hook": "number",
+        "body": "case",
+        "closing": "score",
+        "voice": "direct",
+        "length": "short"
+      },
+      "lane": "it_leadership",
+      "reserved_slot": [
+        "2026-12-22",
+        "09:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 399084,
+      "theme": "light",
+      "image": "data/images/post-64-399084.jpg"
+    },
+    {
+      "id": 65,
+      "topic": "networking",
+      "tag": "NETWORKING",
+      "status": "pending",
+      "created": "2026-12-21T17:06+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Statuschannel Azure DNS outage",
+      "headline": "The admin center went down with Azure",
+      "subline": "14 Dec: West Europe DNS failed, so Microsoft posted 365 updates on X",
+      "statement": "A status channel that shares the outage's region isn't a status channel.",
+      "big_number": "~5 hrs",
+      "big_number_label": "From first failures to mitigation, 10:55 to 16:00 UTC",
+      "cards": [
+        {
+          "title": "10:55 UTC: impact begins",
+          "body": "Some West Europe DNS resolvers keep dropping in and out of service. Some lookups time out."
+        },
+        {
+          "title": "11:05 UTC: alert fires",
+          "body": "Microsoft's monitor sees fewer successful DNS replies, a drop in rate, not a full stop."
+        },
+        {
+          "title": "11:52 UTC: partial failover",
+          "body": "Some dependent services are moved from West Europe to North Europe."
+        },
+        {
+          "title": "14:00 UTC: isolation",
+          "body": "Unhealthy DNS infrastructure is taken out of rotation. Traffic goes to nearby regions."
+        },
+        {
+          "title": "16:00 UTC: mitigated",
+          "body": "Microsoft declares customer impact mitigated. The full post-incident review is still pending."
+        },
+        {
+          "title": "Admin center down too",
+          "body": "Microsoft 365 updates moved to the Microsoft 365 Status account on X and its status site."
+        },
+        {
+          "title": "DNS = phone book",
+          "body": "It turns names into addresses. When it fails, Entra ID, Graph and logins fail with it."
+        }
+      ],
+      "points": [
+        "DNS failed in West Europe",
+        "Admin center went down too",
+        "Updates moved to X"
+      ],
+      "viral_tip": "Post Monday 6 PM IST, when the Europe afternoon audience is online. In the first comment, add the exact UTC timeline from the Azure status page (JR7S-M18) and ask Azure folks where their status page is hosted.",
+      "scene": "Sagar seated at a NOC-style desk in an Indian office at dusk, wearing a charcoal overshirt and glancing at a phone showing a status feed while a laptop shows a world map, calm and focused.",
+      "text": "3 things went down on 14 December: Azure DNS in West Europe, Microsoft 365 services, and the admin center meant to report it.\nSo admins tracked it on X. That's not the real lesson.\n\nA status channel in the same region as the outage isn't a status channel.\n\nNext I'm checking which region our alerting and status page run in. I'll share what I find.\n\n#Technology #CloudComputing #TechLeadership #CTO #DNS #Azure #SRE #Observability #Networking #ITInfrastructure #DevOps",
+      "sources": [
+        "https://azure.status.microsoft/en-us/status/history/",
+        "https://www.thurrott.com/cloud/344862/microsoft-is-investing-issue-preventing-users-from-accessing-microsoft-365-services",
+        "https://borncity.com/news/microsoft-365-dns-problem-in-azure-west-europe-legt-dienste-teilweise-lahm/",
+        "https://www.thestack.technology/azure-borkage-its-not-always-dns-but-this-time/"
+      ],
+      "visual": {
+        "type": "blocks",
+        "family": "bar_chart",
+        "label": "Outage Lesson",
+        "title": "When the status page goes down too",
+        "subtitle": "14 December: Azure DNS, Microsoft 365 and the admin center all failed",
+        "blocks": [
+          {
+            "kind": "stat",
+            "value": "3",
+            "label": "things went down on 14 December"
+          },
+          {
+            "kind": "list",
+            "style": "cross",
+            "items": [
+              "Azure DNS in West Europe",
+              "Microsoft 365 services",
+              "The admin center meant to report it"
+            ]
+          },
+          {
+            "kind": "callout",
+            "text": "A status channel in the same region as the outage isn't a status channel."
+          },
+          {
+            "kind": "list",
+            "style": "arrow",
+            "items": [
+              "Admins tracked the outage on X",
+              "Next: check which region runs our alerting",
+              "Next: check where our status page runs",
+              "I'll share what I find"
+            ]
+          }
+        ]
+      },
+      "format": "short take",
+      "image_style": "quote",
+      "blueprint": {
+        "hook": "list_tease",
+        "body": "three_lessons",
+        "closing": "their_setup",
+        "voice": "friendly",
+        "length": "long"
+      },
+      "lane": "it_news",
+      "reserved_slot": [
+        "2026-12-22",
+        "18:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 541345,
+      "theme": "dark",
+      "image": "data/images/post-65-541345.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -3804,14 +4024,14 @@
     ]
   },
   "paused": false,
-  "format_index": 43,
+  "format_index": 45,
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-14T19:10+05:30",
   "stats_api_blocked_at": "2026-12-14T19:10+05:30",
   "series_pos": 8,
   "nt_analysis_date": "2026-12-21",
   "nt_insights": "- The main Next Toppers YouTube channel (@nexttoppers23) has about 5.15M subscribers and 568M total views (vidIQ, 21 Dec 2026), and the brand turned 3 on 26 Nov 2026.\n- The biggest recent video is Prashant Sir's Class 10 Science Half Yearly Marathon at 4.48M views. Exam-season marathons and \"25 Most Expected Questions\" videos regularly get 2–4.5M views.\n- In the Abhay 2027 launch, the Class 10 free first classes got 2.1M–2.7M views each within about 3 weeks (1–3 Dec 2026 uploads), which shows how big launch-week traffic can get.\n- Uploads come in bursts around the school calendar (July backlogs, September half-yearlies, October sample papers, late-November batch launches), and live sessions appear to be in the evening (5 PM / 7 PM reminders).\n- Prashant Sir's ExpHub channel (12.6M subs) gets its biggest numbers from life-skills topics, like \"5 Skills to Earn Money as a Student\" at 8.16M views.",
-  "draft_counter": 15,
+  "draft_counter": 17,
   "his_messages": [
     "Next draft",
     "#38 goes on 15 dec not 14 dec",
@@ -3861,12 +4081,14 @@
     "2026-12-20:it_news": true,
     "2026-12-20:sunday_fun": true,
     "2026-12-21:it_leadership": true,
-    "2026-12-21:it_news": true
+    "2026-12-21:it_news": true,
+    "2026-12-22:it_leadership": true,
+    "2026-12-22:it_news": true
   },
   "lane_index": {
-    "it_leadership": 4,
-    "it_news": 4,
+    "it_leadership": 5,
+    "it_news": 5,
     "sunday_fun": 1
   },
-  "visual_index_post": 14
+  "visual_index_post": 16
 }

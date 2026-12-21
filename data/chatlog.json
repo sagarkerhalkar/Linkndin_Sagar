@@ -1,25 +1,5 @@
 [
 {
-"t": "18 Dec 14:51",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-50-679423.pdf] 📝 Draft #50 · Loopquiz bash boss level · 🎞️ Swipeable carousel (PDF)"
-},
-{
-"t": "18 Dec 14:51",
-"who": "bot",
-"text": "🎮 Day 5 with a stronger opening line. Approve karo to aaj 4 PM ko jayega.\n\nDraft #50 · Loopquiz bash boss level\n\nLinux Shell Scripting · Day 5/10\n4 bash loops. Zero error messages.\nAll 4 quietly do the wrong thing on a real server. Can you find the bug in the boss level before you swipe?\n\nA loop runs the same commands once per item, the way you'd tick through a checklist line by line. Today's post is a game with 3 levels and a boss. Make your guess before you swipe, because the next slides show the answer, the real output and the fix.\n\nLevel 1 · The folder has no .bak files. What prints?\nfor f in *.bak; do echo \"$f\"; done\n(*.bak is a glob, so bash swaps it for the names of any files that match.)\n\nLevel 2 · What does the last echo print?\ncount=0\nprintf 'a\\nb\\nc\\n' | while read -r line; do count=$((count+1)); done\necho \"$count\"\n(| is a pipe. It feeds one command's output into the next command.)\n\nLevel 3 · hosts.txt lists web-01, web-02 and web-03, but only web-01 gets checked. Which line is the bug?\n1 #!/bin/bash\n2 while read -r host; do\n3   ssh \"$host\" uptime\n4 done < hosts.txt\n\nBoss level · A nightly backup counter. What prints?\n#!/bin/bash\nset -e\ncount=0\nfor db in app billing reports; do\n  ((count++))\ndone\necho \"done: $count\"\n(set -e stops the script at the first command that reports a failure.)\n\nScore one point per level and drop your total out of 4 in the comments, along with the level that caught you.\n\nDay 6 covers functions, arguments ($1, $@) and how to make scripts reu"
-},
-{
-"t": "18 Dec 15:02",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-53-782589.pdf] 📝 Draft #53 · Reviewgate Agent Merge human comments · 🎞️ Swipeable carousel (PDF)"
-},
-{
-"t": "18 Dec 15:02",
-"who": "bot",
-"text": "🆕 SAMPLE of the new design + viral opening (tomorrow 9 AM leadership post). Approve karo to post hoga, warna Reject.\n🗓️ It Leadership · approve karo to Sat 19 Dec 09:00 ko jayega.\n\nDraft #53 · Reviewgate Agent Merge human comments\n\nA senior asks a junior: \"why is retry set to 5 here?\"\nSince 15 December, Copilot can change it to 3 and close the thread. That's the one I'd keep off.\n\nAgent Merge is the \"Watch and fix\" button on a pull request. Copilot watches the PR in the cloud and pushes fixes for whatever is blocking the merge. Until now that meant failed GitHub Actions runs and merge conflicts. GitHub's changelog says it can now also act on Copilot review comments, human review comments and code scanning alerts.\n\nFailed checks, merge conflicts and Copilot's own review comments I'd enable without a second thought. A red pipeline, or two people editing the same YAML file, is routine work, and if a machine wrote the comment it's fair for a machine to act on it. Org owners can pick repos by name or property, the same way rulesets work. I'd start with internal tools and leave the code behind Next Toppers' live classes for later.\n\nHuman review comments stay off. Say a senior asks \"why is retry set to 5 here?\" They want an answer from the junior, and the answer matters more than the number. The junior might say \"the video API times out twice under load, so 5 covers it\", or \"I copied it from another service\". Either reply tells the senior how the junior thinks. The agent just change"
-},
-{
 "t": "18 Dec 15:02",
 "who": "bot",
 "text": "🚀 Posted on LinkedIn: #30 Resolver cache failover night\nhttps://www.linkedin.com/feed/update/urn:li:share:7539623534952681472/"
@@ -598,5 +578,25 @@
 "t": "21 Dec 15:15",
 "who": "bot",
 "text": "📊 #50 \"Loopquiz bash boss level\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 50 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "21 Dec 17:02",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-64-399084.jpg] 📝 Draft #64 · Launchpeak Abhay capacity prediction"
+},
+{
+"t": "21 Dec 17:02",
+"who": "bot",
+"text": "🗓️ It Leadership · approve karo to Tue 22 Dec 09:00 ko jayega.\n\nDraft #64 · Launchpeak Abhay capacity prediction\n\n2.1M views in 21 days on our least-watched first class. That's 100,000 a day.\nIt's also the wrong number to plan capacity around.\n\nMy prediction for the next 12–24 months is that Indian edtech IT teams will stop planning around daily averages and plan around the first 72 hours after a launch instead. I have two reasons. Board-exam batches across the industry launch in the same late-November window, so every platform peaks in the same week. And YouTube already carries the video load, which means what breaks is what we own: sign-in, the OTP step (the one-time code sent by SMS) and the enrolment page.\n\nAt Next Toppers I'm treating launch week as its own plan. I'd load test the login and enrolment path at launch scale rather than the video player, with something like k6 run --vus 5000 test.js to send 5,000 simulated users at it at once. The people side is part of the plan too. Before launch day, we agree who owns each alert and who can call a rollback without waiting for a meeting.\n\nI haven't settled whether views per day is even the right lens. A view counts a student once. Launch-week app load is that same student reloading the batch page over and over.\n\nIf your platform has launch spikes, do you size for unique users, or for how many requests each user fires in the first hour?\n\n#EdTech #SRE #CapacityPlanning #Education #NextToppers #Technology #Innovation #Leadersh"
+},
+{
+"t": "21 Dec 17:06",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-65-541345.jpg] 📝 Draft #65 · Statuschannel Azure DNS outage"
+},
+{
+"t": "21 Dec 17:06",
+"who": "bot",
+"text": "🗓️ It News · approve karo to Tue 22 Dec 18:00 ko jayega.\n\nDraft #65 · Statuschannel Azure DNS outage\n\n3 things went down on 14 December: Azure DNS in West Europe, Microsoft 365 services, and the admin center meant to report it.\nSo admins tracked it on X. That's not the real lesson.\n\nA status channel in the same region as the outage isn't a status channel.\n\nNext I'm checking which region our alerting and status page run in. I'll share what I find.\n\n#Technology #CloudComputing #TechLeadership #CTO #DNS #Azure #SRE #Observability #Networking #ITInfrastructure #DevOps\n\nSources:\nhttps://azure.status.microsoft/en-us/status/history/\nhttps://www.thurrott.com/cloud/344862/microsoft-is-investing-issue-preventing-users-from-accessing-microsoft-365-services\nhttps://borncity.com/news/microsoft-365-dns-problem-in-azure-west-europe-legt-dienste-teilweise-lahm/\nhttps://www.thestack.technology/azure-borkage-its-not-always-dns-but-this-time/\n\n🚀 Viral tip: Post Monday 6 PM IST, when the Europe afternoon audience is online. In the first comment, add the exact UTC timeline from the Azure status page (JR7S-M18) and ask Azure folks where their status page is hosted."
 }
 ]

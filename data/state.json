@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569630,
+  "telegram_offset": 83569631,
   "next_id": 66,
   "topic_index": 40,
   "drafts": [
@@ -3750,9 +3750,9 @@
       "id": 65,
       "topic": "networking",
       "tag": "NETWORKING",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-21T17:06+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-22",
       "feedback": [],
       "subject": "Statuschannel Azure DNS outage",
       "headline": "The admin center went down with Azure",
@@ -3851,14 +3851,11 @@
         "length": "long"
       },
       "lane": "it_news",
-      "reserved_slot": [
-        "2026-12-22",
-        "18:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 541345,
       "theme": "dark",
-      "image": "data/images/post-65-541345.jpg"
+      "image": "data/images/post-65-541345.jpg",
+      "scheduled_time": "18:00"
     }
   ],
   "last_reminder_date": null,
@@ -3891,7 +3888,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 47,
+      "approved": 48,
       "rejected": 25
     }
   },

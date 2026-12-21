@@ -1,15 +1,5 @@
 [
 {
-"t": "18 Dec 15:07",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-53-782589.jpg] 📝 Draft #53 · Retryfive human review agent"
-},
-{
-"t": "18 Dec 15:07",
-"who": "bot",
-"text": "🆕 SAMPLE of the new design + viral opening (tomorrow 9 AM leadership post). Approve karo to post hoga, warna Reject.\n\nDraft #53 · Retryfive human review agent\n\n\"Why is retry set to 5 here?\" used to get you the junior's reasoning.\nSince 15 December, Copilot can answer it with a commit instead. That's the switch I'd leave off.\n\n✅ Failed checks → ON. A red GitHub Actions run is routine.\n✅ Merge conflicts → ON. Two people editing the same deploy.yaml is mechanical, and nobody needs to think hard to untangle it.\n✅ Copilot review comments → ON. A machine wrote the comment, so letting a machine act on it seems fair.\n❌ Human review comments → OFF. The senior wants the junior's reasoning. \"The video API times out twice under load, so 5 covers it\" is a useful reply. So is \"I copied it from another service.\" A commit that changes 5 to 3 gives the senior nothing to go on, and the same habit turns up again in the next service.\n🤔 Code scanning alerts → UNSURE. If CodeQL flags a SQL injection, the proper fix is a parameterised query: user input is passed separately, as in cursor.execute(sql, (user_id,)), so it never becomes SQL text. A lazy fix just makes the alert go away. I haven't seen enough of the agent's fixes yet to know which one it reaches for.\n\nWhichever switches you turn on, whoever opened the PR still owns every line the agent pushes.\n\nI'm starting with the first three switches on a few internal tools repos. The code behind Next Toppers' live classes stays out for now. For two w"
-},
-{
 "t": "18 Dec 16:27",
 "who": "bot",
 "text": "🗑️ #30 Resolver cache failover night LinkedIn se delete kar diya (aapke kehne par)."
@@ -598,5 +588,15 @@
 "t": "21 Dec 17:07",
 "who": "bot",
 "text": "✅ Scheduled:\n#64 Launchpeak Abhay capacity prediction → Tue 22 Dec 09:00"
+},
+{
+"t": "21 Dec 17:11",
+"who": "sagar",
+"text": "[tapped button] approve:65"
+},
+{
+"t": "21 Dec 17:11",
+"who": "bot",
+"text": "✅ Scheduled:\n#65 Statuschannel Azure DNS outage → Tue 22 Dec 18:00"
 }
 ]

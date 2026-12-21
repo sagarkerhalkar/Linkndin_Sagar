@@ -1,10 +1,5 @@
 [
 {
-"t": "18 Dec 14:48",
-"who": "bot",
-"text": "⚠️ Error: Extra data: line 51 column 2 (char 5948)"
-},
-{
 "t": "18 Dec 14:51",
 "who": "bot",
 "text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-50-679423.pdf] 📝 Draft #50 · Loopquiz bash boss level · 🎞️ Swipeable carousel (PDF)"
@@ -598,5 +593,10 @@
 "t": "21 Dec 13:21",
 "who": "bot",
 "text": "✅ #63 pehle se scheduled hai: Tue 22 Dec 13:00"
+},
+{
+"t": "21 Dec 15:15",
+"who": "bot",
+"text": "📊 #50 \"Loopquiz bash boss level\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 50 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
 }
 ]

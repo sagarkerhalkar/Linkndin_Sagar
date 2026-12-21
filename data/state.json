@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569621,
+  "telegram_offset": 83569624,
   "next_id": 64,
   "topic_index": 40,
   "drafts": [
@@ -3530,9 +3530,9 @@
       "id": 63,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 8",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-21T13:01+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-22",
       "feedback": [],
       "subject": "Pipestreams cheat sheet",
       "headline": "Where Your Output Actually Goes",
@@ -3636,14 +3636,11 @@
         "total": 10,
         "pos": 7
       },
-      "reserved_slot": [
-        "2026-12-22",
-        "13:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 786915,
       "theme": "dark",
-      "image": "data/images/post-63-786915.jpg"
+      "image": "data/images/post-63-786915.jpg",
+      "scheduled_time": "13:00"
     }
   ],
   "last_reminder_date": null,
@@ -3676,7 +3673,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 45,
+      "approved": 46,
       "rejected": 25
     }
   },

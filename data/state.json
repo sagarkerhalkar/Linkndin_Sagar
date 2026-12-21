@@ -2502,7 +2502,8 @@
       "posted_at": "2026-12-19T18:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 55,
@@ -2861,7 +2862,10 @@
       "media": "data/images/post-57-84749.gif",
       "scheduled_time": "18:00",
       "posted_urn": "urn:li:share:7540393080382808064",
-      "posted_at": "2026-12-20T18:00+05:30"
+      "posted_at": "2026-12-20T18:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 58,
@@ -3430,7 +3434,7 @@
       "id": 62,
       "topic": "ai_infra",
       "tag": "AI INFRASTRUCTURE",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-20T17:06+05:30",
       "scheduled_date": "2026-12-21",
       "feedback": [],
@@ -3525,7 +3529,9 @@
       "photo_seed": 220000,
       "theme": "light",
       "image": "data/images/post-62-220000.jpg",
-      "scheduled_time": "18:00"
+      "scheduled_time": "18:00",
+      "posted_urn": "urn:li:share:7540755495360593920",
+      "posted_at": "2026-12-21T18:00+05:30"
     },
     {
       "id": 63,
@@ -4060,7 +4066,8 @@
       10,
       12,
       14,
-      16
+      16,
+      18
     ]
   },
   "today_draft": 51,

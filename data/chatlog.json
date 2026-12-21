@@ -1,15 +1,5 @@
 [
 {
-"t": "18 Dec 15:02",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #30 Resolver cache failover night\nhttps://www.linkedin.com/feed/update/urn:li:share:7539623534952681472/"
-},
-{
-"t": "18 Dec 15:02",
-"who": "bot",
-"text": "🔍 Post analysis #48 Svcmon vCenter key rotation\n\n**Hinglish summary:** Strong, timely post with a real dilemma. Hashtags thode generic hain, aur \"internal = safe\" wali assumption ko khud challenge karna chahiye tha.\n\n## Score\n- **Hook: 8/10.** \"69 seconds\" plus a rogue admin named svcmon is concrete and scary.\n- **Value: 8/10.** Fixed builds, the no-Quick-Patch warning and the \"PEM survives the patch\" insight are all actionable.\n- **Originality: 8/10.** The \"changed my mind\" frame is honest and personal, not a rewritten advisory.\n- **Reach potential: 6/10.** The audience is niche, and the hook expires once the 18 Dec deadline passes.\n\n## What worked\n- The key line, \"A signing key copied before the upgrade still signs after it,\" is the kind of sentence people repost.\n- The 8 AM vs 11 PM detail feels real and earns trust.\n- The closing question is genuine, so it invites expert replies rather than \"Great post!\"\n\n## What to improve\n- Your own question deserves one more line: internal-only doesn't mean unreachable. Phished jump hosts and lateral movement matter. Saying that would make you sound more decisive.\n- A generic photo adds little. A screenshot of your SSO-group or STS-cert checklist would boost saves.\n\nThere are no numbers for this post or your recent ones, so no comparison is possible.\n\n## Hashtags\nEight tags with #Technology and #Innovation dilute your reach. Use 4–5 focused ones: **#VMware #vSphere #IncidentResponse #IdentitySecurity #CISA**\n\n## Next post idea\n\"I rotat"
-},
-{
 "t": "18 Dec 15:07",
 "who": "bot",
 "text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-53-782589.jpg] 📝 Draft #53 · Retryfive human review agent"
@@ -598,5 +588,15 @@
 "t": "21 Dec 17:06",
 "who": "bot",
 "text": "🗓️ It News · approve karo to Tue 22 Dec 18:00 ko jayega.\n\nDraft #65 · Statuschannel Azure DNS outage\n\n3 things went down on 14 December: Azure DNS in West Europe, Microsoft 365 services, and the admin center meant to report it.\nSo admins tracked it on X. That's not the real lesson.\n\nA status channel in the same region as the outage isn't a status channel.\n\nNext I'm checking which region our alerting and status page run in. I'll share what I find.\n\n#Technology #CloudComputing #TechLeadership #CTO #DNS #Azure #SRE #Observability #Networking #ITInfrastructure #DevOps\n\nSources:\nhttps://azure.status.microsoft/en-us/status/history/\nhttps://www.thurrott.com/cloud/344862/microsoft-is-investing-issue-preventing-users-from-accessing-microsoft-365-services\nhttps://borncity.com/news/microsoft-365-dns-problem-in-azure-west-europe-legt-dienste-teilweise-lahm/\nhttps://www.thestack.technology/azure-borkage-its-not-always-dns-but-this-time/\n\n🚀 Viral tip: Post Monday 6 PM IST, when the Europe afternoon audience is online. In the first comment, add the exact UTC timeline from the Azure status page (JR7S-M18) and ask Azure folks where their status page is hosted."
+},
+{
+"t": "21 Dec 17:06",
+"who": "sagar",
+"text": "[tapped button] approve:64"
+},
+{
+"t": "21 Dec 17:07",
+"who": "bot",
+"text": "✅ Scheduled:\n#64 Launchpeak Abhay capacity prediction → Tue 22 Dec 09:00"
 }
 ]

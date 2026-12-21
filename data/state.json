@@ -4051,7 +4051,7 @@
     "Draft 48 image",
     "Next draft"
   ],
-  "learned_date": "2026-12-21",
+  "learned_date": "2026-12-22",
   "series_style": {
     "1": 4,
     "2": 4,
@@ -4075,8 +4075,6 @@
   "visual_index_series": 4,
   "hold_sends": false,
   "lane_done": {
-    "2026-12-18:it_leadership": true,
-    "2026-12-18:it_news": true,
     "2026-12-19:it_leadership": true,
     "2026-12-19:it_news": true,
     "2026-12-20:it_leadership": true,

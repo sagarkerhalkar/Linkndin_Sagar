@@ -1,20 +1,5 @@
 [
 {
-"t": "19 Dec 17:10",
-"who": "sagar",
-"text": "[tapped button] reject:56"
-},
-{
-"t": "19 Dec 17:10",
-"who": "bot",
-"text": "🗑️ Rejected: #56. Naya draft bana raha hoon..."
-},
-{
-"t": "19 Dec 17:14",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-59-193250.jpg] 📝 Draft #59 · Lockfile HashiCorp CI breach"
-},
-{
 "t": "19 Dec 17:14",
 "who": "bot",
 "text": "Draft #59 · Lockfile HashiCorp CI breach\n\nStop letting CI run terraform init -upgrade for now.\nHashiCorp's signing keys may be in someone else's hands. One committed file makes a swapped binary fail.\n\nIn practice that advice means one file: .terraform.lock.hcl. It records the exact provider version along with its checksums, which act as a fingerprint for the download. Once it's committed, terraform init prints \"Reusing previous version of hashicorp/aws from the dependency lock file\", and a swapped binary fails the check. The exposure comes from CI running init -upgrade. That pulls the newest version your \"~> 5.0\" line allows, and it could be signed with keys that may now be in someone else's hands. HashiCorp itself warns that recording fresh checksums for a new version doesn't make that version trustworthy.\n\nMy view: pinning is the right default for production, and until HashiCorp finishes rotating its keys I'd freeze every automatic provider bump. What I haven't settled is the cost. A pinned file also holds back real security fixes until someone reviews the bump, and in a busy week nobody does. My next experiment is a weekly provider-bump PR that a person has to read, with the lock-file diff at the top. I want to see whether those reviews actually happen or just pile up, and I'll report back.\n\n#Terraform #SupplyChainSecurity #DevOps #Kubernetes #PlatformEngineering #Technology #Innovation #Leadership\n\nSources:\nhttps://thehackernews.com/2026/12/hashicorp-urges-users-to-pause."
@@ -598,5 +583,20 @@
 "t": "22 Dec 17:11",
 "who": "bot",
 "text": "⚠️ Error: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
+},
+{
+"t": "22 Dec 18:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #65 Statuschannel Azure DNS outage\nhttps://www.linkedin.com/feed/update/urn:li:share:7541117855921168387/"
+},
+{
+"t": "22 Dec 18:00",
+"who": "bot",
+"text": "📊 #57 \"Vitekeys token rotation view\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 57 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "22 Dec 18:00",
+"who": "bot",
+"text": "🔍 Post analysis #62 Fabric E2E B200 doubt\n\n**Hinglish summary:** Post solid hai, \"slowest link\" wali analogy mast hai, par hook ka number der se reveal hota hai aur hashtags bahut generic hain.\n\n## Score\n- **Hook: 6/10.** \"The one number I care about isn't in the news\" creates curiosity, but the number (busbw) only appears in paragraph 3, and \"That matters more\" in line 3 has no clear reference.\n- **Value: 8/10.** It gives a concrete, repeatable test: two nodes, all_reduce_perf, compare busbw.\n- **Originality: 7/10.** It turns launch news into a buyer's checklist, not a press-release repost.\n- **Reach potential: 5/10.** It is niche (NCCL plus an India-specific provider), and there are no numbers yet to share.\n\n## What worked\n- The group-call or bad-Wi-Fi analogy makes interconnect bottlenecks clear to non-HPC readers.\n- Saying \"I haven't tested it yet\" builds trust.\n- Splitting inference (an easy base_url swap) from training (a real commitment) is a sharp, useful distinction.\n\n## What to improve\n- Name the number in the hook: *\"E2E's new B200 cluster passed multi-node tests. The only number I'd check: two-node busbw.\"*\n- Fix line 3: say what \"that\" means (the multi-node pass).\n- No analytics are available, so there is no comparison with your other posts yet.\n\n## Hashtags\nEight tags is too many. #Technology, #Innovation and #GenerativeAI are broad and dilute targeting. Use 3–5 instead: **#AIInfrastructure #GPU #DistributedTraining #HPC #MLOps**.\n\n## Next post idea\nRun the test"
 }
 ]

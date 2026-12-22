@@ -1,45 +1,5 @@
 [
 {
-"t": "18 Dec 18:00",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #52 Kubernetes 1.38 simple\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7539668292429357056/"
-},
-{
-"t": "19 Dec 09:00",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #53 Mergetree Copilot switch decision\nhttps://www.linkedin.com/feed/update/urn:li:share:7539894812943093760/"
-},
-{
-"t": "19 Dec 11:00",
-"who": "bot",
-"text": "📊 #47 \"Redirect trap conditions Day4\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 47 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "19 Dec 14:09",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-50-679423.pdf] 📝 Draft #50 · Loopquiz bash boss level · 🎞️ Swipeable carousel (PDF)"
-},
-{
-"t": "19 Dec 14:09",
-"who": "bot",
-"text": "⏰ Reminder 1: ye draft abhi approve nahi hua (Sat 19 Dec 15:00 slot). ✅ Approve = post hoga, ✏️ Change = isi ko better, ❌ Reject = naya draft.\n\nDraft #50 · Loopquiz bash boss level\n\nLinux Shell Scripting · Day 5/10\n4 bash loops. Zero error messages.\nAll 4 quietly do the wrong thing on a real server. Can you find the bug in the boss level before you swipe?\n\nA loop runs the same commands once per item, the way you'd tick through a checklist line by line. Today's post is a game with 3 levels and a boss. Make your guess before you swipe, because the next slides show the answer, the real output and the fix.\n\nLevel 1 · The folder has no .bak files. What prints?\nfor f in *.bak; do echo \"$f\"; done\n(*.bak is a glob, so bash swaps it for the names of any files that match.)\n\nLevel 2 · What does the last echo print?\ncount=0\nprintf 'a\\nb\\nc\\n' | while read -r line; do count=$((count+1)); done\necho \"$count\"\n(| is a pipe. It feeds one command's output into the next command.)\n\nLevel 3 · hosts.txt lists web-01, web-02 and web-03, but only web-01 gets checked. Which line is the bug?\n1 #!/bin/bash\n2 while read -r host; do\n3   ssh \"$host\" uptime\n4 done < hosts.txt\n\nBoss level · A nightly backup counter. What prints?\n#!/bin/bash\nset -e\ncount=0\nfor db in app billing reports; do\n  ((count++))\ndone\necho \"done: $count\"\n(set -e stops the script at the first command that reports a failure.)\n\nScore one point per level and drop your total out of 4 in the comments, along with the level that caught you.\n\nD"
-},
-{
-"t": "19 Dec 15:00",
-"who": "bot",
-"text": "✅ Scheduled:\n#50 Linux Shell Scripting Day 5 → Sat 19 Dec 15:15"
-},
-{
-"t": "19 Dec 15:00",
-"who": "bot",
-"text": "📊 #48 \"Svcmon vCenter key rotation\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 48 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "19 Dec 15:15",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #50 Loopquiz bash boss level\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7539989191422627840/"
-},
-{
 "t": "19 Dec 15:16",
 "who": "bot",
 "text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-55-412724.jpg] 📝 Draft #55 · Funcargs Day 6 bash"
@@ -598,5 +558,45 @@
 "t": "22 Dec 13:01",
 "who": "bot",
 "text": "🎓 Learning series: Linux Shell Scripting from Zero, Day 9/10 · approve karo to Wed 23 Dec 13:00 ko jayega\n\nDraft #66 · Cronquiet beliefs Day 9\n\nLinux Shell Scripting · Day 9/10\nA test for anyone who uses cron: say where the error goes when a 2 AM job fails.\nIf your answer was \"I'll get an email\", keep reading.\n\n1️⃣ \"If it runs in my terminal, it runs in cron.\"\nCron, Linux's built-in job scheduler, starts with an almost empty environment. Its PATH (the folders searched for commands) is usually just /usr/bin:/bin, so a tool in /usr/local/bin gives \"command not found\".\nFix: make this the first line of crontab -e:\nPATH=/usr/local/bin:/usr/bin:/bin\n\n2️⃣ \"If the job fails, I'll see the error.\"\nCron mails output to a local mailbox that most servers never set up, so the error just vanishes. Send it to a file instead:\n0 2 * * * /opt/scripts/backup.sh >> $HOME/backup.log 2>&1\nThe 2>&1 at the end sends errors to the same place as normal output.\n\n3️⃣ \"If the server was off at 2 AM, the job runs after boot.\"\nIt doesn't. Cron skips missed runs, but a systemd timer can catch up:\nOnCalendar=*-*-* 02:00:00\nPersistent=true\nAfter that, systemctl list-timers shows the next and last run, and journalctl -u backup.service shows the output of every run.\n\nWhat's your score out of 3? And for a new scheduled job, do you reach for a crontab line or a systemd timer first? I'm curious about the reasoning.\n\nDay 10: writing safe scripts.\n\n#Linux #ShellScripting #Bash #DevOps #SysAdmin #Cron #Systemd #CloudC"
+},
+{
+"t": "22 Dec 13:07",
+"who": "sagar",
+"text": "[tapped button] approve:66"
+},
+{
+"t": "22 Dec 13:07",
+"who": "bot",
+"text": "✅ Scheduled:\n#66 Linux Shell Scripting Day 9 → Wed 23 Dec 13:00"
+},
+{
+"t": "22 Dec 13:07",
+"who": "sagar",
+"text": "[tapped button] approve:66"
+},
+{
+"t": "22 Dec 13:07",
+"who": "bot",
+"text": "✅ #66 pehle se scheduled hai: Wed 23 Dec 13:00"
+},
+{
+"t": "22 Dec 13:07",
+"who": "sagar",
+"text": "[tapped button] approve:66"
+},
+{
+"t": "22 Dec 13:07",
+"who": "bot",
+"text": "✅ #66 pehle se scheduled hai: Wed 23 Dec 13:00"
+},
+{
+"t": "22 Dec 13:08",
+"who": "sagar",
+"text": "[tapped button] approve:66"
+},
+{
+"t": "22 Dec 13:08",
+"who": "bot",
+"text": "✅ #66 pehle se scheduled hai: Wed 23 Dec 13:00"
 }
 ]

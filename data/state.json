@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569631,
+  "telegram_offset": 83569635,
   "next_id": 67,
   "topic_index": 40,
   "drafts": [
@@ -3880,9 +3880,9 @@
       "id": 66,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 9",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-22T13:01+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-23",
       "feedback": [],
       "subject": "Cronquiet beliefs Day 9",
       "headline": "Cron Fails Quietly. Fix That.",
@@ -3961,14 +3961,11 @@
         "total": 10,
         "pos": 8
       },
-      "reserved_slot": [
-        "2026-12-23",
-        "13:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 345530,
       "theme": "light",
-      "image": "data/images/post-66-345530.jpg"
+      "image": "data/images/post-66-345530.jpg",
+      "scheduled_time": "13:00"
     }
   ],
   "last_reminder_date": null,
@@ -4001,7 +3998,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 48,
+      "approved": 49,
       "rejected": 25
     }
   },

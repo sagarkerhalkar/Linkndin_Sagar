@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569635,
-  "next_id": 67,
+  "next_id": 69,
   "topic_index": 40,
   "drafts": [
     {
@@ -3966,6 +3966,259 @@
       "theme": "light",
       "image": "data/images/post-66-345530.jpg",
       "scheduled_time": "13:00"
+    },
+    {
+      "id": 67,
+      "topic": "it_leadership_ops",
+      "tag": "IT OPERATIONS LEADERSHIP",
+      "status": "pending",
+      "created": "2026-12-22T17:04+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Burntpan post-mortem survey",
+      "headline": "Post-mortems ranked last. I think they're run badly.",
+      "subline": "PagerDuty survey: 9% of IT leaders put post-mortems first among six fixes",
+      "statement": "A post-mortem nobody reads is a pan nobody scrubbed. You'll burn the next dish the same way.",
+      "big_number": "9%",
+      "big_number_label": "IT leaders who ranked post-mortems their #1 fix",
+      "cards": [
+        {
+          "title": "Blameless review",
+          "body": "Name the change, like worker_connections 1024 → 4096, not the engineer who made it."
+        },
+        {
+          "title": "git log --since=\"2 days ago\"",
+          "body": "Add --oneline to get one line per change: short hash plus message. That's your timeline."
+        },
+        {
+          "title": "Runbook edit in 48 hours",
+          "body": "Fix the recipe card while the night is still fresh. Wait a week and nobody fixes it."
+        },
+        {
+          "title": "One owner, one date",
+          "body": "One name on one ticket. \"Team to look into it\" means nobody owns it."
+        },
+        {
+          "title": "One-page review",
+          "body": "Three things: what broke, what showed up first, what changes now."
+        },
+        {
+          "title": "48% rushed patches",
+          "body": "Rushed patches were the top cause leaders named for November's outages. It's their view, not proven."
+        },
+        {
+          "title": "46% froze changes",
+          "body": "Some leaders froze non-emergency changes for the holidays. Does that just pile risk onto January?"
+        }
+      ],
+      "points": [
+        "Blame the change, not people",
+        "Fix the runbook within 48h",
+        "One owner, one date"
+      ],
+      "viral_tip": "Tuesday 9 AM IST pe post karo. First comment mein PagerDuty survey ka sample (100 US IT directors, ±9.8 pts) daal do, taaki log khud verify kar saken. Kisi SRE friend se pucho ki unka review kitne pages ka hota hai.",
+      "scene": "Sagar standing at a whiteboard in a small Indian office meeting room, marker in hand, sketching an incident timeline. Light blue shirt with sleeves rolled up, relaxed and curious expression, two chai cups on the table.",
+      "text": "IT leaders just ranked post-mortems dead last as a way to stop outages.\nThey may be right, but not for the reason they'd give.\n\nI don't think the review itself is what's failing. Most teams treat it the way a lot of kitchens treat a burnt pan: they wash it and never ask why it burnt.\n\nA good restaurant kitchen the morning after a bad night does a few things that map almost directly onto IT:\n\n1️⃣ The chef wants to know which step went wrong and doesn't care who did it → A blameless review names the change (\"worker_connections 1024 → 4096\"), not the engineer.\n2️⃣ The orders go back on the rail in the sequence they came in → `git log --since=\"2 days ago\" --oneline` prints one line per change, a short hash and its message. That's your timeline, already built.\n3️⃣ The recipe card gets corrected while everyone still remembers the night → In my view, a runbook that isn't edited within 48 hours never gets edited.\n4️⃣ One cook owns the fix, with a date on it → One name on one ticket. \"Team to look into it\" means nobody is looking.\n5️⃣ The notes stay short and sit on the pass, where nobody has to dig through a binder → One page: what broke, what showed up first, what changes now.\n\nThe part I haven't worked out is the holiday freeze. 46% said they froze non-emergency changes over the holidays. Maybe that prevents fires. Or maybe it just stacks the rushed dishes up for the first week of January, and the rushed patches arrive all at once. I genuinely don't know yet, and I'd rather see January's incident numbers before guessing.\n\nIf your team froze changes this year, what does your first week back actually look like?\n\n#SRE #IncidentManagement #ITOps",
+      "visual": {
+        "type": "blocks",
+        "family": "animated_timeline",
+        "animate": true,
+        "label": "Post-incident review",
+        "title": "Post-mortems ranked last among six fixes",
+        "subtitle": "PagerDuty survey, 14 Dec: run them like a kitchen",
+        "blocks": [
+          {
+            "kind": "stat",
+            "value": "9%",
+            "label": "ranked post-mortems their #1 fix"
+          },
+          {
+            "kind": "timeline",
+            "items": [
+              {
+                "time": "2-7 Dec",
+                "text": "100 US IT leaders surveyed"
+              },
+              {
+                "time": "14 Dec",
+                "text": "PagerDuty publishes: post-mortems rank last"
+              },
+              {
+                "time": "Day 1",
+                "text": "Build timeline from git log, blame the change"
+              },
+              {
+                "time": "48 hrs",
+                "text": "Runbook edited while the night is fresh"
+              },
+              {
+                "time": "Day 2",
+                "text": "One owner, one date, one page"
+              }
+            ]
+          },
+          {
+            "kind": "code",
+            "cmd": "git log --since=\"2 days ago\" --oneline",
+            "output": "One line per change: short hash, then message"
+          },
+          {
+            "kind": "callout",
+            "text": "A post-mortem nobody reads is a pan nobody scrubbed."
+          }
+        ]
+      },
+      "sources": [
+        "https://www.pagerduty.com/blog/outages/it-outages-2026-readiness-survey/"
+      ],
+      "format": "new thing + how I'd use it",
+      "image_style": "terminal",
+      "blueprint": {
+        "hook": "question_gap",
+        "body": "story_analogy",
+        "closing": "tag_friend",
+        "voice": "curious",
+        "length": "long"
+      },
+      "lane": "it_leadership",
+      "reserved_slot": [
+        "2026-12-23",
+        "09:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 988998,
+      "theme": "dark",
+      "image": "data/images/post-67-988998.jpg",
+      "media": "data/images/post-67-988998.gif"
+    },
+    {
+      "id": 68,
+      "topic": "onprem_infra",
+      "tag": "ON-PREM INFRA",
+      "status": "pending",
+      "created": "2026-12-22T17:08+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Sharewrite vCenter backup CVE",
+      "headline": "The way into vCenter: a backup folder",
+      "subline": "CVE-2026-149565 needs write access to the SMB backup share, not a login",
+      "statement": "We protect the vCenter login with MFA, then send its backups to a share nobody has checked in years.",
+      "big_number": "8.8",
+      "big_number_label": "CVSS score of vCenter SMB backup flaw",
+      "cards": [
+        {
+          "title": "CVE-2026-149565",
+          "body": "Command injection in vCenter's SMB file-based backup. CVSS 8.8, rated Important by Broadcom."
+        },
+        {
+          "title": "Way in: write access",
+          "body": "With write access to the backup share, someone can tamper with backup data so vCenter runs commands."
+        },
+        {
+          "title": "8.0 U3n",
+          "body": "Fixed build for vCenter 8.0. VCF 5.x gets an async patch to 8.0 U3n."
+        },
+        {
+          "title": "9.1.2.0100 / 9.0.2.0400",
+          "body": "Fixed 9.x builds. Broadcom added the 9.0 fix on 18 Dec in VMSA-2026-0012.1."
+        },
+        {
+          "title": "No workaround",
+          "body": "Broadcom lists none. Patch, then limit share write access to the backup account and its admins."
+        },
+        {
+          "title": "Get-SmbShareAccess",
+          "body": "Lists the accounts on a Windows SMB share and their rights (Read, Change or Full)."
+        },
+        {
+          "title": "icacls <folder>",
+          "body": "Shows the NTFS folder permissions. They decide write access too, alongside the share list."
+        },
+        {
+          "title": "Semicolon in path",
+          "body": "U3n rejects ';' in the SMB backup folder path. Scheduled backups then fail with little warning."
+        }
+      ],
+      "points": [
+        "Backup share is the way in",
+        "Check share and folder permissions",
+        "Confirm first backup after patching"
+      ],
+      "viral_tip": "Post karo 6 PM IST pe aur first comment mein Broadcom advisory VMSA-2026-0012 ka link daalo, body mein link nahi. Holiday freeze se pehle ka angle hai, isliye vSphere admins aur VMUG India ke log reply karenge.",
+      "scene": "Sagar seated at a wooden desk in a quiet IT operations room at dusk, grey crew-neck sweater, a PowerShell window open on his laptop, leaning in with a focused, calm expression",
+      "text": "Patching vCenter before the holiday freeze could leave you worse off.\nThe fix for an 8.8 bug can break scheduled backups, and they fail quietly.\n\nA few things I keep coming back to:\n\n1️⃣ Nobody audits the backup share. Teams put MFA (a second check, like an OTP) on the vCenter login, then point backups at a share someone set up once and never opened again.\n\n2️⃣ I haven't run the check yet, but I'd bet Get-SmbShareAccess -Name vcbackup lists more than the backup account and its admins. If Everyone shows up with Change or Full, that's a way in.\n\n3️⃣ Share permissions are only half of it. The folder's NTFS permissions, the file-level rules sitting under the share, also decide who can write.\n\n4️⃣ The patch has a catch of its own. Per the 8.0 U3n release notes, a semicolon in the SMB folder path makes backups fail, and scheduled ones fail quietly with nothing but a \"Backup job failed\" event. Patching vCenter and losing your backups in the process doesn't leave you any better off.\n\nBefore the holiday freeze, I'm going to check the share access and folder permissions on a vCenter backup target, then watch the first scheduled backup after U3n. I'll post what I find.\n\n#VMware #vSphere #DisasterRecovery #ITInfrastructure #DataCenter",
+      "visual": {
+        "type": "blocks",
+        "family": "mind_map",
+        "label": "VMSA-2026-0012",
+        "title": "vCenter's way in: the backup share",
+        "subtitle": "CVE-2026-149565, CVSS 8.8, fixed 17-18 December 2026",
+        "blocks": [
+          {
+            "kind": "tree",
+            "root": "Write access to SMB backup share runs commands on vCenter",
+            "branches": [
+              {
+                "label": "The flaw",
+                "leaf": "Tampered backup data makes vCenter run attacker commands"
+              },
+              {
+                "label": "Fixed builds",
+                "leaf": "8.0 U3n, 9.1.2.0100, 9.0.2.0400 (added 18 Dec)"
+              },
+              {
+                "label": "Workaround",
+                "leaf": "None listed by Broadcom, so patching is the fix"
+              },
+              {
+                "label": "Share list",
+                "leaf": "Only backup account and its admins should have write"
+              },
+              {
+                "label": "Folder permissions",
+                "leaf": "NTFS rules under the share also control writes"
+              },
+              {
+                "label": "Patch trap",
+                "leaf": "Semicolon in SMB path makes U3n backups fail quietly"
+              }
+            ]
+          },
+          {
+            "kind": "stat",
+            "value": "8.8",
+            "label": "CVSS score, rated Important by Broadcom"
+          },
+          {
+            "kind": "callout",
+            "text": "A patched vCenter with no working backup is no better off."
+          }
+        ]
+      },
+      "sources": [
+        "https://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937",
+        "https://cloudnews.tech/vmsa-2026-0012-vcenter-8-0-u3n-what-to-patch-before-christmas/",
+        "https://brandefense.io/knowledge-hub/vulnerabilities/cve-2026-149565/",
+        "https://community.veeam.com/cyber-security-space-95/vmsa-2026-0012-critical-svga-9pfs-vmxnet3-vm-escape-flaws-in-esx-workstation-and-fusion-plus-vcenter-command-injection-and-ssrf-13-cves-cvss-up-to-9-3-14567"
+      ],
+      "format": "one number",
+      "image_style": "stat",
+      "blueprint": {
+        "hook": "contrarian",
+        "body": "explain_kid",
+        "closing": "next_day",
+        "voice": "direct",
+        "length": "short"
+      },
+      "lane": "it_news",
+      "reserved_slot": [
+        "2026-12-23",
+        "18:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 540742,
+      "theme": "light",
+      "image": "data/images/post-68-540742.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -4128,14 +4381,14 @@
     ]
   },
   "paused": false,
-  "format_index": 45,
+  "format_index": 48,
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-21T19:10+05:30",
   "stats_api_blocked_at": "2026-12-21T19:10+05:30",
   "series_pos": 9,
   "nt_analysis_date": "2026-12-21",
   "nt_insights": "- The main Next Toppers YouTube channel (@nexttoppers23) has about 5.15M subscribers and 568M total views (vidIQ, 21 Dec 2026), and the brand turned 3 on 26 Nov 2026.\n- The biggest recent video is Prashant Sir's Class 10 Science Half Yearly Marathon at 4.48M views. Exam-season marathons and \"25 Most Expected Questions\" videos regularly get 2–4.5M views.\n- In the Abhay 2027 launch, the Class 10 free first classes got 2.1M–2.7M views each within about 3 weeks (1–3 Dec 2026 uploads), which shows how big launch-week traffic can get.\n- Uploads come in bursts around the school calendar (July backlogs, September half-yearlies, October sample papers, late-November batch launches), and live sessions appear to be in the evening (5 PM / 7 PM reminders).\n- Prashant Sir's ExpHub channel (12.6M subs) gets its biggest numbers from life-skills topics, like \"5 Skills to Earn Money as a Student\" at 8.16M views.",
-  "draft_counter": 17,
+  "draft_counter": 19,
   "his_messages": [
     "Next draft",
     "#38 goes on 15 dec not 14 dec",
@@ -4186,12 +4439,14 @@
     "2026-12-21:it_leadership": true,
     "2026-12-21:it_news": true,
     "2026-12-22:it_leadership": true,
-    "2026-12-22:it_news": true
+    "2026-12-22:it_news": true,
+    "2026-12-23:it_leadership": true,
+    "2026-12-23:it_news": true
   },
   "lane_index": {
-    "it_leadership": 5,
-    "it_news": 5,
+    "it_leadership": 6,
+    "it_news": 6,
     "sunday_fun": 1
   },
-  "visual_index_post": 16
+  "visual_index_post": 18
 }

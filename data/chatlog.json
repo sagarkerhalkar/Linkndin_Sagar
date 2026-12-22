@@ -1,25 +1,5 @@
 [
 {
-"t": "19 Dec 15:16",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-55-412724.jpg] 📝 Draft #55 · Funcargs Day 6 bash"
-},
-{
-"t": "19 Dec 15:16",
-"who": "bot",
-"text": "🎓 Learning series: Linux Shell Scripting from Zero, Day 6/10 · approve karo to Sun 20 Dec 13:00 ko jayega\n\nDraft #55 · Funcargs Day 6 bash\n\nLinux Shell Scripting · Day 6/10\n1 filename in, 2 files out: \"Q3 report.pdf\" became Q3 and report.pdf.\nThe fix is two characters, and you should grep your production scripts for it.\n\nFour before → after pairs:\n\n1️⃣ Same echo pasted everywhere → one function\nlog() { echo \"[$(date +%T)] $1\"; }\nlog \"backup started\" → [08:00:01] backup started\nIf you want a different format later, you change one line and every call picks it up.\n\n2️⃣ for f in $@ → for f in \"$@\"\nshow() { for f in $@; do echo \"$f\"; done; }\nshow \"Q3 report.pdf\" prints:\nQ3\nreport.pdf\nSwitch to \"$@\" and you get one line, Q3 report.pdf, because the quotes keep each argument whole.\n\n3️⃣ rm -rf \"/tmp/$1\" → check first\nCall that with no argument and it runs rm -rf \"/tmp/\", which takes everything in /tmp with it.\n[ $# -eq 0 ] && { echo \"usage: clean <dir>\"; return 1; }\n$# is the argument count, so when it's zero the function prints usage and stops.\n\n4️⃣ name=test → local name=test\nname=prod\nset_env() { name=test; }\nset_env; echo $name → test\nAdd local inside the function and it prints prod. Without it, the function quietly overwrites a variable the rest of your script depends on.\n\nIn 2 and 3 the logic is fine and the input is what breaks it: a space in a filename, an argument nobody passed. If you have scripts running in production, grep them for an unquoted $@.\n\nDay 7: Text superpowers"
-},
-{
-"t": "19 Dec 15:41",
-"who": "sagar",
-"text": "[tapped button] approve:55"
-},
-{
-"t": "19 Dec 15:41",
-"who": "bot",
-"text": "✅ Scheduled:\n#55 Linux Shell Scripting Day 6 → Sun 20 Dec 13:00"
-},
-{
 "t": "19 Dec 17:00",
 "who": "bot",
 "text": "🔍 Post analysis #51 Firstshift breach hours chat\n\n*Hinglish summary: Hook strong hai, AWS command useful hai, lekin \"prediction\" format thoda kamzor hai aur hashtags zyada generic hain.*\n\n## Score\n- **Hook: 8/10.** Two dated, sourced numbers create real urgency. \"81 servers in under 13 hours\" is the stronger line, so lead with it.\n- **Value: 8/10.** A real command plus an honest caveat (open connections can survive the swap). Rare and useful.\n- **Originality: 7/10.** \"Outside experts are the second shift\" is a fresh frame. The junior-chat format is familiar.\n- **Reach potential: 6/10.** It is CLI-heavy for the CTO audience, and the closing question is good but narrow.\n\n## What worked\n- The 2 am authority question is the real insight. It is a leadership issue, not a tooling issue.\n- Admitting the limitation builds trust with senior readers.\n- Labelling the chat as an illustration is honest.\n\n## What to improve\n- The post is tagged \"prediction\", but it makes no prediction. Add one, for example: \"By mid-2027, more teams will pre-approve on-call isolation.\"\n- Name the fix for the caveat. Add a stateless NACL deny, or switch to an allow-all security group first so connections become untracked, then move to the empty one.\n- Put the Reuters and Infrawatch links in the first comment. Specific numbers invite fact-checks.\n\n## Hashtags\nNine is too many, and #Technology, #Leadership and #AI are too broad. Use 5: **#IncidentResponse #CloudSecurity #AWS #SRE #CTO**.\n\n## Next post idea\n**\"T"
@@ -598,5 +578,25 @@
 "t": "22 Dec 13:08",
 "who": "bot",
 "text": "✅ #66 pehle se scheduled hai: Wed 23 Dec 13:00"
+},
+{
+"t": "22 Dec 17:04",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-67-988998.gif] 📝 Draft #67 · Burntpan post-mortem survey · 🎬 Animated GIF"
+},
+{
+"t": "22 Dec 17:04",
+"who": "bot",
+"text": "🗓️ It Leadership · approve karo to Wed 23 Dec 09:00 ko jayega.\n\nDraft #67 · Burntpan post-mortem survey\n\nIT leaders just ranked post-mortems dead last as a way to stop outages.\nThey may be right, but not for the reason they'd give.\n\nI don't think the review itself is what's failing. Most teams treat it the way a lot of kitchens treat a burnt pan: they wash it and never ask why it burnt.\n\nA good restaurant kitchen the morning after a bad night does a few things that map almost directly onto IT:\n\n1️⃣ The chef wants to know which step went wrong and doesn't care who did it → A blameless review names the change (\"worker_connections 1024 → 4096\"), not the engineer.\n2️⃣ The orders go back on the rail in the sequence they came in → `git log --since=\"2 days ago\" --oneline` prints one line per change, a short hash and its message. That's your timeline, already built.\n3️⃣ The recipe card gets corrected while everyone still remembers the night → In my view, a runbook that isn't edited within 48 hours never gets edited.\n4️⃣ One cook owns the fix, with a date on it → One name on one ticket. \"Team to look into it\" means nobody is looking.\n5️⃣ The notes stay short and sit on the pass, where nobody has to dig through a binder → One page: what broke, what showed up first, what changes now.\n\nThe part I haven't worked out is the holiday freeze. 46% said they froze non-emergency changes over the holidays. Maybe that prevents fires. Or maybe it just stacks the rushed dishes up for the first week "
+},
+{
+"t": "22 Dec 17:08",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-68-540742.jpg] 📝 Draft #68 · Sharewrite vCenter backup CVE"
+},
+{
+"t": "22 Dec 17:08",
+"who": "bot",
+"text": "🗓️ It News · approve karo to Wed 23 Dec 18:00 ko jayega.\n\nDraft #68 · Sharewrite vCenter backup CVE\n\nPatching vCenter before the holiday freeze could leave you worse off.\nThe fix for an 8.8 bug can break scheduled backups, and they fail quietly.\n\nA few things I keep coming back to:\n\n1️⃣ Nobody audits the backup share. Teams put MFA (a second check, like an OTP) on the vCenter login, then point backups at a share someone set up once and never opened again.\n\n2️⃣ I haven't run the check yet, but I'd bet Get-SmbShareAccess -Name vcbackup lists more than the backup account and its admins. If Everyone shows up with Change or Full, that's a way in.\n\n3️⃣ Share permissions are only half of it. The folder's NTFS permissions, the file-level rules sitting under the share, also decide who can write.\n\n4️⃣ The patch has a catch of its own. Per the 8.0 U3n release notes, a semicolon in the SMB folder path makes backups fail, and scheduled ones fail quietly with nothing but a \"Backup job failed\" event. Patching vCenter and losing your backups in the process doesn't leave you any better off.\n\nBefore the holiday freeze, I'm going to check the share access and folder permissions on a vCenter backup target, then watch the first scheduled backup after U3n. I'll post what I find.\n\n#VMware #vSphere #DisasterRecovery #ITInfrastructure #DataCenter\n\nSources:\nhttps://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937\nhttps://cloudnews.tech/vmsa-2026-0"
 }
 ]

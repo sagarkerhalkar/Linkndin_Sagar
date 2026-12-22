@@ -27,7 +27,7 @@ He gave all of this feedback himself, over many messages. Never forget any of it
 - No "cheap AI" or ChatGPT tone: no stock phrases, no fake drama, no motivational filler, no marketing
   ("repost", "follow", "save this"), no childish analogies.
 - Creator format: a strong hook, a scannable list (✅ or 1️⃣ 2️⃣ 3️⃣), one punchy line, ONE specific question,
-  then 8-12 hashtags (global + niche).
+  then 3-5 focused hashtags (no generic #Technology #Innovation).
 
 ## Unique every time
 - Every post must be clearly different from his recent posts: a new hook, a new structure, new examples.

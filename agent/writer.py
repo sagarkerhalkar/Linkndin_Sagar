@@ -39,9 +39,8 @@ These make text read as cheap AI. Never use them:
 Format (modelled on the posts he admires from top DevOps/IT creators): a strong first line, 1-2 short lines of
 context, then the meat as a scannable list when it fits (✅ checklist lines, 1️⃣ 2️⃣ 3️⃣ numbered steps, or
 "X → what it does" lines; 4-8 items, each one concrete), then one punchy line, then ONE specific question.
-120-260 words unless the format says otherwise. Emojis only as list markers, never decoration. End as instructed, then one line of 8-12 hashtags mixing global reach tags
-(#Technology #AI #Leadership #DigitalTransformation #Innovation), executive tags (#CTO #CIO #TechLeadership) and
-niche tags people follow (#DevOps #Kubernetes #CloudComputing #Linux #CyberSecurity #ITInfrastructure ...).
+120-260 words unless the format says otherwise. Emojis only as list markers, never decoration. End as instructed, then one line of 3-5 focused niche hashtags people follow (#DevOps #Kubernetes #Linux #CyberSecurity ...),
+never generic ones like #Technology #Innovation #Leadership.
 No links in the body.
 
 No finance topics (he asked): no budgets, cost-cutting, FinOps, CFO/finance-team conversations, pricing or
@@ -336,16 +335,26 @@ TOPIC_TAGS = {
 }
 
 
-def ensure_hashtags(text, topic_key, minimum=8):
-    """Make sure the post has at least 8 hashtags (global + niche) for reach."""
-    have = re.findall(r"#\w+", text)
-    low = {h.lower() for h in have}
-    extra = [t for t in TOPIC_TAGS.get(topic_key, []) + GLOBAL_TAGS if t.lower() not in low]
-    need = max(0, minimum - len(have))
-    if not need:
-        return text
-    add = " ".join(extra[:need])
-    return text.rstrip() + ("\n\n" if not have else " ") + add
+def ensure_hashtags(text, topic_key, minimum=3, maximum=5):
+    """3-5 focused hashtags (LinkedIn treats long generic tag lines as spammy). Generic ones are dropped first."""
+    lines = text.rstrip().split("\n")
+    tag_line = lines[-1] if lines and re.fullmatch(r"(\s*#\w+\s*)+", lines[-1]) else ""
+    body = "\n".join(lines[:-1] if tag_line else lines).rstrip()
+    tags = re.findall(r"#\w+", tag_line)
+    generic = {t.lower() for t in GLOBAL_TAGS}
+    tags = [t for t in tags if t.lower() not in generic] + [t for t in tags if t.lower() in generic]
+    in_body = {t.lower() for t in re.findall(r"#\w+", body)}
+    seen, keep = set(in_body), []
+    for t in tags + TOPIC_TAGS.get(topic_key, []):
+        if t.lower() not in seen and len(keep) + len(in_body) < maximum:
+            keep.append(t)
+            seen.add(t.lower())
+    if len(keep) + len(in_body) < minimum:
+        for t in GLOBAL_TAGS:
+            if t.lower() not in seen and len(keep) + len(in_body) < minimum:
+                keep.append(t)
+                seen.add(t.lower())
+    return body + ("\n\n" + " ".join(keep) if keep else "")
 
 
 CONTENT = {"bp": None, "banned": []}  # set by main per draft: blueprint (content.py) + phrases that already repeat
@@ -431,10 +440,10 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
                      "Name it, put the source URL in sources, and give his own take on it. If nothing real is found, "
                      "use a specific moment from his own work instead. Never write generic evergreen advice.")
     if CONTENT.get("bp") and not previous:
-        parts.append(f"Use {random.choice([5, 6, 7, 8])} hashtags: niche ones that fit THIS post, not the same set as "
+        parts.append(f"Use {random.choice([3, 4, 5])} hashtags: niche ones that fit THIS post, not the same set as "
                      "last time, never #Technology #Innovation #Leadership.")
     else:
-        parts.append(random.choice(ENDINGS) + f" Use {random.choice([8, 9, 10, 11, 12])} hashtags (global + niche mix).")
+        parts.append(random.choice(ENDINGS) + " Use 3-5 focused hashtags.")
     if not previous:
         parts += _content_rules()
         fmt = None  # the blueprint replaces the old fixed format list
@@ -627,8 +636,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         f"First line exactly: \"{short} · Day {ep}/{total}\". Second line: the hook (specific, surprising, true).",
         (f"Last line before hashtags: one short line on what Day {ep + 1} covers ({next_topic.split(':')[0]})."
          if next_topic else "This is the last episode: one closing line on what to learn next."),
-        "8-12 hashtags with global reach (#Linux #DevOps #ShellScripting #Bash #SysAdmin #CloudComputing "
-        "#LearnDevOps #TechCareers #SoftwareEngineering ... as relevant).",
+        "3-5 focused hashtags (#Linux #Bash #ShellScripting #DevOps ... as relevant).",
         "For the image (a cheat-sheet infographic): headline = a sharp title for this episode (max 6 words); subline = "
         "one line on what it covers; cards = 8 cards, each a real command/pattern from this episode and exactly what "
         "it does. Every command must be correct for bash on Linux. points = 3 of those commands.",
@@ -661,7 +669,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         pass
     data["text"] = scrub_repeats(viral_hook(data["text"]))
     data = ensure_visual(data, visual)
-    data["text"] = ensure_hashtags(respectful(data["text"]), "devops_tools", minimum=6)
+    data["text"] = ensure_hashtags(respectful(data["text"]), "devops_tools")
     for k in ("sources", "points"):
         data.setdefault(k, [])
     data.setdefault("subline", "")

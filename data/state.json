@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569636,
+  "telegram_offset": 83569638,
   "next_id": 69,
   "topic_index": 40,
   "drafts": [
@@ -4092,9 +4092,9 @@
       "id": 68,
       "topic": "onprem_infra",
       "tag": "ON-PREM INFRA",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-22T17:08+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-23",
       "feedback": [],
       "subject": "Sharewrite vCenter backup CVE",
       "headline": "The way into vCenter: a backup folder",
@@ -4208,14 +4208,11 @@
         "length": "short"
       },
       "lane": "it_news",
-      "reserved_slot": [
-        "2026-12-23",
-        "18:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 540742,
       "theme": "light",
-      "image": "data/images/post-68-540742.jpg"
+      "image": "data/images/post-68-540742.jpg",
+      "scheduled_time": "18:00"
     }
   ],
   "last_reminder_date": null,
@@ -4248,7 +4245,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 50,
+      "approved": 51,
       "rejected": 25
     }
   },

@@ -1,30 +1,5 @@
 [
 {
-"t": "19 Dec 17:03",
-"who": "bot",
-"text": "🗓️ It Leadership · approve karo to Sun 20 Dec 09:00 ko jayega.\n\nDraft #56 · Seqcheck Abhay live stream\n\nA live class can die 20 minutes in and our health check would still say fine.\nNo ticket, no alert. Just a teacher talking to a shrinking room.\n\nIf that happened 20 minutes into a class, students wouldn't raise a ticket. They'd refresh a couple of times and give up, and the teacher would keep talking to a shrinking room without knowing it. Every 5th class in this batch is a doubt-solving session, which is exactly where lost minutes hurt most.\n\nThe check I trust more uses the playlist file (.m3u8) a live stream publishes. It lists short video pieces, and a counter in it goes up for as long as the stream is alive:\n\ncurl -s <stream>/index.m3u8 | grep MEDIA-SEQUENCE\n#EXT-X-MEDIA-SEQUENCE:4812\n\n(4812 is just an example.) Run it again 15 seconds later. If it still says 4812, no new video is arriving, even though the page loads fine.\n\nI considered a headless browser that actually plays the video. It's closer to what a student sees, but it's heavier and slower, and it breaks every time someone changes the player screen. Two curl calls are cheap enough to run every minute, so I went with those.\n\nThe counter has a limit, though. It proves video pieces are being produced. It can't tell me whether the teacher's mic is on.\n\nSo for now, I read a 200 as \"the door is open\" and nothing more. During a 90-minute live class, the only green signal I accept is a counter that keeps moving.\n\n#LiveS"
-},
-{
-"t": "19 Dec 17:07",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-57-84749.gif] 📝 Draft #57 · Vitekeys token rotation view · 🎬 Animated GIF"
-},
-{
-"t": "19 Dec 17:07",
-"who": "bot",
-"text": "🗓️ It News · approve karo to Sun 20 Dec 18:00 ko jayega.\n\nDraft #57 · Vitekeys token rotation view\n\nBefore: a hit dev laptop meant rotating AWS keys.\nNow: the payload went for Claude Code and Codex tokens first, and I rarely see those on a rotation list.\n\nWhat I keep getting asked is when a laptop that ran a vulnerable version counts as clean again.\n\nStart with exposure. A dev server is only reachable if it was started with --host, the flag that opens it to the network. The first thing I'd run is ss -ltnp | grep 5173. If you see 127.0.0.1:5173, only that laptop can reach it. If you see *:5173, anyone on the network can.\n\nUpgrading is the easy half. Help Net Security reports the implants took .env files, kubeconfigs, and Claude Code and Codex tokens, and none of those stop working because you bumped Vite.\n\nThe AI tokens worry me most. Researchers say the payload went for them first, yet I rarely see them on a rotation list next to AWS keys. A kubeconfig at least has an owner who knows how to revoke it.\n\nSo who on your team actually revokes AI tool tokens today? If you think I've got this wrong, one line on why is plenty.\n\n#CyberSecurity #DevSecOps #SecretsManagement #InfoSec #ZeroTrust #Technology #Innovation #Leadership\n\nSources:\nhttps://helpnetsecurity.com/2026/12/15/cve-2026-140097-vite-dev-server-vulnerability-exploited\nhttps://www.securityweek.com/critical-vite-vulnerability-exploited-before-cve-publication\nhttps://thecybersecguru.com/news/vite-cve-2026-140097-sw-rpc-cred"
-},
-{
-"t": "19 Dec 17:10",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-58-98207.pdf] 📝 Draft #58 · Floorcount Linux 7.4 AI triage · 🎞️ Swipeable carousel (PDF)"
-},
-{
-"t": "19 Dec 17:10",
-"who": "bot",
-"text": "🗓️ Sunday Fun · approve karo to Sun 20 Dec 11:00 ko jayega.\n\nDraft #58 · Floorcount Linux 7.4 AI triage\n\nLinus's \"just delete it\" answer to AI bug reports won't make it past January.\nThe kernel's own git log shows why.\n\nThe numbers explain why he's tired. By Linus's own count, almost 20,000 commits landed in the 7.4 merge window (the two weeks when new code is allowed in), more than any merge window before it. XenoSpectrum then counted how many commits in the official repo carry an \"Assisted-by:\" line, the note saying an AI helped. If you want to check their figures on any clone, these are the two commands I'd use, with the numbers they return:\n\ngit log --no-merges --oneline v7.3..v7.4-rc1 | wc -l\n18591\ngit log --no-merges -i --grep='^Assisted-by:' --oneline v7.3..v7.4-rc1 | wc -l\n3008\n\nThat's 16.2%, up from 8.2% in 7.3, and it undercounts. Since 3 August the tag just says \"Assisted-by: LLM\" without naming the model. The rule that made people add it at all left mainline on 20 October, in the middle of that same merge window. Treat 16.2% as a floor.\n\nOn triage, my view is that an AI finding a bug shouldn't move the report up the queue, and it shouldn't get the report deleted either. If I were sorting, a report with a reproducer (steps that make the bug happen again) and a tested patch would go in today's pile. One that's only a model's guess would wait behind the human reports, however alarming its wording. Deleting AI reports gets you through a two-week holiday. At 3,008 tagg"
-},
-{
 "t": "19 Dec 17:10",
 "who": "sagar",
 "text": "[tapped button] reject:56"
@@ -598,5 +573,30 @@
 "t": "22 Dec 17:10",
 "who": "bot",
 "text": "✅ Scheduled:\n#67 Burntpan post-mortem survey → Wed 23 Dec 09:00"
+},
+{
+"t": "22 Dec 17:11",
+"who": "sagar",
+"text": "[tapped button] approve:68"
+},
+{
+"t": "22 Dec 17:11",
+"who": "bot",
+"text": "✅ Scheduled:\n#68 Sharewrite vCenter backup CVE → Wed 23 Dec 18:00"
+},
+{
+"t": "22 Dec 17:11",
+"who": "sagar",
+"text": "[tapped button] approve:68"
+},
+{
+"t": "22 Dec 17:11",
+"who": "bot",
+"text": "✅ #68 pehle se scheduled hai: Wed 23 Dec 18:00"
+},
+{
+"t": "22 Dec 17:11",
+"who": "bot",
+"text": "⚠️ Error: ('Connection aborted.', ConnectionResetError(104, 'Connection reset by peer'))"
 }
 ]

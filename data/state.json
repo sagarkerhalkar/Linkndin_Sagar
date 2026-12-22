@@ -3155,7 +3155,8 @@
       "posted_at": "2026-12-20T09:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 60,
@@ -3428,7 +3429,10 @@
       "media": "data/images/post-61-665438.pdf",
       "scheduled_time": "09:00",
       "posted_urn": "urn:li:ugcPost:7540619598530940928",
-      "posted_at": "2026-12-21T09:00+05:30"
+      "posted_at": "2026-12-21T09:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 62,
@@ -3653,7 +3657,7 @@
       "id": 64,
       "topic": "nexttoppers",
       "tag": "NEXT TOPPERS",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-21T17:02+05:30",
       "scheduled_date": "2026-12-22",
       "feedback": [],
@@ -3750,7 +3754,9 @@
       "photo_seed": 399084,
       "theme": "light",
       "image": "data/images/post-64-399084.jpg",
-      "scheduled_time": "09:00"
+      "scheduled_time": "09:00",
+      "posted_urn": "urn:li:share:7540981957417996288",
+      "posted_at": "2026-12-22T09:00+05:30"
     },
     {
       "id": 65,

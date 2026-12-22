@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569635,
+  "telegram_offset": 83569636,
   "next_id": 69,
   "topic_index": 40,
   "drafts": [
@@ -3971,9 +3971,9 @@
       "id": 67,
       "topic": "it_leadership_ops",
       "tag": "IT OPERATIONS LEADERSHIP",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-22T17:04+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-23",
       "feedback": [],
       "subject": "Burntpan post-mortem survey",
       "headline": "Post-mortems ranked last. I think they're run badly.",
@@ -4081,15 +4081,12 @@
         "length": "long"
       },
       "lane": "it_leadership",
-      "reserved_slot": [
-        "2026-12-23",
-        "09:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 988998,
       "theme": "dark",
       "image": "data/images/post-67-988998.jpg",
-      "media": "data/images/post-67-988998.gif"
+      "media": "data/images/post-67-988998.gif",
+      "scheduled_time": "09:00"
     },
     {
       "id": 68,
@@ -4251,7 +4248,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 49,
+      "approved": 50,
       "rejected": 25
     }
   },

@@ -1,15 +1,5 @@
 [
 {
-"t": "19 Dec 17:00",
-"who": "bot",
-"text": "🔍 Post analysis #51 Firstshift breach hours chat\n\n*Hinglish summary: Hook strong hai, AWS command useful hai, lekin \"prediction\" format thoda kamzor hai aur hashtags zyada generic hain.*\n\n## Score\n- **Hook: 8/10.** Two dated, sourced numbers create real urgency. \"81 servers in under 13 hours\" is the stronger line, so lead with it.\n- **Value: 8/10.** A real command plus an honest caveat (open connections can survive the swap). Rare and useful.\n- **Originality: 7/10.** \"Outside experts are the second shift\" is a fresh frame. The junior-chat format is familiar.\n- **Reach potential: 6/10.** It is CLI-heavy for the CTO audience, and the closing question is good but narrow.\n\n## What worked\n- The 2 am authority question is the real insight. It is a leadership issue, not a tooling issue.\n- Admitting the limitation builds trust with senior readers.\n- Labelling the chat as an illustration is honest.\n\n## What to improve\n- The post is tagged \"prediction\", but it makes no prediction. Add one, for example: \"By mid-2027, more teams will pre-approve on-call isolation.\"\n- Name the fix for the caveat. Add a stateless NACL deny, or switch to an allow-all security group first so connections become untracked, then move to the empty one.\n- Put the Reuters and Infrawatch links in the first comment. Specific numbers invite fact-checks.\n\n## Hashtags\nNine is too many, and #Technology, #Leadership and #AI are too broad. Use 5: **#IncidentResponse #CloudSecurity #AWS #SRE #CTO**.\n\n## Next post idea\n**\"T"
-},
-{
-"t": "19 Dec 17:03",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-56-956207.jpg] 📝 Draft #56 · Seqcheck Abhay live stream"
-},
-{
 "t": "19 Dec 17:03",
 "who": "bot",
 "text": "🗓️ It Leadership · approve karo to Sun 20 Dec 09:00 ko jayega.\n\nDraft #56 · Seqcheck Abhay live stream\n\nA live class can die 20 minutes in and our health check would still say fine.\nNo ticket, no alert. Just a teacher talking to a shrinking room.\n\nIf that happened 20 minutes into a class, students wouldn't raise a ticket. They'd refresh a couple of times and give up, and the teacher would keep talking to a shrinking room without knowing it. Every 5th class in this batch is a doubt-solving session, which is exactly where lost minutes hurt most.\n\nThe check I trust more uses the playlist file (.m3u8) a live stream publishes. It lists short video pieces, and a counter in it goes up for as long as the stream is alive:\n\ncurl -s <stream>/index.m3u8 | grep MEDIA-SEQUENCE\n#EXT-X-MEDIA-SEQUENCE:4812\n\n(4812 is just an example.) Run it again 15 seconds later. If it still says 4812, no new video is arriving, even though the page loads fine.\n\nI considered a headless browser that actually plays the video. It's closer to what a student sees, but it's heavier and slower, and it breaks every time someone changes the player screen. Two curl calls are cheap enough to run every minute, so I went with those.\n\nThe counter has a limit, though. It proves video pieces are being produced. It can't tell me whether the teacher's mic is on.\n\nSo for now, I read a 200 as \"the door is open\" and nothing more. During a 90-minute live class, the only green signal I accept is a counter that keeps moving.\n\n#LiveS"
@@ -598,5 +588,15 @@
 "t": "22 Dec 17:08",
 "who": "bot",
 "text": "🗓️ It News · approve karo to Wed 23 Dec 18:00 ko jayega.\n\nDraft #68 · Sharewrite vCenter backup CVE\n\nPatching vCenter before the holiday freeze could leave you worse off.\nThe fix for an 8.8 bug can break scheduled backups, and they fail quietly.\n\nA few things I keep coming back to:\n\n1️⃣ Nobody audits the backup share. Teams put MFA (a second check, like an OTP) on the vCenter login, then point backups at a share someone set up once and never opened again.\n\n2️⃣ I haven't run the check yet, but I'd bet Get-SmbShareAccess -Name vcbackup lists more than the backup account and its admins. If Everyone shows up with Change or Full, that's a way in.\n\n3️⃣ Share permissions are only half of it. The folder's NTFS permissions, the file-level rules sitting under the share, also decide who can write.\n\n4️⃣ The patch has a catch of its own. Per the 8.0 U3n release notes, a semicolon in the SMB folder path makes backups fail, and scheduled ones fail quietly with nothing but a \"Backup job failed\" event. Patching vCenter and losing your backups in the process doesn't leave you any better off.\n\nBefore the holiday freeze, I'm going to check the share access and folder permissions on a vCenter backup target, then watch the first scheduled backup after U3n. I'll post what I find.\n\n#VMware #vSphere #DisasterRecovery #ITInfrastructure #DataCenter\n\nSources:\nhttps://support.broadcom.com/web/ecx/support-content-notification/-/external/content/SecurityAdvisories/0/39937\nhttps://cloudnews.tech/vmsa-2026-0"
+},
+{
+"t": "22 Dec 17:10",
+"who": "sagar",
+"text": "[tapped button] approve:67"
+},
+{
+"t": "22 Dec 17:10",
+"who": "bot",
+"text": "✅ Scheduled:\n#67 Burntpan post-mortem survey → Wed 23 Dec 09:00"
 }
 ]

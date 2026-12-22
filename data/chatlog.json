@@ -1,10 +1,5 @@
 [
 {
-"t": "18 Dec 16:51",
-"who": "bot",
-"text": "✅ Scheduled:\n#53 Mergetree Copilot switch decision → Sat 19 Dec 09:00"
-},
-{
 "t": "18 Dec 17:00",
 "who": "bot",
 "text": "🚀 Posted on LinkedIn: #51 Firstshift breach hours chat\nhttps://www.linkedin.com/feed/update/urn:li:share:7539653219451396097/"
@@ -598,5 +593,10 @@
 "t": "22 Dec 09:00",
 "who": "bot",
 "text": "🔍 Post analysis #61 Revokegap shared agent keys\n\n*Hinglish summary: Post solid hai, honest caveats strong hain, but the stat ko setup chahiye aur hashtags bahut zyada hain.*\n\n## Score\n- **Hook: 7/10.** The contrarian quote plus \"3x\" works. \"The fix wasn't what I expected\" is a familiar teaser line.\n- **Value: 8/10.** The real CLI command and the OIDC one-hour token example give readers something they can use today.\n- **Originality: 8/10.** \"Shared keys cause the missing owner, not the other way round\" is a fresh take.\n- **Reach potential: 6/10.** It is niche, posted in holiday week, and tagged with 12 hashtags.\n\n## What worked\n- The \"changed my mind\" format feels real. You show your old view, the new one and an open question.\n- You admit the data's limits: RSA is a vendor, the answers are self-reported, and better-run firms may simply do everything better. This builds trust with senior readers.\n- The example of two bots and three people on one GitHub token makes the problem easy to picture.\n- The closing questions invite thoughtful comments.\n\n## What to improve\n- \"Only 21.4% of firms are in that fast group\" arrives before you name the RSA study or define \"fast.\" Cite the study in one clean line first.\n- The counterpoint about 40 keys to rotate weakens your own thesis. Add one line on how you resolve it, for example: \"own identity, short-lived credentials.\"\n- A photo adds little here. A simple diagram comparing a shared token with per-agent identities would get more saves.\n\n##"
+},
+{
+"t": "22 Dec 11:00",
+"who": "bot",
+"text": "📊 #58 \"Floorcount Linux 7.4 AI triage\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 58 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
 }
 ]

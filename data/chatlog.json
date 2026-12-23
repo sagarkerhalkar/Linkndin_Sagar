@@ -1,15 +1,5 @@
 [
 {
-"t": "19 Dec 17:17",
-"who": "bot",
-"text": "✅ #59 pehle se scheduled hai: Sun 20 Dec 09:00"
-},
-{
-"t": "19 Dec 18:00",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #54 Boostcheck MANA driver line\nhttps://www.linkedin.com/feed/update/urn:li:share:7540030695616909312/"
-},
-{
 "t": "19 Dec 18:00",
 "who": "bot",
 "text": "🔍 Post analysis #52 Kubernetes 1.38 simple\n\n**Hinglish summary:** Timely aur useful post hai, but hook generic hai aur swap wali warning adhoori hai.\n\n## Score\n- **Hook: 5/10.** \"K8s 1.38 is out, 69 changes\" reads like a changelog. The real hook (resize without restart) is buried.\n- **Value: 7/10.** The YAML snippet and plain explanation are helpful. The swap line says \"read it\" but not what changed.\n- **Originality: 5/10.** Most people post release roundups this week. Your angle of \"the one I'd check first\" helps a little.\n- **Reach potential: 6/10.** The topic is timely and has a clear closing question, but the opening won't stop the scroll.\n\n## What worked\n- You picked one feature instead of listing all 69.\n- The YAML is short and readable.\n- The closing question invites real practitioner debate.\n\n## What to improve\n- Open with the pain: *\"Resizing a Pod used to mean restarting it. Not anymore.\"*\n- Explain the swap change in one line, or drop it.\n- Add requests, not just limits. Seniors will notice they are missing.\n- The `kubectl get nodes` block adds little. Use the space for a resize command instead.\n- No analytics exist for this post or your others, so no comparison is possible.\n\n## Hashtags\nTen is too many. #Technology, #TechNews and #CloudComputing are broad and add noise. Use 4–5 instead: **#Kubernetes #DevOps #SRE #PlatformEngineering #CloudNative**.\n\n## Next post idea\n**\"I resized a running Pod's CPU. Restart count: 0.\"** Run a live demo on a 1.38 cluster: apply p"
@@ -598,5 +588,15 @@
 "t": "23 Dec 13:02",
 "who": "bot",
 "text": "🎓 Learning series: Linux Shell Scripting from Zero, Day 10/10 · approve karo to Thu 24 Dec 13:00 ko jayega\n\nDraft #69 · Pipefail safe scripts Day10\n\nLinux Shell Scripting · Day 10/10\nIn 12 months, AI will write most of your bash scripts. It will also write this bug.\nA cron backup that reported success and saved an empty 20-byte file.\n\nThe script:\nmysqldump shop | gzip > shop.sql.gz\n\nThe log:\nmysqldump: Got error: 1045: Access denied for user 'backup'@'localhost' (using password: YES) when trying to connect\n\nCron still thinks everything went fine. Here's how I traced it:\n\n1️⃣ Check the exit code\necho $? → 0\nA pipeline (commands joined by |) returns the exit code of its LAST command only. gzip compressed nothing without complaint, so 0.\n\n2️⃣ Check every stage of the pipe\necho \"${PIPESTATUS[@]}\" → 2 0\nmysqldump exited with 2, and gzip swallowed it.\n\n3️⃣ Check the file\nls -l shows 20 bytes. That's an empty gzip, a sealed envelope with no letter in it.\n\nThe fix is one line at the top of the script:\nset -euo pipefail\n-e → stop at the first failing command\n-u → stop on an unset variable: \"./backup.sh: line 3: DB_NAME: unbound variable\"\n-o pipefail → the pipe fails if any stage fails\n\nI add two habits on top of that:\n✅ Quote variables: \"$OUT\", not $OUT. Unquoted, /srv/old builds splits into two words and rm gets two targets.\n✅ Run shellcheck backup.sh. It flags unquoted variables as SC2086 before they ever reach a server.\n\nThere's a gap you should know about. set -e doesn't fire for "
+},
+{
+"t": "23 Dec 13:03",
+"who": "sagar",
+"text": "[tapped button] approve:69"
+},
+{
+"t": "23 Dec 13:03",
+"who": "bot",
+"text": "✅ Scheduled:\n#69 Linux Shell Scripting Day 10 → Thu 24 Dec 13:00"
 }
 ]

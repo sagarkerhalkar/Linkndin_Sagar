@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569638,
+  "telegram_offset": 83569639,
   "next_id": 70,
   "topic_index": 40,
   "drafts": [
@@ -4236,9 +4236,9 @@
       "id": 69,
       "topic": "devops_tools",
       "tag": "LINUX SHELL SCRIPTING FROM ZERO · DAY 10",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-23T13:02+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-24",
       "feedback": [],
       "subject": "Pipefail safe scripts Day10",
       "headline": "Your Backup Said Success. 20 Bytes.",
@@ -4355,14 +4355,11 @@
         "total": 10,
         "pos": 9
       },
-      "reserved_slot": [
-        "2026-12-24",
-        "13:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 612086,
       "theme": "dark",
-      "image": "data/images/post-69-612086.jpg"
+      "image": "data/images/post-69-612086.jpg",
+      "scheduled_time": "13:00"
     }
   ],
   "last_reminder_date": null,
@@ -4395,7 +4392,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 51,
+      "approved": 52,
       "rejected": 25
     }
   },

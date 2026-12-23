@@ -2,16 +2,6 @@
 {
 "t": "20 Dec 13:27",
 "who": "bot",
-"text": "✅ Scheduled:\n#60 Linux Shell Scripting Day 7 → Mon 21 Dec 13:00"
-},
-{
-"t": "20 Dec 13:27",
-"who": "sagar",
-"text": "[tapped button] approve:60"
-},
-{
-"t": "20 Dec 13:27",
-"who": "bot",
 "text": "✅ #60 pehle se scheduled hai: Mon 21 Dec 13:00"
 },
 {
@@ -598,5 +588,15 @@
 "t": "23 Dec 17:07",
 "who": "bot",
 "text": "✅ Scheduled:\n#71 Oracle24Shell listener exposure view → Thu 24 Dec 18:00"
+},
+{
+"t": "23 Dec 17:19",
+"who": "sagar",
+"text": "[tapped button] approve:71"
+},
+{
+"t": "23 Dec 17:19",
+"who": "bot",
+"text": "✅ #71 pehle se scheduled hai: Thu 24 Dec 18:00"
 }
 ]

@@ -1,15 +1,5 @@
 [
 {
-"t": "19 Dec 17:14",
-"who": "sagar",
-"text": "[tapped button] approve:58"
-},
-{
-"t": "19 Dec 17:15",
-"who": "bot",
-"text": "✅ Scheduled:\n#58 Floorcount Linux 7.4 AI triage → Sun 20 Dec 11:00"
-},
-{
 "t": "19 Dec 17:16",
 "who": "sagar",
 "text": "[tapped button] approve:59"
@@ -598,5 +588,15 @@
 "t": "23 Dec 09:00",
 "who": "bot",
 "text": "🔍 Post analysis #64 Launchpeak Abhay capacity prediction\n\n**Hinglish summary:** Hook solid hai aur insight real hai, bas \"I'd\" wali hedging aur generic hashtags reach ko kam kar rahe hain.\n\n## Score\n- **Hook: 8/10.** \"2.1M views… wrong number to plan around\" sets up a clear contrast. The math checks out, which builds trust.\n- **Value: 7/10.** \"YouTube carries video, you own login/OTP/enrolment\" is a sharp, usable insight. The k6 line is concrete.\n- **Originality: 8/10.** The synchronized board-exam launch window is an angle few people outside Indian edtech know about.\n- **Reach potential: 6/10.** The India-specific framing and the hedged claims limit global shares.\n\n## What worked\n- Specific numbers in line one.\n- It names exactly what breaks (OTP, sign-in), not just \"infra.\"\n- It ends with a real technical question (unique users vs. requests per user) that invites expert replies.\n- The ownership and rollback point adds a people angle that SREs respect.\n\n## What to improve\n- \"I'm treating launch week as its own plan\" conflicts with \"I'd load test.\" Did you run it? Say so, or say \"next launch I will.\"\n- Add one global parallel, such as ticket drops or flash sales, so non-Indian readers relate.\n- Mention the SMS/OTP provider rate limit. It's often the real bottleneck and a strong detail.\n\n## Hashtags\nEight is too many. #Innovation, #Leadership and #Technology are noise. Keep about 4–5: **#SRE #LoadTesting #CapacityPlanning #EdTech #PlatformEngineering**. #NextToppers is fine fo"
+},
+{
+"t": "23 Dec 13:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #66 Cronquiet beliefs Day 9\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7541404748386684928/"
+},
+{
+"t": "23 Dec 13:00",
+"who": "bot",
+"text": "📊 #60 \"Uniqsort adjacent duplicates trap\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 60 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
 }
 ]

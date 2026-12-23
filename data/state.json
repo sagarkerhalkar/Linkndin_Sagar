@@ -3438,7 +3438,8 @@
       "posted_at": "2026-12-21T09:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 62,
@@ -3767,7 +3768,10 @@
       "image": "data/images/post-64-399084.jpg",
       "scheduled_time": "09:00",
       "posted_urn": "urn:li:share:7540981957417996288",
-      "posted_at": "2026-12-22T09:00+05:30"
+      "posted_at": "2026-12-22T09:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 65,
@@ -3977,7 +3981,7 @@
       "id": 67,
       "topic": "it_leadership_ops",
       "tag": "IT OPERATIONS LEADERSHIP",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-22T17:04+05:30",
       "scheduled_date": "2026-12-23",
       "feedback": [],
@@ -4092,7 +4096,9 @@
       "theme": "dark",
       "image": "data/images/post-67-988998.jpg",
       "media": "data/images/post-67-988998.gif",
-      "scheduled_time": "09:00"
+      "scheduled_time": "09:00",
+      "posted_urn": "urn:li:share:7541344340045107201",
+      "posted_at": "2026-12-23T09:00+05:30"
     },
     {
       "id": 68,

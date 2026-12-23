@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569639,
-  "next_id": 70,
+  "next_id": 72,
   "topic_index": 40,
   "drafts": [
     {
@@ -4360,6 +4360,248 @@
       "theme": "dark",
       "image": "data/images/post-69-612086.jpg",
       "scheduled_time": "13:00"
+    },
+    {
+      "id": 70,
+      "topic": "nexttoppers",
+      "tag": "NEXT TOPPERS",
+      "status": "pending",
+      "created": "2026-12-23T17:02+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Driftwatch marathon memory rule",
+      "headline": "Spikes wake people up. Drift waits.",
+      "subline": "Why a 4.48M-view Next Toppers marathon changed how I'd watch servers",
+      "statement": "Spikes wake people up. Drift waits for the tired ones.",
+      "big_number": "4.48M",
+      "big_number_label": "views on Prashant Sir's Half Yearly Marathon",
+      "cards": [
+        {
+          "title": "Spike vs drift",
+          "body": "A spike jumps fast and basic alerts catch it. Drift creeps slowly for hours."
+        },
+        {
+          "title": "Static: memory > 90%",
+          "body": "Fires only when the server is nearly full. Often too late to act calmly."
+        },
+        {
+          "title": "offset 1h",
+          "body": "PromQL modifier that reads a metric's value from one hour earlier."
+        },
+        {
+          "title": "MemAvailable_bytes",
+          "body": "Memory Linux can hand to apps right now, including reclaimable cache."
+        },
+        {
+          "title": "> 0.10",
+          "body": "Alert when free memory fell by more than 10% of total RAM in one hour."
+        },
+        {
+          "title": "for: 15m",
+          "body": "The condition must hold for 15 minutes before it alerts. Cuts out short blips."
+        },
+        {
+          "title": "60-minute watch spell",
+          "body": "One person watches for an hour, then hands over to fresh eyes."
+        },
+        {
+          "title": "Two-number handover",
+          "body": "Free memory and OTP queue length, said out loud at every change."
+        }
+      ],
+      "points": [
+        "Marathons drift, launches spike",
+        "Alert on one-hour change",
+        "Cap watch spells at 60 minutes"
+      ],
+      "viral_tip": "Subah 9 AM IST pe post karo. First comment mein poora Prometheus rule YAML (for: 15m ke saath) daalo, SRE log wahi copy karte hain aur reply karte hain.",
+      "scene": "Sagar seated at a dark evening control desk with two monitors showing flat memory graphs, sleeves rolled up, coffee mug beside the keyboard, calm and focused, warm desk-lamp light.",
+      "text": "A smoke alarm that only rings once the room is full of smoke is too late.\nOur \"memory above 90%\" alert works the same way, so I'm replacing it with this.\n\nA marathon behaves differently. YouTube serves the video, but login, OTP and enrolment run on our side, and students stay for hours. The risk there is drift, where memory creeps up a little at a time and never jumps.\n\nA static \"memory above 90%\" alert is like a smoke alarm that only fires once the room is already full of smoke. The rule I'm going with compares now against one hour ago:\n\n(node_memory_MemAvailable_bytes offset 1h - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes > 0.10\n\nPut plainly, it alerts if free memory has fallen by more than 10% of total RAM over the last hour and stays that way for 15 minutes (for: 15m).\n\nThe people watching get the same one-hour window. For the next marathon I'm capping each watch spell at 60 minutes, with a handover of two numbers: free memory and OTP queue length. Nobody three hours into a flat graph is going to notice a slow 2% climb.\n\nThere's a caveat. The 7 PM reminder brings a real login rush, and that alone can knock free memory down by 10%. I need to tune the threshold against one actual evening before I trust it.\n\nIf you'd keep a single watcher on for the whole stream, I'd like to hear why it worked for you.\n\n#SRE #Observability #Prometheus #EdTech #Education",
+      "visual": {
+        "type": "blocks",
+        "family": "do_dont",
+        "label": "Marathon watch",
+        "title": "Watching servers through a long class",
+        "subtitle": "A 4.48M-view marathon is drift, not a spike",
+        "blocks": [
+          {
+            "kind": "stat",
+            "value": "4.48M",
+            "label": "views on Half Yearly Marathon"
+          },
+          {
+            "kind": "compare",
+            "left": {
+              "title": "DO",
+              "items": [
+                "Alert on one-hour memory change",
+                "Wait for: 15m before alerting",
+                "Cap watch spells at 60 minutes",
+                "Hand over free memory and OTP queue"
+              ]
+            },
+            "right": {
+              "title": "DON'T",
+              "items": [
+                "Rely only on memory above 90%",
+                "Alert on every short blip",
+                "Keep one watcher for hours",
+                "Hand over with \"all fine\""
+              ]
+            }
+          },
+          {
+            "kind": "callout",
+            "text": "Alert if free memory drops over 10% of RAM in one hour."
+          },
+          {
+            "kind": "quote",
+            "text": "Spikes wake people up. Drift waits for the tired ones.",
+            "by": "Sagar Kerhalkar"
+          }
+        ]
+      },
+      "sources": [
+        "https://www.youtube.com/@nexttoppers23"
+      ],
+      "format": "behind the scenes",
+      "image_style": "terminal",
+      "blueprint": {
+        "hook": "analogy",
+        "body": "table_text",
+        "closing": "try_it",
+        "voice": "punchy",
+        "length": "short"
+      },
+      "lane": "it_leadership",
+      "reserved_slot": [
+        "2026-12-24",
+        "09:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 587106,
+      "theme": "light",
+      "image": "data/images/post-70-587106.jpg"
+    },
+    {
+      "id": 71,
+      "topic": "software_dev",
+      "tag": "SOFTWARE DEVELOPMENT",
+      "status": "pending",
+      "created": "2026-12-23T17:05+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Oracle24Shell listener exposure view",
+      "headline": "38,800 Oracle listeners face the internet",
+      "subline": "Over half run releases older than 19c. The 15 Dec fix skips them.",
+      "statement": "For releases older than 19c, the only fix is keeping 1521 off the internet and XML DB switched off.",
+      "big_number": "38,800",
+      "big_number_label": "Oracle listeners open to the internet, per Censys",
+      "cards": [
+        {
+          "title": "CVE-2026-127507",
+          "body": "Rated 9.8. Oracle fixed it on 15 Dec. Xint calls it Oracle24Shell."
+        },
+        {
+          "title": "XML DB (XDB)",
+          "body": "A built-in Oracle feature that answers web (HTTP) requests. The bug is in this code."
+        },
+        {
+          "title": "TCP 1521",
+          "body": "The normal database port. A bad login header gets in here, with no password."
+        },
+        {
+          "title": "Code from 2002",
+          "body": "Xint traces the flaw to Oracle 9.2.0.1, which shipped in 2002."
+        },
+        {
+          "title": "16 Dec: exploit on GitHub",
+          "body": "Built by a third party for Free 23.26.3. Other builds need changes."
+        },
+        {
+          "title": "Fixed: 19.33 / 23.26.4",
+          "body": "Apply the whole update. These builds still carry CVE-2026-127506."
+        },
+        {
+          "title": "Older than 19c",
+          "body": "Oracle doesn't assess these releases, so they get no fix. Close 1521 and turn XDB off."
+        }
+      ],
+      "points": [
+        "38,800 listeners open to internet",
+        "No password needed on 1521",
+        "No fix for pre-19c"
+      ],
+      "viral_tip": "Post karo 6 PM IST. Pehle comment mein Censys aur Xint ke advisory links daalo, aur ek DBA ya security friend ko tag karo jo Oracle chalata hai. Ye log reply zaroor karte hain.",
+      "scene": "Seated at a small meeting table in a quiet office corner at dusk, charcoal crew-neck sweater, laptop closed beside a printed network diagram, looking at the camera with a calm, thoughtful expression.",
+      "text": "In 2002, Oracle built a web feature into its database.\nOn 15 Dec, it got a 9.8 fix that over half of exposed servers will never see.\n\nI still can't work out why a database speaks HTTP on its login port by default. The bug sits in XML DB, a built-in web feature whose code dates back to Oracle 9.2 in 2002. A malformed login header reaches it on TCP 1521 without a password, and Xint used that to run commands as the oracle Linux user. A third-party exploit appeared on GitHub on 16 Dec, though nobody had reported attacks by then.\n\nIf you're on a supported release, go to 19.33 or 23.26.4 and apply the whole update, because those builds still carry CVE-2026-127506. On anything older there's no patch coming, so your only fix is keeping 1521 off the internet and XML DB switched off.\n\n#OracleDatabase #DatabaseSecurity #CyberSecurity #SoftwareEngineering #Programming",
+      "visual": {
+        "type": "blocks",
+        "family": "animated_tree",
+        "animate": true,
+        "label": "Oracle24Shell",
+        "title": "Who gets the 15 Dec fix?",
+        "subtitle": "CVE-2026-127507, rated 9.8, reachable on TCP 1521 with no password",
+        "blocks": [
+          {
+            "kind": "stat",
+            "value": "38,800",
+            "label": "Oracle listeners open to the internet"
+          },
+          {
+            "kind": "tree",
+            "root": "Your Oracle release decides your fix",
+            "branches": [
+              {
+                "label": "19.3 to 19.32",
+                "leaf": "Patch to 19.33 and apply the whole update"
+              },
+              {
+                "label": "21.3 to 21.24",
+                "leaf": "Apply the December patch update for 21.x"
+              },
+              {
+                "label": "23.4 to 23.26.3",
+                "leaf": "Patch to 23.26.4 and apply the whole update"
+              },
+              {
+                "label": "Older than 19c",
+                "leaf": "No fix. Close 1521 to the internet, switch XML DB off"
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "text": "More than half of exposed listeners run releases older than 19c, per Censys."
+          }
+        ]
+      },
+      "sources": [
+        "https://censys.com/advisory/cve-2026-127507/",
+        "https://xint.io/blog/oracle24shell-remote-code-execution",
+        "https://www.csoonline.com/article/4262029/oracle-patches-a-9-8-severity-authentication-hole-in-oracle-database-server.html",
+        "https://security.utoronto.ca/advisories/security-advisory-critical-unauthenticated-rce-oracle-database-oracle24shell/",
+        "https://securitylabs.datadoghq.com/articles/oracle24shell-pre-authentication-rce-oracle-database/"
+      ],
+      "format": "open question",
+      "image_style": "quote",
+      "blueprint": {
+        "hook": "before_after",
+        "body": "timeline",
+        "closing": "disagree",
+        "voice": "direct",
+        "length": "long"
+      },
+      "lane": "it_news",
+      "reserved_slot": [
+        "2026-12-24",
+        "18:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 633475,
+      "theme": "dark",
+      "image": "data/images/post-71-633475.jpg",
+      "media": "data/images/post-71-633475.gif"
     }
   ],
   "last_reminder_date": null,
@@ -4522,14 +4764,14 @@
     ]
   },
   "paused": false,
-  "format_index": 48,
+  "format_index": 50,
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-21T19:10+05:30",
   "stats_api_blocked_at": "2026-12-21T19:10+05:30",
   "series_pos": 10,
   "nt_analysis_date": "2026-12-21",
   "nt_insights": "- The main Next Toppers YouTube channel (@nexttoppers23) has about 5.15M subscribers and 568M total views (vidIQ, 21 Dec 2026), and the brand turned 3 on 26 Nov 2026.\n- The biggest recent video is Prashant Sir's Class 10 Science Half Yearly Marathon at 4.48M views. Exam-season marathons and \"25 Most Expected Questions\" videos regularly get 2–4.5M views.\n- In the Abhay 2027 launch, the Class 10 free first classes got 2.1M–2.7M views each within about 3 weeks (1–3 Dec 2026 uploads), which shows how big launch-week traffic can get.\n- Uploads come in bursts around the school calendar (July backlogs, September half-yearlies, October sample papers, late-November batch launches), and live sessions appear to be in the evening (5 PM / 7 PM reminders).\n- Prashant Sir's ExpHub channel (12.6M subs) gets its biggest numbers from life-skills topics, like \"5 Skills to Earn Money as a Student\" at 8.16M views.",
-  "draft_counter": 19,
+  "draft_counter": 21,
   "his_messages": [
     "Next draft",
     "#38 goes on 15 dec not 14 dec",
@@ -4581,12 +4823,14 @@
     "2026-12-22:it_leadership": true,
     "2026-12-22:it_news": true,
     "2026-12-23:it_leadership": true,
-    "2026-12-23:it_news": true
+    "2026-12-23:it_news": true,
+    "2026-12-24:it_leadership": true,
+    "2026-12-24:it_news": true
   },
   "lane_index": {
-    "it_leadership": 6,
-    "it_news": 6,
+    "it_leadership": 7,
+    "it_news": 7,
     "sunday_fun": 1
   },
-  "visual_index_post": 18
+  "visual_index_post": 21
 }

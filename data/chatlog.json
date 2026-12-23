@@ -1,25 +1,5 @@
 [
 {
-"t": "19 Dec 18:00",
-"who": "bot",
-"text": "🔍 Post analysis #52 Kubernetes 1.38 simple\n\n**Hinglish summary:** Timely aur useful post hai, but hook generic hai aur swap wali warning adhoori hai.\n\n## Score\n- **Hook: 5/10.** \"K8s 1.38 is out, 69 changes\" reads like a changelog. The real hook (resize without restart) is buried.\n- **Value: 7/10.** The YAML snippet and plain explanation are helpful. The swap line says \"read it\" but not what changed.\n- **Originality: 5/10.** Most people post release roundups this week. Your angle of \"the one I'd check first\" helps a little.\n- **Reach potential: 6/10.** The topic is timely and has a clear closing question, but the opening won't stop the scroll.\n\n## What worked\n- You picked one feature instead of listing all 69.\n- The YAML is short and readable.\n- The closing question invites real practitioner debate.\n\n## What to improve\n- Open with the pain: *\"Resizing a Pod used to mean restarting it. Not anymore.\"*\n- Explain the swap change in one line, or drop it.\n- Add requests, not just limits. Seniors will notice they are missing.\n- The `kubectl get nodes` block adds little. Use the space for a resize command instead.\n- No analytics exist for this post or your others, so no comparison is possible.\n\n## Hashtags\nTen is too many. #Technology, #TechNews and #CloudComputing are broad and add noise. Use 4–5 instead: **#Kubernetes #DevOps #SRE #PlatformEngineering #CloudNative**.\n\n## Next post idea\n**\"I resized a running Pod's CPU. Restart count: 0.\"** Run a live demo on a 1.38 cluster: apply p"
-},
-{
-"t": "20 Dec 09:00",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #59 Lockfile HashiCorp CI breach\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7540257193799970816/"
-},
-{
-"t": "20 Dec 09:00",
-"who": "bot",
-"text": "🔍 Post analysis #53 Mergetree Copilot switch decision\n\n*Hinglish summary: Hook solid hai, examples real hain, bas hook ko body mein repeat mat karo aur hashtags kam karo.*\n\n## Score\n- **Hook: 8/10.** \"Agent quietly changes 10 to 5\" is concrete and a little unsettling. It stops the scroll.\n- **Value: 8/10.** It gives a clear yes/no/not-yet rule per switch. The \"....//\" bypass is a real, teachable detail.\n- **Originality: 8/10.** Most posts say \"AI is great\" or \"AI is risky.\" Yours is a per-feature policy with reasons.\n- **Reach potential: 6/10.** It is dense and long, and the 12 hashtags dilute it. No numbers are available to compare yet.\n\n## What worked\n- Each switch gets one real artifact (the npm error, `<<<<<<< HEAD`, the missing await), which builds credibility fast.\n- Point 4 has a human insight: review questions reveal who understands the system.\n- It ends with a public experiment, which gives people a reason to follow.\n\n## What to improve\n- The hook is repeated almost word for word in point 4. Cut one, or make the hook a question instead.\n- Point 5 is the strongest part but sits last. Consider leading with it.\n- Double-check that \"Agent Merge\" is GitHub's exact feature name before people quote it.\n- A terminal image fits, but a simple 5-row yes/no table image would be saved and shared more.\n\n## Hashtags\nTwelve is too many, and #Technology, #Innovation and #Leadership are noise. Use 4–5 instead: **#GitHubCopilot #CodeReview #AppSec #AIAgents #EngineeringManagement**.\n\n#"
-},
-{
-"t": "20 Dec 11:00",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #58 Floorcount Linux 7.4 AI triage\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7540287410299953152/"
-},
-{
 "t": "20 Dec 13:00",
 "who": "bot",
 "text": "🚀 Posted on LinkedIn: #55 Funcargs Day 6 bash\nhttps://www.linkedin.com/feed/update/urn:li:share:7540317588288000000/"
@@ -598,5 +578,25 @@
 "t": "23 Dec 13:03",
 "who": "bot",
 "text": "✅ Scheduled:\n#69 Linux Shell Scripting Day 10 → Thu 24 Dec 13:00"
+},
+{
+"t": "23 Dec 17:02",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-70-587106.jpg] 📝 Draft #70 · Driftwatch marathon memory rule"
+},
+{
+"t": "23 Dec 17:02",
+"who": "bot",
+"text": "🗓️ It Leadership · approve karo to Thu 24 Dec 09:00 ko jayega.\n\nDraft #70 · Driftwatch marathon memory rule\n\nA smoke alarm that only rings once the room is full of smoke is too late.\nOur \"memory above 90%\" alert works the same way, so I'm replacing it with this.\n\nA marathon behaves differently. YouTube serves the video, but login, OTP and enrolment run on our side, and students stay for hours. The risk there is drift, where memory creeps up a little at a time and never jumps.\n\nA static \"memory above 90%\" alert is like a smoke alarm that only fires once the room is already full of smoke. The rule I'm going with compares now against one hour ago:\n\n(node_memory_MemAvailable_bytes offset 1h - node_memory_MemAvailable_bytes) / node_memory_MemTotal_bytes > 0.10\n\nPut plainly, it alerts if free memory has fallen by more than 10% of total RAM over the last hour and stays that way for 15 minutes (for: 15m).\n\nThe people watching get the same one-hour window. For the next marathon I'm capping each watch spell at 60 minutes, with a handover of two numbers: free memory and OTP queue length. Nobody three hours into a flat graph is going to notice a slow 2% climb.\n\nThere's a caveat. The 7 PM reminder brings a real login rush, and that alone can knock free memory down by 10%. I need to tune the threshold against one actual evening before I trust it.\n\nIf you'd keep a single watcher on for the whole stream, I'd like to hear why it worked for you.\n\n#SRE #Observability #Prometheus #EdTech #Educat"
+},
+{
+"t": "23 Dec 17:05",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-71-633475.gif] 📝 Draft #71 · Oracle24Shell listener exposure view · 🎬 Animated GIF"
+},
+{
+"t": "23 Dec 17:05",
+"who": "bot",
+"text": "🗓️ It News · approve karo to Thu 24 Dec 18:00 ko jayega.\n\nDraft #71 · Oracle24Shell listener exposure view\n\nIn 2002, Oracle built a web feature into its database.\nOn 15 Dec, it got a 9.8 fix that over half of exposed servers will never see.\n\nI still can't work out why a database speaks HTTP on its login port by default. The bug sits in XML DB, a built-in web feature whose code dates back to Oracle 9.2 in 2002. A malformed login header reaches it on TCP 1521 without a password, and Xint used that to run commands as the oracle Linux user. A third-party exploit appeared on GitHub on 16 Dec, though nobody had reported attacks by then.\n\nIf you're on a supported release, go to 19.33 or 23.26.4 and apply the whole update, because those builds still carry CVE-2026-127506. On anything older there's no patch coming, so your only fix is keeping 1521 off the internet and XML DB switched off.\n\n#OracleDatabase #DatabaseSecurity #CyberSecurity #SoftwareEngineering #Programming\n\nSources:\nhttps://censys.com/advisory/cve-2026-127507/\nhttps://xint.io/blog/oracle24shell-remote-code-execution\nhttps://www.csoonline.com/article/4262029/oracle-patches-a-9-8-severity-authentication-hole-in-oracle-database-server.html\nhttps://security.utoronto.ca/advisories/security-advisory-critical-unauthenticated-rce-oracle-database-oracle24shell/\nhttps://securitylabs.datadoghq.com/articles/oracle24shell-pre-authentication-rce-oracle-database/\n\n🚀 Viral tip: Post karo 6 PM IST. Pehle comment mein Censys aur Xint ke "
 }
 ]

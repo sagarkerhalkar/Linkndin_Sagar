@@ -1,25 +1,5 @@
 [
 {
-"t": "20 Dec 13:00",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #55 Funcargs Day 6 bash\nhttps://www.linkedin.com/feed/update/urn:li:share:7540317588288000000/"
-},
-{
-"t": "20 Dec 13:00",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-60-834708.gif] 📝 Draft #60 · Uniqsort adjacent duplicates trap · 🎬 Animated GIF"
-},
-{
-"t": "20 Dec 13:00",
-"who": "bot",
-"text": "🎓 Learning series: Linux Shell Scripting from Zero, Day 7/10 · approve karo to Mon 21 Dec 13:00 ko jayega\n\nDraft #60 · Uniqsort adjacent duplicates trap\n\nLinux Shell Scripting · Day 7/10\ncat access.log | uniq -c\nIf you skip one step first, one IP hammering your server looks like a crowd of small visitors.\n\nTiny demo:\nprintf '10.0.0.5\\n10.0.0.9\\n10.0.0.5\\n10.0.0.5\\n' > ips.txt\n\nuniq -c ips.txt\n1 10.0.0.5\n1 10.0.0.9\n2 10.0.0.5\n\nsort ips.txt | uniq -c\n3 10.0.0.5\n1 10.0.0.9\n\nSo sort first, which puts equal lines next to each other, and then let uniq count them. Think of a receptionist who only notices a repeat visitor when they happen to be standing back-to-back in the queue.\n\nOn a real server, this is how I'd pull the top IPs hitting 404 pages in an nginx log:\nawk '$9 == 404 {print $1}' access.log | sort | uniq -c | sort -rn | head -5\n\n✅ awk keeps lines where field 9 (status code) is 404 and prints field 1 (client IP)\n✅ sort puts equal IPs next to each other\n✅ uniq -c counts each group\n✅ sort -rn puts the biggest count first (n = numbers, r = reverse)\n\nThe demo understates how bad this gets on real logs. They're written in time order, so a single noisy IP is scattered across thousands of lines. Drop that first sort and it looks like a crowd of small visitors instead of one client hammering you.\n\nDay 8: pipes, redirection, stdin/stdout/stderr, xargs and tee.\n\n#Linux #Bash #ShellScripting #DevOps #SysAdmin #LearnDevOps #CloudComputing #TechCareers #SoftwareEngineering\n\n🚀 Viral tip"
-},
-{
-"t": "20 Dec 13:27",
-"who": "sagar",
-"text": "[tapped button] approve:60"
-},
-{
 "t": "20 Dec 13:27",
 "who": "bot",
 "text": "✅ Scheduled:\n#60 Linux Shell Scripting Day 7 → Mon 21 Dec 13:00"
@@ -598,5 +578,25 @@
 "t": "23 Dec 17:05",
 "who": "bot",
 "text": "🗓️ It News · approve karo to Thu 24 Dec 18:00 ko jayega.\n\nDraft #71 · Oracle24Shell listener exposure view\n\nIn 2002, Oracle built a web feature into its database.\nOn 15 Dec, it got a 9.8 fix that over half of exposed servers will never see.\n\nI still can't work out why a database speaks HTTP on its login port by default. The bug sits in XML DB, a built-in web feature whose code dates back to Oracle 9.2 in 2002. A malformed login header reaches it on TCP 1521 without a password, and Xint used that to run commands as the oracle Linux user. A third-party exploit appeared on GitHub on 16 Dec, though nobody had reported attacks by then.\n\nIf you're on a supported release, go to 19.33 or 23.26.4 and apply the whole update, because those builds still carry CVE-2026-127506. On anything older there's no patch coming, so your only fix is keeping 1521 off the internet and XML DB switched off.\n\n#OracleDatabase #DatabaseSecurity #CyberSecurity #SoftwareEngineering #Programming\n\nSources:\nhttps://censys.com/advisory/cve-2026-127507/\nhttps://xint.io/blog/oracle24shell-remote-code-execution\nhttps://www.csoonline.com/article/4262029/oracle-patches-a-9-8-severity-authentication-hole-in-oracle-database-server.html\nhttps://security.utoronto.ca/advisories/security-advisory-critical-unauthenticated-rce-oracle-database-oracle24shell/\nhttps://securitylabs.datadoghq.com/articles/oracle24shell-pre-authentication-rce-oracle-database/\n\n🚀 Viral tip: Post karo 6 PM IST. Pehle comment mein Censys aur Xint ke "
+},
+{
+"t": "23 Dec 17:06",
+"who": "sagar",
+"text": "[tapped button] approve:70"
+},
+{
+"t": "23 Dec 17:06",
+"who": "bot",
+"text": "✅ Scheduled:\n#70 Driftwatch marathon memory rule → Thu 24 Dec 09:00"
+},
+{
+"t": "23 Dec 17:06",
+"who": "sagar",
+"text": "[tapped button] approve:71"
+},
+{
+"t": "23 Dec 17:07",
+"who": "bot",
+"text": "✅ Scheduled:\n#71 Oracle24Shell listener exposure view → Thu 24 Dec 18:00"
 }
 ]

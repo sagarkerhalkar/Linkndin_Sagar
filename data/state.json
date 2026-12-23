@@ -3546,7 +3546,8 @@
       "posted_at": "2026-12-21T18:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 63,
@@ -3888,7 +3889,10 @@
       "image": "data/images/post-65-541345.jpg",
       "scheduled_time": "18:00",
       "posted_urn": "urn:li:share:7541117855921168387",
-      "posted_at": "2026-12-22T18:00+05:30"
+      "posted_at": "2026-12-22T18:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 66,
@@ -4110,7 +4114,7 @@
       "id": 68,
       "topic": "onprem_infra",
       "tag": "ON-PREM INFRA",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-22T17:08+05:30",
       "scheduled_date": "2026-12-23",
       "feedback": [],
@@ -4230,7 +4234,9 @@
       "photo_seed": 540742,
       "theme": "light",
       "image": "data/images/post-68-540742.jpg",
-      "scheduled_time": "18:00"
+      "scheduled_time": "18:00",
+      "posted_urn": "urn:li:share:7541480238019403776",
+      "posted_at": "2026-12-23T18:00+05:30"
     },
     {
       "id": 69,
@@ -4802,7 +4808,8 @@
       10,
       12,
       14,
-      16
+      16,
+      18
     ]
   },
   "today_draft": 51,

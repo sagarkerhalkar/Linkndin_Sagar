@@ -1,21 +1,6 @@
 [
 {
 "t": "20 Dec 13:27",
-"who": "bot",
-"text": "✅ #60 pehle se scheduled hai: Mon 21 Dec 13:00"
-},
-{
-"t": "20 Dec 13:27",
-"who": "sagar",
-"text": "[tapped button] approve:60"
-},
-{
-"t": "20 Dec 13:27",
-"who": "bot",
-"text": "✅ #60 pehle se scheduled hai: Mon 21 Dec 13:00"
-},
-{
-"t": "20 Dec 13:27",
 "who": "sagar",
 "text": "[tapped button] approve:60"
 },
@@ -598,5 +583,20 @@
 "t": "23 Dec 17:19",
 "who": "bot",
 "text": "✅ #71 pehle se scheduled hai: Thu 24 Dec 18:00"
+},
+{
+"t": "23 Dec 18:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #68 Sharewrite vCenter backup CVE\nhttps://www.linkedin.com/feed/update/urn:li:share:7541480238019403776/"
+},
+{
+"t": "23 Dec 18:00",
+"who": "bot",
+"text": "📊 #62 \"Fabric E2E B200 doubt\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 62 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "23 Dec 18:00",
+"who": "bot",
+"text": "🔍 Post analysis #65 Statuschannel Azure DNS outage\n\n**Hinglish summary:** Hook solid hai aur lesson sharp hai, lekin proof aur action thoda kam hai. Agla post \"maine kya check kiya\" wala banao.\n\n## Score\n- **Hook: 7/10.** \"3 things went down\" plus the twist that the admin center itself failed creates real curiosity.\n- **Value: 6/10.** One clear principle, but no steps readers can apply today.\n- **Originality: 5/10.** \"Status page shares fate with the outage\" is a known lesson (AWS S3 in 2017). Your angle is timely, not new.\n- **Reach potential: 6/10.** It's short and quotable, but it has no question to pull comments.\n\n## What worked\n- The line \"A status channel in the same region as the outage isn't a status channel\" is a perfect quote-image line.\n- \"That's not the real lesson\" reframes the story well.\n- Promising a follow-up builds a series and a reason to follow you.\n\n## What to improve\n- Add a source link or name for the 14 December outage. Senior readers will want proof.\n- Give two or three quick checks, such as status page hosting, alert routing path, and a backup comms channel.\n- End with a question like \"Where does your status page run?\" to drive comments.\n- No numbers are available yet, and your other posts have none either, so there is nothing to compare.\n\n## Hashtags\nEleven is too many, and #Networking pulls in career-networking audiences. Keep 4–5: **#SRE #Azure #IncidentManagement #CloudComputing #Observability**. Drop #CTO, #Technology and #ITInfrastructure.\n\n## "
 }
 ]

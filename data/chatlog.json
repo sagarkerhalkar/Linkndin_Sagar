@@ -1,20 +1,5 @@
 [
 {
-"t": "19 Dec 17:16",
-"who": "sagar",
-"text": "[tapped button] approve:59"
-},
-{
-"t": "19 Dec 17:16",
-"who": "bot",
-"text": "✅ Scheduled:\n#59 Lockfile HashiCorp CI breach → Sun 20 Dec 09:00"
-},
-{
-"t": "19 Dec 17:17",
-"who": "sagar",
-"text": "[tapped button] approve:59"
-},
-{
 "t": "19 Dec 17:17",
 "who": "bot",
 "text": "✅ #59 pehle se scheduled hai: Sun 20 Dec 09:00"
@@ -598,5 +583,20 @@
 "t": "23 Dec 13:00",
 "who": "bot",
 "text": "📊 #60 \"Uniqsort adjacent duplicates trap\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 60 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "23 Dec 13:01",
+"who": "bot",
+"text": "🔍 Post analysis #63 Pipestreams cheat sheet\n\n*Hinglish summary: Solid technical post hai, hook strong hai, bas cron wali story ko end tak close karna tha.*\n\n## Score\n- **Hook: 8/10.** \"Cron failed at 2 AM, log empty\" is a real pain point, and it promises a specific culprit.\n- **Value: 9/10.** Every example is accurate and copy-paste ready. The pipefail, `sudo tee` and `xargs -r` tips save real debugging hours.\n- **Originality: 6/10.** Redirection cheat sheets are common. The left-to-right explanation of `2>&1` lifts it.\n- **Reach potential: 6/10.** It is very saveable, but it is mid-series (Day 8) and dense, so non-followers may scroll past.\n\n## What worked\n- Explaining *why* order matters (\"copies wherever stdout points at that moment\") beats just stating the rule.\n- The `sudo echo >>` explanation is a genuine \"aha\" for many readers.\n- Each line shows both the default behaviour and the fix, which builds trust.\n\n## What to improve\n- Close the loop on the hook. Add one line: \"Under cron there's no screen, so that stderr goes to cron mail or nowhere.\" That ties the 2 AM story back to the fix.\n- Cut 2–3 items. `>>` and `wc -l <` dilute the core message.\n- For the image, show a file-descriptor table changing step by step for both `2>&1` orders. That visual would get saved and shared.\n\n## Hashtags\nEight is too many, and #CloudComputing and #SoftwareEngineering are too broad. Use 4–5: **#Linux #Bash #DevOps #SRE #ShellScripting**.\n\n## Next post idea\n**Standalone \"Spot the bug\" poll"
+},
+{
+"t": "23 Dec 13:02",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-69-612086.jpg] 📝 Draft #69 · Pipefail safe scripts Day10"
+},
+{
+"t": "23 Dec 13:02",
+"who": "bot",
+"text": "🎓 Learning series: Linux Shell Scripting from Zero, Day 10/10 · approve karo to Thu 24 Dec 13:00 ko jayega\n\nDraft #69 · Pipefail safe scripts Day10\n\nLinux Shell Scripting · Day 10/10\nIn 12 months, AI will write most of your bash scripts. It will also write this bug.\nA cron backup that reported success and saved an empty 20-byte file.\n\nThe script:\nmysqldump shop | gzip > shop.sql.gz\n\nThe log:\nmysqldump: Got error: 1045: Access denied for user 'backup'@'localhost' (using password: YES) when trying to connect\n\nCron still thinks everything went fine. Here's how I traced it:\n\n1️⃣ Check the exit code\necho $? → 0\nA pipeline (commands joined by |) returns the exit code of its LAST command only. gzip compressed nothing without complaint, so 0.\n\n2️⃣ Check every stage of the pipe\necho \"${PIPESTATUS[@]}\" → 2 0\nmysqldump exited with 2, and gzip swallowed it.\n\n3️⃣ Check the file\nls -l shows 20 bytes. That's an empty gzip, a sealed envelope with no letter in it.\n\nThe fix is one line at the top of the script:\nset -euo pipefail\n-e → stop at the first failing command\n-u → stop on an unset variable: \"./backup.sh: line 3: DB_NAME: unbound variable\"\n-o pipefail → the pipe fails if any stage fails\n\nI add two habits on top of that:\n✅ Quote variables: \"$OUT\", not $OUT. Unquoted, /srv/old builds splits into two words and rm gets two targets.\n✅ Run shellcheck backup.sh. It flags unquoted variables as SC2086 before they ever reach a server.\n\nThere's a gap you should know about. set -e doesn't fire for "
 }
 ]

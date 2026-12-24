@@ -1,20 +1,5 @@
 [
 {
-"t": "20 Dec 18:00",
-"who": "bot",
-"text": "⏰ Reminder 5: ye draft abhi approve nahi hua (Mon 21 Dec 18:00 slot). ✅ Approve = post hoga, ✏️ Change = isi ko better, ❌ Reject = naya draft.\n\nDraft #62 · Fabric E2E B200 doubt\n\nE2E Networks just turned on its second NVIDIA B200 cluster, and it passed multi-node training runs before launch.\nThe one number I care about isn't in the news.\n\nThat matters more to me than the GPU count. A training job spread across many servers runs at the speed of its slowest link, a bit like a group call stuck waiting on the one person with bad Wi-Fi.\n\nI haven't tested it yet. I'd start by booking two nodes and running all_reduce_perf from NVIDIA's nccl-tests, then compare the busbw figure (how fast the GPUs swap data) against the same run on a cloud I already know.\n\nInference is easy to try, since BlazeInfer speaks the OpenAI API format and only the base_url changes. Training is a different decision, and I won't commit until I've seen that two-node number myself.\n\n#AIInfrastructure #NVIDIA #MLOps #HPC #GenerativeAI #GPU #Technology #Innovation\n\nSources:\nhttps://apacnewsnetwork.com/2026/12/e2e-networks-adds-1000-nvidia-b200-gpus-here-is-what-powers-its-ai-push/\nhttps://www.sahi.com/news/e2e-networks-activates-second-nvidia-b200-cluster-across-tir-blazeinfer-and-jarvislabs-ai\nhttps://www.kotakneo.com/news/stocks/e2e-networks-strengthens-its-ai-cloud-business-by-adding-over-1000-nvidia-blackwell-gpus-across-three-platforms/\nhttps://www.datacenterdynamics.com/en/news/e2e-networks-acquires-1024-nvid"
-},
-{
-"t": "20 Dec 18:00",
-"who": "bot",
-"text": "📊 #52 \"Kubernetes 1.38 simple\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 52 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "20 Dec 18:00",
-"who": "bot",
-"text": "🔍 Post analysis #54 Boostcheck MANA driver line\n\nHinglish summary: Hook aur skepticism dono solid hain, bas hashtags aur structure thoda tight karna hai.\n\n## Score\n- **Hook: 8/10.** A sharp number followed by \"I'm not planning anything around it\" creates real curiosity.\n- **Value: 8/10.** The `ethtool -i` check is something readers can run today.\n- **Originality: 9/10.** Most posts repeat Microsoft's headline. You question it instead.\n- **Reach potential: 5/10.** It's niche, has a code block, and the 8 hashtags dilute the targeting.\n\n## What worked\n- It's honest. You call it \"a synthetic load run in the vendor's lab\" and don't hide that.\n- The `mana` vs `mlx5_core` distinction is genuinely useful.\n- The golden-image catch is a real-world trap many teams will hit.\n- Your test plan (4k random writes, QD1, 10 minutes, before and after) shows a clear method.\n\n## What to improve\n- The order is confusing. Paragraph 2 jumps to drivers before you explain where 0.6 ms comes from. Put the \"fine print\" paragraph second.\n- You never define \"Boost.\" Say \"Azure Boost\" once.\n- The image stat pushes the very number you doubt. Show the `ethtool` output instead.\n- End with a question, for example \"Anyone checked their fleet for mana?\", to invite comments.\n- No numbers are available for this post or the others, so there's nothing to compare against yet.\n\n## Hashtags\n#AWS, #Innovation, #Leadership and #AI are off-topic or too generic, and they hurt targeting. Use 4–5 instead: **#Azure #Linux #Cl"
-},
-{
 "t": "20 Dec 19:13",
 "who": "sagar",
 "text": "[tapped button] approve:62"
@@ -598,5 +583,20 @@
 "t": "24 Dec 17:23",
 "who": "bot",
 "text": "✅ Scheduled:\n#74 Solidigm medium-label offline CVE → Fri 25 Dec 18:00"
+},
+{
+"t": "24 Dec 18:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #71 Oracle24Shell listener exposure view\nhttps://www.linkedin.com/feed/update/urn:li:share:7541842648483962880/"
+},
+{
+"t": "24 Dec 18:00",
+"who": "bot",
+"text": "📊 #65 \"Statuschannel Azure DNS outage\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 65 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "24 Dec 18:00",
+"who": "bot",
+"text": "🔍 Post analysis #68 Sharewrite vCenter backup CVE\n\n**Hinglish summary:** Hook strong hai, par post do topics mein bat gaya, aur \"maine abhi check nahi kiya\" se authority kam ho gayi.\n\n## Score\n- **Hook: 7/10.** \"Could leave you worse off\" creates tension. But \"an 8.8 bug\" is vague. Say CVSS 8.8 and name the CVE.\n- **Value: 7/10.** The command and the NTFS point are useful and practical.\n- **Originality: 8/10.** The backup share as the weak spot behind MFA is a fresh angle.\n- **Reach potential: 5/10.** It is very niche, and a 23 Dec post lands as global audiences go offline.\n\n## What worked\n- The concrete command (`Get-SmbShareAccess -Name vcbackup`) is something readers can run today.\n- The \"MFA on login, open share behind it\" contrast is sharp and easy to remember.\n- The promise of a follow-up builds a series.\n\n## What to improve\n- **Split focus:** the hook is about the patch, but points 1–3 are about share permissions. Pick one story, or link them clearly.\n- **\"I haven't run the check yet\"** weakens trust. Lead with what you saw, or frame it as a challenge to readers.\n- **Verify** the claim about the semicolon in the U3n release notes. One wrong detail hurts credibility with VMware admins.\n- No numbers are available, so this can't be compared with your other posts. Check views manually after 48 hours.\n\n## Hashtags\n#VMware and #vSphere fit well. #DataCenter and #ITInfrastructure are too broad.\nBetter: **#vCenter #SysAdmin #Ransomware #BackupAndRecovery #VMware**\n\n## Next pos"
 }
 ]

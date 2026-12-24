@@ -1,20 +1,5 @@
 [
 {
-"t": "20 Dec 13:27",
-"who": "sagar",
-"text": "[tapped button] approve:60"
-},
-{
-"t": "20 Dec 13:28",
-"who": "bot",
-"text": "✅ #60 pehle se scheduled hai: Mon 21 Dec 13:00"
-},
-{
-"t": "20 Dec 13:28",
-"who": "sagar",
-"text": "[tapped button] approve:60"
-},
-{
 "t": "20 Dec 13:28",
 "who": "bot",
 "text": "✅ #60 pehle se scheduled hai: Mon 21 Dec 13:00"
@@ -598,5 +583,20 @@
 "t": "23 Dec 18:00",
 "who": "bot",
 "text": "🔍 Post analysis #65 Statuschannel Azure DNS outage\n\n**Hinglish summary:** Hook solid hai aur lesson sharp hai, lekin proof aur action thoda kam hai. Agla post \"maine kya check kiya\" wala banao.\n\n## Score\n- **Hook: 7/10.** \"3 things went down\" plus the twist that the admin center itself failed creates real curiosity.\n- **Value: 6/10.** One clear principle, but no steps readers can apply today.\n- **Originality: 5/10.** \"Status page shares fate with the outage\" is a known lesson (AWS S3 in 2017). Your angle is timely, not new.\n- **Reach potential: 6/10.** It's short and quotable, but it has no question to pull comments.\n\n## What worked\n- The line \"A status channel in the same region as the outage isn't a status channel\" is a perfect quote-image line.\n- \"That's not the real lesson\" reframes the story well.\n- Promising a follow-up builds a series and a reason to follow you.\n\n## What to improve\n- Add a source link or name for the 14 December outage. Senior readers will want proof.\n- Give two or three quick checks, such as status page hosting, alert routing path, and a backup comms channel.\n- End with a question like \"Where does your status page run?\" to drive comments.\n- No numbers are available yet, and your other posts have none either, so there is nothing to compare.\n\n## Hashtags\nEleven is too many, and #Networking pulls in career-networking audiences. Keep 4–5: **#SRE #Azure #IncidentManagement #CloudComputing #Observability**. Drop #CTO, #Technology and #ITInfrastructure.\n\n## "
+},
+{
+"t": "24 Dec 09:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #70 Driftwatch marathon memory rule\nhttps://www.linkedin.com/feed/update/urn:li:share:7541706749213380608/"
+},
+{
+"t": "24 Dec 09:00",
+"who": "bot",
+"text": "📊 #64 \"Launchpeak Abhay capacity prediction\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 64 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "24 Dec 09:00",
+"who": "bot",
+"text": "🔍 Post analysis #67 Burntpan post-mortem survey\n\n*Hinglish summary: Hook aur kitchen analogy solid hai, par survey ka source missing hai aur git tip thoda basic lagta hai.*\n\n## Score\n- **Hook: 8/10.** \"Ranked dead last\" plus \"not for the reason they'd give\" creates real tension.\n- **Value: 6/10.** The 48-hour runbook rule and \"one name on one ticket\" are useful. The `git log` tip is too basic for senior readers.\n- **Originality: 7/10.** The kitchen-to-SRE mapping is fresh, and admitting he doesn't know about the freeze is rare and honest.\n- **Reach potential: 6/10.** The timing fits Christmas week, but low holiday traffic and missing sources limit shares.\n\n## What worked\n- The contrarian framing (\"the review isn't failing, the follow-through is\").\n- A concrete config change (`worker_connections 1024 → 4096`) instead of vague advice.\n- An open question that's easy to answer in comments.\n\n## What to improve\n- **Cite the survey.** \"IT leaders ranked…\" and \"46%\" have no source, and senior readers will doubt them. One line naming the source fixes this.\n- **Swap the git tip** for something sharper, like correlating deploys with alert timestamps.\n- Point 5 runs long. Trim the binder metaphor.\n- No numbers are available, so there's nothing to compare with his other posts.\n\n## Hashtags\nThese are too narrow for global reach. #ITOps is small. A better mix: **#SRE #DevOps #IncidentManagement #EngineeringLeadership #Postmortem**\n\n## Next post idea\n**\"January's first week: did the freeze s"
 }
 ]

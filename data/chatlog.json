@@ -1,35 +1,5 @@
 [
 {
-"t": "20 Dec 17:06",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-62-220000.jpg] 📝 Draft #62 · Fabric E2E B200 doubt"
-},
-{
-"t": "20 Dec 17:06",
-"who": "bot",
-"text": "🗓️ It News · approve karo to Mon 21 Dec 18:00 ko jayega.\n\nDraft #62 · Fabric E2E B200 doubt\n\nE2E Networks just turned on its second NVIDIA B200 cluster, and it passed multi-node training runs before launch.\nThe one number I care about isn't in the news.\n\nThat matters more to me than the GPU count. A training job spread across many servers runs at the speed of its slowest link, a bit like a group call stuck waiting on the one person with bad Wi-Fi.\n\nI haven't tested it yet. I'd start by booking two nodes and running all_reduce_perf from NVIDIA's nccl-tests, then compare the busbw figure (how fast the GPUs swap data) against the same run on a cloud I already know.\n\nInference is easy to try, since BlazeInfer speaks the OpenAI API format and only the base_url changes. Training is a different decision, and I won't commit until I've seen that two-node number myself.\n\n#AIInfrastructure #NVIDIA #MLOps #HPC #GenerativeAI #GPU #Technology #Innovation\n\nSources:\nhttps://apacnewsnetwork.com/2026/12/e2e-networks-adds-1000-nvidia-b200-gpus-here-is-what-powers-its-ai-push/\nhttps://www.sahi.com/news/e2e-networks-activates-second-nvidia-b200-cluster-across-tir-blazeinfer-and-jarvislabs-ai\nhttps://www.kotakneo.com/news/stocks/e2e-networks-strengthens-its-ai-cloud-business-by-adding-over-1000-nvidia-blackwell-gpus-across-three-platforms/\nhttps://www.datacenterdynamics.com/en/news/e2e-networks-acquires-1024-nvidia-b200-gpu-cluster-for-chennai-data-center/\n\n🚀 Viral tip: Tuesday 8 AM IST best raheg"
-},
-{
-"t": "20 Dec 18:00",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #57 Vitekeys token rotation view\nhttps://www.linkedin.com/feed/update/urn:li:share:7540393080382808064/"
-},
-{
-"t": "20 Dec 18:00",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-61-665438.pdf] 📝 Draft #61 · Revokegap shared agent keys · 🎞️ Swipeable carousel (PDF)"
-},
-{
-"t": "20 Dec 18:00",
-"who": "bot",
-"text": "⏰ Reminder 5: ye draft abhi approve nahi hua (Mon 21 Dec 09:00 slot). ✅ Approve = post hoga, ✏️ Change = isi ko better, ❌ Reject = naya draft.\n\nDraft #61 · Revokegap shared agent keys\n\n\"Agent access is plumbing the vendor will sort out.\" That's wrong.\nFirms slow to cut it off had 3x the incidents. The fix wasn't what I expected.\n\nA year ago I thought the hard part of AI adoption was picking the tool. Choose Copilot or Claude Code, train people, write a usage policy, done. I treated access as plumbing the vendor would sort out.\n\nOnly 21.4% of firms are in that fast group. I don't lean on the data too hard, since RSA sells identity tools, the answers are self-reported, and firms that revoke quickly are probably better run overall. Still, the pattern matches what I'd expect.\n\nMy current view is that shared keys are the real problem, and having no owner is a symptom of them. Picture two bots and three people all using one GitHub token. Switching off one bot breaks everyone, so nobody switches it off and nobody owns it. Give each agent its own identity and the owner question mostly answers itself. On AWS, aws iam list-access-keys --user-name ai-pr-reviewer shows each key's Status and CreateDate, which makes a key that's been active for 200 days easy to spot.\n\nThe counterpoint I take seriously is that 40 agents with their own keys means 40 long-lived secrets to rotate. Short-lived tokens might beat per-agent keys altogether, for example GitHub Actions OIDC into an AWS role that exp"
-},
-{
-"t": "20 Dec 18:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-62-220000.jpg] 📝 Draft #62 · Fabric E2E B200 doubt"
-},
-{
 "t": "20 Dec 18:00",
 "who": "bot",
 "text": "⏰ Reminder 5: ye draft abhi approve nahi hua (Mon 21 Dec 18:00 slot). ✅ Approve = post hoga, ✏️ Change = isi ko better, ❌ Reject = naya draft.\n\nDraft #62 · Fabric E2E B200 doubt\n\nE2E Networks just turned on its second NVIDIA B200 cluster, and it passed multi-node training runs before launch.\nThe one number I care about isn't in the news.\n\nThat matters more to me than the GPU count. A training job spread across many servers runs at the speed of its slowest link, a bit like a group call stuck waiting on the one person with bad Wi-Fi.\n\nI haven't tested it yet. I'd start by booking two nodes and running all_reduce_perf from NVIDIA's nccl-tests, then compare the busbw figure (how fast the GPUs swap data) against the same run on a cloud I already know.\n\nInference is easy to try, since BlazeInfer speaks the OpenAI API format and only the base_url changes. Training is a different decision, and I won't commit until I've seen that two-node number myself.\n\n#AIInfrastructure #NVIDIA #MLOps #HPC #GenerativeAI #GPU #Technology #Innovation\n\nSources:\nhttps://apacnewsnetwork.com/2026/12/e2e-networks-adds-1000-nvidia-b200-gpus-here-is-what-powers-its-ai-push/\nhttps://www.sahi.com/news/e2e-networks-activates-second-nvidia-b200-cluster-across-tir-blazeinfer-and-jarvislabs-ai\nhttps://www.kotakneo.com/news/stocks/e2e-networks-strengthens-its-ai-cloud-business-by-adding-over-1000-nvidia-blackwell-gpus-across-three-platforms/\nhttps://www.datacenterdynamics.com/en/news/e2e-networks-acquires-1024-nvid"
@@ -598,5 +568,35 @@
 "t": "24 Dec 17:06",
 "who": "bot",
 "text": "🗓️ It News · approve karo to Fri 25 Dec 18:00 ko jayega.\n\nDraft #74 · Solidigm medium-label offline CVE\n\n8 drives, one wrong firmware file, one night.\nRAID 5 won't survive it, and the CVE still calls it medium.\n\nThe 5.6 comes from the CVSS vector, the short code behind the score. It says PR:H, meaning only an admin can trigger the bug, and that keeps the number down. The same vector also says VA:H. Availability impact is High, so the drive stops answering. Confidentiality and integrity are both None, so nothing leaks, but you can't reach the data either.\n\nNo attacker is needed for any of this. An admin who flashes a file meant for a different drive variant gets the same result. RAID 5 survives one dead disk. It won't survive eight disks flashed with the same wrong file in one night.\n\nThe score measures how hard the bug is to trigger. The outage risk sits in your own maintenance window, where \"medium on paper\" can still mean a dark rack.\n\nA caveat: I have no D5-P5336 result of my own to share. On any Linux box, `sudo nvme id-ctrl /dev/nvme0 | grep '^fr '` prints the drive's firmware line, such as `fr        : 5DV10608`. The public CVE entries don't name a fixed build yet, so I'd confirm the target version on Solidigm's security page before flashing anything.\n\nIn your fleet, does a storage CVE with VA:H get patched like a 5.6 or like a 9?\n\n#NVMe #DataCenter #SRE #ITInfrastructure #Hardware\n\nSources:\nhttps://flawdb.com/CVE-2026-151792\nhttps://securitycontext.com/cve/CVE-2026-151"
+},
+{
+"t": "24 Dec 17:22",
+"who": "sagar",
+"text": "[tapped button] approve:72"
+},
+{
+"t": "24 Dec 17:23",
+"who": "bot",
+"text": "✅ Scheduled:\n#72 DevOps Day 1 → Fri 25 Dec 13:00"
+},
+{
+"t": "24 Dec 17:23",
+"who": "sagar",
+"text": "[tapped button] approve:73"
+},
+{
+"t": "24 Dec 17:23",
+"who": "bot",
+"text": "✅ Scheduled:\n#73 Nextpatch owner gap → Fri 25 Dec 09:00"
+},
+{
+"t": "24 Dec 17:23",
+"who": "sagar",
+"text": "[tapped button] approve:74"
+},
+{
+"t": "24 Dec 17:23",
+"who": "bot",
+"text": "✅ Scheduled:\n#74 Solidigm medium-label offline CVE → Fri 25 Dec 18:00"
 }
 ]

@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569642,
+  "telegram_offset": 83569645,
   "next_id": 75,
   "topic_index": 40,
   "drafts": [
@@ -4619,9 +4619,9 @@
       "id": 72,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 1",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-24T13:02+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-25",
       "feedback": [],
       "subject": "Devzero Day 1 interview",
       "headline": "Three DevOps Questions, Three Proof Commands",
@@ -4753,23 +4753,20 @@
         "total": 33,
         "pos": 10
       },
-      "reserved_slot": [
-        "2026-12-25",
-        "13:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 253488,
       "theme": "light",
       "image": "data/images/post-72-253488.jpg",
-      "media": "data/images/post-72-253488.gif"
+      "media": "data/images/post-72-253488.gif",
+      "scheduled_time": "13:00"
     },
     {
       "id": 73,
       "topic": "it_leadership_security",
       "tag": "SECURITY LEADERSHIP",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-24T17:03+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-25",
       "feedback": [],
       "subject": "Nextpatch owner gap",
       "headline": "Patched in March 2025. Still exploited.",
@@ -4858,22 +4855,19 @@
         "length": "short"
       },
       "lane": "it_leadership",
-      "reserved_slot": [
-        "2026-12-25",
-        "09:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 40005,
       "theme": "dark",
-      "image": "data/images/post-73-40005.jpg"
+      "image": "data/images/post-73-40005.jpg",
+      "scheduled_time": "09:00"
     },
     {
       "id": 74,
       "topic": "it_hardware",
       "tag": "IT HARDWARE",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-24T17:06+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-25",
       "feedback": [],
       "subject": "Solidigm medium-label offline CVE",
       "headline": "Rated medium. The drive still goes offline.",
@@ -4970,14 +4964,11 @@
         "length": "medium"
       },
       "lane": "it_news",
-      "reserved_slot": [
-        "2026-12-25",
-        "18:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 691497,
       "theme": "light",
-      "image": "data/images/post-74-691497.jpg"
+      "image": "data/images/post-74-691497.jpg",
+      "scheduled_time": "18:00"
     }
   ],
   "last_reminder_date": null,
@@ -5010,7 +5001,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 54,
+      "approved": 57,
       "rejected": 25
     }
   },

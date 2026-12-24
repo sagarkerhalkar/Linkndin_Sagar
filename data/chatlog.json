@@ -1,25 +1,5 @@
 [
 {
-"t": "20 Dec 15:15",
-"who": "bot",
-"text": "🔍 Post analysis #50 Loopquiz bash boss level\n\n*Hinglish summary: Game wala format solid hai aur bugs bilkul real hain, bas hashtags kam karo aur weekday pe post karo.*\n\n## Score\n- **Hook: 8/10**: \"Zero error messages\" plus a challenge creates curiosity and makes people want to swipe.\n- **Value: 9/10**: All 4 traps are accurate production bugs (literal `*.bak`, the subshell `count=0`, `ssh` eating stdin, `((count++))` killing `set -e`).\n- **Originality: 8/10**: A gamified quiz with a boss level stands out from typical \"loop syntax\" carousels.\n- **Reach potential: 6/10**: It went out Saturday at 15:15 IST, which is 4:45am in New York, during the holiday slowdown.\n\n## What worked\n- Asking for a score out of 4 in the comments is an easy, low-effort way to get comments.\n- The short notes on glob, pipe and `set -e` let beginners play without boring seniors.\n- The Day 5/10 label and the Day 6 teaser build a habit of following the series.\n\n## What to improve\n- Post Tuesday to Thursday, 18:30–20:00 IST, to catch the EU morning and US early risers.\n- The post body is long. Cut it to the hook, one sample level and the call to action, and let the slides carry the code.\n- Pin a comment with your own \"I lost to the boss level once\" story to start the thread.\n- No analytics are available for this or your other posts, so track comment counts by hand to compare.\n\n## Hashtags\nEight is too many, and #CloudComputing and #TechCareers are broad and off-topic. Use 4–5: **#Linux #Bash #DevOps #SRE #"
-},
-{
-"t": "20 Dec 17:00",
-"who": "bot",
-"text": "📊 #51 \"Firstshift breach hours chat\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 51 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "20 Dec 17:03",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-61-665438.pdf] 📝 Draft #61 · Revokegap shared agent keys · 🎞️ Swipeable carousel (PDF)"
-},
-{
-"t": "20 Dec 17:03",
-"who": "bot",
-"text": "🗓️ It Leadership · approve karo to Mon 21 Dec 09:00 ko jayega.\n\nDraft #61 · Revokegap shared agent keys\n\n\"Agent access is plumbing the vendor will sort out.\" That's wrong.\nFirms slow to cut it off had 3x the incidents. The fix wasn't what I expected.\n\nA year ago I thought the hard part of AI adoption was picking the tool. Choose Copilot or Claude Code, train people, write a usage policy, done. I treated access as plumbing the vendor would sort out.\n\nOnly 21.4% of firms are in that fast group. I don't lean on the data too hard, since RSA sells identity tools, the answers are self-reported, and firms that revoke quickly are probably better run overall. Still, the pattern matches what I'd expect.\n\nMy current view is that shared keys are the real problem, and having no owner is a symptom of them. Picture two bots and three people all using one GitHub token. Switching off one bot breaks everyone, so nobody switches it off and nobody owns it. Give each agent its own identity and the owner question mostly answers itself. On AWS, aws iam list-access-keys --user-name ai-pr-reviewer shows each key's Status and CreateDate, which makes a key that's been active for 200 days easy to spot.\n\nThe counterpoint I take seriously is that 40 agents with their own keys means 40 long-lived secrets to rotate. Short-lived tokens might beat per-agent keys altogether, for example GitHub Actions OIDC into an AWS role that expires after one hour by default.\n\nI still haven't decided whether a coding agent "
-},
-{
 "t": "20 Dec 17:06",
 "who": "bot",
 "text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-62-220000.jpg] 📝 Draft #62 · Fabric E2E B200 doubt"
@@ -598,5 +578,25 @@
 "t": "24 Dec 13:02",
 "who": "bot",
 "text": "🎓 Learning series: DevOps from Zero, Day 1/33 · approve karo to Fri 25 Dec 13:00 ko jayega\n\nDraft #72 · Devzero Day 1 interview\n\nDevOps · Day 1/33\n2 AM. The deploy that \"worked yesterday\" just paged you.\nThat page is three DevOps interview questions in disguise, and three commands answer them.\n\ngit log -p -1 deploy.sh → the last change to that file, with author, date, and the exact lines added and removed.\n\n2️⃣ \"Walk me through the lifecycle.\"\nPlan → code → build → test → release → deploy → operate → monitor, then back to plan.\njournalctl -u nginx -p err --since \"1 hour ago\" → nginx errors from the last hour, or \"-- No entries --\" if you're lucky.\n\n3️⃣ \"How do you measure it?\"\nGoogle's DevOps research team defined four DORA metrics: deploy frequency, commit-to-production time, failed deploys, and recovery time.\ngit log --oneline --since=\"7 days ago\" main | wc -l → commits to main this week, as a single number. If every merge ships, it should sit close to your deploy count.\n\nAfter this, roadmap.sh puts Linux, Git and networking first, then containers, CI/CD and cloud.\n\nThe part I still haven't cracked is measuring culture with a command.\n\nIf an interviewer gave you two sentences for question 1, what would you say? Drop yours in the comments.\n\nDay 2: Git basics.\n\n#DevOps #Linux #SRE #Kubernetes #PlatformEngineering\n\nSources:\nhttps://roadmap.sh/devops\nhttps://dora.dev/guides/dora-metrics-four-keys/\n\n🚀 Viral tip: Kal Christmas Eve hai, 1 PM pe reach thodi kam rahegi, slot same ra"
+},
+{
+"t": "24 Dec 17:03",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-73-40005.jpg] 📝 Draft #73 · Nextpatch owner gap"
+},
+{
+"t": "24 Dec 17:03",
+"who": "bot",
+"text": "🗓️ It Leadership · approve karo to Fri 25 Dec 09:00 ko jayega.\n\nDraft #73 · Nextpatch owner gap\n\n\"It is possible to bypass authorization checks\" - Next.js security advisory, March 2025.\nCISA just put it on its actively exploited list. The fix is 21 months old.\n\nTo check a repo, I'd run two commands, because each is good at something different.\n\nnpm ls next gives you precision. It prints the exact installed version, e.g. └── next@14.2.10, so one line tells you whether that repo is exposed. It also catches copies that other packages pull in as dependencies.\n\nnpm audit gives you reach. It checks every package against the advisory list, so it turns up bugs you weren't looking for. The downside is noise: in a big repo, a critical finding like this one can end up buried in a long list of minor warnings from dev tools.\n\nWhat neither command does is put a name next to the fix. That's how I read 8 old bugs out of 22. The patch existed, a scanner probably flagged it, and nobody owned it. Usually someone pinned a version \"to be safe\", or the team was afraid a bump would break the build right before a big release.\n\nSo my rule now is that a patch without an owner's name and a date next to it counts as still open, no matter how green the scanner looks. Old bugs that keep showing up on an exploited list tell me more about who owns what on a team than about which tools it runs.\n\n#DevSecOps #VulnerabilityManagement #NextJS\n\nSources:\nhttps://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds"
+},
+{
+"t": "24 Dec 17:06",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-74-691497.jpg] 📝 Draft #74 · Solidigm medium-label offline CVE"
+},
+{
+"t": "24 Dec 17:06",
+"who": "bot",
+"text": "🗓️ It News · approve karo to Fri 25 Dec 18:00 ko jayega.\n\nDraft #74 · Solidigm medium-label offline CVE\n\n8 drives, one wrong firmware file, one night.\nRAID 5 won't survive it, and the CVE still calls it medium.\n\nThe 5.6 comes from the CVSS vector, the short code behind the score. It says PR:H, meaning only an admin can trigger the bug, and that keeps the number down. The same vector also says VA:H. Availability impact is High, so the drive stops answering. Confidentiality and integrity are both None, so nothing leaks, but you can't reach the data either.\n\nNo attacker is needed for any of this. An admin who flashes a file meant for a different drive variant gets the same result. RAID 5 survives one dead disk. It won't survive eight disks flashed with the same wrong file in one night.\n\nThe score measures how hard the bug is to trigger. The outage risk sits in your own maintenance window, where \"medium on paper\" can still mean a dark rack.\n\nA caveat: I have no D5-P5336 result of my own to share. On any Linux box, `sudo nvme id-ctrl /dev/nvme0 | grep '^fr '` prints the drive's firmware line, such as `fr        : 5DV10608`. The public CVE entries don't name a fixed build yet, so I'd confirm the target version on Solidigm's security page before flashing anything.\n\nIn your fleet, does a storage CVE with VA:H get patched like a 5.6 or like a 9?\n\n#NVMe #DataCenter #SRE #ITInfrastructure #Hardware\n\nSources:\nhttps://flawdb.com/CVE-2026-151792\nhttps://securitycontext.com/cve/CVE-2026-151"
 }
 ]

@@ -1,30 +1,5 @@
 [
 {
-"t": "20 Dec 13:28",
-"who": "bot",
-"text": "✅ #60 pehle se scheduled hai: Mon 21 Dec 13:00"
-},
-{
-"t": "20 Dec 13:28",
-"who": "sagar",
-"text": "[tapped button] approve:60"
-},
-{
-"t": "20 Dec 13:28",
-"who": "bot",
-"text": "✅ #60 pehle se scheduled hai: Mon 21 Dec 13:00"
-},
-{
-"t": "20 Dec 13:28",
-"who": "sagar",
-"text": "[tapped button] approve:60"
-},
-{
-"t": "20 Dec 13:28",
-"who": "bot",
-"text": "✅ #60 pehle se scheduled hai: Mon 21 Dec 13:00"
-},
-{
 "t": "20 Dec 15:15",
 "who": "bot",
 "text": "🔍 Post analysis #50 Loopquiz bash boss level\n\n*Hinglish summary: Game wala format solid hai aur bugs bilkul real hain, bas hashtags kam karo aur weekday pe post karo.*\n\n## Score\n- **Hook: 8/10**: \"Zero error messages\" plus a challenge creates curiosity and makes people want to swipe.\n- **Value: 9/10**: All 4 traps are accurate production bugs (literal `*.bak`, the subshell `count=0`, `ssh` eating stdin, `((count++))` killing `set -e`).\n- **Originality: 8/10**: A gamified quiz with a boss level stands out from typical \"loop syntax\" carousels.\n- **Reach potential: 6/10**: It went out Saturday at 15:15 IST, which is 4:45am in New York, during the holiday slowdown.\n\n## What worked\n- Asking for a score out of 4 in the comments is an easy, low-effort way to get comments.\n- The short notes on glob, pipe and `set -e` let beginners play without boring seniors.\n- The Day 5/10 label and the Day 6 teaser build a habit of following the series.\n\n## What to improve\n- Post Tuesday to Thursday, 18:30–20:00 IST, to catch the EU morning and US early risers.\n- The post body is long. Cut it to the hook, one sample level and the call to action, and let the slides carry the code.\n- Pin a comment with your own \"I lost to the boss level once\" story to start the thread.\n- No analytics are available for this or your other posts, so track comment counts by hand to compare.\n\n## Hashtags\nEight is too many, and #CloudComputing and #TechCareers are broad and off-topic. Use 4–5: **#Linux #Bash #DevOps #SRE #"
@@ -598,5 +573,30 @@
 "t": "24 Dec 09:00",
 "who": "bot",
 "text": "🔍 Post analysis #67 Burntpan post-mortem survey\n\n*Hinglish summary: Hook aur kitchen analogy solid hai, par survey ka source missing hai aur git tip thoda basic lagta hai.*\n\n## Score\n- **Hook: 8/10.** \"Ranked dead last\" plus \"not for the reason they'd give\" creates real tension.\n- **Value: 6/10.** The 48-hour runbook rule and \"one name on one ticket\" are useful. The `git log` tip is too basic for senior readers.\n- **Originality: 7/10.** The kitchen-to-SRE mapping is fresh, and admitting he doesn't know about the freeze is rare and honest.\n- **Reach potential: 6/10.** The timing fits Christmas week, but low holiday traffic and missing sources limit shares.\n\n## What worked\n- The contrarian framing (\"the review isn't failing, the follow-through is\").\n- A concrete config change (`worker_connections 1024 → 4096`) instead of vague advice.\n- An open question that's easy to answer in comments.\n\n## What to improve\n- **Cite the survey.** \"IT leaders ranked…\" and \"46%\" have no source, and senior readers will doubt them. One line naming the source fixes this.\n- **Swap the git tip** for something sharper, like correlating deploys with alert timestamps.\n- Point 5 runs long. Trim the binder metaphor.\n- No numbers are available, so there's nothing to compare with his other posts.\n\n## Hashtags\nThese are too narrow for global reach. #ITOps is small. A better mix: **#SRE #DevOps #IncidentManagement #EngineeringLeadership #Postmortem**\n\n## Next post idea\n**\"January's first week: did the freeze s"
+},
+{
+"t": "24 Dec 13:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #69 Pipefail safe scripts Day10\nhttps://www.linkedin.com/feed/update/urn:li:share:7541767150211072000/"
+},
+{
+"t": "24 Dec 13:00",
+"who": "bot",
+"text": "📊 #63 \"Pipestreams cheat sheet\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 63 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "24 Dec 13:00",
+"who": "bot",
+"text": "🔍 Post analysis #66 Cronquiet beliefs Day 9\n\n*Hinglish summary: Post solid hai, real 2 AM pain point pakda, bas hook thoda tight karo aur hashtags kam karo.*\n\n## Score\n- **Hook: 7/10.** The \"test\" framing is strong, but \"say where the error goes\" reads a little awkwardly.\n- **Value: 9/10.** It gives three real production traps, each with a copy-paste fix.\n- **Originality: 7/10.** The cron PATH and mail problems are well known. The quiz format and the systemd catch-up add freshness.\n- **Reach potential: 6/10.** It is a niche topic, posted Dec 23 during the holiday slump, and Day 9 of a series limits new readers.\n\n## What worked\n- The myth → reality → fix structure is easy to skim.\n- You explain jargon (PATH, 2>&1) without talking down to readers.\n- \"Score out of 3\" invites easy comments, and the cron vs systemd question starts real debate.\n\n## What to improve\n- The systemd tip is incomplete. Readers need to know the lines go in a `.timer` file under `[Timer]`, paired with a `backup.service`. Add this as a pinned comment.\n- Mention anacron, because someone will.\n- A sharper hook: \"Your 2 AM cron job failed last night. Where's the error?\"\n\n## Hashtags\nTen is too many, and #CloudComputing and #SoftwareEngineering are too generic. Use 4–5 instead: **#Linux #DevOps #Bash #SRE #Systemd**.\n\n## Next post idea\nYour Day 10 (pipefail and safe scripts) is already written. After that, post a **bonus: \"Two cron jobs ran at once and corrupted my backup.\"** Show how to stop overlapping runs:\n"
+},
+{
+"t": "24 Dec 13:02",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-72-253488.gif] 📝 Draft #72 · Devzero Day 1 interview · 🎬 Animated GIF"
+},
+{
+"t": "24 Dec 13:02",
+"who": "bot",
+"text": "🎓 Learning series: DevOps from Zero, Day 1/33 · approve karo to Fri 25 Dec 13:00 ko jayega\n\nDraft #72 · Devzero Day 1 interview\n\nDevOps · Day 1/33\n2 AM. The deploy that \"worked yesterday\" just paged you.\nThat page is three DevOps interview questions in disguise, and three commands answer them.\n\ngit log -p -1 deploy.sh → the last change to that file, with author, date, and the exact lines added and removed.\n\n2️⃣ \"Walk me through the lifecycle.\"\nPlan → code → build → test → release → deploy → operate → monitor, then back to plan.\njournalctl -u nginx -p err --since \"1 hour ago\" → nginx errors from the last hour, or \"-- No entries --\" if you're lucky.\n\n3️⃣ \"How do you measure it?\"\nGoogle's DevOps research team defined four DORA metrics: deploy frequency, commit-to-production time, failed deploys, and recovery time.\ngit log --oneline --since=\"7 days ago\" main | wc -l → commits to main this week, as a single number. If every merge ships, it should sit close to your deploy count.\n\nAfter this, roadmap.sh puts Linux, Git and networking first, then containers, CI/CD and cloud.\n\nThe part I still haven't cracked is measuring culture with a command.\n\nIf an interviewer gave you two sentences for question 1, what would you say? Drop yours in the comments.\n\nDay 2: Git basics.\n\n#DevOps #Linux #SRE #Kubernetes #PlatformEngineering\n\nSources:\nhttps://roadmap.sh/devops\nhttps://dora.dev/guides/dora-metrics-four-keys/\n\n🚀 Viral tip: Kal Christmas Eve hai, 1 PM pe reach thodi kam rahegi, slot same ra"
 }
 ]

@@ -4117,7 +4117,8 @@
       "posted_at": "2026-12-23T09:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 68,
@@ -4770,7 +4771,7 @@
       "id": 73,
       "topic": "it_leadership_security",
       "tag": "SECURITY LEADERSHIP",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-24T17:03+05:30",
       "scheduled_date": "2026-12-25",
       "feedback": [],
@@ -4865,7 +4866,9 @@
       "photo_seed": 40005,
       "theme": "dark",
       "image": "data/images/post-73-40005.jpg",
-      "scheduled_time": "09:00"
+      "scheduled_time": "09:00",
+      "posted_urn": "urn:li:share:7542069147229392896",
+      "posted_at": "2026-12-25T09:00+05:30"
     },
     {
       "id": 74,

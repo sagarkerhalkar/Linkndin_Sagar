@@ -2,16 +2,6 @@
 {
 "t": "20 Dec 19:13",
 "who": "sagar",
-"text": "[tapped button] approve:62"
-},
-{
-"t": "20 Dec 19:13",
-"who": "bot",
-"text": "✅ Scheduled:\n#62 Fabric E2E B200 doubt → Mon 21 Dec 18:00"
-},
-{
-"t": "20 Dec 19:13",
-"who": "sagar",
 "text": "[tapped button] approve:61"
 },
 {
@@ -598,5 +588,15 @@
 "t": "24 Dec 18:00",
 "who": "bot",
 "text": "🔍 Post analysis #68 Sharewrite vCenter backup CVE\n\n**Hinglish summary:** Hook strong hai, par post do topics mein bat gaya, aur \"maine abhi check nahi kiya\" se authority kam ho gayi.\n\n## Score\n- **Hook: 7/10.** \"Could leave you worse off\" creates tension. But \"an 8.8 bug\" is vague. Say CVSS 8.8 and name the CVE.\n- **Value: 7/10.** The command and the NTFS point are useful and practical.\n- **Originality: 8/10.** The backup share as the weak spot behind MFA is a fresh angle.\n- **Reach potential: 5/10.** It is very niche, and a 23 Dec post lands as global audiences go offline.\n\n## What worked\n- The concrete command (`Get-SmbShareAccess -Name vcbackup`) is something readers can run today.\n- The \"MFA on login, open share behind it\" contrast is sharp and easy to remember.\n- The promise of a follow-up builds a series.\n\n## What to improve\n- **Split focus:** the hook is about the patch, but points 1–3 are about share permissions. Pick one story, or link them clearly.\n- **\"I haven't run the check yet\"** weakens trust. Lead with what you saw, or frame it as a challenge to readers.\n- **Verify** the claim about the semicolon in the U3n release notes. One wrong detail hurts credibility with VMware admins.\n- No numbers are available, so this can't be compared with your other posts. Check views manually after 48 hours.\n\n## Hashtags\n#VMware and #vSphere fit well. #DataCenter and #ITInfrastructure are too broad.\nBetter: **#vCenter #SysAdmin #Ransomware #BackupAndRecovery #VMware**\n\n## Next pos"
+},
+{
+"t": "25 Dec 09:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #73 Nextpatch owner gap\nhttps://www.linkedin.com/feed/update/urn:li:share:7542069147229392896/"
+},
+{
+"t": "25 Dec 09:00",
+"who": "bot",
+"text": "📊 #67 \"Burntpan post-mortem survey\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 67 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
 }
 ]

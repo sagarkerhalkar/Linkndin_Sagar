@@ -4250,7 +4250,8 @@
       "posted_at": "2026-12-23T18:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 69,
@@ -4877,7 +4878,7 @@
       "id": 74,
       "topic": "it_hardware",
       "tag": "IT HARDWARE",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-24T17:06+05:30",
       "scheduled_date": "2026-12-25",
       "feedback": [],
@@ -4980,7 +4981,9 @@
       "photo_seed": 691497,
       "theme": "light",
       "image": "data/images/post-74-691497.jpg",
-      "scheduled_time": "18:00"
+      "scheduled_time": "18:00",
+      "posted_urn": "urn:li:share:7542205202498482176",
+      "posted_at": "2026-12-25T18:00+05:30"
     }
   ],
   "last_reminder_date": null,
@@ -5188,7 +5191,8 @@
       10,
       12,
       14,
-      16
+      16,
+      18
     ]
   },
   "today_draft": 51,

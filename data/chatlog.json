@@ -2,16 +2,6 @@
 {
 "t": "21 Dec 09:00",
 "who": "bot",
-"text": "🚀 Posted on LinkedIn: #61 Revokegap shared agent keys\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7540619598530940928/"
-},
-{
-"t": "21 Dec 09:00",
-"who": "bot",
-"text": "📊 #53 \"Mergetree Copilot switch decision\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 53 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "21 Dec 09:00",
-"who": "bot",
 "text": "🔍 Post analysis #59 Lockfile HashiCorp CI breach\n\n*Hinglish summary: Hook strong hai aur advice kaam ki hai, par key-compromise claim ka source do aur generic hashtags hatao.*\n\n## Score\n- **Hook: 8/10.** The direct command plus the threat creates urgency in two lines.\n- **Value: 8/10.** It gives one file, one log line to check, and one risky command. Readers can act today.\n- **Originality: 7/10.** Lock-file advice is common. The honest \"what I haven't settled\" part sets it apart.\n- **Reach potential: 6/10.** It is niche (Terraform users), and generic hashtags weaken targeting.\n\n## What worked\n- It names one clear villain: `init -upgrade` in CI.\n- The quoted \"Reusing previous version…\" line lets readers verify their own setup.\n- The open trade-off (pinning vs. delayed security fixes) invites real comments.\n- The \"I'll report back\" promise sets up a series.\n\n## What to improve\n- **Source the key claim.** \"May be in someone else's hands\" is a serious statement. Link HashiCorp's advisory in the first comment, or readers will doubt it.\n- Clarify that the lock file only protects versions already recorded. It does not help on first install.\n- End with a direct question, such as \"Who reviews your provider bumps?\", to get more comments.\n- The image needs to show the lock-file diff or the terminal line, not just a title card.\n\n## Hashtags\n#Kubernetes, #Technology, #Innovation and #Leadership are off-topic or too broad. Use: **#Terraform #InfrastructureAsCode #SupplyChainSecurity #DevSe"
 },
 {
@@ -598,5 +588,15 @@
 "t": "25 Dec 13:00",
 "who": "bot",
 "text": "📊 #66 \"Cronquiet beliefs Day 9\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 66 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "25 Dec 18:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #74 Solidigm medium-label offline CVE\nhttps://www.linkedin.com/feed/update/urn:li:share:7542205202498482176/"
+},
+{
+"t": "25 Dec 18:00",
+"who": "bot",
+"text": "📊 #68 \"Sharewrite vCenter backup CVE\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 68 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
 }
 ]

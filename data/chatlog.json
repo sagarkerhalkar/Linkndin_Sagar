@@ -2,16 +2,6 @@
 {
 "t": "21 Dec 11:03",
 "who": "bot",
-"text": " Views | Title (short) | Date | Type |\n|---|---|---|---|\n| **4,477,082** | Class 10th Science Half Yearly Marathon 🔥 \\| Complete Revision + Most Important Questions \\| Prashant Kirad | 3 Sep | Long |\n| **4,001,063** | Class 9th Science Half Yearly Marathon 🔥 | 1 Sep | Long |\n| **3,387,378** | Nhi rhe No. 1! 😔 | 7 Dec | **Short** |\n| **3,331,154** | Roasting PK Bhaiyaa Challenge!! 🤣 \\| Teacher's Day Celebration Live | 5 Sep | Long/Live |\n| 2,711,875 | Abhay'27 Batch 10th Science – 1st FREE Class \\| Life Processes | 2 Dec | Long |\n| 2,452,928 | Maths Class 10th – 25 Most Expected Questions 🔥 | 2 Sep | Long |\n| 2,223,847 | SST Class 10th – 25 Most Expected Questions 🔥 | 1 Sep | Long |\n| 2,166,635 | Abhay'27 Batch 10th SST – 1st FREE Class \\| Development | 1 Dec | Long |\n| 2,104,902 | Abhay'27 Batch 10th Maths – 1st FREE Class \\| Real Numbers | 3 Dec | Long |\n| 2,037,545 | Next Toppers Sample Paper Class 10th 2027 Live Launch 🔥 | 4 Oct | Long/Live |\n| 1,880,984 | Abhay Batch 2027 Launch 🔥 \\| Class 10th | 21 Nov | Long |\n\n- **Average and trend:** InfluencerMetric reports ~966.6K average views over the last 25 videos, ~37.9M views in the last 30 days, a 3.32% engagement rate, and roughly +82K to +139K subs a month ⚠️ (estimates from one tracker).\n- **Class 10 vs Class 9:** Class 10 gets more views than Class 9 for the same format. For example, the Abhay'27 free first classes got ~2.1–2.7M views for Class 10 vs ~374–625K for Class 9.\n- **\"Nhi rhe No. 1!\":** ⚠️ I couldn't find out wh"
-},
-{
-"t": "21 Dec 11:03",
-"who": "bot",
-"text": " 2.04M, \"Back In Stock\" 590K) and Class 9 books.\n- **Culture and vlogs:** \"Team Raid India's Last Village – Turtuk\" (343K) and \"Next Toppers Day\".\n- **ExpHub is different:** life skills, money, AI, focus, health and motivation, not syllabus content.\n\n## Timing & frequency\n\n- **Volume:** InfluencerMetric says ~27 uploads a month ⚠️. The vidIQ sample shows bursts instead. There were about 25 uploads between 18 Nov and 19 Dec (around one a day, sometimes two), but only 3 between 2 Oct and 17 Nov.\n- **Peaks follow the school calendar:** backlog marathons in early July, half-yearly prep from 30 Aug to 5 Sep, sample papers in October, and the new batch from late November into December.\n- **Time of day:** the reminder shorts mention 5 PM and 7 PM, so live sessions seem to be in the evening. Exact publish times weren't visible ⚠️.\n\n## Ideas for Sagar (LinkedIn)\n\n*Please fill in your own internal numbers. I don't have any from the platform side, and the public view counts above are only for context.*\n\n1. **\"4.5M views in a single revision marathon: what that week looked like from the IT side.\"** Use the Class 10 Science Half Yearly Marathon by Prashant Sir (4.48M views) as the hook. Cover CDN, streaming setup, and how the app and website handled the rush of students clicking \"Check Description\".\n2. **\"Launch season is our Black Friday.\"** Walk through the Abhay 2027 sequence (trailer, live launch, orientation, free classes). The Class 10 free classes got 2.1M–2.7M views each. Talk abo"
-},
-{
-"t": "21 Dec 11:03",
-"who": "bot",
 "text": "(https://qoruz.com/Shobhit_Nirwan/youtube) · [socialcounts](https://socialcounts.org/youtube-live-subscriber-count/UCemgezm2ihfQO7gEut7ePug) · [YouTube @nexttoppers23](https://www.youtube.com/@nexttoppers23) · [YouTube UP Board](https://www.youtube.com/@NextToppers-UPBoard) · [Abhay launch live](https://www.youtube.com/live/4d4NTDLzcog) · [App Store](https://apps.apple.com/app/id6470370800) · [The Quint BrandStudio (sponsored)](https://www.thequint.com/brandstudio/partner-next-toppers) · [whoistheownerof](https://whoistheownerof.com/who-is-the-owner-of-next-toppers-2026/) · [7knetwork](https://7knetwork.com/next-toppers-net-worth/)"
 },
 {
@@ -598,5 +588,15 @@
 "t": "26 Dec 10:00",
 "who": "bot",
 "text": "⏰ Aaj ka LinkedIn post abhi approve nahi hua. Ye aaj ke liye ready hai 👇\n✅ Approve = aaj post hoga. ✏️ Edit text = isi draft ko better bana dunga (agle din ka nahi).\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm n"
+},
+{
+"t": "26 Dec 10:05",
+"who": "sagar",
+"text": "[tapped button] approve:32"
+},
+{
+"t": "26 Dec 10:05",
+"who": "bot",
+"text": "⚠️ Error: Claude Code error: Claude Code can't use your Claude subscription, usually because your plan has ended or a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly)"
 }
 ]

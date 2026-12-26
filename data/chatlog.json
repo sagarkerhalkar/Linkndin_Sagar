@@ -1,10 +1,5 @@
 [
 {
-"t": "21 Dec 09:00",
-"who": "bot",
-"text": "🔍 Post analysis #59 Lockfile HashiCorp CI breach\n\n*Hinglish summary: Hook strong hai aur advice kaam ki hai, par key-compromise claim ka source do aur generic hashtags hatao.*\n\n## Score\n- **Hook: 8/10.** The direct command plus the threat creates urgency in two lines.\n- **Value: 8/10.** It gives one file, one log line to check, and one risky command. Readers can act today.\n- **Originality: 7/10.** Lock-file advice is common. The honest \"what I haven't settled\" part sets it apart.\n- **Reach potential: 6/10.** It is niche (Terraform users), and generic hashtags weaken targeting.\n\n## What worked\n- It names one clear villain: `init -upgrade` in CI.\n- The quoted \"Reusing previous version…\" line lets readers verify their own setup.\n- The open trade-off (pinning vs. delayed security fixes) invites real comments.\n- The \"I'll report back\" promise sets up a series.\n\n## What to improve\n- **Source the key claim.** \"May be in someone else's hands\" is a serious statement. Link HashiCorp's advisory in the first comment, or readers will doubt it.\n- Clarify that the lock file only protects versions already recorded. It does not help on first install.\n- End with a direct question, such as \"Who reviews your provider bumps?\", to get more comments.\n- The image needs to show the lock-file diff or the terminal line, not just a title card.\n\n## Hashtags\n#Kubernetes, #Technology, #Innovation and #Leadership are off-topic or too broad. Use: **#Terraform #InfrastructureAsCode #SupplyChainSecurity #DevSe"
-},
-{
 "t": "21 Dec 11:00",
 "who": "bot",
 "text": "🔍 Post analysis #58 Floorcount Linux 7.4 AI triage\n\n*Hinglish summary:* Strong data-backed take hai, par hashtags generic hain aur \"this vs that\" format thoda chhupa hua hai.\n\n## Score\n- **Hook: 8/10.** A bold prediction about Linus stops the scroll. \"Won't make it past January\" invites debate.\n- **Value: 8/10.** The git commands let readers check the numbers themselves, and 3008/18591 = 16.2% does add up.\n- **Originality: 7/10.** The \"sort on the reproducer, not the source\" rule is a useful angle.\n- **Reach potential: 6/10.** It's niche for kernel folks, and the generic hashtags won't pull in the right audience.\n\n## What worked\n- Real, checkable proof (`git log`) builds trust with senior engineers.\n- \"Treat 16.2% as a floor\" is a sharp, quotable line.\n- It ends with a clear opinion, not fence-sitting.\n\n## What to improve\n- \"Almost 20,000 commits\" vs 18,591 will confuse readers. Say in one line that merge commits are excluded.\n- The \"this vs that\" format is weak. Make it explicit, e.g. \"Delete AI reports vs sort by reproducer,\" maybe as a two-column image.\n- Link the Linus quote and the XenoSpectrum count. I can't verify these figures, so sources protect you.\n- The third paragraph is dense. Break it into 2–3 short lines.\n\n## Hashtags\n#Innovation, #Leadership, #DigitalTransformation and #FutureOfWork are too broad for this post. Use 4–5 instead: **#LinuxKernel #OpenSource #Linux #SoftwareEngineering #AIinDevelopment**\n\n## Next post idea\nIn January, check whether the prediction"
@@ -598,5 +593,10 @@
 "t": "25 Dec 18:00",
 "who": "bot",
 "text": "📊 #68 \"Sharewrite vCenter backup CVE\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 68 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "26 Dec 09:00",
+"who": "bot",
+"text": "📊 #70 \"Driftwatch marathon memory rule\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 70 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
 }
 ]

@@ -1,15 +1,5 @@
 [
 {
-"t": "21 Dec 13:01",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-63-786915.jpg] 📝 Draft #63 · Pipestreams cheat sheet"
-},
-{
-"t": "21 Dec 13:01",
-"who": "bot",
-"text": "🎓 Learning series: Linux Shell Scripting from Zero, Day 8/10 · approve karo to Tue 22 Dec 13:00 ko jayega\n\nDraft #63 · Pipestreams cheat sheet\n\nLinux Shell Scripting · Day 8/10\nYour cron job failed at 2 AM and the log file is empty.\nThe error never reached that file, because of where one 2>&1 sat on the line.\n\nstdin (0) → what the command reads\nstdout (1) → normal output\nstderr (2) → error messages, on a separate channel\nSo ls /nope > out.log leaves out.log empty, while \"ls: cannot access '/nope': No such file or directory\" still prints on screen.\n\nRedirection\ncmd > out.log → stdout to a file, overwrites it\ncmd >> out.log → appends instead\ncmd > all.log 2>&1 → both streams go into the file\ncmd 2>&1 > out.log → errors still land on the screen\nwc -l < /etc/passwd → prints just the count, no filename\nThe 2>&1 order matters because Bash reads redirections left to right. 2>&1 copies wherever stdout points at that moment, which in the last broken example is still the terminal.\n\nPipes (| sends one command's stdout to the next command's stdin)\nmake | tee build.log → live on screen, plus a saved copy\necho \"10.0.0.5 db01\" | sudo tee -a /etc/hosts → appends as root. sudo echo >> fails because your own shell opens the file, not sudo.\necho a b c | xargs -n 1 echo → prints a, b, c on three lines\n\nTwo defaults I'd change early:\n1️⃣ set -o pipefail. By default, false | true; echo $? prints 0. With pipefail it prints 1.\n2️⃣ xargs -r. With empty input, GNU xargs still runs rm once and you get "
-},
-{
 "t": "21 Dec 13:20",
 "who": "sagar",
 "text": "[tapped button] approve:63"
@@ -596,6 +586,16 @@
 },
 {
 "t": "26 Dec 12:01",
+"who": "bot",
+"text": "⚠️ Error: Claude Code error: Claude Code can't use your Claude subscription, usually because your plan has ended or a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly)"
+},
+{
+"t": "26 Dec 12:01",
+"who": "sagar",
+"text": "[tapped button] approve:32"
+},
+{
+"t": "26 Dec 12:02",
 "who": "bot",
 "text": "⚠️ Error: Claude Code error: Claude Code can't use your Claude subscription, usually because your plan has ended or a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly)"
 }

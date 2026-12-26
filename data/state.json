@@ -5188,16 +5188,11 @@
     "10": 4
   },
   "reminders": {
-    "2026-12-25": [
-      10,
-      12,
-      14,
-      16,
-      18,
-      20
+    "2026-12-26": [
+      10
     ]
   },
-  "today_draft": 51,
+  "today_draft": 32,
   "visual_index_series": 7,
   "hold_sends": false,
   "lane_done": {

@@ -1,10 +1,5 @@
 [
 {
-"t": "21 Dec 13:20",
-"who": "sagar",
-"text": "[tapped button] approve:63"
-},
-{
 "t": "21 Dec 13:21",
 "who": "bot",
 "text": "✅ Scheduled:\n#63 Linux Shell Scripting Day 8 → Tue 22 Dec 13:00"
@@ -598,5 +593,10 @@
 "t": "26 Dec 12:02",
 "who": "bot",
 "text": "⚠️ Error: Claude Code error: Claude Code can't use your Claude subscription, usually because your plan has ended or a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly)"
+},
+{
+"t": "26 Dec 13:00",
+"who": "bot",
+"text": "📊 #69 \"Pipefail safe scripts Day10\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 69 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
 }
 ]

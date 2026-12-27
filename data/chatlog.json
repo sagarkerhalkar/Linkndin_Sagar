@@ -1,15 +1,5 @@
 [
 {
-"t": "21 Dec 15:15",
-"who": "bot",
-"text": "📊 #50 \"Loopquiz bash boss level\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 50 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "21 Dec 17:02",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-64-399084.jpg] 📝 Draft #64 · Launchpeak Abhay capacity prediction"
-},
-{
 "t": "21 Dec 17:02",
 "who": "bot",
 "text": "🗓️ It Leadership · approve karo to Tue 22 Dec 09:00 ko jayega.\n\nDraft #64 · Launchpeak Abhay capacity prediction\n\n2.1M views in 21 days on our least-watched first class. That's 100,000 a day.\nIt's also the wrong number to plan capacity around.\n\nMy prediction for the next 12–24 months is that Indian edtech IT teams will stop planning around daily averages and plan around the first 72 hours after a launch instead. I have two reasons. Board-exam batches across the industry launch in the same late-November window, so every platform peaks in the same week. And YouTube already carries the video load, which means what breaks is what we own: sign-in, the OTP step (the one-time code sent by SMS) and the enrolment page.\n\nAt Next Toppers I'm treating launch week as its own plan. I'd load test the login and enrolment path at launch scale rather than the video player, with something like k6 run --vus 5000 test.js to send 5,000 simulated users at it at once. The people side is part of the plan too. Before launch day, we agree who owns each alert and who can call a rollback without waiting for a meeting.\n\nI haven't settled whether views per day is even the right lens. A view counts a student once. Launch-week app load is that same student reloading the batch page over and over.\n\nIf your platform has launch spikes, do you size for unique users, or for how many requests each user fires in the first hour?\n\n#EdTech #SRE #CapacityPlanning #Education #NextToppers #Technology #Innovation #Leadersh"
@@ -598,5 +588,15 @@
 "t": "27 Dec 13:00",
 "who": "bot",
 "text": "📊 #72 \"Devzero Day 1 interview\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 72 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "27 Dec 14:00",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
+},
+{
+"t": "27 Dec 14:00",
+"who": "bot",
+"text": "⏰ Reminder 3: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
 }
 ]

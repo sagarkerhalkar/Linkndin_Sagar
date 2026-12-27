@@ -4988,7 +4988,8 @@
       "image": "data/images/post-74-691497.jpg",
       "scheduled_time": "18:00",
       "posted_urn": "urn:li:share:7542205202498482176",
-      "posted_at": "2026-12-25T18:00+05:30"
+      "posted_at": "2026-12-25T18:00+05:30",
+      "stats_asked": true
     }
   ],
   "last_reminder_date": null,
@@ -5196,7 +5197,8 @@
       10,
       12,
       14,
-      16
+      16,
+      18
     ]
   },
   "today_draft": 32,

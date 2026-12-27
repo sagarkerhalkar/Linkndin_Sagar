@@ -4875,7 +4875,8 @@
       "image": "data/images/post-73-40005.jpg",
       "scheduled_time": "09:00",
       "posted_urn": "urn:li:share:7542069147229392896",
-      "posted_at": "2026-12-25T09:00+05:30"
+      "posted_at": "2026-12-25T09:00+05:30",
+      "stats_asked": true
     },
     {
       "id": 74,

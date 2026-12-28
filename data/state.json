@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569648,
+  "telegram_offset": 83569650,
   "next_id": 75,
   "topic_index": 40,
   "drafts": [
@@ -1116,9 +1116,9 @@
       "id": 32,
       "topic": "devops_tools",
       "tag": "DEVOPS TOOLS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-13T08:28+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-28",
       "feedback": [],
       "subject": "Patchstream one-cluster doubt",
       "headline": "Should a one-cluster team chase every patch?",
@@ -1142,7 +1142,8 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 770093,
       "theme": "light",
-      "image": "data/images/post-32-770093.jpg"
+      "image": "data/images/post-32-770093.jpg",
+      "scheduled_time": "16:22"
     },
     {
       "id": 33,
@@ -5031,7 +5032,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 57,
+      "approved": 58,
       "rejected": 25
     }
   },

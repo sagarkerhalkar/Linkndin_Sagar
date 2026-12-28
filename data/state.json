@@ -1116,7 +1116,7 @@
       "id": 32,
       "topic": "devops_tools",
       "tag": "DEVOPS TOOLS",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-13T08:28+05:30",
       "scheduled_date": "2026-12-28",
       "feedback": [],
@@ -1143,7 +1143,9 @@
       "photo_seed": 770093,
       "theme": "light",
       "image": "data/images/post-32-770093.jpg",
-      "scheduled_time": "16:22"
+      "scheduled_time": "16:22",
+      "posted_urn": "urn:li:share:7543267622197530625",
+      "posted_at": "2026-12-28T16:22+05:30"
     },
     {
       "id": 33,

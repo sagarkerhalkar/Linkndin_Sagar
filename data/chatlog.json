@@ -2,16 +2,6 @@
 {
 "t": "22 Dec 13:00",
 "who": "bot",
-"text": "🚀 Posted on LinkedIn: #63 Pipestreams cheat sheet\nhttps://www.linkedin.com/feed/update/urn:li:share:7541042376694296576/"
-},
-{
-"t": "22 Dec 13:00",
-"who": "bot",
-"text": "📊 #55 \"Funcargs Day 6 bash\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 55 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "22 Dec 13:00",
-"who": "bot",
 "text": "🔍 Post analysis #60 Uniqsort adjacent duplicates trap\n\n**Hinglish summary:** Solid teaching post, hook mein real-world pain hai, but ending same baat repeat karti hai aur hashtags bahut broad hain.\n\n## Score\n- **Hook: 7/10.** \"One IP looks like a crowd\" is a vivid, real bug. The opening `cat | uniq -c` line is a little cryptic for scrollers.\n- **Value: 8/10.** The demo shows the bug, the fix, and a production one-liner with each step explained.\n- **Originality: 6/10.** `sort | uniq -c` is classic. The receptionist analogy and the 404-log angle lift it.\n- **Reach potential: 5/10.** It is a niche series post with code-heavy text. It will get saves but limited reach outside DevOps.\n\n## What worked\n- Showing the wrong output next to the right output makes the lesson stick.\n- The ✅ breakdown of the awk pipeline is beginner-friendly.\n- The Day 8 teaser keeps series readers coming back.\n\n## What to improve\n- The \"crowd of small visitors\" line appears twice. Cut the last paragraph or end with a question instead, like \"What's your go-to log one-liner?\"\n- `cat file | uniq -c` is a \"useless use of cat\" that pros will notice. Use `uniq -c access.log`.\n- Mention `sort -u` vs `uniq`, or `sort | uniq -d` for duplicates only. Both are quick wins for comments.\n\n## Hashtags\nNine is too many. #CloudComputing, #TechCareers and #SoftwareEngineering are off-target. Use 4–5 instead: **#Linux #Bash #DevOps #SRE #Nginx**.\n\n## Next post idea\n**Day 8:** Extend this same 404 pipeline.\n- `... | tee top40"
 },
 {
@@ -598,5 +588,15 @@
 "t": "28 Dec 14:00",
 "who": "bot",
 "text": "⏰ Reminder 3: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
+},
+{
+"t": "28 Dec 16:00",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
+},
+{
+"t": "28 Dec 16:00",
+"who": "bot",
+"text": "⏰ Reminder 4: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
 }
 ]

@@ -2,16 +2,6 @@
 {
 "t": "21 Dec 18:00",
 "who": "bot",
-"text": "🚀 Posted on LinkedIn: #62 Fabric E2E B200 doubt\nhttps://www.linkedin.com/feed/update/urn:li:share:7540755495360593920/"
-},
-{
-"t": "21 Dec 18:00",
-"who": "bot",
-"text": "📊 #54 \"Boostcheck MANA driver line\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 54 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "21 Dec 18:00",
-"who": "bot",
 "text": "🔍 Post analysis #57 Vitekeys token rotation view\n\n**Hinglish summary:** Strong security angle hai, lekin \"clean kab maana jaaye\" ka jawab post mein milta hi nahi.\n\n## Score\n- **Hook: 7/10.** The before/now contrast is sharp, but the main AI-token point is said twice.\n- **Value: 6/10.** The `ss -ltnp` check is useful. The post asks when a laptop is clean again but never answers.\n- **Originality: 8/10.** AI tool tokens missing from rotation lists is a fresh, real gap.\n- **Reach potential: 5/10.** It went out on a Sunday evening in holiday season, and it is a niche Vite topic with generic tags.\n\n## What worked\n- The concrete command and the 127.0.0.1 vs *:5173 output are things readers can act on right away.\n- The kubeconfig contrast (\"has an owner\") makes the ownership gap clear.\n- The closing question is easy to answer, which invites comments.\n\n## What to improve\n- Cut the repeat. Paragraph 4 restates the hook. Use that space to answer the \"clean again\" question, for example: patched + all secrets rotated + AI sessions revoked.\n- Explain the exposure step better. `ss` shows exposure *now*, not during the vulnerable window. Say \"check how it was started back then\" (shell history, npm scripts).\n- No numbers are available, and none of the other 8 posts have data either. You can't benchmark yet. Track this one manually.\n\n## Hashtags\nDrop #Technology, #Innovation and #Leadership because they are broad and add noise. Use these instead: #AppSec #SupplyChainSecurity #DevSecOps #AISecu"
 },
 {
@@ -598,5 +588,15 @@
 "t": "27 Dec 20:00",
 "who": "bot",
 "text": "⏰ Reminder 6: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
+},
+{
+"t": "28 Dec 10:00",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
+},
+{
+"t": "28 Dec 10:00",
+"who": "bot",
+"text": "⏰ Aaj ka LinkedIn post abhi approve nahi hua. Ye aaj ke liye ready hai 👇\n✅ Approve = aaj post hoga. ✏️ Edit text = isi draft ko better bana dunga (agle din ka nahi).\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm n"
 }
 ]

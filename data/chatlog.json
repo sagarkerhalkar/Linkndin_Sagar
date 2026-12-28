@@ -1,21 +1,6 @@
 [
 {
 "t": "22 Dec 13:07",
-"who": "sagar",
-"text": "[tapped button] approve:66"
-},
-{
-"t": "22 Dec 13:07",
-"who": "bot",
-"text": "✅ #66 pehle se scheduled hai: Wed 23 Dec 13:00"
-},
-{
-"t": "22 Dec 13:07",
-"who": "sagar",
-"text": "[tapped button] approve:66"
-},
-{
-"t": "22 Dec 13:07",
 "who": "bot",
 "text": "✅ #66 pehle se scheduled hai: Wed 23 Dec 13:00"
 },
@@ -598,5 +583,20 @@
 "t": "28 Dec 16:22",
 "who": "bot",
 "text": "🚀 Posted on LinkedIn: #32 Patchstream one-cluster doubt\nhttps://www.linkedin.com/feed/update/urn:li:share:7543267622197530625/"
+},
+{
+"t": "28 Dec 18:02",
+"who": "sagar",
+"text": "Draft do"
+},
+{
+"t": "28 Dec 18:02",
+"who": "bot",
+"text": "👍 Samajh raha hoon..."
+},
+{
+"t": "28 Dec 18:02",
+"who": "bot",
+"text": "⚠️ Error: Claude Code error: Claude Code can't use your Claude subscription, usually because your plan has ended or a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly)"
 }
 ]

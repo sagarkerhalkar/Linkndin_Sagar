@@ -56,7 +56,7 @@ jobs:
           git diff --cached --quiet || git commit -m "agent: update state [skip ci]"
           git push || (git pull --rebase -X ours && git push)
       - name: Start the next listening run (keeps the bot online all day)
-        if: always()
+        if: success()   # after a crash, the 30-minute schedule restarts it instead of looping every few seconds
         env:
           GH_TOKEN: ${{ github.token }}
         run: gh workflow run agent.yml --ref main || true

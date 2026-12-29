@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569674,
+  "telegram_offset": 83569678,
   "next_id": 97,
   "topic_index": 41,
   "drafts": [
@@ -6963,9 +6963,9 @@
       "id": 91,
       "topic": "special_day",
       "tag": "NEW YEAR",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-29T19:03+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2027-01-01",
       "feedback": [],
       "subject": "Global New Year 2027",
       "headline": "To everyone who keeps the world online",
@@ -7038,10 +7038,6 @@
       },
       "lane": "special_day",
       "special": "2027-01-01:09:00",
-      "reserved_slot": [
-        "2027-01-01",
-        "09:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "theme": "dark",
       "image": "data/images/post-91-938587.jpg",
@@ -7050,7 +7046,8 @@
         "Happy New Year! Before you add new goals, try dropping one old habit.\nThe list of things to start is always long. The list of things to stop is usually empty.\n\nSo here is one small idea for the first working day of 2027:\n\n👋 Leave behind: saying \"done\" before checking that it really is.\n🌱 Carry forward: saying \"I don't know yet, I'll find out.\"\n\nThe first one saves a minute and can cost someone else an hour. The second one feels uncomfortable for five seconds, and people trust you more for it. It works the same for a fresher, a teacher, an engineer and the person who runs the company.\n\nTo everyone who worked last night so that the rest of us could celebrate: thank you.\n\nI wish you and your family a healthy, calm and curious 2027.\n\nWhat is the ONE habit you're leaving behind in 2026? Two or three words are enough.\n\n#HappyNewYear #NewYear2027 #WorkCulture"
       ],
       "photo_seed": 938587,
-      "media": "data/images/post-91-938587.gif"
+      "media": "data/images/post-91-938587.gif",
+      "scheduled_time": "09:00"
     },
     {
       "id": 92,
@@ -7690,7 +7687,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 65,
+      "approved": 66,
       "rejected": 28
     }
   },

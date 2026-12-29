@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 83569668,
-  "next_id": 84,
+  "telegram_offset": 83569669,
+  "next_id": 85,
   "topic_index": 41,
   "drafts": [
     {
@@ -5697,7 +5697,7 @@
       "id": 81,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 5",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-29T18:36+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -5841,7 +5841,8 @@
       "photo_seed": 524628,
       "theme": "dark",
       "image": "data/images/post-81-524628.jpg",
-      "media": "data/images/post-81-524628.gif"
+      "media": "data/images/post-81-524628.gif",
+      "replaced_by": 84
     },
     {
       "id": 82,
@@ -5943,9 +5944,9 @@
       "id": 83,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 4",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-29T18:42+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-31",
       "feedback": [],
       "subject": "Mutedchat build alerts",
       "headline": "Why everyone mutes the alerts chat",
@@ -6094,15 +6095,169 @@
         "total": 33,
         "pos": 13
       },
-      "reserved_slot": [
-        "2026-12-31",
-        "13:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 877311,
       "theme": "dark",
       "image": "data/images/post-83-877311.jpg",
-      "media": "data/images/post-83-877311.pdf"
+      "media": "data/images/post-83-877311.pdf",
+      "scheduled_time": "13:00"
+    },
+    {
+      "id": 84,
+      "topic": "devops_tools",
+      "tag": "DEVOPS FROM ZERO · DAY 5",
+      "status": "pending",
+      "created": "2026-12-29T18:44+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Greenlie CI exit codes",
+      "headline": "Green checks, broken app at 2 AM",
+      "subline": "One number decides pass or fail, and AI can now change it",
+      "statement": "Let AI write the code. A person still reads every change to the checks.",
+      "big_number": "8,031",
+      "big_number_label": "AI-agent pull requests studied for config changes",
+      "cards": [
+        {
+          "title": "Continuous integration (CI)",
+          "body": "Every shared change gets built and tested automatically, straight away"
+        },
+        {
+          "title": "Exit code",
+          "body": "The number each command returns. 0 means pass, anything else means fail"
+        },
+        {
+          "title": "false | true; echo $?",
+          "body": "Prints 0. In a pipe, only the last command's number counts"
+        },
+        {
+          "title": "set -o pipefail",
+          "body": "Makes the pipe fail when any command in it fails. The same line prints 1"
+        },
+        {
+          "title": "AI edits the checks too",
+          "body": "AI coding agents sometimes edit pipeline files, not only app code"
+        },
+        {
+          "title": "Human review rule",
+          "body": "Read every change to the check rules yourself before it merges"
+        }
+      ],
+      "points": [
+        "Pipelines trust one number",
+        "One line can hide failures",
+        "Humans review the check rules"
+      ],
+      "viral_tip": "1 PM IST pe post karo. First comment mein quiz answer mat do, bas likho 'Answer 6 PM ko reply mein' taaki log khud guess karein. Jo bhi apna score comment kare, unko ek line ka reply do ki trap kya tha.",
+      "scene": "Sagar sitting at a dim home desk late at night, laptop showing a green pipeline beside a red alert on his phone, grey hoodie, one hand on his chin, curious half-smile",
+      "text": "It worked yesterday. CI was green. Now prod is down.\nOne line in a pipeline can turn red into green, and nobody notices.\n\nOften the checks weren't broken. They just never asked the right question.\n\nSome background: continuous integration (CI) builds and tests every change automatically as soon as someone shares it. Each step reports back a single number, the exit code. 0 means pass, anything else means fail.\n\nAI assistants now write a lot of those changes, and sometimes they edit the check rules too. In a January 2026 study, Taher A. Ghaleb looked at 8,031 pull requests (proposed changes) opened by AI coding agents on GitHub. Of the ones that touched the pipeline file, about 68% got merged.\n\nWhat bothers me is how little it takes. One quiet line can turn red into green:\nfalse | true; echo $?\nThat prints 0. The first command failed, but in a pipe only the last command's exit code counts, so the failure never surfaces.\n\nMy position: let AI write the code, but have a person read every change to the checks. The part I haven't solved is how to do that review without becoming the bottleneck.\n\nQuick test: what does set -o pipefail; false | true; echo $? print? Comment your answer.\n\n📘 DevOps from Zero · Day 5/33\n\n#DevOps #CICD #AIAgents #Kubernetes #PlatformEngineering",
+      "sources": [
+        "https://arxiv.org/abs/2601.17413"
+      ],
+      "visual": {
+        "type": "quiz",
+        "label": "DevOps from Zero · Day 5/33",
+        "title": "Beat the pipeline boss",
+        "subtitle": "Your pipeline trusts one number. Can you guess it?",
+        "questions": [
+          {
+            "question": "Level 1: What does this print?",
+            "code": "true; echo $?",
+            "line_numbers": false,
+            "options": [
+              "0",
+              "1",
+              "true",
+              "nothing"
+            ],
+            "answer": 0,
+            "why": "$? holds the exit code of the last command. true always succeeds, and success is 0. This is the number your pipeline reads after every step.",
+            "short_why": "Success is always 0",
+            "fix": "true; echo $?",
+            "fix_output": "0"
+          },
+          {
+            "question": "Level 2: The first command fails. What prints?",
+            "code": "false | true; echo $?",
+            "line_numbers": false,
+            "options": [
+              "1",
+              "0",
+              "01",
+              "error"
+            ],
+            "answer": 1,
+            "why": "In a pipe, bash keeps only the last command's exit code. false fails, true succeeds, so you get 0. A step like 'run tests | save log' can pass even when the tests fail.",
+            "short_why": "Only the last command counts",
+            "fix": "set -o pipefail; false | true; echo $?",
+            "fix_output": "1"
+          },
+          {
+            "question": "Level 3: Same pipe, one setting added. Now?",
+            "code": "set -o pipefail; false | true; echo $?",
+            "line_numbers": false,
+            "options": [
+              "0",
+              "1",
+              "2",
+              "pipefail"
+            ],
+            "answer": 1,
+            "why": "pipefail makes the pipe return a failure if any command in it fails. false returns 1, so the whole pipe returns 1 and the pipeline goes red.",
+            "short_why": "pipefail catches the hidden failure",
+            "fix": "set -o pipefail; false | true; echo $?",
+            "fix_output": "1"
+          },
+          {
+            "question": "Boss level: The file doesn't exist. What prints?",
+            "code": "test -f missing.txt || echo skip; echo $?",
+            "line_numbers": false,
+            "options": [
+              "skip then 0",
+              "skip then 1",
+              "1",
+              "0"
+            ],
+            "answer": 0,
+            "why": "test fails, so echo skip runs and succeeds. $? now shows that echo's 0, not the failed test. A friendly 'skip' line can quietly turn a red step green.",
+            "short_why": "The fallback echo erased the failure",
+            "fix": "test -f missing.txt; echo $?",
+            "fix_output": "1"
+          }
+        ],
+        "summary": [
+          "0 means pass",
+          "Pipes keep last code",
+          "pipefail catches hidden failures",
+          "Fallbacks can hide failures"
+        ],
+        "question": "What did you score out of 4? Comment it below."
+      },
+      "series_style": "what AI changes",
+      "blueprint": {
+        "hook": "pain",
+        "body": "case",
+        "closing": "score",
+        "voice": "curious",
+        "length": "medium"
+      },
+      "style_v": 2,
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "DevOps from Zero",
+        "ep": 5,
+        "total": 33,
+        "pos": 14
+      },
+      "reserved_slot": [
+        "2027-01-01",
+        "13:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 567946,
+      "theme": "light",
+      "image": "data/images/post-84-567946.jpg",
+      "media": "data/images/post-84-567946.pdf"
     }
   ],
   "last_reminder_date": null,
@@ -6135,7 +6290,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 63,
+      "approved": 64,
       "rejected": 27
     }
   },
@@ -6307,7 +6462,7 @@
     "11": 5,
     "12": 0,
     "13": 3,
-    "14": 2,
+    "14": 4,
     "15": 3
   },
   "reminders": {
@@ -6320,7 +6475,7 @@
     ]
   },
   "today_draft": 34,
-  "visual_index_series": 16,
+  "visual_index_series": 17,
   "hold_sends": false,
   "lane_done": {
     "2026-12-29:it_leadership": true,

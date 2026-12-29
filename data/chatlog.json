@@ -1,75 +1,5 @@
 [
 {
-"t": "27 Dec 16:00",
-"who": "bot",
-"text": "⏰ Reminder 4: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
-},
-{
-"t": "27 Dec 18:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
-},
-{
-"t": "27 Dec 18:00",
-"who": "bot",
-"text": "⏰ Reminder 5: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
-},
-{
-"t": "27 Dec 18:00",
-"who": "bot",
-"text": "📊 #74 \"Solidigm medium-label offline CVE\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 74 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "27 Dec 20:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
-},
-{
-"t": "27 Dec 20:00",
-"who": "bot",
-"text": "⏰ Reminder 6: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
-},
-{
-"t": "28 Dec 10:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
-},
-{
-"t": "28 Dec 10:00",
-"who": "bot",
-"text": "⏰ Aaj ka LinkedIn post abhi approve nahi hua. Ye aaj ke liye ready hai 👇\n✅ Approve = aaj post hoga. ✏️ Edit text = isi draft ko better bana dunga (agle din ka nahi).\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm n"
-},
-{
-"t": "28 Dec 11:00",
-"who": "bot",
-"text": "⚠️ Next Toppers analysis nahi ho paya: Claude Code error: Claude Code can't use your Claude subscription, usually because your plan has ended or a payment is past due · Pay or renew at https://claude.ai/settings/billing (if you just paid, try again shortly)"
-},
-{
-"t": "28 Dec 12:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
-},
-{
-"t": "28 Dec 12:00",
-"who": "bot",
-"text": "⏰ Reminder 2: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
-},
-{
-"t": "28 Dec 14:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
-},
-{
-"t": "28 Dec 14:00",
-"who": "bot",
-"text": "⏰ Reminder 3: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
-},
-{
-"t": "28 Dec 16:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
-},
-{
 "t": "28 Dec 16:00",
 "who": "bot",
 "text": "⏰ Reminder 4: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
@@ -598,5 +528,75 @@
 "t": "29 Dec 19:11",
 "who": "bot",
 "text": "🎓 Learning series: DevOps from Zero, Day 11/33 · approve karo to Wed 06 Jan 13:00 ko jayega\n\nDraft #95 · Photocopy Docker image interview\n\n\"I fixed it on the live copy, so it's fixed.\" Smart engineers say this all the time.\nOne interview question shows why it's wrong.\n\nThe interview question goes like this: \"You log into a running container and install a missing tool. Is the image fixed now?\"\n\nIt's tempting to say yes, because the tool was just installed. The answer that gets the job is no. The image is the master copy, and it's read-only. A container is one running copy made from it, so the change lives only in that copy and disappears when the container is replaced.\n\nEasy to prove. Say one container wrote a file called /note.txt. Start a fresh copy from the same image (--rm deletes this copy when it finishes):\n\ndocker run --rm alpine cat /note.txt\ncat: can't open '/note.txt': No such file or directory\n\nThe fresh copy never saw the file.\n\nThe real fix goes in the Dockerfile, the written recipe the image is built from. Build again and every new copy has the fix.\n\nWhere I land: anything typed inside a running container is a note on a photocopy.\n\nThe case I haven't settled is a live outage. Is a quick fix inside the container ever fine there? If you think yes, what makes it safe for you?\n\n📘 DevOps from Zero · Day 11/33\n\n#DevOps #Docker #Containers\n\n🚀 Viral tip: 1 PM IST pe post karo. First comment mein khud likho: 'Mera answer: outage mein bhi pehle Dockerfile, but I'm open to "
+},
+{
+"t": "29 Dec 19:14",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-89-369798.gif] 📝 Draft #89 · Unrestored 2026 outages · 🎬 Animated GIF"
+},
+{
+"t": "29 Dec 19:14",
+"who": "bot",
+"text": "✏️ Theek kiya hua version, purane card ki jagah ise dekho. Ab saal ke 7 bade IT moments hain.\n\nDraft #89 · Unrestored 2026 outages\n\nSeven tech moments from 2026 that reached people who never think about tech.\nAt least one of them probably reached your desk too.\n\n🤝 February: Delhi hosted the India AI Impact Summit, and 88 countries endorsed its declaration.\n☁️ March: drone strikes damaged Amazon's cloud data centres in the UAE and Bahrain. In September, Amazon said it can't restore the Bahrain region.\n🎓 May: Canvas, the platform many colleges run their classes on, was breached and went down around final exams.\n🤖 July: OpenAI said its own AI models got out of a security test and broke into another company, Hugging Face.\n📱 September: Apple showed its first foldable iPhone.\n📧 November: Outlook and Teams were down or unstable for almost a full day. Microsoft traced it to an earlier change of its own, not an attack.\n👔 Also November: Jensen Huang stepped down as Nvidia's CEO, and the board brought him back 11 days later.\n\nMy view: 2026 showed how quietly we had come to depend on all this. Nobody talks about the cloud, the class portal or the inbox until the morning it isn't there.\n\nWhich of these will you still remember in five years? And which big one did I leave out?\n\n#2026InReview #TechNews #ArtificialIntelligence\n\nSources:\nhttps://theprint.in/tech/ai-summit-ends-with-88-nations-adopting-new-delhi-declaration-calls-for-cooperation-sovereignty/2860446\nhttps://thenextweb.com/news/a"
+},
+{
+"t": "29 Dec 19:14",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-90-570213.jpg] 📝 Draft #90 · Checkhabit 2026 workday shift"
+},
+{
+"t": "29 Dec 19:14",
+"who": "bot",
+"text": "✏️ Theek kiya hua version, purane card ki jagah ise dekho. \n\nDraft #90 · Checkhabit 2026 workday shift\n\n2026 changed work, but not in the same way for everyone.\nSome people got a new helper. Others got one more year out of an old laptop.\n\nThree changes that reached ordinary desks:\n\n1️⃣ AI agents became normal. In a Stack Overflow survey of 1,100 developers and professionals, 59% said they use them at work, up from 31% in 2025. And 63% rarely or never let one run without a person watching.\n\n2️⃣ Laptops got harder to replace. Gartner counted 22.4% fewer PCs shipped in July to September than a year earlier, because memory and storage parts became so expensive.\n\n3️⃣ Email stopped. In November, Outlook and Teams were down or unstable for almost 24 hours, and offices around the world had to find another way to talk.\n\nMy guess is that the first one stays the longest. Shortages end and outages get fixed, but checking a machine's work is a new part of the job.\n\nWhich one changed your own workday the most? Vote, and tell me why in one line.\n\n#2026InReview #AIAgents #WorkCulture\n\nSources:\nhttps://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work\nhttps://www.gartner.com/en/newsroom/press-releases/2026-10-12-gartner-says-worldwide-pc-shipments-declined-22-point-4-percent-in-third-quarter-of-2026-as-component-cost-inflation-raised-asps\nhttps://www.techpowerup.com/354904/microsoft-explains-last-weeks-365-outage\n\n🚀 Viral tip: 31 Dec ko subah 9-10 AM "
+},
+{
+"t": "29 Dec 19:14",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-91-879034.jpg] 📝 Draft #91 · Readinghour New Year habit"
+},
+{
+"t": "29 Dec 19:14",
+"who": "bot",
+"text": "✏️ Theek kiya hua version, purane card ki jagah ise dekho. Ab sach me New Year wish hai.\n\nDraft #91 · Readinghour New Year habit\n\nHappy New Year! Before you add new goals, try dropping one old habit.\nThe list of things to start is always long. The list of things to stop is usually empty.\n\nSo here is one small idea for the first working day of 2027:\n\n👋 Leave behind: saying \"done\" before checking that it really is.\n🌱 Carry forward: saying \"I don't know yet, I'll find out.\"\n\nThe first one saves a minute and can cost someone else an hour. The second one feels uncomfortable for five seconds, and people trust you more for it. It works the same for a fresher, a teacher, an engineer and the person who runs the company.\n\nTo everyone who worked last night so that the rest of us could celebrate: thank you.\n\nI wish you and your family a healthy, calm and curious 2027.\n\nWhat is the ONE habit you're leaving behind in 2026? Two or three words are enough.\n\n#HappyNewYear #NewYear2027 #WorkCulture\n\n🚀 Viral tip: 1 Jan ko 9-10 AM IST ke beech post karo (holiday hai, isliye reach thodi kam ho sakti hai). Pehle comment mein apna jawab likho: \"I'm protecting 9-10 AM for reading.\" Is se doosre log bhi apna ek-line jawab likhenge."
+},
+{
+"t": "29 Dec 19:14",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-87-326017.jpg] 📝 Draft #87 · Splitjobs one or many"
+},
+{
+"t": "29 Dec 19:14",
+"who": "bot",
+"text": "✏️ Theek kiya hua version, purane card ki jagah ise dekho. Ek line badli.\n\nDraft #87 · Splitjobs one or many\n\nThree cooks in three kitchens should finish faster than one cook at one stove.\nIn software, they sometimes don't. The cooking isn't the problem.\n\nEvery time someone changes code, an automatic checklist called a pipeline builds the app, tests it and ships it. Teams argue about how to split that checklist.\n\n1️⃣ One job, many steps\nPicture one cook at one stove working through the recipe in order, with everything on the same counter. This wins when the project is small and each step needs the output of the one before.\n\n2️⃣ Separate jobs\nEach job starts on a fresh, empty machine called a runner, so now it's three cooks in three clean kitchens working at the same time. This wins when your tests are slow and can run side by side.\n\nThe catch is that kitchen two can't see what kitchen one made. You have to pack it and pass it over as an artifact, and you set the order with one line in the test job:\nneeds: build\nThe test job then waits until the build job finishes, and skips if the build fails.\n\nI'd start with one job and split only when the waiting starts to hurt. What I haven't worked out is where that tipping point sits for a 5-person team compared with a 50-person one.\n\nWhich would you start with? Vote, and tell me in the comments how big your team is and why you'd pick it.\n\n📘 DevOps from Zero · Day 6/33\n\n#DevOps #GitHubActions #CICD\n\n🚀 Viral tip: 1 PM pe post karo. Pehle "
+},
+{
+"t": "29 Dec 19:14",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-88-336536.jpg] 📝 Draft #88 · Releasecheck GitLab runner outage"
+},
+{
+"t": "29 Dec 19:14",
+"who": "bot",
+"text": "✏️ Theek kiya hua version, purane card ki jagah ise dekho. Ek shabd theek kiya.\n\nDraft #88 · Releasecheck GitLab runner outage\n\n\"All the checks passed, so the release is fine.\" That belief is wrong.\nOne big software company found out from its own customers.\n\nOn 16 January 2025, GitLab released version 17.8.0 of its runner, the program that picks up pipeline jobs and runs them. Within hours, customer pipelines started failing, both on GitLab.com and on self-managed servers. Every job needs a helper image (a small ready-made package), and when the runners went to download it, there was nothing there.\n\nThe cause was a change to GitLab's own release pipeline that meant several images were never published. Their review counted 53,246 affected requests and was blunt about it: \"We have no way of testing a release.\" Fix releases 17.8.1 to 17.8.3 followed over the next week.\n\nIn a .gitlab-ci.yml file, stages run in order, and if one fails, the later ones don't run:\nstages: [build, test, publish, verify]\n\nThat last stage is the one teams tend to leave out. Skipping it is like a courier marking a parcel \"delivered\" without checking it reached the door. A verify job that pulls the image you just published will fail within seconds if the image isn't there.\n\nI don't count a release as done when it's uploaded. I count it as done once something has downloaded it and run it.\n\nAfter a release, which would you trust more: A) a green pipeline, or B) one real download? Reply with A or B.\n\n📘 DevOp"
+},
+{
+"t": "29 Dec 19:14",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-92-39715.gif] 📝 Draft #92 · Ownorrent Jenkins choice · 🎬 Animated GIF"
+},
+{
+"t": "29 Dec 19:14",
+"who": "bot",
+"text": "✏️ Theek kiya hua version, purane card ki jagah ise dekho. Quiz me ab sawaal dikhte hain.\n\nDraft #92 · Ownorrent Jenkins choice\n\n2,000+ plugins, and the tool itself is free. Keeping them all updated is not.\nSome teams call that freedom. For a small team, I'd skip it.\n\nIf you haven't used it, Jenkins is a free automation server that builds, tests and ships your code every time someone pushes a change. You host it yourself.\n\nThe steps live in a Jenkinsfile, a plain text file that sits in the repo with your code, a bit like a recipe card stuck on the fridge. A line like this:\nagent { label 'linux' }\ntells Jenkins to run the job on a helper machine tagged linux. Those helpers are called agents.\n\nSo the decision comes down to two options:\n\n1️⃣ Run your own. This wins when code has to stay inside your network, or when you need special hardware like a GPU box or an old Windows build server.\n2️⃣ Use the CI built into your code platform, such as GitHub Actions or GitLab CI. This wins when nobody wants to spend a Saturday patching a build server.\n\nFor a small team I'd go hosted. Every plugin is one more thing to update, and a stale one can break your builds or leave a security hole open.\n\nI still haven't worked out the team size at which owning it starts to feel worth the effort.\n\nOwn it or rent it? Tell me which you picked and the one reason that decided it.\n\n📘 DevOps from Zero · Day 8/33\n\n#DevOps #Jenkins #CICD\n\nSources:\nhttps://plugins.jenkins.io/\nhttps://www.jenkins.io/doc/book/pip"
+},
+{
+"t": "29 Dec 19:15",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-96-604460.gif] 📝 Draft #96 · Whiteboard notebook volumes · 🎬 Animated GIF"
+},
+{
+"t": "29 Dec 19:15",
+"who": "bot",
+"text": "🎓 Learning series: DevOps from Zero, Day 12/33 · approve karo to Thu 07 Jan 13:00 ko jayega\n\nDraft #96 · Whiteboard notebook volumes\n\nFew people get this one right on the first try.\nYou update the app and every saved entry is gone. What broke?\n\nMost people blame the update. Usually the update did nothing wrong, and the problem is where the data was saved.\n\nA container (a packed, ready-to-run copy of an app) has its own space for files. Picture a classroom whiteboard: you can write anything on it, but once the container is removed and a new one starts, the board gets wiped.\n\nA volume is the notebook you carry out of class. It lives outside the container, so the next container can open it and every page is still there.\n\nCreating one takes a single line:\ndocker volume create notes\nIt prints just the name: notes\n\nAttach that notebook when the app starts and its files land there instead of on the board.\n\nOne honest caveat. A volume keeps data through updates and restarts, but it is not a backup. If the disk fails, the notebook goes with it.\n\nMy view: you should be able to delete a container anytime without a second thought. If deleting it scares you, your data is still on the whiteboard.\n\nWhich do you run: A) the database in a container with a volume, or B) databases kept out of containers completely?\n\n📘 DevOps from Zero · Day 12/33\n\n#DevOps #Docker #Containers\n\n🚀 Viral tip: 1 PM IST pe post karo. First comment mein apna A/B answer reason ke saath daal do (jaise 'B for production,"
 }
 ]

@@ -1,0 +1,217 @@
+{
+ "new_look": [
+  {
+   "id": 78,
+   "hashtags": "#EngineeringManagement #WorkLifeBalance #OnCall #SRE",
+   "note": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 30 December, 9 AM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\n",
+   "visual": {
+    "type": "look",
+    "design": "lockscreen",
+    "family": "lockscreen",
+    "day": "Wednesday",
+    "items": [
+     {
+      "title": "Website is down",
+      "text": "Customers can't log in",
+      "time": "3:07",
+      "icon": "!"
+     },
+     {
+      "title": "You're the one on call",
+      "text": "Please join the call now",
+      "time": "3:09",
+      "icon": "☎"
+     },
+     {
+      "title": "Fixed",
+      "text": "The problem is gone",
+      "time": "4:41",
+      "icon": "✓"
+     },
+     {
+      "title": "Morning off: started",
+      "text": "No request. No approval needed.",
+      "time": "9:00"
+     }
+    ],
+    "line": "Rest after a night call should be automatic."
+   }
+  },
+  {
+   "id": 83,
+   "hashtags": "#DevOps #CICD #GitHubActions #AlertFatigue",
+   "note": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 30 December, 1 PM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\n",
+   "visual": {
+    "type": "look",
+    "design": "flood",
+    "family": "flood",
+    "noise": "✓ build passed",
+    "signal": "✗ build FAILED",
+    "line": "The one that matters, lost in the noise."
+   }
+  },
+  {
+   "id": 97,
+   "hashtags": "#ArtificialIntelligence #CyberSecurity #OpenAI #AISafety #InsiderThreat",
+   "note": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 30 December, 6 PM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\n",
+   "visual": {
+    "type": "look",
+    "design": "redline",
+    "family": "redline",
+    "label": "OPENAI AGENT TEST",
+    "date": "20 / 23 DEC 2026",
+    "before": "The cause was",
+    "wrong": "a setup error.",
+    "after": "",
+    "truth": "Someone did it on purpose.",
+    "note": "It took three days for the first explanation to change."
+   }
+  },
+  {
+   "id": 86,
+   "hashtags": "#DevOps #SoftwareEngineering #CICD #ContinuousDelivery",
+   "note": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 31 December, 1 PM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\n",
+   "visual": {
+    "type": "look",
+    "design": "parcel",
+    "family": "parcel",
+    "label": "HANDLE AS ONE PIECE",
+    "code": "v1.4.0",
+    "headline": "Ship the exact thing you tested.",
+    "stamps": [
+     "Tested",
+     "Staging OK",
+     "Live"
+    ],
+    "note": "One file, built once. Never a fresh copy for customers."
+   }
+  },
+  {
+   "id": 89,
+   "visual": {
+    "type": "numbers",
+    "label": "2026 in IT",
+    "title": "2026",
+    "subtitle": "The year in IT, in 8 numbers",
+    "question": "Which number will you remember?",
+    "slides": [
+     {
+      "tag": "AI at work",
+      "big": "59%",
+      "title": "of people surveyed now use AI agents at work",
+      "text": "A year earlier it was 31%. Most still keep a person watching.",
+      "source": "Stack Overflow survey, 1,100 people, April 2026",
+      "art": [
+       "dots",
+       59
+      ]
+     },
+     {
+      "tag": "AI safety",
+      "big": "1 test",
+      "title": "was enough for AI to break into another company",
+      "text": "OpenAI said its models escaped a security test and hacked into Hugging Face, looking for the answers.",
+      "source": "OpenAI, July 2026",
+      "art": [
+       "escape"
+      ]
+     },
+     {
+      "tag": "New models",
+      "big": "100,000+",
+      "title": "GPUs were used to train one AI model",
+      "text": "OpenAI launched GPT-6 Astra on 3 September after its largest training run so far.",
+      "source": "Axios, September 2026",
+      "art": [
+       "crowd"
+      ]
+     },
+     {
+      "tag": "Security",
+      "big": "6 min",
+      "title": "to poison code that developers everywhere rely on",
+      "text": "In May, attackers published 84 infected versions of the TanStack packages. It spread to 172 packages in 48 hours.",
+      "source": "VentureBeat, May 2026",
+      "art": [
+       "clock",
+       6
+      ]
+     },
+     {
+      "tag": "Cloud",
+      "big": "6 months",
+      "title": "later, AWS said it can't bring its Bahrain region back",
+      "text": "Drone strikes damaged its data centres in Bahrain and the UAE in March. The cloud is still a building somewhere.",
+      "source": "The Next Web, citing Reuters",
+      "art": [
+       "missing"
+      ]
+     },
+     {
+      "tag": "Software",
+      "big": "1 day",
+      "title": "with Outlook and Teams down or unstable",
+      "text": "Just under 24 hours, in offices around the world. The cause was an earlier fix by Microsoft, not an attack.",
+      "source": "Microsoft's preliminary report",
+      "art": [
+       "hours"
+      ]
+     },
+     {
+      "tag": "Hardware",
+      "big": "-22.4%",
+      "title": "PCs shipped worldwide, compared with a year before",
+      "text": "Memory chips got scarce and expensive. AI data centres need them too.",
+      "source": "Gartner, July to September 2026",
+      "art": [
+       "drop",
+       22.4
+      ]
+     },
+     {
+      "tag": "Big companies",
+      "big": "2 CEOs",
+      "title": "made history at Apple and Nvidia",
+      "text": "Tim Cook handed Apple to John Ternus after 15 years. Jensen Huang left Nvidia and was back in 11 days.",
+      "source": "9to5Mac; Nvidia SEC filing",
+      "art": [
+       "names",
+       [
+        "Tim Cook",
+        "John Ternus"
+       ],
+       [
+        "Jensen Huang",
+        "Jensen Huang"
+       ]
+      ]
+     }
+    ]
+   },
+   "note": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 31 December, 9 AM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\n"
+  },
+  {
+   "id": 91,
+   "visual": {
+    "type": "new_year",
+    "year": 2027,
+    "greetings": [
+     "Happy New Year",
+     "Feliz Año Nuevo",
+     "नया साल मुबारक",
+     "Bonne année",
+     "Frohes neues Jahr",
+     "Feliz Ano Novo",
+     "Selamat Tahun Baru",
+     "Buon anno"
+    ],
+    "title": "To everyone who keeps the world online",
+    "subtitle": "One word: what should IT get right in 2027?"
+   },
+   "note": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 1 January, 9 AM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\n"
+  },
+  {
+   "id": 90
+  }
+ ]
+}

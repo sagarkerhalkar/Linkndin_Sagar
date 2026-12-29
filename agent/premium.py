@@ -2,10 +2,9 @@
 
 Each design is a different real-world object or layout, built around ONE idea in large type: a magazine cover, a report
 corrected in red ink, a phone lock screen at night, a parcel label. His own photo is part of every design, each time in
-another way. render(out, v, name, role) returns the finished file: a picture, or a GIF for the lock screen."""
+another way. The picture shows his name only, never a job title (he asked). render(out, v, name) returns the finished file: a picture, or a GIF for the lock screen."""
 import html
 import os
-import re
 import shutil
 import subprocess
 import tempfile
@@ -61,7 +60,7 @@ def shoot(pages, css):
     return [im.crop((0, k * H, W, (k + 1) * H)) for k in range(len(pages))]
 
 
-def cover(v, name, role):
+def cover(v, name):
     """Magazine cover: his portrait, large, in front of the headline."""
     bg, ink, pop = v.get("colors") or ("#ff4b1f", "#140b06", "#fff4e6")
     css = f""".c{{background:{bg};color:{ink}}}
@@ -73,10 +72,10 @@ def cover(v, name, role):
 <img class='a' src='{PORTRAIT.as_uri()}' style='width:860px;right:-70px;bottom:-60px;filter:grayscale(1) contrast(1.12);-webkit-mask-image:linear-gradient(90deg,transparent,#000 22%)'>
 <div class='a' style='left:0;right:0;bottom:0;height:520px;background:linear-gradient(transparent,rgba(12,6,3,.86) 70%)'></div>
 <div class='a h2' data-fit=52><span>{esc(v['line'])}</span></div>
-<div class='a' style='left:58px;right:56px;bottom:36px;font:600 27px Sans;color:{pop}'>{esc(name)} <span style='opacity:.72'>&nbsp;{esc(role)}</span></div>"""], css
+<div class='a' style='left:58px;right:56px;bottom:36px;font:600 27px Sans;color:{pop}'>{esc(name)}</div>"""], css
 
 
-def redline(v, name, role):
+def redline(v, name):
     """A typed statement corrected by hand in red ink: what was said first, and what turned out to be true."""
     css = """.pp{inset:0;background:#e9e4d8}.sh{left:70px;top:70px;width:940px;height:1210px;background:#fffdf7;box-shadow:0 30px 60px rgba(60,45,20,.22)}
 .t{font:400 60px/1.3 Text;color:#1c1a17}.w{position:relative;white-space:nowrap}.w svg{position:absolute;left:-3%;top:18%;width:106%;height:80%;overflow:visible}
@@ -89,10 +88,10 @@ def redline(v, name, role):
 <div class='a r' data-fit=80 style='left:140px;top:560px;width:800px;height:330px;display:flex;align-items:center;transform:rotate(-3deg)'><span>{esc(v['truth'])}</span></div>
 <div class='a t' data-fit=30 style='left:140px;top:965px;width:560px;height:190px;font-size:40px'>{esc(v.get('note'))}</div>
 <div class='a' style='left:740px;top:930px;width:210px;height:250px;overflow:hidden;background:#d8d2c3;transform:rotate(4deg);border:10px solid #fff;box-shadow:0 12px 26px rgba(60,45,20,.35)'><img src='{PORTRAIT.as_uri()}' style='position:absolute;width:300px;left:-55px;bottom:-34px'></div>
-<div class='a' style='left:140px;top:1196px;font:600 27px Mono;color:#1c1a17'>{esc(name)} <span style='font-weight:400'>· {esc(role)}</span></div>"""], css
+<div class='a' style='left:140px;top:1196px;font:600 27px Mono;color:#1c1a17'>{esc(name)}</div>"""], css
 
 
-def lockscreen(v, name, role):
+def lockscreen(v, name):
     """A phone in a dark room. The notifications arrive one after another; the last one is the point of the post."""
     items = v["items"][:4]
     css = """.n{background:#0a0d1c}.g{left:-200px;top:-260px;width:1480px;height:1100px;background:radial-gradient(closest-side,#3b3f9c,transparent);opacity:.75}
@@ -115,11 +114,11 @@ def lockscreen(v, name, role):
 <div class='a' style='left:0;right:0;top:112px;text-align:center;color:#fff;font:600 270px/1.1 Sans;letter-spacing:-10px'>{esc(clock)}</div>
 <div class='a' style='left:64px;right:64px;top:480px'>{rows}</div>
 <div class='a' data-fit=34 style='left:64px;right:64px;bottom:100px;height:170px;display:flex;align-items:center;justify-content:center;text-align:center;color:#fff;font:400 72px/1.1 Editorial;visibility:{'visible' if k == len(items) else 'hidden'}'><span>{esc(v.get('line'))}</span></div>
-<div class='a' style='left:0;right:0;bottom:44px;text-align:center;color:#fff;font:600 26px Sans;opacity:.75'>{esc(name)} &nbsp;·&nbsp; {esc(role)}</div>""")
+<div class='a' style='left:0;right:0;bottom:44px;text-align:center;color:#fff;font:600 26px Sans;opacity:.75'>{esc(name)}</div>""")
     return pages, css
 
 
-def parcel(v, name, role):
+def parcel(v, name):
     """A shipping label on a parcel with one stamp for every stop of the journey."""
     bars = "".join(f"<i style='display:inline-block;height:100%;width:{2 + (ord(c) * 7 + i * 5) % 9}px;margin-right:{3 + (ord(c) + i) % 6}px;background:#111'></i>"
                    for i, c in enumerate((v["headline"] * 3)[:58]))
@@ -136,18 +135,17 @@ def parcel(v, name, role):
 {stamps}
 <div class='a' style='left:70px;width:940px;top:930px;border-top:4px dashed #111'></div>
 <div class='a' style='left:110px;top:962px;width:150px;height:180px;background:#ffd23f;overflow:hidden'><img src='{PORTRAIT.as_uri()}' style='position:absolute;width:228px;left:-39px;bottom:-22px'></div>
-<div class='a' style='left:286px;top:958px;width:690px'><div style='font:600 24px Mono'>FROM</div><div style='font:800 42px/1.15 Sans'>{esc(name)}</div><div style='font:600 25px Sans;margin-bottom:12px'>{esc(role)}</div><div data-fit=24 style='font:600 30px/1 Sans;height:62px'>{esc(v.get('note'))}</div></div>
+<div class='a' style='left:286px;top:958px;width:690px'><div style='font:600 24px Mono'>FROM</div><div style='font:800 42px/1.15 Sans'>{esc(name)}</div><div style='height:22px'></div><div data-fit=24 style='font:600 30px/1 Sans;height:62px'>{esc(v.get('note'))}</div></div>
 <div class='a' style='left:110px;top:1152px;width:860px;height:42px;overflow:hidden;white-space:nowrap'>{bars}</div>"""], css
 
 
 DESIGNS = {"cover": cover, "redline": redline, "lockscreen": lockscreen, "parcel": parcel}
 
 
-def render(out, v, name, role):
+def render(out, v, name):
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    role = re.split(r"\s*\|\s*", role or "")[0]
-    pages, css = DESIGNS[v["design"]](v, name, role)
+    pages, css = DESIGNS[v["design"]](v, name)
     shots = shoot(pages, css)
     if len(shots) == 1:
         shots[0].save(out, quality=95)

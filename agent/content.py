@@ -53,7 +53,12 @@ CLOSINGS = [
     ("next_day", "end with a teaser of what comes next"),
     ("score", "end by asking them to comment their score or answer"),
     ("tag_friend", "end by asking which teammate needs to see this (no 'tag 3 friends' spam)"),
+    ("their_story", "end by asking for the reader's own short story or memory about this; anyone can answer in one line"),
+    ("advice", "end by asking what one piece of advice the reader would give someone facing this"),
 ]
+# News, leadership and Next Toppers posts must invite a reply (he wants more people involved). The learning series
+# keeps every closing above.
+INVITING = {"their_setup", "vote", "disagree", "their_story", "advice"}
 VOICES = [
     ("mentor", "calm senior mentor, warm, very simple words"),
     ("punchy", "short punchy lines, lots of white space, one idea per line"),
@@ -91,6 +96,8 @@ def pick_blueprint(kind="post", lock=None):
         if lock and k in lock:
             bp[k] = next((o for o in opts if o[0] == lock[k]), opts[0])
             continue
+        if k == "closing" and kind == "post":
+            opts = [o for o in opts if o[0] in INVITING]
         recent = [h.get(k) for h in hist[-WINDOW[k]:]]
         pool = [o for o in opts if o[0] not in recent] or opts
         bp[k] = rng.choice(pool)

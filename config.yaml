@@ -144,7 +144,7 @@ trend_areas:   # worldwide first; only the nexttoppers area is about India
   - {key: nexttoppers, look_for: "Next Toppers (Indian ed-tech, their public YouTube, Instagram, Facebook, news) and Indian school-exam news its students care about"}
 
 # ---- Special posts for important days (list, dates and ideas: assets/special_days.yaml) ----
-special_days_ahead: 3   # drafted this many days before, so there is time to approve or change them
+special_days_ahead: 1   # drafted the day before, like the series, so Telegram never fills up with future posts
 
 # ---- 3 posts a day: learning series (series_time) + these two lanes, each with its own draft and time ----
 daily_lanes:

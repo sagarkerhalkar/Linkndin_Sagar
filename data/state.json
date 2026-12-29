@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569660,
+  "telegram_offset": 83569661,
   "next_id": 79,
   "topic_index": 41,
   "drafts": [
@@ -5019,9 +5019,9 @@
       "id": 75,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 2",
-      "status": "pending",
+      "status": "posted",
       "created": "2026-12-29T18:18+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-29",
       "feedback": [],
       "subject": "Gitbasics before after",
       "headline": "Git: Naive Habits vs Senior Habits",
@@ -5139,7 +5139,10 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 143252,
       "theme": "dark",
-      "image": "data/images/post-75-143252.jpg"
+      "image": "data/images/post-75-143252.jpg",
+      "scheduled_time": "18:29",
+      "posted_urn": "urn:li:share:7543661907677872128",
+      "posted_at": "2026-12-29T18:29+05:30"
     },
     {
       "id": 76,
@@ -5479,7 +5482,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 59,
+      "approved": 60,
       "rejected": 26
     }
   },

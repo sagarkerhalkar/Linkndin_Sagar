@@ -1,56 +1,28 @@
 # What Sagar likes (learned from feedback)
 
-- **Scheduling:** His latest stated slot is final ("15 dec 8AM" = 15 Dec, 08:00 IST). Restate the slot in every confirmation. For "kal kon kon si post jayegi", list each post with its slot. With no slot given, default to about 8 AM IST on a weekday and spread posts out. For weekend, evening, holiday or late-December slots, keep the slot and flag the reach risk in one line.
-- **Replies:** Write replies to him in short Hinglish and the posts in professional English. On "next draft", "Day N post", "Draft N" or "Draft N image", send the full item at once with no questions.
 - **Hook in line 1:** Open with a confession, a number, a dated moment, a real bug ("I approved a 40-file PR in six minutes") or a bold, debatable call, then a tension line. For release news, lead with the one change that matters. Never open with a series label, "Yesterday we…", a recap, setup, a teaser or a bare question.
-- **Endings:** End with a varied, specific question about the reader's own experience that a CTO can also answer. Never close reflectively or restate the body. Use "Comment done" only on beginner series posts.
-- **One idea per post:** Use short sentences and simple words, with no repeats or vague referents. Include at most one short runnable command. Simplify further whenever he says a post is hard to follow.
 - **Never invent:** Use only Sagar's real moments and his team's real actions. With no real moment, give his view: what he'd check first, why, and one concrete example. Cite every survey, breach, CVE, outage and vendor claim, and label vendor numbers as claims.
 - **Every post needs:** One clear opinion with reasoning, one concrete technical detail with its output, the fix, one honest caveat, a real number, "what I checked" proof, 2–3 steps readers can apply today, a rule of thumb and a quotable line.
 - **Close every loop:** Resolve every story with the culprit, the fix and the outcome, and answer every question the post raises. Keep any "I don't know yet" to the caveat line.
+- **Endings:** End with a varied, specific question about the reader's own experience that a CTO can also answer. Never close reflectively or restate the body. Use "Comment done" only on beginner series posts.
+- **One idea per post:** Use short sentences and simple words, with no repeats or vague referents. Include at most one short runnable command. Simplify further whenever he says a post is hard to follow.
+- **Voice:** Write in first person as Sagar, an IT Manager running real infrastructure. Be humble, confident and peer-like, with a buyer's doubt. Don't hedge with "I'd/might/could". "I changed my mind" posts and self-confessions score highest.
+- **Analogies:** Use one vivid analogy where it helps (kitchen-to-SRE). Never use building, room or keycard analogies.
+- **Replies:** Write replies to him in short Hinglish and the posts in professional English. On "next draft", "Day N post", "Draft N" or "Draft N image", send the full item at once with no questions.
 - **Senior depth:** Skip basics. Pitch copyable ownership or rollout rules, such as "one name on one ticket" or "staging, one busy day, then production". Copy-paste fixes for real production traps score highest.
 - **Reach beyond niche:** Give niche tools or CVEs a risk, time or cost angle a CTO cares about, and tie the case to a universal pattern.
-- **Fresh angles:** Challenge a vendor claim, a severity label or a comfortable belief ("internal = safe", "backed up = recoverable"), or name the gap no one lists. Name one villain and give a decision rule.
+- **Fresh angles:** Challenge a vendor claim, a severity label or a comfortable belief ("internal = safe", "backed up = recoverable"), or name the gap no one lists. Name one villain and give a decision rule. Grounded, specific, debatable predictions work (Offlinelicence Xbox sign-in). Avoid vague forecasts and "AI is great/risky" takes.
 - **Timely and personal:** Build on cited news from the last 7 days or a specific work moment, tied to his own CI, backups or infrastructure.
-- **Predictions:** Grounded, specific, debatable predictions work (Offlinelicence Xbox sign-in). Avoid vague forecasts and "AI is great/risky" takes.
 - **Numbers need context:** Say what was counted, where and against what. Make each claim verifiable with a short command or simple math (3008/18591 = 16.2%).
-- **Voice:** Write in first person as Sagar, an IT Manager running real infrastructure. Be humble, confident and peer-like, with a buyer's doubt, and don't hedge with "I'd/might/could". "I changed my mind" posts and self-confessions score highest.
 - **Avoid:** "Lesson", "teach", "leaders should", preaching, an instructional tone, stacked tips, framework name-drops, hype, generic takeaways, "repost/follow/save" lines and thanking people by name.
 - **Hashtags:** Use 3 at most, and fewer is better. Each must match the exact topic and audience, with nothing generic or local.
 - **Rotate formats visibly:** Rotate through an interview question, a bold photo cover, a decision tree, a cheat sheet, before → after, Monday-morning questions, a "what I checked" walkthrough, a cited survey post-mortem, a quiz and the occasional chat-comic (120–180 words).
-- **Analogies:** Use one vivid analogy where it helps (kitchen-to-SRE). Never use building, room or keycard analogies.
-- **Shell series ("Linux Shell Scripting from Zero"):**
-  - Each episode stands alone and opens with a real production trap: the exact command, real output and a safe fix.
-  - Add a real-life comparison, one punchy line and one question, and rotate formats.
-  - Never revisit navigation, files, permissions, `rm` basics or exit-code explainers.
+- **Toppers ed-tech stories:** Real class-day incidents from Toppers score very high, such as Firsthear Prashant marathon glitch. Cover exam-day spikes, live classes and cloud plus on-prem with CXO-usable details. Mention Digraj Sir, Shobhit Sir and Prashant Sir respectfully, and only where it fits.
+- **Topics in play:** Infra security and access (keys, tokens, revocation, backup shares, CVEs, breach first hours), outages, DNS and status communication, observability and capacity, CI/CD supply chain and IaC, Kubernetes, backup, rollback, failover and config drift, patch rollout and incident ownership, AI agent guardrails and AI vendor claims, Linux, kernel and shell, and engineering culture.
+- **Shell series ("Linux Shell Scripting from Zero"):** Each episode stands alone and opens with a real production trap: the exact command, real output and a safe fix. Add a real-life comparison, one punchy line and one question, and rotate formats. Never revisit navigation, files, permissions, `rm` basics or exit-code explainers.
 - **Images:** Match the post's format, dialogue, claim and exact Day N, and keep the wording identical. A text fix changes only that text. A redesign gets a new Indian-audience scene. Retired scenes: podium, standing desk, server aisle, traffic-graph wall, co-working desk.
 - **Edit vs redo:** For a targeted edit, change only what he asks. "Dubara bana", "redesign" or "fresh version" means a new angle, hook, structure and ending, with the same slot.
-- **Proofread everything:**
-  - Check commands, outputs, math, slots, sources, CVE IDs and scores, Day N, image text, hashtags and the closing question.
-  - Guard empty arguments before any destructive command.
-- **Topics in play:**
-  - Infra security and access: keys, tokens, revocation, backup shares, CVEs and breach first hours.
-  - Outages, DNS and status communication.
-  - Observability and capacity.
-  - CI/CD supply chain and IaC.
-  - Kubernetes.
-  - Backup, rollback and failover, and config drift.
-  - Patch rollout and incident ownership.
-  - AI agent guardrails and AI vendor claims.
-  - Linux, kernel and shell; engineering culture.
-  - Toppers ed-tech infrastructure: exam-day spikes, live classes, cloud plus on-prem, with CXO-usable details. Mention Digraj Sir, Shobhit Sir and Prashant Sir respectfully, only where it fits.
-- **Strong posts to emulate:**
-  - Openers: Devzero Day 1.
-  - Shell: Pipefail, Cronquiet, Redirect trap, Uniqsort.
-  - Security and ownership: Nextpatch, Vitekeys, Revokegap, Lockfile.
-  - Outages: Driftwatch, Launchpeak.
-  - Recovery: Burntpan.
-  - AI claims: Approved in six minutes, Fabric B200 doubt.
-  - Predictions: Offlinelicence Xbox sign-in.
-  - Releases: Floorcount Linux 7.4.
-- **Rejected angles (reuse only with a fresh take):**
-  - Shell basics, Cronpath and basic `git log` tips.
-  - K8s upgrade debt, Terraform saved plan and NVMe wear.
-  - Egress bill, GPU rental and runner pricing.
-  - Agent identity badge.
-  - Changelog roundups, "status page shares fate" and generic "3 beliefs" lists.
+- **Proofread everything:** Check commands, outputs, math, slots, sources, CVE IDs and scores, Day N, image text, hashtags and the closing question. Guard empty arguments before any destructive command.
+- **Scheduling:** His latest stated slot is final ("15 dec 8AM" = 15 Dec, 08:00 IST), and every confirmation restates it. For "kal kon kon si post jayegi", list each post with its slot. With no slot given, default to about 8 AM IST on a weekday and spread posts out. For weekend, evening, holiday or late-December slots, keep the slot and flag the reach risk in one line.
+- **Strong posts to emulate:** Firsthear Prashant marathon glitch, Devzero Day 1, Pipefail, Cronquiet, Redirect trap, Uniqsort, Nextpatch, Vitekeys, Revokegap, Lockfile, Driftwatch, Launchpeak, Burntpan, Approved in six minutes, Fabric B200 doubt, Offlinelicence Xbox sign-in and Floorcount Linux 7.4.
+- **Rejected angles (reuse only with a fresh take):** Shell basics, Cronpath, basic `git log` tips, K8s upgrade debt, Terraform saved plan, NVMe wear, egress bill, GPU rental, runner pricing, agent identity badge, changelog roundups, "status page shares fate" and generic "3 beliefs" lists.

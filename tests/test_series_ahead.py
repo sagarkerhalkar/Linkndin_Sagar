@@ -11,7 +11,7 @@ from agent.common import load_config
 
 class SeriesAheadTest(unittest.TestCase):
     def setUp(self):
-        self.cfg = {**load_config(), "series_ahead": 40}
+        self.cfg = {**load_config(), "series_days_before": 40}
         self.total = len(main.series_episodes(self.cfg))
         self.at("2026-12-29T18:00")
         self.state = {"next_id": 2, "drafts": [self.ep(1, 10, "posted", posted_at="2026-12-25T13:00+05:30")]}
@@ -101,6 +101,58 @@ class SeriesAheadTest(unittest.TestCase):
         main.live_episodes(self.state)[4]["status"] = "rejected"
         self.fill()
         self.assertEqual([main.spos(d) for d in main.live_episodes(self.state)], list(range(11, self.total)))
+
+    def dates(self):
+        self.fill()
+        return [d["series"]["ep"] for d in main.live_episodes(self.state)]
+
+    def test_each_day_is_drafted_one_day_before(self):
+        self.cfg["series_days_before"] = 1
+        self.state["drafts"] += [self.ep(2, 13, "approved"), self.ep(3, 14, "approved")]
+        self.state["next_id"] = 4
+        self.state["drafts"][0].update(series={"name": "s", "ep": 3, "total": 33, "pos": 12}, posted_at="2026-12-29T18:37+05:30")
+        for d, day in zip(self.state["drafts"][1:], ("2026-12-30", "2026-12-31")):
+            d.update(scheduled_date=day, scheduled_time="13:00")
+        for t in ("2026-12-29T19:30", "2026-12-30T12:00", "2026-12-31T08:59"):
+            self.at(t)
+            self.assertEqual(self.dates(), [4, 5])
+        self.at("2026-12-31T09:00")
+        self.assertEqual(self.dates(), [4, 5, 6])
+        self.assertEqual(self.slots()[-1], ("2027-01-01", "13:00"))
+        for d, day in zip(self.state["drafts"][1:3], ("2026-12-30", "2026-12-31")):
+            d.update(status="posted", posted_at=f"{day}T13:00+05:30")
+        self.at("2026-12-31T13:05")
+        main.ensure_next_series(self.cfg, self.state)
+        self.assertEqual(self.dates(), [6])
+        self.at("2027-01-01T09:00")
+        self.assertEqual(self.dates(), [6, 7])
+        self.assertEqual(self.slots()[-1], ("2027-01-02", "13:00"))
+
+    def test_early_post_does_not_bring_the_next_draft_too_early(self):
+        self.cfg["series_days_before"] = 1
+        self.at("2026-12-29T07:00")
+        self.state["drafts"][0]["posted_at"] = "2026-12-29T06:50+05:30"
+        main.ensure_next_series(self.cfg, self.state)
+        self.assertEqual(len(self.state["drafts"]), 1)
+        self.at("2026-12-29T09:00")
+        main.ensure_next_series(self.cfg, self.state)
+        self.assertEqual(self.slots(), [("2026-12-30", "13:00")])
+
+    def test_withdrawn_days_are_marked_and_come_back_one_day_before(self):
+        self.fill()
+        live = main.live_episodes(self.state)
+        for d in live[:4]:
+            self.approve(d)
+        self.cfg["series_days_before"] = 1
+        main.withdraw_series(self.cfg, self.state, 13)
+        self.assertEqual(self.dates(), [2, 3])  # approved days before it stay, nothing new is written yet
+        self.assertTrue(all(d["status"] == "approved" for d in live[:2]))
+        self.assertIn(f"Day 4 (#{live[2]['id']})", self.sent[-1])
+        self.assertIn("wapas le liya", main.closed_note(self.state, live[2]["id"]))
+        self.at("2026-12-31T09:00")
+        self.dates()
+        new = [d for d in main.live_episodes(self.state) if d["series"]["ep"] == 4][0]
+        self.assertIn(f"#{new['id']}", main.closed_note(self.state, live[2]["id"]))
 
 
 if __name__ == "__main__":

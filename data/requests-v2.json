@@ -1,4 +1,5 @@
 {
+ "withdraw_series_from": 15,
  "set_text": [
   {
    "special": "2026-12-31:09:00",

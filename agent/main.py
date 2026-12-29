@@ -421,6 +421,15 @@ def retire_episode_copies(state, done):
             x["status"], x["superseded_by"] = "rejected", done["id"]
 
 
+def series_draft_due(cfg, day):
+    """A day's draft is written `series_days_before` days before it goes out, from `series_draft_from` o'clock on."""
+    from datetime import date, timedelta
+    now = now_local(cfg)
+    first = date.fromisoformat(day) - timedelta(days=cfg.get("series_days_before", 1))
+    return (now.date().isoformat(), now.strftime("%H:%M")) >= (first.isoformat(), cfg.get("series_draft_from", "09:00")) \
+        or day <= now.date().isoformat()
+
+
 def ensure_next_series(cfg, state):
     """Strict order: once an episode is posted, the next one is drafted for the next day (series_time)."""
     from datetime import date, timedelta
@@ -446,6 +455,8 @@ def ensure_next_series(cfg, state):
     else:  # today's episode is late: offer it for later today instead of skipping a day
         t = now + timedelta(minutes=60)
         slot = (now.date().isoformat(), f"{t.hour:02d}:00") if t.hour < 22 else ((now.date() + timedelta(days=1)).isoformat(), st)
+    if not series_draft_due(cfg, slot[0]):
+        return
     state["series_pos"] = pos + 1
     series_draft(cfg, state, pos=pos, slot=slot)
 
@@ -500,20 +511,38 @@ def keep_series_in_order(cfg, state):
 
 
 def draft_series_ahead(cfg, state):
-    """Keep the next `series_ahead` episodes drafted, one per loop so that Telegram and posting stay responsive."""
+    """Draft the next missing episode once its time has come (see series_draft_due), one per loop."""
     if state.get("paused") or not any(d.get("series") and d["status"] == "posted" for d in state["drafts"]):
         return
     first = series_next_pos(state)
     have = {spos(d): d for d in live_episodes(state)}
-    for pos in range(first, min(first + cfg.get("series_ahead", 0), len(series_episodes(cfg)))):
+    for pos in range(first, len(series_episodes(cfg))):
         if pos not in have:
             before = have.get(pos - 1)
             after = None
             if before:
                 after = slot_of(cfg, before) if before["status"] == "approved" else before.get("reserved_slot")
-            series_draft(cfg, state, pos=pos, slot=next_series_slot(cfg, state, after=after))
+            slot = next_series_slot(cfg, state, after=after)
+            if not series_draft_due(cfg, slot[0]):
+                return
+            series_draft(cfg, state, pos=pos, slot=slot)
             state["series_pos"] = max(state.get("series_pos", 0), pos + 1)
             return
+
+
+def withdraw_series(cfg, state, pos):
+    """Take back every open series draft from episode `pos` on; each is written again shortly before its date."""
+    out = [d for d in live_episodes(state) if spos(d) >= pos]
+    if not out:
+        return
+    for d in out:
+        d.update(status="rejected", withdrawn=True, scheduled_date=None)
+    save_state(state)
+    n = cfg.get("series_days_before", 1)
+    telegram.send_text("↩️ Ye purane learning drafts maine wapas le liye. Inka Approve button ab kaam nahi karega:\n"
+                       + "\n".join(f"Day {d['series']['ep']} (#{d['id']})" for d in out)
+                       + f"\n\nHar din ka bilkul naya draft uski date se {n} din pehle aayega, roz ek. Baaki approved posts "
+                       "waise hi hain.")
 
 
 def pick_topic(cfg, state):
@@ -1125,7 +1154,7 @@ def daily_learning(cfg, state):
         return
     state["learned_date"] = today
     dec = [f"{d['status']}: {d['subject']} ({d.get('format', '?')}, {d['topic']})" for d in state["drafts"][-25:]
-           if d["status"] in ("approved", "posted", "rejected")]
+           if d["status"] in ("approved", "posted", "rejected") and not d.get("withdrawn")]
     try:
         writer.update_learnings("Daily review. His recent Telegram messages (learn what he wants and how he talks; "
                                 "his tone and wishes): " + " | ".join(state["his_messages"][-30:]) +
@@ -1366,6 +1395,12 @@ def closed_note(state, i):
         return f"✅ #{i} pehle hi LinkedIn pe post ho chuka hai."
     if d["status"] in ("pending", "approved"):
         return ""
+    if d.get("withdrawn"):
+        again = [x for x in state["drafts"] if x.get("series") and x["id"] > i and spos(x) == spos(d)
+                 and x["status"] in ("pending", "approved", "posted")]
+        return (f"↩️ #{i} (Day {d['series']['ep']}) maine wapas le liya tha, aapne reject nahi kiya. "
+                + (f"Uska naya draft #{again[-1]['id']} hai, usi ko dekho." if again else
+                   "Uska naya draft uski date se ek din pehle aayega."))
     new = find_draft(state, newest_id(state, i))
     if new is d and d.get("being_replaced"):
         return f"⏳ #{i} aapne reject kiya tha. Uska naya version abhi ban raha hai, 2-3 min me aayega."
@@ -1753,6 +1788,8 @@ def rewrite_requested(cfg, state):
             d = find_draft(state, it["id"])
             if d and d["status"] == "pending":
                 send_draft(d, note=it.get("note", ""))
+        if items.get("withdraw_series_from") is not None:  # episode position; approved days before it stay
+            withdraw_series(cfg, state, items["withdraw_series_from"])
         for i in items.get("drop", []):  # duplicate drafts: remove quietly (no replacement)
             d = find_draft(state, i)
             if d and d["status"] == "pending":
@@ -2001,7 +2038,7 @@ def run():
     step(publish_due, cfg, state)
     step(remind, cfg, state)
     step(ask_for_stats, cfg, state)
-    for fn in (analyze_posts, nexttoppers_analysis, ensure_special_days, ensure_next_series, draft_series_ahead, ensure_trends,
+    for fn in (analyze_posts, nexttoppers_analysis, ensure_special_days, ensure_trends, ensure_next_series, draft_series_ahead,
                ensure_daily_lanes, daily_learning):
         step(fn, cfg, state, needs_ai=True)
     step(cleanup_old, cfg, state)

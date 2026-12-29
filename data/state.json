@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569692,
+  "telegram_offset": 83569693,
   "next_id": 98,
   "topic_index": 41,
   "drafts": [
@@ -6938,9 +6938,9 @@
       "id": 91,
       "topic": "special_day",
       "tag": "NEW YEAR",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-29T19:03+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2027-01-01",
       "feedback": [],
       "subject": "Global New Year 2027",
       "headline": "To everyone who keeps the world online",
@@ -7027,36 +7027,8 @@
         995
       ],
       "tg_buttons": 995,
-      "tg_shown": "pending",
-      "media": "data/images/post-91-938587.gif",
-      "reserved_slot": [
-        "2027-01-01",
-        "09:00"
-      ],
-      "approved_version": {
-        "text": "Happy New Year to the people who keep the world online.\nSomewhere right now, one of you is on call so that everyone else can celebrate. Thank you.\n\nFour shifts in IT I'd watch in 2027, wherever you work:\n\n🪪 AI agents get ID cards. Companies will need to know which agent did what, and who allowed it. Gartner lists agent identity among its top trends for the year.\n🌍 \"Can we leave?\" becomes a normal question. More countries and companies want a real way out of any single provider.\n💾 Hardware stays hard to get. Micron said in October that about 75% of the memory it can make in 2027 was already sold.\n🛡️ Security fixes itself faster. Tools that find a weak spot and close it without waiting for a person are moving into daily use.\n\nMy view: the tools will get smarter with or without us. What 2027 needs from people is judgment: what to hand over, what to check twice, and when to say no.\n\nFrom Mumbai to Lagos, São Paulo, Berlin and Manila: I wish you quiet nights on call and a year you're proud of.\n\nOne word: what should IT get right in 2027?\n\n#HappyNewYear #NewYear2027 #TechTrends #ITCommunity",
-        "visual": {
-          "type": "new_year",
-          "year": 2027,
-          "greetings": [
-            "Happy New Year",
-            "Feliz Año Nuevo",
-            "नया साल मुबारक",
-            "Bonne année",
-            "Frohes neues Jahr",
-            "Feliz Ano Novo",
-            "Selamat Tahun Baru",
-            "Buon anno"
-          ],
-          "title": "To everyone who keeps the world online",
-          "subtitle": "One word: what should IT get right in 2027?"
-        },
-        "image_style": "leader",
-        "scheduled_date": "2027-01-01",
-        "scheduled_time": "09:00",
-        "image": "data/images/approved-post-91-938587.jpg",
-        "media": "data/images/approved-post-91-938587.gif"
-      }
+      "tg_shown": "✅ Approved · Fri 01 Jan 09:00",
+      "media": "data/images/post-91-938587.gif"
     },
     {
       "id": 92,
@@ -7788,7 +7760,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 75,
+      "approved": 76,
       "rejected": 28
     }
   },
@@ -8112,7 +8084,5 @@
     "deleted": 52
   },
   "summary_date": "first",
-  "to_learn": [
-    "He approved this post (good example of what he likes): World IT 2026 in 8 numbers"
-  ]
+  "to_learn": []
 }

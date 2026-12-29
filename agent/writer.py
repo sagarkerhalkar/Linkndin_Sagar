@@ -432,8 +432,10 @@ def ensure_hashtags(text, topic_key, minimum=3, maximum=5):
     tags = [t for t in tags if t.lower() not in generic] + [t for t in tags if t.lower() in generic]
     in_body = {t.lower() for t in re.findall(r"#\w+", body)}
     seen, keep = set(in_body), []
-    for t in tags + TOPIC_TAGS.get(topic_key, []):
-        if t.lower() not in seen and len(keep) + len(in_body) < maximum:
+    own = len(tags)
+    for n, t in enumerate(tags + TOPIC_TAGS.get(topic_key, [])):
+        limit = maximum if n < own else minimum  # topic tags only fill a gap; they may not fit this post
+        if t.lower() not in seen and len(keep) + len(in_body) < limit:
             keep.append(t)
             seen.add(t.lower())
     if len(keep) + len(in_body) < minimum:
@@ -654,23 +656,27 @@ def viral_hook(text):
     if keep_first:
         head_n = max(head_n, 2)
     head = "\n".join(lines[1 if keep_first else 0:head_n])
+    following = "\n".join(lines[head_n:]).strip()[:400]
     prompt = ("This is the opening of a LinkedIn post (what readers see before '...see more'):\n\n" + head +
+              "\n\nThe very next words after your opening will be:\n\n" + following +
               "\n\nThe full post, for facts only:\n\n" + text +
               "\n\nWrite 5 alternative openings (max 2 short lines, max 200 characters in total, simple words) that "
-              "make an engineer stop scrolling and tap 'see more'. The rest of the post follows your opening unchanged, so it "
-              "must lead straight into it. " + (
+              "make people stop scrolling and tap 'see more'. A company owner, an HR manager, a student and an engineer must all "
+              "understand it at once: an everyday situation or claim about people, with NO tool name, command, setting, "
+              "version or CVE number (this wins over the opening style below). The rest of the post follows your opening "
+              "unchanged: lead straight into it, and never say what the next words already say. " + (
                   f"ALL 5 must use this opening style (his last posts used other styles, so don't drift back to a "
                   f"number-first opening unless this style asks for it): {CONTENT['bp']['hook'][1]}. "
                   if CONTENT.get("bp") else
                   "Use these proven patterns, one each: "
-                  "1) a surprising real number or result from the post, 2) a relatable pain every engineer has felt, "
+                  "1) a surprising real number or result from the post, 2) a relatable pain everyone at work has felt, "
                   "3) a contrarian but true claim, 4) a challenge ('4 loops. Most people get #3 wrong.'), "
                   "5) a curiosity gap that the post answers. ") + "Line 2 must leave an open loop so they need to click. "
               "Only facts that are in the post; no invented stories, no clickbait lies, no emojis, no hashtags, "
               "no 'here's the thing', no questions to the reader in line 1. Pick the strongest as best (0-4) and "
               "return it as opening.")
     try:
-        out = parse_json_obj(_call("You write the best LinkedIn hooks in tech. Honest, specific, impossible to scroll past.",
+        out = parse_json_obj(_call("You write the best LinkedIn hooks for a wide audience. Honest, specific, impossible to scroll past.",
                                [{"role": "user", "content": prompt}], max_tokens=3000, effort="high",
                                output_format={"type": "json_schema", "schema": HOOK_SCHEMA}))
         opening = out["opening"].strip()

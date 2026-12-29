@@ -1,10 +1,5 @@
 [
 {
-"t": "29 Dec 12:40",
-"who": "bot",
-"text": "⏰ Reminder 2: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #34 · Interconnect multicloud pilot\n\nIf the link between two clouds becomes a managed service, does multi-cloud finally make sense for a mid-sized company?\n\nAt re:Invent, AWS made Interconnect multicloud generally available, with Google Cloud, Azure and OCI, according to IDC's write-up on December 10. It was in preview a year ago.\n\nThe wiring was never my objection, because a company our size doesn't fail at multi-cloud on the cable, it fails during an incident, when two IAM models, two log pipelines and two on-call rotations have to agree on who can change what and where to look first.\n\nSo my decision is no second cloud for general workloads. I will run one pilot: a Postgres read replica feeding an analytics tool on another cloud, for a full month.\n\nIf the per-GB transfer charge and the extra identity setup stay small next to what the analytics gains, I will change my answer. If not, we stay on one.\n\nIf you have run a managed cross-cloud link in production, what did the data transfer line look like after the first full month?\n\n#CloudComputing #Multicloud #CTO #CloudInfrastructure #FinOps #Technology #Innovation #Leadership\n\n🚀 Viral tip: Post a reply in the first comment with the IDC link. Tag 2-3 cloud architects you know and ask what their cross-cloud transfer bill looked like. Post on a weekday morning IST for the US and Europe overlap."
-},
-{
 "t": "29 Dec 14:17",
 "who": "bot",
 "text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-34-632892.jpg] 📝 Draft #34 · Interconnect multicloud pilot"
@@ -598,5 +593,10 @@
 "t": "29 Dec 19:28",
 "who": "bot",
 "text": "🧹 Purane drafts chat se hata raha hoon, 2-3 minute..."
+},
+{
+"t": "29 Dec 19:37",
+"who": "bot",
+"text": "📋 Aaj ka hisaab, Tue 29 Dec\n\n🚀 Aaj post ho gaya:\n• 18:28 Firsthear Prashant marathon glitch\n• 18:29 🎓 DevOps Day 2\n• 18:37 🎓 DevOps Day 3\n\n📅 Aage ye aayega:\nTue 29 Dec\n• 21:00 Offlinelicence Xbox sign-in prediction ✅ approved\nWed 30 Dec\n• 09:00 Morningoff after night fix ✅ approved\n• 13:00 🎓 DevOps Day 4 ✅ approved\n• 18:00 IT news 📝 draft usi din 08:00 baje aayega\nThu 31 Dec\n• 09:00 World IT 2026 in 8 numbers ⏳ aapke Approve ka wait (#89)\n• 13:00 🎓 DevOps Day 5 ✅ approved\n• 18:00 Vote: IT moment of 2026 ⏳ aapke Approve ka wait (#90)\nFri 01 Jan\n• 09:00 Global New Year 2027 ✅ approved"
 }
 ]

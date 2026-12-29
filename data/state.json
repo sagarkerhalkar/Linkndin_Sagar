@@ -8045,9 +8045,10 @@
   },
   "special_fails": {},
   "card_sweep": {
-    "next": 686,
-    "left": 1220,
+    "next": 646,
+    "left": 1180,
     "start": 967,
     "deleted": 52
-  }
+  },
+  "summary_date": "first"
 }

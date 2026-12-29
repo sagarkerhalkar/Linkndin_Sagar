@@ -1,15 +1,5 @@
 [
 {
-"t": "29 Dec 10:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-34-632892.jpg] 📝 Draft #34 · Interconnect multicloud pilot"
-},
-{
-"t": "29 Dec 10:00",
-"who": "bot",
-"text": "⏰ Aaj ka LinkedIn post abhi approve nahi hua. Ye aaj ke liye ready hai 👇\n✅ Approve = aaj post hoga. ✏️ Edit text = isi draft ko better bana dunga (agle din ka nahi).\n\nDraft #34 · Interconnect multicloud pilot\n\nIf the link between two clouds becomes a managed service, does multi-cloud finally make sense for a mid-sized company?\n\nAt re:Invent, AWS made Interconnect multicloud generally available, with Google Cloud, Azure and OCI, according to IDC's write-up on December 10. It was in preview a year ago.\n\nThe wiring was never my objection, because a company our size doesn't fail at multi-cloud on the cable, it fails during an incident, when two IAM models, two log pipelines and two on-call rotations have to agree on who can change what and where to look first.\n\nSo my decision is no second cloud for general workloads. I will run one pilot: a Postgres read replica feeding an analytics tool on another cloud, for a full month.\n\nIf the per-GB transfer charge and the extra identity setup stay small next to what the analytics gains, I will change my answer. If not, we stay on one.\n\nIf you have run a managed cross-cloud link in production, what did the data transfer line look like after the first full month?\n\n#CloudComputing #Multicloud #CTO #CloudInfrastructure #FinOps #Technology #Innovation #Leadership\n\n🚀 Viral tip: Post a reply in the first comment with the IDC link. Tag 2-3 cloud architects you know and ask what their cross-cloud transfer bill looked like. Post on a weekday morning "
-},
-{
 "t": "29 Dec 12:40",
 "who": "bot",
 "text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-34-632892.jpg] 📝 Draft #34 · Interconnect multicloud pilot"
@@ -598,5 +588,15 @@
 "t": "29 Dec 19:21",
 "who": "bot",
 "text": "✅ Scheduled:\n#91 Global New Year 2027 → Fri 01 Jan 09:00"
+},
+{
+"t": "29 Dec 19:21",
+"who": "sagar",
+"text": "[tapped button] approve:91"
+},
+{
+"t": "29 Dec 19:21",
+"who": "bot",
+"text": "✅ #91 pehle se scheduled hai: Fri 01 Jan 09:00"
 }
 ]

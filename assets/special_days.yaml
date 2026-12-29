@@ -2,6 +2,7 @@
 # place of that day's leadership (09:00) or news (18:00) post. The learning series keeps its own slot.
 # date: "MM-DD" = every year; "YYYY-MM-DD" = that year only (it wins over an "MM-DD" entry on the same day).
 # Moving festivals follow the central government's 2027 holiday list. Add their 2028 dates when that list is out.
+# series: = how that day's learning-series post joins in (wish, format, idea).
 # moon: true = the date can move by a day with the moon, so check before approving.
 days:
   - date: "2026-12-31"
@@ -34,6 +35,14 @@ days:
 
   - date: "2027-01-01"
     name: "New Year 2027"
+    series: &newyear   # the learning-series post of the day joins in: a wish it must contain, how, and its format
+      wish: "Happy New Year"
+      visual: "quiz"
+      how: >
+        This is the New Year edition of the lesson. Open with "Happy New Year" and lead straight from the wish into the
+        real story in the same breath. Tie the lesson to a fresh start: the one thing from it worth setting up in the first
+        week of the year. Playful and warm, but still a real lesson. The 9 AM post that day already thanks people on call
+        and lists trends for the year: do neither here.
     posts:
       - time: "09:00"
         visual: "new_year"
@@ -47,6 +56,7 @@ days:
 
   - date: "01-01"
     name: "New Year"
+    series: *newyear
     posts:
       - time: "09:00"
         visual: "new_year"

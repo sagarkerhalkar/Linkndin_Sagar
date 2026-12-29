@@ -3,6 +3,7 @@ import json
 import os
 import re
 import subprocess
+import time
 from pathlib import Path
 
 from .common import LEARNINGS_FILE
@@ -156,6 +157,46 @@ def _learnings():
     return LEARNINGS_FILE.read_text(encoding="utf-8") if LEARNINGS_FILE.exists() else ""
 
 
+class ClaudeUnavailable(RuntimeError):
+    """Claude refused every request for an account reason (plan ended, bad token, usage limit), so retrying at once
+    is pointless. kind is "account" (he must fix it) or "limit" (it comes back by itself)."""
+
+    def __init__(self, message, kind="account"):
+        super().__init__(message)
+        self.kind = kind
+
+
+AI_RETRY_SECONDS = 15 * 60  # while Claude is unavailable, background drafting tries again this often
+_blocked = {"until": 0.0, "kind": "", "ok": False}
+
+ACCOUNT_ERRORS = ("can't use your claude subscription", "settings/billing", "oauth token", "authentication_error",
+                  "failed to authenticate", "invalid bearer token", "invalid api key", "/login",
+                  "credit balance is too low")
+LIMIT_ERRORS = ("usage limit", "hit your limit", "limit reached", "rate_limit_error")
+
+
+def ai_blocked():
+    """"account" / "limit" while Claude is known to be unavailable, else ""."""
+    return _blocked["kind"] if time.time() < _blocked["until"] else ""
+
+
+def ai_works():
+    """True once a real Claude call has succeeded since the last account problem."""
+    return _blocked["ok"]
+
+
+def _claude_error(prefix, detail):
+    """The right exception for a failed Claude call; remembers account problems for ai_blocked()."""
+    low = detail.lower().replace("\u2019", "'")
+    kind = ("account" if any(x in low for x in ACCOUNT_ERRORS) else
+            "limit" if any(x in low for x in LIMIT_ERRORS) else "")
+    message = f"{prefix}: {detail[-500:]}"
+    if not kind:
+        return RuntimeError(message)
+    _blocked.update(until=time.time() + AI_RETRY_SECONDS, kind=kind, ok=False)
+    return ClaudeUnavailable(message, kind)
+
+
 def _call(system, messages, tools=None, max_tokens=16000, effort="high", output_format=None):
     """Ask Claude. Uses your Claude subscription (CLAUDE_CODE_OAUTH_TOKEN) through Claude Code,
     or a paid API key (ANTHROPIC_API_KEY) if that is what you set."""
@@ -184,9 +225,10 @@ def _call_subscription(system, prompt, tools, output_format):
     try:
         out = json.loads(r.stdout)
     except json.JSONDecodeError:
-        raise RuntimeError(f"Claude Code failed: {(r.stderr or r.stdout)[-500:]}")
+        raise _claude_error("Claude Code failed", r.stderr or r.stdout)
     if out.get("is_error"):
-        raise RuntimeError(f"Claude Code error: {str(out.get('result'))[-500:]}")
+        raise _claude_error("Claude Code error", str(out.get("result")))
+    _blocked.update(until=0.0, kind="", ok=True)
     text = out.get("result", "")
     if output_format:
         m = re.search(r"\{.*\}", text, re.S)
@@ -876,8 +918,12 @@ New signal: {event}
 Rewrite the list in Markdown: keep the title line, max 25 short bullet points, merge duplicates,
 put the most important first, keep only durable preferences (style, tone, length, topics, things to avoid).
 Return only the Markdown."""
-    new = _call("You maintain a concise style memory for a LinkedIn writer.",
-                [{"role": "user", "content": prompt}], max_tokens=3000, effort="low")
+    try:
+        new = _call("You maintain a concise style memory for a LinkedIn writer.",
+                    [{"role": "user", "content": prompt}], max_tokens=3000, effort="low")
+    except ClaudeUnavailable as e:  # learning is a bonus: it must never break an approve / reject / post
+        print("Learning skipped:", e)
+        return
     if new.strip().startswith("#"):
         LEARNINGS_FILE.write_text(new.strip() + "\n", encoding="utf-8")
 

@@ -460,6 +460,11 @@ def make_lane_draft(cfg, state, lane, iso, t, note=""):
         state["force_visual"] = lane["visuals"][i % len(lane["visuals"])]
     try:
         return new_draft(cfg, state, topic=topic, slot=(iso, t), lane=lane["key"], note=note)
+    except writer.ClaudeUnavailable as e:  # not this draft's fault: keep its turn for when Claude is back
+        print("Lane draft postponed:", e)
+        state["lane_done"].pop(f"{iso}:{lane['key']}", None)
+        state["lane_index"][lane["key"]] = i
+        return None
     except Exception as e:
         traceback.print_exc()
         fails = state.setdefault("lane_fails", {})
@@ -490,6 +495,8 @@ def ensure_daily_lanes(cfg, state):
                     and (x.get("scheduled_date") == iso or (x.get("reserved_slot") or [""])[0] == iso)]
             if have or state.setdefault("lane_done", {}).get(f"{iso}:{lane['key']}"):
                 continue
+            if writer.ai_blocked():
+                return
             t = lane_slot(cfg, state, day, lane["time"])
             state["lane_done"][f"{iso}:{lane['key']}"] = True  # once per day, even if he rejects it
             if t:
@@ -851,6 +858,12 @@ def nexttoppers_analysis(cfg, state, force=False):
         telegram.send_text("🔎 Next Toppers ke YouTube, Instagram, Facebook ka analysis kar raha hoon (2-4 min)...")
     try:
         report, insights = writer.nexttoppers_report(today)
+    except writer.ClaudeUnavailable:
+        state.pop("nt_analysis_date", None)  # try again once Claude is back
+        save_state(state)
+        if force:
+            raise
+        return
     except Exception as e:
         traceback.print_exc()
         telegram.send_text(f"⚠️ Next Toppers analysis nahi ho paya: {e}")
@@ -962,6 +975,42 @@ def ask_for_stats(cfg, state):
                                f"Ye optional hai; analysis main waise bhi deta rahunga.")
 
 
+def simple_command(text, last):
+    """Exact 'approve', 'approve 34', 'list' without Claude. Anything less clear returns [] (never guess an approval)."""
+    import re as _re
+    base = {"ids": [], "instructions": "", "count": 0, "days": 0, "start_offset": 0}
+    t = text.strip().lower().rstrip(".!")
+    if t in ("list", "pending"):
+        return [{**base, "action": "list"}]
+    m = _re.fullmatch(r"approved?\s*#?\s*(\d+)?", t)
+    i = int(m.group(1)) if m and m.group(1) else (last if m else None)
+    return [{**base, "action": "approve", "ids": [i]}] if i else []
+
+
+AI_DOWN_TEXT = {
+    "account": ("⚠️ Claude abhi mera token accept nahi kar raha (plan khatam, payment baaki, ya token purana). Isliye naye "
+                "drafts aur text changes ruke hain.\n\n✅ Jo drafts ready hain unka Approve button chalega aur approved "
+                "posts time pe jayenge.\n\n👉 Theek karne ke liye: claude.ai/settings/billing pe plan check karo, ya naya "
+                "token banakar GitHub secret CLAUDE_CODE_OAUTH_TOKEN me daalo."),
+    "limit": ("⏳ Claude ki usage limit abhi khatam ho gayi hai. Limit wapas aate hi main apne aap drafts banaunga. "
+              "✅ Approve button aur approved posts chalte rahenge."),
+}
+
+
+def report_ai_status(cfg, state):
+    """Tell him once a day that Claude is unavailable, and once when it works again."""
+    kind = writer.ai_blocked()
+    today = now_local(cfg).date().isoformat()
+    if kind and state.get("ai_down_alert") != f"{today}:{kind}":
+        state["ai_down_alert"] = f"{today}:{kind}"
+        save_state(state)
+        telegram.send_text(AI_DOWN_TEXT[kind])
+    elif not kind and state.get("ai_down_alert") and writer.ai_works():
+        state.pop("ai_down_alert")
+        save_state(state)
+        telegram.send_text("✅ Claude wapas chal raha hai. Naye drafts ab phir se aayenge.")
+
+
 def handle_message(cfg, state, msg):
     caption = (msg.get("caption") or "").lower()
     if (msg.get("photo") or msg.get("document")) and any(w in caption for w in ("stat", "analytic", "views", "impression", "like")):
@@ -999,7 +1048,12 @@ def handle_message(cfg, state, msg):
     sched = drafts_with(state, "approved")
     cur = current_draft(cfg, state)
     last = cur["id"] if cur else max((d["id"] for d in pend + sched), default=None)
-    actions = writer.parse_command(text, pend, sched, last)
+    try:
+        actions = writer.parse_command(text, pend, sched, last)
+    except writer.ClaudeUnavailable:
+        actions = simple_command(text, last)  # approving must work even without Claude
+        if not actions:
+            raise
     d_, t_ = extract_when(cfg, text)
     for a in actions:  # safety net: if he clearly wrote a date/time, don't lose it
         if a["action"] == "approve" and (d_ or t_) and not (a.get("date") or "").strip():
@@ -1214,6 +1268,9 @@ def do_actions(cfg, state, actions, text):
                     if nd and state.get("today_draft") == i:
                         state["today_draft"] = nd["id"]
                     save_state(state)
+                except writer.ClaudeUnavailable:  # the reject stands; tell him why no new draft came
+                    save_state(state)
+                    raise
                 except Exception:
                     traceback.print_exc()
         elif act == "unschedule":
@@ -1263,6 +1320,8 @@ def process_telegram(cfg, state):
                 telegram.log("sagar", f"[tapped button] {cb.get('data')}")
                 try:
                     handle_button(cfg, state, cb)
+                except writer.ClaudeUnavailable as e:
+                    telegram.send_text(AI_DOWN_TEXT[e.kind])
                 except Exception as e:
                     traceback.print_exc()
                     telegram.send_text(f"⚠️ Error: {e}")
@@ -1282,6 +1341,8 @@ def process_telegram(cfg, state):
             continue  # ignore anyone else who finds the bot
         try:
             handle_message(cfg, state, msg)
+        except writer.ClaudeUnavailable as e:
+            telegram.send_text(AI_DOWN_TEXT[e.kind])
         except Exception as e:  # keep going; tell the user
             traceback.print_exc()
             telegram.send_text(f"⚠️ Error: {e}")
@@ -1581,29 +1642,43 @@ def run():
             d["text"] = writer.ensure_hashtags(d["text"], d.get("topic", ""))
         save_state(state)
         telegram.send_text("#️⃣ Sab pending/approved drafts me ab 8+ hashtags hain (global + niche). Wording same hai.")
-    collect_stats(cfg, state)
-    update_strategy(cfg, state)
+    step(collect_stats, cfg, state)
+    step(update_strategy, cfg, state, needs_ai=True)
     cfg["_performance"] = performance_text(state)
     cfg["_nt_insights"] = state.get("nt_insights", "")
     writer.init(cfg)
-    replace_posted(cfg, state)
-    rewrite_requested(cfg, state)
-    process_telegram(cfg, state)
+    step(replace_posted, cfg, state)
+    step(rewrite_requested, cfg, state)
+    step(process_telegram, cfg, state)
     if not telegram.CHAT["id"]:
         print("Waiting for you to send 'hi' to the Telegram bot.")
         return
-    publish_due(cfg, state)
-    remind(cfg, state)
-    ask_for_stats(cfg, state)
-    analyze_posts(cfg, state)
-    nexttoppers_analysis(cfg, state)
-    ensure_next_series(cfg, state)
-    ensure_daily_lanes(cfg, state)
-    daily_learning(cfg, state)
-    cleanup_old(cfg, state)
+    step(publish_due, cfg, state)
+    step(remind, cfg, state)
+    step(ask_for_stats, cfg, state)
+    for fn in (analyze_posts, nexttoppers_analysis, ensure_next_series, ensure_daily_lanes, daily_learning):
+        step(fn, cfg, state, needs_ai=True)
+    step(cleanup_old, cfg, state)
+    step(fill_buffer, cfg, state, needs_ai=True)
+    step(report_ai_status, cfg, state)
+    save_state(state)
+
+
+def fill_buffer(cfg, state):
     while len(drafts_with(state, "pending")) < cfg.get("draft_buffer", 0):
         new_draft(cfg, state)
-    save_state(state)
+
+
+def step(fn, cfg, state, needs_ai=False):
+    """Run one part of the loop so that its failure can't stop the others (above all: publishing approved posts)."""
+    if needs_ai and writer.ai_blocked():
+        return
+    try:
+        fn(cfg, state)
+    except writer.ClaudeUnavailable as e:
+        print(f"{fn.__name__}: {e}")
+    except Exception:
+        traceback.print_exc()
 
 
 def git_save(msg="agent: update state [skip ci]"):
@@ -1626,15 +1701,15 @@ def listen(minutes):
     """Stay online for `minutes`, answering Telegram within seconds (so 'post chahiye' works fast)."""
     import time
     end = time.time() + minutes * 60
-    run()
-    git_save()
-    while time.time() < end:
-        time.sleep(10)
+    while True:
         try:
             run()
         except Exception:
             traceback.print_exc()
         git_save()
+        if time.time() >= end:
+            return
+        time.sleep(10)
 
 
 if __name__ == "__main__":

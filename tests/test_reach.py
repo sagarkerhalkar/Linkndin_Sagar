@@ -1,4 +1,4 @@
-"""News, leadership and Next Toppers posts must invite many people to reply, and never ask for made-up stories.
+"""Posts must invite many people to reply, and never ask for made-up stories.
 Run: python -m unittest discover tests"""
 import json
 import unittest
@@ -31,13 +31,13 @@ class ReachTest(unittest.TestCase):
         self.prompts.clear()
         self.assertIn(writer.REACH, self.write(previous="old text", change_request="shorter"))
 
-    def test_posts_always_invite_a_reply_and_series_keeps_all_closings(self):
+    def test_every_post_and_series_day_invites_a_reply(self):
         with mock.patch.object(content, "_hist", lambda: []):
             seen = {content.pick_blueprint("post")["closing"][0] for _ in range(300)}
             series = {content.pick_blueprint("series")["closing"][0] for _ in range(600)}
             quiz = content.pick_blueprint("post", lock={"closing": "score"})["closing"][0]
         self.assertEqual(seen, content.INVITING)
-        self.assertIn("try_it", series)
+        self.assertEqual(series, content.INVITING)
         self.assertEqual(quiz, "score")
 
     def test_no_prompt_asks_for_an_unsourced_personal_moment(self):

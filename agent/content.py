@@ -56,8 +56,7 @@ CLOSINGS = [
     ("their_story", "end by asking for the reader's own short story or memory about this; anyone can answer in one line"),
     ("advice", "end by asking what one piece of advice the reader would give someone facing this"),
 ]
-# News, leadership and Next Toppers posts must invite a reply (he wants more people involved). The learning series
-# keeps every closing above.
+# Every post must invite a reply (he wants more people involved); the others stay for old history entries.
 INVITING = {"their_setup", "vote", "disagree", "their_story", "advice"}
 VOICES = [
     ("mentor", "calm senior mentor, warm, very simple words"),
@@ -96,13 +95,13 @@ def pick_blueprint(kind="post", lock=None):
         if lock and k in lock:
             bp[k] = next((o for o in opts if o[0] == lock[k]), opts[0])
             continue
-        if k == "closing" and kind == "post":
+        if k == "closing":
             opts = [o for o in opts if o[0] in INVITING]
         recent = [h.get(k) for h in hist[-WINDOW[k]:]]
         pool = [o for o in opts if o[0] not in recent] or opts
         bp[k] = rng.choice(pool)
-    if kind == "series" and bp["length"][0] == "short":
-        bp["length"] = LENGTHS[1]  # lessons need room for the example
+    if kind == "series":
+        bp["length"] = LENGTHS[1]  # room for one example, short enough for everyone to finish
     return bp
 
 
@@ -125,9 +124,7 @@ def instructions(bp, skip_body=False):
 def _body(t):
     t = re.sub(r"#\w+", " ", t)
     lines = t.lower().splitlines()
-    if lines and re.match(r".+ · day \d+/\d+$", lines[0]):
-        lines = lines[1:]
-    return " ".join(lines)
+    return " ".join(l for l in lines if not re.match(r".+ · day \d+/\d+$", l.strip()))
 
 
 def repeated_phrases(texts, top=25):

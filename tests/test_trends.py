@@ -109,10 +109,11 @@ class TrendsTest(unittest.TestCase):
             kind, _, fam = v.partition(":")
             state["drafts"].append({"id": i, "status": "posted", "visual": {"type": kind, "family": fam or None},
                                     "scheduled_date": f"2026-{i // 28 + 1:02d}-{i % 28 + 1:02d}",
-                                    **({"series": {}} if series else {})})
+                                    **({"series": {"ep": i}} if series else {})})
             seen.append((series, main.visual_family(v)))
-        mine = [f in main.INVOLVING for s, f in seen if not s]
-        self.assertTrue(all(a or b for a, b in zip(mine, mine[1:])), seen)
+        for kind in (True, False):
+            mine = [f in main.INVOLVING for s, f in seen if s == kind]
+            self.assertTrue(all(a or b for a, b in zip(mine, mine[1:])), seen)
         fams = [f for _, f in seen]
         self.assertTrue(all(f not in fams[max(0, i - 3):i] for i, f in enumerate(fams)), fams)
 

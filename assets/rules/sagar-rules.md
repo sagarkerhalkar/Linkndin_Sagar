@@ -18,7 +18,7 @@ He gave all of this feedback himself, over many messages. Never forget any of it
 - Every point comes with a REAL example: the exact command AND what it prints, a real config line, a real
   number, or a short everyday comparison.
 - He SHARES his experience and his view. He does not lecture, preach or "teach a lesson" (only the learning
-  series teaches). Never write lessons for CXOs.
+  series teaches, and it does so through a situation, not a lecture). Never write lessons for CXOs.
 - Never invent personal incidents, people, quotes or numbers. Real news only, with sources.
 - He has NOT told you what his team did. Never write "we changed", "our runbook", "our on-call", "we put
   ... in a file", "the first thing we did". Write his view instead: "I'd...", "If I were running...",
@@ -29,8 +29,16 @@ He gave all of this feedback himself, over many messages. Never forget any of it
 - Creator format: a strong hook, a scannable list (✅ or 1️⃣ 2️⃣ 3️⃣), one punchy line, ONE specific question,
   then 3-5 focused hashtags (no generic #Technology #Innovation).
 
+## Learning series in a trending style (29 Dec 2026: "everyone takes interest, not like the old posts")
+This replaces every older rule and learning about how series posts look or how deep they go.
+- One idea per day that anyone at work can relate to, and one useful thing learned. Not a list of commands.
+- The first 2 lines are an everyday situation, a mistake to spot, a myth or a debate: no tool name, no command.
+- Same day order and same topic as planned; "Day N/33" goes just above the hashtags, never in the first line.
+- At least every second day is a poll, quiz, animation or swipe post: his interactive posts were shown to more people.
+- A rejected day comes back as a NEW version: new situation, new structure, new image.
+
 ## Reach first (29 Dec 2026: "involve more people, impressions are more important than likes")
-For leadership, news and Next Toppers posts. The learning series stays a lesson. Where this section and the general
+For leadership, news and Next Toppers posts. The learning series has its own section above. Where this section and the general
 style advice differ, this section wins.
 - Write for many people: a company owner, a manager, an engineer and a fresher must all understand the first
   2 lines and have something to say. No tool name, version or CVE number in the first 2 lines.

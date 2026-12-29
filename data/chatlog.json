@@ -1,20 +1,5 @@
 [
 {
-"t": "29 Dec 18:02",
-"who": "bot",
-"text": "🗑️ Rejected: #34. Naya draft bana raha hoon..."
-},
-{
-"t": "29 Dec 18:02",
-"who": "bot",
-"text": "⚠️ Claude abhi mera token accept nahi kar raha (plan khatam, payment baaki, ya token purana). Isliye naye drafts aur text changes ruke hain.\n\n✅ Jo drafts ready hain unka Approve button chalega aur approved posts time pe jayenge.\n\n👉 Theek karne ke liye: claude.ai/settings/billing pe plan check karo, ya naya token banakar GitHub secret CLAUDE_CODE_OAUTH_TOKEN me daalo."
-},
-{
-"t": "29 Dec 18:16",
-"who": "bot",
-"text": "🔍 Post analysis #32 Patchstream one-cluster doubt\n\n**Hinglish summary:** Honest aur relatable post hai, lekin hook slow hai aur hashtags bhatak gaye.\n\n## Score\n- **Hook: 6/10.** The \"patch gap\" idea is relatable, but the first line takes too long to reach the point.\n- **Value: 7/10.** The rule (staging, one busy day, then production) is concrete and easy to copy.\n- **Originality: 7/10.** Very few people talk about the risk of a single cluster when following patches.\n- **Reach potential: 5/10.** The ending is thoughtful but has no question, so comments will be low.\n\n## What worked\n- Saying \"no dramatic incident\" builds trust.\n- The real trade-off (churn vs. a stale version) feels real and is argued fairly.\n- The \"one production cluster\" problem gives smaller teams a reason to reply.\n\n## What to improve\n- **Open with the tension.** For example: \"I know our minor version. I don't know which patches we skipped.\"\n- **End with a direct question.** For example: \"One cluster teams: do you apply every patch, or only kubelet/control-plane ones?\"\n- **Make the image stat sharper.** Use something like \"1.36 → patches since April\" or \"N patches behind.\" The post doesn't show a clear number yet.\n- **No metrics are available yet**, and none for his other posts either, so there's nothing to compare. Track impressions and comments manually.\n\n## Hashtags\n#Kubernetes, #SRE and #DevOps are right. #Technology, #Innovation, #Leadership and #AI are generic, and #AI doesn't fit this topic. They add n"
-},
-{
 "t": "29 Dec 18:18",
 "who": "bot",
 "text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-75-143252.jpg] 📝 Draft #75 · Gitbasics before after"
@@ -598,5 +583,20 @@
 "t": "29 Dec 19:45",
 "who": "bot",
 "text": "✅ Scheduled:\n#90 Vote: IT moment of 2026 → Thu 31 Dec 18:00"
+},
+{
+"t": "29 Dec 19:46",
+"who": "sagar",
+"text": "[tapped button] status:91"
+},
+{
+"t": "29 Dec 19:46",
+"who": "sagar",
+"text": "[tapped button] approve:78"
+},
+{
+"t": "29 Dec 19:46",
+"who": "bot",
+"text": "✅ Scheduled:\n#78 Morningoff after night fix → Wed 30 Dec 09:00"
 }
 ]

@@ -158,7 +158,6 @@ daily_lanes:
     brief: "IT NEWS post. One real piece of IT news from the last few days (with sources) explained simply: first what it means for ordinary teams and customers, then his view. No finance."
     topics: [global_it, devops_news, cloud, ai_agents, security_infra, ai_infra, networking, onprem_infra, software_dev, it_hardware]
     trending: true        # picks the day's strongest trending story from these topics; the order above is only the fallback
-    draft_from: "08:00"   # written the same morning, so the news is fresh when it posts
   - key: sunday_fun
     time: "11:00"
     days: [6]

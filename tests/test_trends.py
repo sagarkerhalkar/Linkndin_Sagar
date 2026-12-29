@@ -90,16 +90,16 @@ class TrendsTest(unittest.TestCase):
         self.state["trends"] = {"date": "2026-12-26", "items": [trend("cloud", 7)]}
         self.assertIsNone(main.pick_trend(self.cfg, self.state, ["cloud"]))
 
-    def test_news_is_written_the_same_day_from_the_morning(self):
+    def test_all_of_tomorrows_posts_are_written_the_evening_before(self):
         lanes = lambda: [(d["lane"], d["reserved_slot"][0]) for d in self.made]
-        self.at("2026-12-29T07:30")
+        self.at("2026-12-29T16:30")
         main.ensure_daily_lanes(self.cfg, self.state)
-        self.assertNotIn(("it_news", "2026-12-29"), lanes())
+        self.assertNotIn(("it_news", "2026-12-30"), lanes())
         self.at("2026-12-29T17:30")
         main.ensure_daily_lanes(self.cfg, self.state)
-        self.assertIn(("it_news", "2026-12-29"), lanes())
-        self.assertNotIn(("it_news", "2026-12-30"), lanes())
+        self.assertIn(("it_news", "2026-12-30"), lanes())
         self.assertIn(("it_leadership", "2026-12-30"), lanes())
+        self.assertEqual(len(lanes()), len(set(lanes())))
 
     def test_at_least_every_second_post_is_involving_and_formats_do_not_repeat(self):
         state, seen = {"drafts": []}, []

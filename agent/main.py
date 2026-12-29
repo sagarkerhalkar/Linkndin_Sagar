@@ -257,17 +257,44 @@ def visual_family(t):
     return {"quiz_gif": "quiz"}.get(t, t)
 
 
+def medium(t):
+    """How the reader gets it: a swipe PDF, a moving picture, a poll or a still image. Two different formats in the
+    same medium look the same to him (Day 4 story slides and Day 5 quiz were both swipe PDFs)."""
+    if t == "quiz_gif":
+        return "gif"
+    f = visual_family(t)
+    if f in ("quiz", "carousel", "story_slides"):
+        return "pdf"
+    return "gif" if f == "gif" or f.startswith("animated_") else "poll" if f == "poll" else "image"
+
+
+def neighbour_media(drafts, kind, pos=None):
+    """Media of the posts next to this one: the series days before and after it, or the last post outside the series."""
+    live = [d for d in drafts if d["status"] in ("posted", "approved", "pending") and isinstance(d.get("visual"), dict)]
+    if kind == "series" and pos is not None:
+        near = [d for d in live if d.get("series") and abs(spos(d) - pos) == 1]
+    else:
+        near = sorted((d for d in live if bool(d.get("series")) == (kind == "series")), key=slot_key)[-1:]
+    return {medium(d["visual"].get("family") or d["visual"].get("type")) for d in near}
+
+
+def slot_key(d):
+    slot = d.get("reserved_slot") or ["", ""]
+    return (d.get("scheduled_date") or slot[0] or d.get("created", "")[:10], d.get("scheduled_time") or slot[1] or "")
+
+
 def recent_visuals(state, n=4):
     """Formats of the posts around now (posted, approved, pending), newest first, across all 3 daily slots."""
     live = [d for d in state["drafts"] if d["status"] in ("posted", "approved", "pending") and isinstance(d.get("visual"), dict)]
-    live.sort(key=lambda d: (d.get("scheduled_date") or (d.get("reserved_slot") or [""])[0] or d.get("created", "")[:10],
-                             d.get("scheduled_time") or (d.get("reserved_slot") or ["", ""])[1] or ""), reverse=True)
+    live.sort(key=slot_key, reverse=True)
     return [visual_family(d["visual"].get("family") or d["visual"].get("type")) for d in live[:n]]
 
 
-def next_visual(state, kind="post", exclude_id=None):
+def next_visual(state, kind="post", exclude_id=None, pos=None):
     """Hard rule (his words: 'if one is like this, the next must be different'): the new post's format must differ
-    from the last 3 posts across all daily slots, so the 3 posts of a day never share a format."""
+    from the last posts across all daily slots, and the posts next to it (series days before and after `pos`)
+    must reach people in a different medium too. Only still images may sit side by side when nothing else is free,
+    because each of those gets its own design."""
     forced = state.pop("force_visual", None)
     lst = SERIES_VISUALS if kind == "series" else POST_VISUALS
     others = [d for d in state["drafts"] if d.get("id") != exclude_id]
@@ -276,21 +303,18 @@ def next_visual(state, kind="post", exclude_id=None):
         return forced
     key = f"visual_index_{kind}"
     i = state.get(key, 0)
+    near = neighbour_media(others, kind, pos)
+    ring = [(k, lst[(i + k) % len(lst)]) for k in range(len(lst))]
+    free = [(k, v) for k, v in ring if visual_family(v) not in avoid]
+    apart = [(k, v) for k, v in free if medium(v) not in near]
     # at least every second post of each kind moves or lets people take part
     mine = [d for d in others if bool(d.get("series")) == (kind == "series")]
-    if not set(recent_visuals({"drafts": mine}, 1)) & INVOLVING:
-        for k in range(len(lst)):
-            cand = lst[(i + k) % len(lst)]
-            if visual_family(cand) in INVOLVING - avoid:
-                state[key] = i + k + 1
-                return cand
-    for k in range(len(lst)):
-        cand = lst[(i + k) % len(lst)]
-        if visual_family(cand) not in avoid:
-            state[key] = i + k + 1
-            return cand
-    state[key] = i + 1
-    return lst[i % len(lst)]
+    involving = [] if set(recent_visuals({"drafts": mine}, 1)) & INVOLVING else \
+        [(k, v) for k, v in apart if visual_family(v) in INVOLVING]
+    images = [(k, v) for k, v in free if medium(v) == "image"]
+    k, v = (involving or apart or images or free or ring)[0]
+    state[key] = i + k + 1
+    return v
 
 
 def next_format(state):
@@ -336,7 +360,7 @@ def write_episode(cfg, state, pos, change_request=None, current_text=None):
     if str(pos - 1) in styles and style % n == styles[str(pos - 1)] % n:
         style += 1  # never the same style two days in a row
     data = None
-    vis = next_visual(state, "series")
+    vis = next_visual(state, "series", pos=pos)
     bp = fresh_content(state, "series", lock={"closing": "score"} if vis in ("quiz", "quiz_gif", "poll") else None)
     for _ in range(2):
         state["series_style"][str(pos)] = style
@@ -722,7 +746,8 @@ def change_draft(cfg, state, d, instructions, new_format=False, quiet=False):
     topic = next((t for t in cfg["topics"] if t["key"] == d["topic"]), cfg["topics"][0])
     recent, approved = build_context(state)
     fmt = next_format(state) if new_format else None
-    vis = next_visual(state, exclude_id=d["id"]) if (new_format or state.get("force_visual") or d.get("visual")) else None
+    vis = next_visual(state, "series" if d.get("series") else "post", exclude_id=d["id"],
+                      pos=spos(d) if d.get("series") else None) if (new_format or state.get("force_visual") or d.get("visual")) else None
     if vis and fmt and fmt.get("image") == "none":
         fmt = None  # the new designs need an image
     openings = [x["text"].splitlines()[0][:140] for x in state["drafts"][-15:] if x.get("text") and x is not d]

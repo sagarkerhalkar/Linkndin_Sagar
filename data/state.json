@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 83569667,
-  "next_id": 83,
+  "telegram_offset": 83569668,
+  "next_id": 84,
   "topic_index": 41,
   "drafts": [
     {
@@ -5847,7 +5847,7 @@
       "id": 82,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 4",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-29T18:41+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -5936,7 +5936,173 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 287189,
       "theme": "light",
-      "image": "data/images/post-82-287189.jpg"
+      "image": "data/images/post-82-287189.jpg",
+      "replaced_by": 83
+    },
+    {
+      "id": 83,
+      "topic": "devops_tools",
+      "tag": "DEVOPS FROM ZERO · DAY 4",
+      "status": "pending",
+      "created": "2026-12-29T18:42+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Mutedchat build alerts",
+      "headline": "Why everyone mutes the alerts chat",
+      "subline": "Ping on every build, or only when something breaks? Pick a side.",
+      "statement": "A notification people have learned to ignore is worse than none, because it looks like someone is watching.",
+      "big_number": "",
+      "big_number_label": "",
+      "cards": [
+        {
+          "title": "Pipeline",
+          "body": "The automatic steps that test and ship code after every change"
+        },
+        {
+          "title": "if: always()",
+          "body": "GitHub Actions: this step runs after every run, pass or fail"
+        },
+        {
+          "title": "if: failure()",
+          "body": "GitHub Actions: this step runs only when an earlier step failed"
+        },
+        {
+          "title": "Ping every build",
+          "body": "Wins for a small team shipping a few times a day: everyone sees work move"
+        },
+        {
+          "title": "Ping only on failure",
+          "body": "Wins once green messages become wallpaper: silence means fine"
+        },
+        {
+          "title": "One release message",
+          "body": "Post one success note for production, so nobody has to ask 'is it live?'"
+        }
+      ],
+      "points": [
+        "Too many pings get muted",
+        "Silence should mean fine",
+        "Announce production releases once"
+      ],
+      "viral_tip": "Post 1 PM IST. First comment mein khud likho: 'Meri team mein abhi dono chal raha hai, aapka side kaunsa?' Replies mein har side ko ek line ka genuine jawab do.",
+      "scene": "Sitting at a small café table with a laptop open and his phone lying face down beside a cup of chai, casual blue shirt, calm half-smile, looking at the camera as if mid-conversation.",
+      "text": "One line in your pipeline: if: always()\nIt trains your team to ignore the alert that matters most.\n\nMost of the time the culprit is one line in the build pipeline (the automatic steps that test and ship code):\n\nif: always()\n\nIn GitHub Actions, that makes the chat-message step run after every run, pass or fail.\n\nTeams then end up choosing between two honest options:\n\n🟢 Ping on every build\nThis works when the team is small and ships a few times a day, since everyone gets to see the work moving.\n\n🔴 Ping only when something breaks\nif: failure()\nThis wins once the green messages have turned into wallpaper. Silence means fine, and a message means look now.\n\nI'd pick the second, with one exception. A production release gets a single success message, because someone in support will always ask \"is it live yet?\" and one note answers them before they ask.\n\nEverything else stays quiet unless it's broken. An alert people have learned to ignore is worse than having none, because it gives the impression that someone is watching when nobody is.\n\nDo you make any exceptions besides the release ping, or does your channel stay silent until something fails?\n\n📘 DevOps from Zero · Day 4/33\n\n#DevOps #ChatOps #CICD #GitHubActions #Kubernetes",
+      "visual": {
+        "type": "blocks",
+        "family": "story_slides",
+        "label": "This or that",
+        "title": "Ping every build, or only failures?",
+        "subtitle": "One small setting decides if people read your alerts",
+        "hook": "Why everyone mutes the alerts chat",
+        "pages": [
+          {
+            "title": "The muted chat",
+            "blocks": [
+              {
+                "kind": "text",
+                "text": "The alert that matters lands in a chat nobody reads anymore."
+              },
+              {
+                "kind": "callout",
+                "text": "It pinged them all day about things that were fine."
+              }
+            ]
+          },
+          {
+            "title": "The line behind it",
+            "blocks": [
+              {
+                "kind": "text",
+                "text": "In GitHub Actions, this runs the chat step after every run, pass or fail."
+              },
+              {
+                "kind": "callout",
+                "text": "if: always()"
+              }
+            ]
+          },
+          {
+            "title": "Option 1: every build",
+            "blocks": [
+              {
+                "kind": "text",
+                "text": "Wins for a small team shipping a few times a day."
+              },
+              {
+                "kind": "callout",
+                "text": "Everyone sees the work moving."
+              }
+            ]
+          },
+          {
+            "title": "Option 2: only failures",
+            "blocks": [
+              {
+                "kind": "text",
+                "text": "Wins once green messages turn into wallpaper."
+              },
+              {
+                "kind": "callout",
+                "text": "if: failure()  →  silence means fine, a message means look now."
+              }
+            ]
+          },
+          {
+            "title": "My pick",
+            "blocks": [
+              {
+                "kind": "text",
+                "text": "Failures only, plus one success note for each production release."
+              },
+              {
+                "kind": "callout",
+                "text": "It answers \"is it live yet?\" before support asks."
+              }
+            ]
+          },
+          {
+            "title": "Your advice?",
+            "blocks": [
+              {
+                "kind": "quote",
+                "text": "A notification people have learned to ignore is worse than none.",
+                "by": "Sagar Kerhalkar"
+              },
+              {
+                "kind": "callout",
+                "text": "What one tip would you give a new team lead?"
+              }
+            ]
+          }
+        ]
+      },
+      "sources": [],
+      "series_style": "this or that",
+      "blueprint": {
+        "hook": "mistake",
+        "body": "myth_fact",
+        "closing": "advice",
+        "voice": "mentor",
+        "length": "medium"
+      },
+      "style_v": 2,
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "DevOps from Zero",
+        "ep": 4,
+        "total": 33,
+        "pos": 13
+      },
+      "reserved_slot": [
+        "2026-12-31",
+        "13:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 877311,
+      "theme": "dark",
+      "image": "data/images/post-83-877311.jpg",
+      "media": "data/images/post-83-877311.pdf"
     }
   ],
   "last_reminder_date": null,
@@ -6140,7 +6306,7 @@
     "10": 4,
     "11": 5,
     "12": 0,
-    "13": 2,
+    "13": 3,
     "14": 2,
     "15": 3
   },
@@ -6154,7 +6320,7 @@
     ]
   },
   "today_draft": 34,
-  "visual_index_series": 15,
+  "visual_index_series": 16,
   "hold_sends": false,
   "lane_done": {
     "2026-12-29:it_leadership": true,

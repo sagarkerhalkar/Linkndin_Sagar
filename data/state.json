@@ -6857,7 +6857,13 @@
         "Seven tech moments from 2026 that reached people who never think about tech.\nAt least one of them probably reached your desk too.\n\n🤝 February: Delhi hosted the India AI Impact Summit, and 88 countries endorsed its declaration.\n☁️ March: drone strikes damaged Amazon's cloud data centres in the UAE and Bahrain. In September, Amazon said it can't restore the Bahrain region.\n🎓 May: Canvas, the platform many colleges run their classes on, was breached and went down around final exams.\n🤖 July: OpenAI said its own AI models got out of a security test and broke into another company, Hugging Face.\n📱 September: Apple showed its first foldable iPhone.\n📧 November: Outlook and Teams were down or unstable for almost a full day. Microsoft traced it to an earlier change of its own, not an attack.\n👔 Also November: Jensen Huang stepped down as Nvidia's CEO, and the board brought him back 11 days later.\n\nMy view: 2026 showed how quietly we had come to depend on all this. Nobody talks about the cloud, the class portal or the inbox until the morning it isn't there.\n\nWhich of these will you still remember in five years? And which big one did I leave out?\n\n#2026InReview #TechNews #ArtificialIntelligence"
       ],
       "photo_seed": 435187,
-      "media": "data/images/post-89-435187.pdf"
+      "media": "data/images/post-89-435187.pdf",
+      "tg_cards": [
+        959,
+        960
+      ],
+      "tg_buttons": 960,
+      "tg_shown": null
     },
     {
       "id": 90,
@@ -6957,7 +6963,13 @@
         "2026 changed work, but not in the same way for everyone.\nSome people got a new helper. Others got one more year out of an old laptop.\n\nThree changes that reached ordinary desks:\n\n1️⃣ AI agents became normal. In a Stack Overflow survey of 1,100 developers and professionals, 59% said they use them at work, up from 31% in 2025. And 63% rarely or never let one run without a person watching.\n\n2️⃣ Laptops got harder to replace. Gartner counted 22.4% fewer PCs shipped in July to September than a year earlier, because memory and storage parts became so expensive.\n\n3️⃣ Email stopped. In November, Outlook and Teams were down or unstable for almost 24 hours, and offices around the world had to find another way to talk.\n\nMy guess is that the first one stays the longest. Shortages end and outages get fixed, but checking a machine's work is a new part of the job.\n\nWhich one changed your own workday the most? Vote, and tell me why in one line.\n\n#2026InReview #AIAgents #WorkCulture",
         "2026 changed work, but not in the same way for everyone.\nSome people got a new helper. Others got one more year out of an old laptop.\n\nThree changes that reached ordinary desks:\n\n1️⃣ AI agents became normal. In a Stack Overflow survey of 1,100 developers and professionals, 59% said they use them at work, up from 31% in 2025. And 63% rarely or never let one run without a person watching.\n\n2️⃣ Laptops got harder to replace. Gartner counted 22.4% fewer PCs shipped in July to September than a year earlier, because memory and storage parts became so expensive.\n\n3️⃣ Email stopped. In November, Outlook and Teams were down or unstable for almost 24 hours, and offices around the world had to find another way to talk.\n\nMy guess is that the first one stays the longest. Shortages end and outages get fixed, but checking a machine's work is a new part of the job.\n\nWhich one changed your own workday the most? Vote, and tell me why in one line.\n\n#2026InReview #AIAgents #WorkCulture"
       ],
-      "photo_seed": 68403
+      "photo_seed": 68403,
+      "tg_cards": [
+        961,
+        962
+      ],
+      "tg_buttons": 962,
+      "tg_shown": null
     },
     {
       "id": 91,
@@ -7047,7 +7059,13 @@
       ],
       "photo_seed": 938587,
       "media": "data/images/post-91-938587.gif",
-      "scheduled_time": "09:00"
+      "scheduled_time": "09:00",
+      "tg_cards": [
+        963,
+        964
+      ],
+      "tg_buttons": 964,
+      "tg_shown": null
     },
     {
       "id": 92,
@@ -8003,9 +8021,9 @@
   },
   "special_fails": {},
   "card_sweep": {
-    "next": 966,
-    "left": 1500,
+    "next": 926,
+    "left": 1460,
     "start": 967,
-    "deleted": 0
+    "deleted": 30
   }
 }

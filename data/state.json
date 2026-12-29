@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569664,
+  "telegram_offset": 83569665,
   "next_id": 82,
   "topic_index": 41,
   "drafts": [
@@ -5452,9 +5452,9 @@
       "id": 79,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 3",
-      "status": "pending",
+      "status": "posted",
       "created": "2026-12-29T18:33+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-29",
       "feedback": [],
       "subject": "Mergegate branch protection",
       "headline": "Pull Requests Aren't Part of Git",
@@ -5556,7 +5556,10 @@
       "photo_seed": 159172,
       "theme": "dark",
       "image": "data/images/post-79-159172.jpg",
-      "media": "data/images/post-79-159172.gif"
+      "media": "data/images/post-79-159172.gif",
+      "scheduled_time": "18:37",
+      "posted_urn": "urn:li:share:7543664063449534465",
+      "posted_at": "2026-12-29T18:37+05:30"
     },
     {
       "id": 80,
@@ -6042,7 +6045,8 @@
     "11": 5,
     "12": 0,
     "13": 1,
-    "14": 2
+    "14": 2,
+    "15": 3
   },
   "reminders": {
     "2026-12-29": [
@@ -6054,7 +6058,7 @@
     ]
   },
   "today_draft": 34,
-  "visual_index_series": 13,
+  "visual_index_series": 14,
   "hold_sends": false,
   "lane_done": {
     "2026-12-29:it_leadership": true,

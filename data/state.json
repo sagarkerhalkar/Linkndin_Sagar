@@ -5446,7 +5446,13 @@
       "theme": "light",
       "image": "data/images/post-78-187158.jpg",
       "media": "data/images/post-78-187158.gif",
-      "scheduled_time": "09:00"
+      "scheduled_time": "09:00",
+      "tg_cards": [
+        886,
+        887
+      ],
+      "tg_buttons": 887,
+      "tg_shown": null
     },
     {
       "id": 79,
@@ -6100,7 +6106,13 @@
       "theme": "dark",
       "image": "data/images/post-83-877311.jpg",
       "media": "data/images/post-83-877311.pdf",
-      "scheduled_time": "13:00"
+      "scheduled_time": "13:00",
+      "tg_cards": [
+        912,
+        913
+      ],
+      "tg_buttons": 913,
+      "tg_shown": null
     },
     {
       "id": 84,
@@ -6487,7 +6499,13 @@
       "photo_seed": 681284,
       "theme": "light",
       "image": "data/images/post-86-681284.jpg",
-      "scheduled_time": "13:00"
+      "scheduled_time": "13:00",
+      "tg_cards": [
+        922,
+        923
+      ],
+      "tg_buttons": 923,
+      "tg_shown": null
     },
     {
       "id": 87,
@@ -6863,7 +6881,7 @@
         960
       ],
       "tg_buttons": 960,
-      "tg_shown": null
+      "tg_shown": "pending"
     },
     {
       "id": 90,
@@ -6969,7 +6987,7 @@
         962
       ],
       "tg_buttons": 962,
-      "tg_shown": null
+      "tg_shown": "pending"
     },
     {
       "id": 91,
@@ -7065,7 +7083,7 @@
         964
       ],
       "tg_buttons": 964,
-      "tg_shown": null
+      "tg_shown": "✅ Approved · Fri 01 Jan 09:00"
     },
     {
       "id": 92,
@@ -8021,9 +8039,9 @@
   },
   "special_fails": {},
   "card_sweep": {
-    "next": 926,
-    "left": 1460,
+    "next": 886,
+    "left": 1420,
     "start": 967,
-    "deleted": 30
+    "deleted": 42
   }
 }

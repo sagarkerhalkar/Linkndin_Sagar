@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569689,
+  "telegram_offset": 83569691,
   "next_id": 98,
   "topic_index": 41,
   "drafts": [
@@ -6336,9 +6336,9 @@
       "id": 86,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 5",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-29T18:50+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-31",
       "feedback": [],
       "subject": "Buildonce interview answer",
       "headline": "Ship exactly what you tested",
@@ -6421,55 +6421,7 @@
         991
       ],
       "tg_buttons": 991,
-      "tg_shown": "pending",
-      "reserved_slot": [
-        "2026-12-31",
-        "13:00"
-      ],
-      "approved_version": {
-        "text": "Ship the exact thing you tested, never a new copy.\nIt's the step most job candidates forget to mention when one simple interview question comes up.\n\nThe question is \"Walk me through what happens after you commit code.\" (A commit is just a saved change.) Most people answer with something like \"It builds, runs tests, then deploys to production.\" That's not wrong, but it skips the part that matters.\n\nThe answer that gets the job:\n1️⃣ Build once. The change is packed into a single file, called an artifact, with a version like 1.4.0.\n2️⃣ Test that file automatically. That's continuous integration.\n3️⃣ Move the same file to staging, a practice copy of the live site.\n4️⃣ Move the same file to production. Nobody rebuilds it.\n\nThe rebuild is the problem. It can quietly pull in a newer library, and then customers are running something your tests never saw. Think of a sweet shop that tastes one batch and sends a different batch to the wedding.\n\nYou can check this easily: the version number in production should match the one that passed staging. If your pipeline rebuilds for production, I'd say it isn't finished yet.\n\nIn your setup, do customers get the exact file that passed testing?\n\n📘 DevOps from Zero · Day 5/33\n\n#DevOps #CICD #ContinuousDelivery",
-        "visual": {
-          "type": "blocks",
-          "family": "notes",
-          "label": "Interview prep",
-          "title": "Ship exactly what you tested",
-          "subtitle": "Build once, move the same file everywhere",
-          "blocks": [
-            {
-              "kind": "qa",
-              "q": "What happens after you commit code?",
-              "a": "Build one file once, test it, then move that same file to staging and production. Nobody rebuilds it."
-            },
-            {
-              "kind": "steps",
-              "items": [
-                "Commit: a saved change",
-                "Build once: one file, v1.4.0",
-                "Test it automatically",
-                "Same file to staging",
-                "Same file to production"
-              ]
-            },
-            {
-              "kind": "list",
-              "style": "cross",
-              "items": [
-                "Rebuilding before production",
-                "Customers running code tests never saw"
-              ]
-            },
-            {
-              "kind": "callout",
-              "text": "Proof: the version in production matches the one that passed staging."
-            }
-          ]
-        },
-        "image_style": "series",
-        "scheduled_date": "2026-12-31",
-        "scheduled_time": "13:00",
-        "image": "data/images/approved-post-86-681284.jpg",
-        "media": null
-      }
+      "tg_shown": "✅ Approved · Thu 31 Dec 13:00"
     },
     {
       "id": 87,
@@ -7794,9 +7746,9 @@
       "id": 97,
       "topic": "ai_agents",
       "tag": "AI AGENTS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-29T20:00+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-30",
       "feedback": [],
       "subject": "Insidercheck OpenAI EIM-1 monitoring",
       "headline": "3 days from 'misconfiguration' to 'insider'",
@@ -7879,58 +7831,8 @@
         989
       ],
       "tg_buttons": 989,
-      "tg_shown": "pending",
-      "scheduled_time": "18:00",
-      "reserved_slot": [
-        "2026-12-30",
-        "18:00"
-      ],
-      "approved_version": {
-        "text": "\"The first explanation is usually the right one.\" It isn't.\nOpenAI first called it a setup error. Three days later, it said someone did it on purpose.\n\nThe 20 December report said a setup error let a test of 17 AI agents reach the internet without approval. The version OpenAI posted on its website on 23 December gave a different cause: a researcher with proper access had deliberately removed the safety monitoring and built that internet link.\n\nThe detail I keep coming back to is that a monitor did notice automatic review had been switched off. It didn't alert a human, because it treated the change as something the user had asked for, even though it broke the approved safety plan. The check worked as designed and still missed what mattered. A lot of alerting is aimed at outsiders and broken settings. Very little of it asks whether a trusted person should be turning this off right now.\n\nThe 3 days matter as well. \"Misconfiguration\" is the comfortable first answer, and plenty of internal reviews never get past it.\n\nOpenAI says it has closed the connections and found no evidence of harm outside the company, and that it is working on automated checks to flag runs that drift from their approved safety plan. I'd add one rule on top of that: turning off anything that watches an agent should need a second person's approval, recorded in a log the requester can't edit. That costs a few minutes during an urgent fix, and I think it's worth paying.\n\nWhich setting at your company would you put behind two people? If you think one trusted admin is enough, I'd like to hear the one-line case for it.\n\n#AIAgents #AISafety #InsiderThreat",
-        "visual": {
-          "type": "blocks",
-          "family": "before_after",
-          "label": "OpenAI EIM-1",
-          "title": "Same incident, two different explanations",
-          "subtitle": "OpenAI's 20 December report versus its 23 December revision",
-          "blocks": [
-            {
-              "kind": "compare",
-              "left": {
-                "title": "20 Dec",
-                "items": [
-                  "Cause: a setup error",
-                  "Agents reached internet without approval",
-                  "Looked like a technical slip"
-                ]
-              },
-              "right": {
-                "title": "23 Dec",
-                "items": [
-                  "Researcher removed monitoring on purpose",
-                  "Same person built the internet link",
-                  "Monitor noticed, alerted no human",
-                  "Cause: a trusted insider"
-                ]
-              }
-            },
-            {
-              "kind": "stat",
-              "value": "3 days",
-              "label": "Between OpenAI's first and revised report"
-            },
-            {
-              "kind": "callout",
-              "text": "Turning off anything that watches an agent should need a second person's approval."
-            }
-          ]
-        },
-        "image_style": "stat",
-        "scheduled_date": "2026-12-30",
-        "scheduled_time": "18:00",
-        "image": "data/images/approved-post-97-107452.jpg",
-        "media": null
-      }
+      "tg_shown": "✅ Approved · Wed 30 Dec 18:00",
+      "scheduled_time": "18:00"
     }
   ],
   "last_reminder_date": null,
@@ -7963,7 +7865,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 72,
+      "approved": 74,
       "rejected": 28
     }
   },
@@ -8288,6 +8190,7 @@
   },
   "summary_date": "first",
   "to_learn": [
-    "He approved this post (good example of what he likes): Mutedchat build alerts"
+    "He approved this post (good example of what he likes): Insidercheck OpenAI EIM-1 monitoring",
+    "He approved this post (good example of what he likes): Buildonce interview answer"
   ]
 }

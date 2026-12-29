@@ -1,25 +1,5 @@
 [
 {
-"t": "29 Dec 18:35",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-80-2018.jpg] 📝 Draft #80 · Jirachat cheat sheet Day4"
-},
-{
-"t": "29 Dec 18:35",
-"who": "bot",
-"text": "🎓 Learning series: DevOps from Zero, Day 4/33 · approve karo to Thu 31 Dec 13:00 ko jayega\n\nDraft #80 · Jirachat cheat sheet Day4\n\nDevOps · Day 4/33\nEvery busy kitchen already runs on Jira and Slack: order slips, a rail, and a cook yelling.\nThe yelling is exactly where failures get buried.\n\nThe order slip is an issue: one piece of work, like DEV-42. Dinner service is the sprint, a fixed window that's often 2 weeks. The rail the slips hang on is the board (To Do → In Progress → Done), and the cook yelling \"Table 6 ready!\" is a pipeline notification.\n\nFinding work in Jira\nproject = DEV AND sprint in openSprints() AND assignee = currentUser() → my tickets this sprint\nstatus changed to Done during (startOfWeek(), now()) → what shipped this week\n\nGit talking to Jira\ngit switch -c DEV-42-fix-login → the branch appears on ticket DEV-42 (needs the Jira app for GitHub or GitLab)\ngit commit -m \"DEV-42 #comment fix empty email crash #time 1h\" → adds a comment and logs 1 hour on the ticket\n\nSlack and ChatOps (running work from chat)\n/remind #devops \"standup\" every weekday at 9am → repeats the reminder\n/github subscribe acme/api → PRs, commits and releases post into the channel\ncurl -s -X POST -H 'Content-type: application/json' --data '{\"text\":\"Deploy failed: api\"}' \"$SLACK_WEBHOOK_URL\" → posts the alert, prints ok\n\nThere are two defaults I'd change early. Put the ticket key in every branch name, because without it Jira can't link the work. And stop posting every green build to the team "
-},
-{
-"t": "29 Dec 18:35",
-"who": "bot",
-"text": "✅ Claude wapas chal raha hai. Naye drafts ab phir se aayenge."
-},
-{
-"t": "29 Dec 18:37",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-81-524628.gif] 📝 Draft #81 · Pipeline misconceptions CI/CD · 🎬 Animated GIF"
-},
-{
 "t": "29 Dec 18:37",
 "who": "bot",
 "text": "🎓 Learning series: DevOps from Zero, Day 5/33 · approve karo to Fri 01 Jan 13:00 ko jayega\n\nDraft #81 · Pipeline misconceptions CI/CD\n\nDevOps · Day 5/33\nYour Jenkins jobs can all be green and your team still isn't doing CI.\nBeginners usually trip on the same three assumptions.\n\nCI/CD describes how a team works, and the tools just execute those habits. Beginners usually get tripped up by three assumptions:\n\n1️⃣ \"CI is a server you set up.\"\nContinuous integration means everyone merges small changes into main at least once a day, and every push gets built and tested automatically. The pipeline only cares about exit codes: 0 passes, anything else fails. For example:\nbash -n deploy.sh && echo \"syntax ok\" → prints syntax ok (-n checks syntax without running the script)\nSo if a step can't fail the job, it isn't checking anything.\n\n2️⃣ \"Delivery and deployment are the same.\"\nWith continuous delivery, every green change is ready to ship and a person presses the button. With continuous deployment there's no button, and changes go live on their own. I'd start with delivery, and the button can be as simple as a tag:\ngit tag v1.4.0 && git push origin v1.4.0 → git confirms [new tag] v1.4.0 -> v1.4.0\n\n3️⃣ \"A green pipeline means production is fine.\"\nGreen only tells you the tests passed on the build machine. Production runs different config against real data, so check it after every deploy:\ncurl -fsS -o /dev/null -w \"%{http_code}\\n\" https://example.com/health → 200\n\nEnd to end, the path is "
@@ -598,5 +578,25 @@
 "t": "29 Dec 21:07",
 "who": "bot",
 "text": "✅ Scheduled:\n#83 DevOps Day 4 → Wed 30 Dec 13:00"
+},
+{
+"t": "29 Dec 21:07",
+"who": "sagar",
+"text": "[tapped button] approve:97"
+},
+{
+"t": "29 Dec 21:08",
+"who": "bot",
+"text": "✅ Scheduled:\n#97 Insidercheck OpenAI EIM-1 monitoring → Wed 30 Dec 18:00"
+},
+{
+"t": "29 Dec 21:08",
+"who": "sagar",
+"text": "[tapped button] approve:86"
+},
+{
+"t": "29 Dec 21:08",
+"who": "bot",
+"text": "✅ Scheduled:\n#86 DevOps Day 5 → Thu 31 Dec 13:00"
 }
 ]

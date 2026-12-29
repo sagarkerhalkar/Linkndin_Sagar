@@ -367,7 +367,7 @@ def series_draft(cfg, state, pos=None, slot=None):
         state["series_pos"] = pos + 1
     d = {"id": state["next_id"], "topic": "devops_tools", "tag": f"{name.upper()} · DAY {ep}", "status": "pending",
          "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data,
-         "format": "series", "image_style": "series", "series": {"name": name, "ep": ep, "total": total, "pos": pos}}
+         "style_v": cfg.get("series_style_version", 1), "format": "series", "image_style": "series", "series": {"name": name, "ep": ep, "total": total, "pos": pos}}
     if slot:
         d["reserved_slot"] = list(slot)
     state["next_id"] += 1
@@ -465,6 +465,18 @@ def draft_series_ahead(cfg, state):
     """Keep the next `series_ahead` episodes drafted, one per loop so that Telegram and posting stay responsive."""
     if state.get("paused") or not any(d.get("series") and d["status"] == "posted" for d in state["drafts"]):
         return
+    version = cfg.get("series_style_version", 1)
+    for d in live_episodes(state):  # drafts in an older style that he hasn't approved: write that day again
+        if d["status"] == "pending" and d.get("style_v", 1) != version:
+            d["status"] = "rejected"  # first, so that a tap can't approve it while the new one is written
+            try:
+                d["replaced_by"] = series_draft(cfg, state, pos=spos(d), slot=d.get("reserved_slot"))["id"]
+            except Exception:
+                d["status"] = "pending"
+                raise
+            finally:
+                save_state(state)
+            return
     first = series_next_pos(state)
     have = {spos(d): d for d in live_episodes(state)}
     for pos in range(first, min(first + cfg.get("series_ahead", 0), len(series_episodes(cfg)))):
@@ -1812,8 +1824,8 @@ def run():
     step(publish_due, cfg, state)
     step(remind, cfg, state)
     step(ask_for_stats, cfg, state)
-    for fn in (analyze_posts, nexttoppers_analysis, ensure_next_series, ensure_trends, ensure_daily_lanes, daily_learning,
-               draft_series_ahead):
+    for fn in (analyze_posts, nexttoppers_analysis, ensure_next_series, draft_series_ahead, ensure_trends,
+               ensure_daily_lanes, daily_learning):
         step(fn, cfg, state, needs_ai=True)
     step(cleanup_old, cfg, state)
     step(fill_buffer, cfg, state, needs_ai=True)

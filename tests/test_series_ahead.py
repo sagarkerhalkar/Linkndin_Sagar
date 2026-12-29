@@ -66,6 +66,15 @@ class SeriesAheadTest(unittest.TestCase):
         self.assertEqual(self.slots()[:2], [("2027-01-01", "13:00"), ("2027-01-02", "13:00")])
         self.assertEqual(live[1]["status"], "approved")
 
+    def test_waiting_days_move_up_when_a_day_is_posted_early(self):
+        self.fill()
+        first, second, third = main.live_episodes(self.state)[:3]
+        self.approve(third)
+        first.update(status="posted", posted_at="2026-12-29T18:37+05:30")
+        main.keep_series_in_order(self.cfg, self.state)
+        self.assertEqual(second["reserved_slot"], ["2026-12-30", "13:00"])
+        self.assertEqual(self.slots()[1:3], [("2027-01-01", "13:00"), ("2027-01-02", "13:00")])
+
     def test_due_approved_day_is_not_moved(self):
         self.fill()
         self.approve(main.live_episodes(self.state)[0])

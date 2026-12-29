@@ -1,15 +1,5 @@
 [
 {
-"t": "27 Dec 13:00",
-"who": "bot",
-"text": "📊 #72 \"Devzero Day 1 interview\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 72 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "27 Dec 14:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
-},
-{
 "t": "27 Dec 14:00",
 "who": "bot",
 "text": "⏰ Reminder 3: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
@@ -598,5 +588,15 @@
 "t": "29 Dec 19:07",
 "who": "bot",
 "text": "🎓 Learning series: DevOps from Zero, Day 9/33 · approve karo to Mon 04 Jan 13:00 ko jayega\n\nDraft #93 · Redbuild AI fix check\n\nSoftware teams can now let an AI fix a failed build in one click.\nSome of those fixes turn the build green without fixing anything.\n\nA build pipeline is the robot that tests and ships every code change, and CircleCI and Azure DevOps both run that robot for you as a service. CircleCI tends to show up on cloud-first teams. Azure DevOps is more common in big companies that also plan their work inside it.\n\nWhat changed recently:\n✅ In August 2026 CircleCI added \"Fix with Claude Code.\" Press the wrench icon on a failed run and an AI helper reads the failure report.\n✅ Microsoft says Copilot can connect to Azure DevOps, read build history and summarise a failed run.\n\nWhat a person still checks:\n❌ Did it fix the code or just silence the test? A single added line, it.skip(...), tells the test to sit out, so the build goes green while checking nothing.\n❌ Did it touch the pipeline file, the rulebook every change has to pass? If so, read that diff twice.\n\nMy view is that your review habits matter more than which tool you pick. As the fixer gets faster, the reviewer has to slow down.\n\nIf you've ever stopped a junior from merging an AI's build fix, what did you tell them to check first?\n\n📘 DevOps from Zero · Day 9/33\n\n#DevOps #CICD #AzureDevOps #CircleCI\n\nSources:\nhttps://discuss.circleci.com/t/fix-failing-workflows-with-claude-code-directly-from-the-circleci-ui/548"
+},
+{
+"t": "29 Dec 19:09",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-94-921509.gif] 📝 Draft #94 · Sharedkernel container myth · 🎬 Animated GIF"
+},
+{
+"t": "29 Dec 19:09",
+"who": "bot",
+"text": "🎓 Learning series: DevOps from Zero, Day 10/33 · approve karo to Tue 05 Jan 13:00 ko jayega\n\nDraft #94 · Sharedkernel container myth\n\n\"Simply put, containers are isolated processes.\" That's the official getting-started guide, in its own words.\nMost of us have been picturing something else entirely.\n\nThe usual mental model is that a container is a mini virtual machine, meaning a full computer built in software with its own operating system inside.\n\nThat's half true. Both keep apps apart, but a container has no operating system core of its own. It borrows the server's kernel, the engine at the heart of Linux.\n\nYou can check this on any Linux server in a few seconds:\ndocker run --rm alpine uname -r\nIt prints the server's own kernel version, something like 6.8.0-51-generic. Run uname -r outside the container and you get the same line.\n\nI think of it as a food court. Each stall has its own counter and menu, but they all run off one gas line. A virtual machine is a separate restaurant with its own kitchen.\n\nBecause nothing has to boot, a container starts about as fast as a normal program, and one server can run a lot of them.\n\nThe shared gas line also means shared risk. A flaw in the kernel touches every container on that server.\n\nMy view: use containers for your own apps, and put a virtual machine boundary around code you don't trust, like scripts your customers upload.\n\nWhere do your containers run today, inside VMs or straight on the machine?\n\n📘 DevOps from Zero · Day 10/33\n\n#De"
 }
 ]

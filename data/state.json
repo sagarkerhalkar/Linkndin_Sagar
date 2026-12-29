@@ -5482,7 +5482,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 60,
+      "approved": 61,
       "rejected": 26
     }
   },
@@ -5676,5 +5676,36 @@
     "sunday_fun": 1
   },
   "visual_index_post": 28,
-  "ai_down_alert": "2026-12-29:account"
+  "ai_down_alert": "2026-12-29:account",
+  "strategy": {
+    "summary": "Views ka data nahi hai, isliye yeh analysis sirf reactions aur comments par based hai, aur sample chhota hai (zyada posts par 1-3 reactions). Sabse zyada reactions NextToppers ki real stories par aaye: teachers wali post par 12, Copilot review par 6 aur 2.1M views wali post par 5. Sabse zyada comments seedha opinion challenge karne wali post ko mile: 'Agent access... That's wrong' par 7. Shell scripting series aur news ya stat wale hooks ab tak flat rahe hain (1-2 reactions).",
+    "do_more": [
+      "Write 1-2 posts a week from real NextToppers moments: a teacher, a live class, a scale number from your own platform. These got your best reactions (12, 6, 5) while generic industry news got 1-2.",
+      "Open with a short contrarian line that quotes a common belief and then rejects it, like '\"X is something the vendor will sort out.\" That's wrong.' or 'The fastest way to make an outage worse is to ask, who did this?'. These pulled 7 and 3 comments. End every post with a specific either/or question that readers can answer from their own setup.",
+      "Post one at a time, about one per day at roughly 09:00 IST, and leave at least 24 hours between posts. Your 09:00 slots produced the 6-reaction, 5-reaction and 7-comment posts. On 12 Dec, 8 posts went out within minutes of each other and competed for the same feed slot.",
+      "Start logging impressions for every post 48 hours after publishing. Then run a 2-week test: 'changed my mind' vs 'this vs that' on the same topic family (AI agents, infra choices), at the same time slot, with 3-4 hashtags each."
+    ],
+    "do_less": [
+      "Pause the daily shell-scripting and DevOps Day X/33 series as standalone posts. 10+ posts averaged about 1.4 reactions. Either merge it into a weekly carousel or end each lesson with a real production story. Also fix the broken hashtags like #!/usr/bin/env and #!/bin/bash, which make the posts look auto-generated.",
+      "Stop leading with third-party news stats as the hook (Reuters/Sygnia, Hive Pro vCenter, Azure 5.4 ms, Kubernetes 1.38 changelog). These all got 1-2 reactions. If you cover news, lead with your own decision or opinion and put the stat in the second line.",
+      "Drop the generic tail hashtags #Technology #Innovation #Leadership #AI #DigitalTransformation. Use 3-5 niche tags that match the post (e.g. #VMware #ITInfrastructure, or #EdTech #NextToppers).",
+      "Avoid very short quote-card takes (66-151 words) and plain announcement posts. They got 1-3 reactions and almost no comments. The 230-300 word story-plus-opinion range performed better."
+    ],
+    "best_topics": [
+      "nexttoppers",
+      "it_leadership_ai",
+      "onprem_infra",
+      "networking"
+    ],
+    "best_formats": [
+      "changed my mind",
+      "new thing + how I'd use it",
+      "this vs that",
+      "prediction"
+    ]
+  },
+  "strategy_sig": [
+    44,
+    1381
+  ]
 }

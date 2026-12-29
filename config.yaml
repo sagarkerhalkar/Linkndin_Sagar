@@ -78,6 +78,10 @@ topics:
     tag: "SOFTWARE DEVELOPMENT"
     brief: "Software development and architecture: monolith vs microservices, APIs, databases, performance, AI-assisted coding, developer productivity, with a real example."
     news: false
+  - key: global_it
+    tag: "WORLD IT NEWS"
+    brief: "The IT story the whole world is talking about this week: big companies, AI, cloud, chips, software, outages, security. What happened, why people in any country feel it at work, and his clear view."
+    news: true
   - key: devops_news
     tag: "TECH NEWS"
     brief: "The most important IT / DevOps / infrastructure news of this week (CNCF releases, vendor launches, big outages, acquisitions) and what it means."
@@ -127,7 +131,8 @@ series_time: "13:00"   # learning-series episode posts at 1 PM IST
 
 # ---- Trend check: once a day the agent searches what people are talking about in these areas ----
 trend_check_time: "07:00"
-trend_areas:
+trend_areas:   # worldwide first; only the nexttoppers area is about India
+  - {key: global_it, look_for: "the biggest IT stories worldwide, in any field: the big technology companies and their leaders, software everyone uses, chips, AI, cloud, major outages. Up to 4 stories"}
   - {key: devops_news, look_for: "DevOps: tools, releases, practices"}
   - {key: cloud, look_for: "AWS, Microsoft Azure and Google Cloud (GCP): check all three"}
   - {key: ai_agents, look_for: "AI and AI agents"}
@@ -149,7 +154,7 @@ daily_lanes:
   - key: it_news
     time: "18:00"
     brief: "IT NEWS post. One real piece of IT news from the last few days (with sources) explained simply: first what it means for ordinary teams and customers, then his view. No finance."
-    topics: [devops_news, cloud, ai_agents, security_infra, ai_infra, networking, onprem_infra, software_dev, it_hardware]
+    topics: [global_it, devops_news, cloud, ai_agents, security_infra, ai_infra, networking, onprem_infra, software_dev, it_hardware]
     trending: true        # picks the day's strongest trending story from these topics; the order above is only the fallback
     draft_from: "08:00"   # written the same morning, so the news is fresh when it posts
   - key: sunday_fun

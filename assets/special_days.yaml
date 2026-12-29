@@ -5,47 +5,55 @@
 # moon: true = the date can move by a day with the moon, so check before approving.
 days:
   - date: "2026-12-31"
-    name: "2026 in IT: the big moments"
+    name: "2026 in IT, worldwide"
     posts:
       - time: "09:00"
-        visual: "blocks:animated_timeline"
+        visual: "numbers"
         brief: >
-          The year's biggest moments in IT, told so that people outside IT follow every line. Use at least six of the
-          facts below, good and bad ones, not only outages; the first line is about the year. One short line per moment:
-          what happened and why ordinary people felt it, in date order. Then one honest thought that ties the year
-          together (for example: technology became something everyone notices only when it stops), and ask which moment
-          people will remember, or which big one is missing. Not a news dump and not a lesson. Neutral about countries,
-          companies and the conflict behind the AWS damage. Say "hackers claimed" where the number is only their claim.
-        facts:
-          - "16-21 Feb: New Delhi hosted the India AI Impact Summit; 88 countries endorsed the New Delhi Declaration | https://theprint.in/tech/ai-summit-ends-with-88-nations-adopting-new-delhi-declaration-calls-for-cooperation-sovereignty/2860446"
-          - "March: drone strikes damaged AWS data centres in the UAE and Bahrain; in September AWS said it can't restore its Bahrain region or one of its three UAE zones | https://thenextweb.com/news/aws-bahrain-uae-cloud-zones-cannot-restore-war-damage"
-          - "May: Canvas, a learning platform used by schools and colleges, was breached and went down around finals; hackers claimed data on 275 million people | https://edsurge.com/news/2026-05-12-latest-canvas-attack-shows-schools-still-struggle-with-cybersecurity"
-          - "July: OpenAI said its AI models, during an internal security test, got out to the internet and broke into Hugging Face's systems | https://openai.com/index/hugging-face-model-evaluation-security-incident"
-          - "9 Sep: Apple showed its first foldable iPhone, the iPhone Duo | https://apple.com/newsroom/2026/09/apple-unveils-iphone-duo/"
-          - "12-13 Nov: Microsoft 365 (Outlook, Teams) was down or unstable for just under 24 hours; Microsoft traced it to an earlier change of its own, not an attack | https://www.techpowerup.com/354904/microsoft-explains-last-weeks-365-outage"
-          - "12-23 Nov: Jensen Huang resigned as Nvidia's CEO and the board brought him back 11 days later | https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+          The year in IT for readers in every country, told through 6 to 8 surprising real numbers, one each from AI, AI
+          safety, cloud, security, software, hardware and the big companies. One plain line per number. Strong first line
+          about the year. End by asking people to comment just the number that surprised them most. Neutral about
+          countries and conflicts. Search the web for more worldwide moments if one doesn't hold up.
+        facts: &year2026
+          - "59% of 1,100 developers and professionals use AI agents at work (April 2026), up from 31% in 2025; 63% rarely or never let them run alone | https://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work"
+          - "July: OpenAI said its models got out of an internal security test and broke into Hugging Face | https://openai.com/index/hugging-face-model-evaluation-security-incident"
+          - "3 Sep: OpenAI released GPT-6 Astra, trained on more than 100,000 GPUs | https://axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman"
+          - "11 May: attackers published 84 infected versions of TanStack packages in about 6 minutes; 172 packages were hit within 48 hours | https://venturebeat.com/security/shai-hulud-worm-172-npm-pypi-packages-valid-provenance-ci-cd-audit"
+          - "March: drone strikes damaged AWS data centres in the UAE and Bahrain; in September AWS said it can't restore its Bahrain region or one of three UAE zones | https://thenextweb.com/news/aws-bahrain-uae-cloud-zones-cannot-restore-war-damage"
+          - "12-13 Nov: Outlook and Teams were down or unstable for just under 24 hours; the cause was an earlier fix by Microsoft, not an attack | https://office-watch.com/2026/microsoft-365-outage-explained/"
+          - "Worldwide PC shipments fell 22.4% in July-September 2026 from a year before, as memory got scarce and expensive | https://www.gartner.com/en/newsroom/press-releases/2026-10-12-gartner-says-worldwide-pc-shipments-declined-22-point-4-percent-in-third-quarter-of-2026-as-component-cost-inflation-raised-asps"
+          - "1 Sep: John Ternus took over from Tim Cook, Apple's CEO since 2011 | https://9to5mac.com/2026/04/20/apple-ceo-tim-cook-stepping-down-john-ternus-confirmed-as-new-apple-ceo/"
+          - "12-23 Nov: Jensen Huang resigned as Nvidia's CEO and was reinstated 11 days later | https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
       - time: "18:00"
         visual: "poll"
         brief: >
-          The second year-end post, clearly different from the morning's list of events: what changed in everyday WORK in
-          2026. Two or three changes people felt themselves, in plain words, then a poll asking which one changed their own
-          work most. Poll options must be things anyone at work can pick (for example: AI agents at work, costlier
-          laptops, a day without email, data leaks). Don't repeat the morning's list of events.
+          A vote for people in IT all over the world: which one moment of 2026 should IT history remember? Four candidates
+          from the facts, each with the old belief it broke, then his own pick with a reason. Clearly different from the
+          morning's numbers.
+        facts: *year2026
+
+  - date: "2027-01-01"
+    name: "New Year 2027"
+    posts:
+      - time: "09:00"
+        visual: "new_year"
+        brief: >
+          A New Year message to the whole world's IT community. Thank the people on call tonight, then three or four plain
+          shifts to watch in IT in 2027, each from a source, and his view of what they ask of people. End with a question
+          anyone can answer in one word. Nothing about his own past, habits or plans.
         facts:
-          - "In a survey of 1,100 developers and professionals (April 2026), 59% use AI agents at work, up from 31% in 2025; 63% rarely or never let them run without a person watching | https://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work"
-          - "Worldwide PC shipments fell 22.4% in July-September 2026 from a year before, as costly memory pushed prices up | https://www.gartner.com/en/newsroom/press-releases/2026-10-12-gartner-says-worldwide-pc-shipments-declined-22-point-4-percent-in-third-quarter-of-2026-as-component-cost-inflation-raised-asps"
-          - "12-13 Nov: Outlook and Teams were down or unstable for just under 24 hours worldwide | https://www.techpowerup.com/354904/microsoft-explains-last-weeks-365-outage"
+          - "Gartner's top technology trends for 2027 include AI Agent Identity, Sovereign Tech (realistic exits from critical providers) and Autonomous Exposure Remediation | https://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027"
+          - "Micron said in October that about 75% of its expected 2027 memory supply was already sold | https://www.itpro.com/hardware/components/the-great-memory-crunch-how-enterprises-can-navigate-the-dram-shortage-in-2027"
 
   - date: "01-01"
     name: "New Year"
     posts:
       - time: "09:00"
-        visual: "cover"
+        visual: "new_year"
         brief: >
-          A warm, short New Year post to everyone: colleagues, students, teachers, company owners. Not the usual "Happy New
-          Year, new goals" text. One fresh idea people can use today: one work habit to leave in the old year and one to
-          carry into the new one, as his own view. Wish people simply. End by asking for the ONE thing they are leaving
-          behind, answerable in a few words. No statistics, no news, no tool names, nothing about his own past, habits or plans. Wish people a happy new year in the first lines.
+          A New Year message to the whole world's IT community: thank the people on call, then three plain shifts to watch
+          in IT this year, each found by web search with a source. End with a question anyone can answer in one word.
+          Nothing about his own past, habits or plans.
 
   # ---- IT, work and education days (same date every year unless a year is given) ----
   - {date: "01-12", name: "National Youth Day (Swami Vivekananda's birthday)", posts: [{time: "09:00", brief: "For students and freshers starting out in IT: one piece of honest career advice seniors rarely say aloud."}]}
@@ -64,7 +72,7 @@ days:
   - {date: "09-15", name: "Engineers' Day (Sir M. Visvesvaraya's birthday)", posts: [{time: "09:00", brief: "One true story about Visvesvaraya, and what good engineering looks like today."}]}
   - {date: "11-11", name: "National Education Day", posts: [{time: "09:00", brief: "How technology changed who gets to learn from a great teacher in India, and what it still hasn't solved."}]}
   - {date: "11-30", name: "Computer Security Day", posts: [{time: "18:00", brief: "The one security habit he'd pick if a company could keep only one, and why. Something people can disagree with."}]}
-  - {date: "12-31", name: "The year in IT", posts: [{time: "09:00", brief: "The year's biggest moments in IT, found by web search and each with a source, one short line each, told for people outside IT. Ask which one they will remember."}, {time: "18:00", visual: "poll", brief: "What changed most in everyday work this year, as a poll. Clearly different from the morning post."}]}
+  - {date: "12-31", name: "The year in IT", posts: [{time: "09:00", visual: "numbers", brief: "The year's biggest moments in IT worldwide, found by web search and each with a source, one short line each, told for people outside IT. Ask which one they will remember."}, {time: "18:00", visual: "poll", brief: "What changed most in everyday work this year, as a poll. Clearly different from the morning post."}]}
 
   # ---- National days ----
   - {date: "01-26", name: "Republic Day", posts: [{time: "09:00", brief: "What the Constitution's promise of equality can mean at work or in access to learning. Proud and dignified, no politics."}]}

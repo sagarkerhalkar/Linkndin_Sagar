@@ -261,10 +261,10 @@ def visual_family(t):
 def medium(t):
     """How the reader gets it: a swipe PDF, a moving picture, a poll or a still image. Two different formats in the
     same medium look the same to him (Day 4 story slides and Day 5 quiz were both swipe PDFs)."""
-    if t == "quiz_gif":
+    if t in ("quiz_gif", "new_year"):
         return "gif"
     f = visual_family(t)
-    if f in ("quiz", "carousel", "story_slides"):
+    if f in ("quiz", "carousel", "story_slides", "numbers"):
         return "pdf"
     return "gif" if f == "gif" or f.startswith("animated_") else "poll" if f == "poll" else "image"
 
@@ -1759,7 +1759,15 @@ def rewrite_requested(cfg, state):
                 d["status"] = "rejected"
                 save_state(state)
         for it in items.get("set_text", []):  # he picked a ready-made version: use it as is
-            d = find_draft(state, it["id"])
+            d = find_draft(state, it["id"]) if "id" in it else None
+            if it.get("special"):  # the newest version for that day and slot, unless it is already on LinkedIn
+                mine = [x for x in state["drafts"] if x.get("special") == it["special"]]
+                d = mine[-1] if mine and not any(x["status"] == "posted" for x in mine) else None
+                if d:
+                    if d.get("scheduled_date"):
+                        d["reserved_slot"] = [d["scheduled_date"], d.get("scheduled_time") or it["special"][11:]]
+                    d.setdefault("reserved_slot", [it["special"][:10], it["special"][11:]])
+                    d["status"], d["scheduled_date"] = "pending", None
             if d and d["status"] == "pending":
                 d.setdefault("old_texts", []).append(d["text"])
                 d["text"] = writer.ensure_hashtags(it["text"], d.get("topic", ""))
@@ -1772,6 +1780,9 @@ def rewrite_requested(cfg, state):
                 render(cfg, d, state=state)
                 save_state(state)
                 if it.get("quiet"):
+                    continue
+                if it.get("note"):
+                    send_draft(d, note=it["note"], force=True)
                     continue
                 slot = d.get("reserved_slot")
                 send_draft(d, note="✅ Aapka chuna hua version. " + (f"Approve dabao, {nice_date(slot[0])} {slot[1]} ko "

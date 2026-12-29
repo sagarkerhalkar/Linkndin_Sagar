@@ -5368,9 +5368,9 @@
       "id": 78,
       "topic": "it_leadership_team",
       "tag": "IT LEADERSHIP",
-      "status": "approved",
+      "status": "pending",
       "created": "2026-12-29T18:26+05:30",
-      "scheduled_date": "2026-12-30",
+      "scheduled_date": null,
       "feedback": [],
       "subject": "Morningoff after night fix",
       "headline": "Fixed it at 3 AM. Now what?",
@@ -5458,7 +5458,11 @@
         887
       ],
       "tg_buttons": 887,
-      "tg_shown": "✅ Approved · Wed 30 Dec 09:00"
+      "tg_shown": "pending",
+      "reserved_slot": [
+        "2026-12-30",
+        "09:00"
+      ]
     },
     {
       "id": 79,
@@ -8045,8 +8049,8 @@
   },
   "special_fails": {},
   "card_sweep": {
-    "next": 486,
-    "left": 1020,
+    "next": 446,
+    "left": 980,
     "start": 967,
     "deleted": 52
   },

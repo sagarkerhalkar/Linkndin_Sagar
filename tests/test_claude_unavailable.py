@@ -101,7 +101,10 @@ class ClaudeUnavailableTest(unittest.TestCase):
         telegram.CHAT["id"] = "1"
         main.process_telegram(self.cfg, self.state)
         self.assertEqual(self.draft(3)["status"], "rejected")
-        self.assertEqual(self.sent[-1], main.AI_DOWN_TEXT["account"])
+        for _ in range(2):
+            main.step(main.make_replacements, self.cfg, self.state)
+        self.assertEqual(self.sent.count(main.AI_DOWN_TEXT["account"]), 1)
+        self.assertTrue(self.draft(3)["being_replaced"])  # written as soon as Claude is back
 
     def test_unclear_text_is_never_taken_as_approval(self):
         for text in ("approve mat karo", "3 approve nahi", "draft do", "approve 3 kal"):
@@ -182,6 +185,7 @@ class ClaudeUnavailableTest(unittest.TestCase):
             return {"subject": "fresh", "text": "a completely new take", "headline": "h", "points": [], "sources": []}
         with mock.patch.object(writer, "write_series_post", write):
             main.process_telegram(self.cfg, self.state)
+            main.make_replacements(self.cfg, self.state)
         new = self.draft(5)
         self.assertEqual((new["status"], new["series"]["ep"], new["reserved_slot"]), ("pending", 2, ["2099-01-01", "13:00"]))
         self.assertEqual((seen["ep"], seen["avoid"]), (2, ["old day two"]))

@@ -66,6 +66,7 @@ class ButtonsTest(unittest.TestCase):
         main.step(main.process_telegram, self.cfg, self.state)
         main.step(main.keep_series_in_order, self.cfg, self.state)
         main.step(main.publish_due, self.cfg, self.state)
+        main.step(main.make_replacements, self.cfg, self.state, needs_ai=True)
         main.step(main.draft_series_ahead, self.cfg, self.state, needs_ai=True)
 
     def d(self, i):
@@ -166,6 +167,54 @@ class ButtonsTest(unittest.TestCase):
         for _ in range(5):
             self.loop()
         self.assertEqual([x["id"] for x in main.live_episodes(self.state)], before)
+
+    def test_a_tap_is_answered_without_waiting_for_claude(self):
+        self.loop()
+        d3 = self.day(3)
+        slow = mock.Mock(side_effect=AssertionError("Claude was asked before the tap was answered"))
+        with mock.patch.object(writer, "update_learnings", slow), mock.patch.object(main, "series_draft", slow):
+            self.tap(f"approve:{d3['id']}")
+            main.process_telegram(self.cfg, self.state)
+            self.assertEqual(d3["status"], "approved")
+            self.tap(f"reject:{d3['id']}")
+            main.process_telegram(self.cfg, self.state)
+        self.assertEqual((d3["status"], d3["being_replaced"]), ("rejected", True))
+        with mock.patch.object(writer, "update_learnings") as learned:
+            main.learn_waiting(self.cfg, self.state)
+            main.learn_waiting(self.cfg, self.state)
+        learned.assert_called_once()
+
+    def test_reject_works_while_another_draft_is_written(self):
+        self.loop()
+        d3 = self.day(3)
+        self.during = [f"reject:{d3['id']}"]
+        self.loop()  # writing day 4
+        self.assertEqual(d3["status"], "rejected")
+        self.loop()
+        self.assertEqual([(x["series"]["ep"], x["reserved_slot"][0]) for x in main.live_episodes(self.state)][:2],
+                         [(3, "2026-12-30"), (4, "2026-12-31")])
+
+    def test_a_draft_being_changed_cannot_be_approved_or_posted_halfway(self):
+        self.loop()
+        d3 = self.day(3)
+        self.during = [f"approve:{d3['id']}", f"post_now:{d3['id']}"]
+        self.loop()  # not busy yet: both count
+        self.assertEqual(len(self.posted), 1)
+        d4 = self.day(4)
+        self.during = [f"post_now:{d4['id']}"]
+        main.do_actions(self.cfg, self.state, [{"action": "change", "ids": [d4["id"]], "instructions": "chhota"}], "")
+        self.assertEqual((d4["status"], len(self.posted)), ("pending", 1))
+
+    def test_rejected_special_day_is_not_written_twice(self):
+        d = {"id": 50, "status": "rejected", "being_replaced": True, "special": "2026-12-31:09:00", "topic": "special_day",
+             "subject": "x", "text": "x", "feedback": []}
+        self.state["drafts"].append(d)
+        with mock.patch.object(main, "new_draft") as new:
+            main.make_replacements(self.cfg, self.state)
+            new.assert_not_called()
+        self.state["drafts"].append({**d, "id": 51, "status": "pending", "being_replaced": False})
+        main.make_replacements(self.cfg, self.state)
+        self.assertEqual(d["replaced_by"], 51)
 
     def test_telegram_rides_out_a_short_break(self):
         ok = mock.Mock(status_code=200)

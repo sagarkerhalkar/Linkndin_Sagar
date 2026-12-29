@@ -50,28 +50,181 @@ def draft_caption(d):
     return f"📝 Draft #{d['id']} · {d['subject']}"
 
 
+def card_buttons(d):
+    """(what the card shows now, its buttons), so that one look at the card tells him whether his tap counted."""
+    i = d["id"]
+    note = lambda text: [(text, f"status:{i}")]
+    if d["status"] == "approved":
+        when = f"{nice_date(d['scheduled_date'])} {d.get('scheduled_time') or ''}".strip() if d.get("scheduled_date") else ""
+        text = f"✅ Approved · {when}"
+        return text, [note(text), [("🚀 Post now", f"post_now:{i}"), ("🗑️ Reject", f"reject:{i}")]]
+    if d["status"] == "posted":
+        return "posted", [note("🚀 LinkedIn pe post ho gaya")]
+    if d["status"] != "pending":
+        return "rejected", [note("🗑️ Rejected · naya draft ban raha hai")]
+    return "pending", [[("✅ Approve", f"approve:{i}"), ("🚀 Post now", f"post_now:{i}")],
+                       [("🖼️ Change photo", f"image:{i}"), ("✏️ Edit text", f"edit:{i}"), ("🗑️ Reject", f"reject:{i}")]]
+
+
 def send_draft(d, note="", force=False):
+    """Sends the draft's card. Only one card per draft stays in the chat: the older ones are deleted."""
     if HOLD["on"] and not force:
         return  # held: the setup chat checks it first, then sends it with resend_after
+    old, ids = d.get("cards") or [], []
     if d.get("media") and (ROOT / d["media"]).exists():
         kind = "🎞️ Swipeable carousel (PDF)" if d["media"].endswith(".pdf") else "🎬 Animated GIF"
         try:
-            telegram.send_file(ROOT / d["media"], f"{draft_caption(d)} · {kind}")
+            ids.append(telegram.send_file(ROOT / d["media"], f"{draft_caption(d)} · {kind}"))
         except Exception:
             traceback.print_exc()
             if d.get("image"):
-                telegram.send_photo(ROOT / d["image"], draft_caption(d))
+                ids.append(telegram.send_photo(ROOT / d["image"], draft_caption(d)))
     elif d.get("image"):
-        telegram.send_photo(ROOT / d["image"], draft_caption(d))
+        ids.append(telegram.send_photo(ROOT / d["image"], draft_caption(d)))
     else:
         note = "📝 Text-only post (no image, like many top creators do; tap Change photo to add one)\n\n" + note
     src = ("\n\nSources:\n" + "\n".join(d["sources"])) if d.get("sources") else ""
     if d.get("viral_tip"):
         src += f"\n\n🚀 Viral tip: {d['viral_tip']}"
-    i = d["id"]
-    telegram.send_buttons(f"{note}Draft #{i} · {d['subject']}\n\n{d['text']}{src}",
-                          [[("✅ Approve", f"approve:{i}"), ("🚀 Post now", f"post_now:{i}")],
-                           [("🖼️ Change photo", f"image:{i}"), ("✏️ Edit text", f"edit:{i}"), ("🗑️ Reject", f"reject:{i}")]])
+    shown, rows = card_buttons(d)
+    mid = telegram.send_buttons(f"{note}Draft #{d['id']} · {d['subject']}\n\n{d['text']}{src}", rows)
+    if mid:
+        d["cards"], d["buttons"], d["shown"] = [x for x in ids if x] + [mid], mid, shown
+        for x in old:
+            telegram.delete(x)
+
+
+def refresh_cards(state):
+    """Every card shows its draft's real state; the card of a draft that is gone is deleted."""
+    changed = False
+    for d in state["drafts"]:
+        if not d.get("buttons"):
+            continue
+        if d["status"] not in ("pending", "approved", "posted") and not d.get("being_replaced"):
+            for x in d.pop("cards", None) or [d["buttons"]]:
+                telegram.delete(x)
+            d.pop("buttons")
+            d.pop("shown", None)
+            changed = True
+            continue
+        shown, rows = card_buttons(d)
+        if d.get("shown") != shown:
+            wait = telegram.set_buttons(d["buttons"], rows)[2]
+            if not wait:  # "slow down": try again in the next loop
+                d["shown"] = shown
+                changed = True
+    if changed:
+        save_state(state)
+
+
+def refresh_cards_step(cfg, state):
+    refresh_cards(state)
+
+
+def clean_old_cards(cfg, state, per_loop=40, reach=1500):
+    """Once: go back through the chat, delete the cards of drafts that are gone and every older copy of the others."""
+    import re as _re
+    sw = state.get("card_sweep")
+    if sw is None:
+        first = telegram.send_text("🧹 Purane drafts chat se hata raha hoon, 2-3 minute...")
+        if not first:
+            return
+        sw = state["card_sweep"] = {"next": first - 1, "left": reach, "start": first, "deleted": 0}
+    if sw["left"] <= 0:
+        return
+    known = {x for d in state["drafts"] for x in d.get("cards") or []}
+    for _ in range(per_loop):
+        mid = sw["next"]
+        if mid > 0 and mid not in known:
+            ok, res, wait = telegram.set_buttons(mid, [])  # works only on the bot's own messages that still have buttons
+            if wait:
+                sw["pause"] = wait
+                break
+            m = _re.search(r"Draft #(\d+) ·", res.get("text", "")) if ok and isinstance(res, dict) else None
+            d = find_draft(state, int(m.group(1))) if m else None
+            if d:
+                keep = d["status"] in ("pending", "approved") and not d.get("buttons")
+                # the picture is the message just before; the caption call fails on anything else, so nothing else is deleted
+                ok, res, _ = telegram.try_call("editMessageCaption", message_id=mid - 1,
+                                               caption=draft_caption(d) if keep else "🗑️")
+                pic = [mid - 1] if ok or "not modified" in str(res) else []
+                if keep:
+                    d["cards"], d["buttons"], d["shown"] = pic + [mid], mid, None
+                elif d["status"] != "posted":
+                    sw["deleted"] += sum(telegram.delete(x) for x in pic + [mid])
+                elif pic:
+                    telegram.try_call("editMessageCaption", message_id=mid - 1, caption=draft_caption(d))
+        sw["next"], sw["left"] = mid - 1, sw["left"] - 1
+        if sw["next"] <= 0:
+            sw["left"] = 0
+        if sw["left"] <= 0:
+            break
+    if sw["left"] <= reach - 320 and not state.get("summary_date"):  # today's part of the chat is clean: show where things stand
+        telegram.delete(sw["start"])
+        send_summary(cfg, state)
+        state["summary_date"] = "first"
+    save_state(state)
+
+
+def post_label(d):
+    sr = d.get("series")
+    return f"🎓 {sr['name'].split(' from')[0]} Day {sr['ep']}" if sr else d["subject"]
+
+
+def send_summary(cfg, state):
+    """One message: what went out today and what comes next, day by day."""
+    from datetime import timedelta
+    now = now_local(cfg)
+    today = now.date().isoformat()
+    out = sorted((d for d in drafts_with(state, "posted") if (d.get("posted_at") or "")[:10] == today), key=lambda d: d["posted_at"])
+    lines = [f"📋 Aaj ka hisaab, {nice_date(today)}", "", "🚀 Aaj post ho gaya:"]
+    lines += [f"• {d['posted_at'][11:16]} {post_label(d)}" for d in out] or ["• Abhi kuch nahi"]
+    plan = {}
+    for d in drafts_with(state, "pending", "approved"):
+        slot = slot_of(cfg, d) if d["status"] == "approved" and d.get("scheduled_date") else tuple(d.get("reserved_slot") or ())
+        if slot and slot[0] >= today:
+            plan.setdefault(slot[0], []).append(
+                (slot[1], post_label(d) + (" ✅ approved" if d["status"] == "approved" else f" ⏳ aapke Approve ka wait (#{d['id']})"), d))
+    for n in (1, 2):  # what is planned but not written yet
+        day = now.date() + timedelta(days=n)
+        iso = day.isoformat()
+        have = plan.setdefault(iso, [])
+        if not any(d.get("series") for _, _, d in have):
+            have.append((cfg.get("series_time", "13:00"), "🎓 Learning series 📝 draft ek din pehle aayega", {}))
+        room = replaced_lanes(cfg, state, day)
+        for l in cfg.get("daily_lanes") or []:
+            if l["key"] not in room and day.weekday() in l.get("days", range(7)) and not any(d.get("lane") == l["key"] for _, _, d in have):
+                when = f"usi din {l['draft_from']} baje" if l.get("draft_from") else "ek din pehle"
+                have.append((l["time"], f"{l['key'].replace('it_', 'IT ').replace('_', ' ')} 📝 draft {when} aayega", {}))
+        for key, name, item, _ in special_posts(day):
+            if not any(d.get("special") == key for _, _, d in have):
+                have.append((item["time"], f"🎉 {name} 📝 draft ek din pehle aayega", {}))
+    lines += ["", "📅 Aage ye aayega:"]
+    for iso in sorted(plan):
+        if plan[iso]:
+            lines += [f"{nice_date(iso)}"] + [f"• {t} {what}" for t, what, _ in sorted(plan[iso], key=lambda x: x[0])]
+    telegram.send_text("\n".join(lines))
+
+
+def daily_summary(cfg, state):
+    today = now_local(cfg).date().isoformat()
+    if state.get("summary_date") == today or not past_time(cfg, cfg.get("summary_time", "21:30")):
+        return
+    state["summary_date"] = today
+    save_state(state)
+    send_summary(cfg, state)
+
+
+def learn(state, event):
+    """Remember it for later: learning takes Claude a minute and must never delay the answer to a tap."""
+    state.setdefault("to_learn", []).append(event)
+
+
+def learn_waiting(cfg, state):
+    events = state.get("to_learn")
+    if events:
+        state["to_learn"] = []
+        writer.update_learnings(" | ".join(events[-10:]))
 
 
 def render(cfg, d, extra="", state=None, new_photo=False):
@@ -514,7 +667,16 @@ def keep_series_in_order(cfg, state):
     now = now_local(cfg)
     key = (now.date().isoformat(), now.strftime("%H:%M"))
     prev, moved = None, []
-    for d in live_episodes(state):
+    live = live_episodes(state)
+    held = [d for d in state["drafts"] if d.get("series") and d.get("being_replaced") and spos(d) not in {spos(x) for x in live}]
+    for d in sorted(live + held, key=spos):
+        if d.get("being_replaced"):  # rejected a moment ago: its date stays free for the new version
+            slot = tuple(d.get("reserved_slot") or ())
+            if not slot or slot <= key or (prev and slot[0] <= prev[0]):
+                slot = next_series_slot(cfg, state, after=prev)
+                d["reserved_slot"] = list(slot)
+            prev = slot
+            continue
         approved = d["status"] == "approved"
         old_date = d.get("scheduled_date") if approved else (d.get("reserved_slot") or [None])[0]
         slot = slot_of(cfg, d) if approved and d.get("scheduled_date") else tuple(d.get("reserved_slot") or ())
@@ -754,6 +916,45 @@ def replaced_lanes(cfg, state, day):
     fails = state.get("special_fails", {})
     times = {item["time"] for key, _, item, _ in special_posts(day) if fails.get(key, 0) < 3}
     return {lane["key"] for lane in cfg.get("daily_lanes") or [] if lane["time"] in times}
+
+
+def make_replacements(cfg, state):
+    """Reject = a different draft for that day. Written after the tap was answered, and never lost in a restart."""
+    for d in [x for x in state["drafts"] if x.get("being_replaced")]:
+        newer = lambda: next((x for x in reversed(state["drafts"]) if x["id"] > d["id"] and x["status"] in ("pending", "approved")
+                              and ((d.get("special") and x.get("special") == d["special"]) or
+                                   (d.get("series") and x.get("series") and spos(x) == spos(d)))), None)
+        nd = newer()
+        if not nd and d.get("special"):  # ensure_special_days writes these, 3 versions at most
+            if len([x for x in state["drafts"] if x.get("special") == d["special"]]) < 3:
+                continue
+        elif not nd:
+            d["replace_tries"] = d.get("replace_tries", 0) + 1
+            try:
+                if d.get("series"):
+                    nd = series_draft(cfg, state, pos=spos(d), slot=d.get("reserved_slot"))
+                else:
+                    nd = new_draft(cfg, state, d.get("topic") if d.get("reject_reason") or d.get("lane") else "",
+                                   slot=d.get("reserved_slot"), lane=d.get("lane"))
+            except writer.ClaudeUnavailable as e:  # the reject stands; tell him once why no new draft came
+                d["replace_tries"] -= 1
+                if not d.get("told_no_ai"):
+                    d["told_no_ai"] = True
+                    save_state(state)
+                    telegram.send_text(AI_DOWN_TEXT[e.kind])
+                raise
+            except Exception:
+                traceback.print_exc()
+                if d["replace_tries"] < 3:
+                    save_state(state)
+                    raise  # step() tries again in 10 minutes
+                telegram.send_text(f"⚠️ #{d['id']} ki jagah naya draft nahi ban paya. 'next draft' likho to dobara banaunga.")
+        if nd:
+            d["replaced_by"] = nd["id"]
+            if state.get("today_draft") == d["id"]:
+                state["today_draft"] = nd["id"]
+        d.pop("being_replaced", None)
+        save_state(state)
 
 
 def ensure_daily_lanes(cfg, state):
@@ -1010,9 +1211,23 @@ def reschedule_all(cfg, state):
         assign_slot(cfg, state, d)
 
 
+BUSY = {"id": None}  # the draft that is being changed right now: must not be approved or posted halfway through
+
+
 def handle_button(cfg, state, cb):
     act, _, sid = cb.get("data", "").partition(":")
-    telegram.answer_button(cb["id"], "👍")
+    telegram.answer_button(cb["id"], {"approve": "✅ Approve mil gaya", "reject": "🗑️ Reject mil gaya", "post_now": "🚀 Post kar raha hoon",
+                                      "edit": "✏️ Kya badalna hai, likh do", "image": "🖼️ Nayi photo bana raha hoon"}.get(act, "👍"))
+    d = find_draft(state, int(sid)) if sid.isdigit() else None
+    mid = (cb.get("message") or {}).get("message_id")
+    if d and mid and mid not in (d.get("cards") or []):
+        d["cards"] = [mid] + (d.get("cards") or [])
+        d.setdefault("buttons", mid)
+    if act == "status":
+        return
+    if d and d["id"] == BUSY["id"]:
+        telegram.send_text(f"⏳ #{sid} abhi badal raha hoon. Naya card aate hi usi pe tap karo.")
+        return
     if act == "edit":
         state["awaiting_edit"] = int(sid)
         save_state(state)
@@ -1463,15 +1678,15 @@ def newest_id(state, i):
 
 
 @contextlib.contextmanager
-def taps_served(cfg, state):
-    """Handle Approve / Post now taps while Claude writes something new. Not for changes to an existing draft: that
-    must not be approved halfway through."""
-    before = writer.WHILE_WAITING["fn"]
-    writer.WHILE_WAITING["fn"] = lambda: quick_taps(cfg, state)
+def taps_served(cfg, state, busy=None):
+    """Handle Approve / Post now taps while Claude writes something new. `busy`: the draft that is
+    being changed, which must not be approved halfway through."""
+    before = writer.WHILE_WAITING["fn"], BUSY["id"]
+    writer.WHILE_WAITING["fn"], BUSY["id"] = (lambda: quick_taps(cfg, state)), busy
     try:
         yield
     finally:
-        writer.WHILE_WAITING["fn"] = before
+        writer.WHILE_WAITING["fn"], BUSY["id"] = before
 
 
 def do_actions(cfg, state, actions, text):
@@ -1505,7 +1720,7 @@ def do_actions(cfg, state, actions, text):
                     label = f"{sr['name'].split(' from')[0]} Day {sr['ep']}" if sr else d["subject"]
                     done.append(f"#{d['id']} {label} → {nice_date(d['scheduled_date'])} {d['scheduled_time']}")
                     photos.feedback(state, d.get("photo"), "approved")
-                    writer.update_learnings(f"He approved this post (good example of what he likes): {d['subject']}")
+                    learn(state, f"He approved this post (good example of what he likes): {d['subject']}")
             if done and state.get("paused"):
                 state["paused"] = False  # he paused "till I approve"; approving starts posting again
                 done.append("▶️ Posting resumed.")
@@ -1587,7 +1802,7 @@ def do_actions(cfg, state, actions, text):
                     publish_due(cfg, state, only=d)
                     if was_pending:  # after posting, so that learning never delays the post
                         photos.feedback(state, d.get("photo"), "approved")
-                        writer.update_learnings(f"He approved and posted immediately (strong example of what he likes): {d['subject']}")
+                        learn(state, f"He approved and posted immediately (strong example of what he likes): {d['subject']}")
         elif act == "stats":
             for i in ids or [last_posted_id(state)]:
                 d = find_draft(state, i)
@@ -1598,14 +1813,16 @@ def do_actions(cfg, state, actions, text):
                 d = find_draft(state, i)
                 if d and d["status"] in ("pending", "approved"):
                     telegram.send_text(f"✏️ Draft #{i} change kar raha hoon...")
-                    change_draft(cfg, state, d, ins or text)
+                    with taps_served(cfg, state, busy=i):
+                        change_draft(cfg, state, d, ins or text)
                 else:
                     telegram.send_text(closed_note(state, i))
         elif act == "image":
             for i in ids:
                 d = find_draft(state, i)
                 if d and d["status"] in ("pending", "approved"):
-                    change_image(cfg, state, d, ins)
+                    with taps_served(cfg, state, busy=i):
+                        change_image(cfg, state, d, ins)
                 else:
                     telegram.send_text(closed_note(state, i))
         elif act == "reject":
@@ -1618,39 +1835,14 @@ def do_actions(cfg, state, actions, text):
                 if d["status"] == "approved" and d.get("scheduled_date"):  # the new version takes over its date
                     d["reserved_slot"] = [d["scheduled_date"], d.get("scheduled_time") or cfg["post_time"]]
                 d["status"], d["scheduled_date"], d["being_replaced"] = "rejected", None, True
+                d["reject_reason"] = ins
+                photos.feedback(state, d.get("photo"), "rejected")
+                learn(state, f"He rejected a post about '{d['subject']}'. Reason (if any): {ins or 'none given'}")
                 save_state(state)
                 rejected.append(i)
             if not rejected:
                 continue
             telegram.send_text(f"🗑️ Rejected: {', '.join('#' + str(i) for i in rejected)}. Naya draft bana raha hoon...")
-            for i in rejected:
-                d = find_draft(state, i)
-                photos.feedback(state, d.get("photo"), "rejected")
-                with taps_served(cfg, state):
-                    writer.update_learnings(f"He rejected a post about '{d['subject']}'. Reason (if any): {ins or 'none given'}")
-            for i in rejected[:3]:  # reject = give me a different draft for that day
-                d = find_draft(state, i)
-                try:
-                    with taps_served(cfg, state):
-                        if d.get("series"):
-                            nd = series_draft(cfg, state, pos=spos(d), slot=d.get("reserved_slot"))
-                        else:
-                            nd = new_draft(cfg, state, d.get("topic") if ins else "")
-                            if d.get("reserved_slot") and nd:
-                                nd["reserved_slot"] = d["reserved_slot"]
-                    if nd:
-                        d["replaced_by"] = nd["id"]
-                    if nd and state.get("today_draft") == i:
-                        state["today_draft"] = nd["id"]
-                    save_state(state)
-                except writer.ClaudeUnavailable:  # the reject stands; tell him why no new draft came
-                    save_state(state)
-                    raise
-                except Exception:
-                    traceback.print_exc()
-                    telegram.send_text(f"⚠️ #{i} ki jagah naya draft nahi ban paya. 'next draft' likho to dobara banaunga.")
-                finally:
-                    d.pop("being_replaced", None)
         elif act == "unschedule":
             for i in ids:
                 d = find_draft(state, i)
@@ -1693,7 +1885,7 @@ def quick_taps(cfg, state):
     (and whatever came after it) waits for process_telegram, so messages are still handled in order."""
     for upd in telegram.get_updates(state["telegram_offset"]):
         cb = upd.get("callback_query")
-        if not cb or cb.get("data", "").partition(":")[0] not in ("approve", "post_now"):
+        if not cb or cb.get("data", "").partition(":")[0] not in ("approve", "post_now", "reject", "edit", "status"):
             break
         handle_tap(cfg, state, upd)
     keep_series_in_order(cfg, state)
@@ -1714,6 +1906,7 @@ def handle_tap(cfg, state, upd):
     except Exception as e:
         traceback.print_exc()
         telegram.send_text(f"⚠️ Error: {e}")
+    refresh_cards(state)
 
 
 def process_telegram(cfg, state):
@@ -1727,6 +1920,7 @@ def process_telegram(cfg, state):
         save_state(state)
         msg = upd.get("message") or upd.get("edited_message")
         if not msg or msg["chat"].get("type") != "private":
+            print("Ignored update:", [k for k in upd if k != "update_id"])
             continue
         if not telegram.CHAT["id"]:
             # First person to message the bot becomes its owner (that's you). Locked after that.
@@ -1950,7 +2144,8 @@ def publish_due(cfg, state, only=None):
     now = now_local(cfg)
     key = (now.date().isoformat(), now.strftime("%H:%M"))
     due = [only] if only else sorted(
-        (d for d in drafts_with(state, "approved") if d.get("scheduled_date") and slot_of(cfg, d) <= key),
+        (d for d in drafts_with(state, "approved") if d.get("scheduled_date") and slot_of(cfg, d) <= key
+         and d["id"] != BUSY["id"]),
         key=lambda d: slot_of(cfg, d))
     for d in due[:1]:  # one post per run; the next one goes a few seconds later
         try:
@@ -1987,7 +2182,7 @@ def publish_due(cfg, state, only=None):
                                f"30 min baad dobara try karunga.")
 
 
-REMIND_HOURS = [10, 12, 14, 16, 18, 20]
+REMIND_HOURS = [10, 12, 16, 18, 20]
 
 
 def remind(cfg, state):
@@ -2082,7 +2277,10 @@ def run():
     step(publish_due, cfg, state)
     step(remind, cfg, state)
     step(ask_for_stats, cfg, state)
-    for fn in (analyze_posts, nexttoppers_analysis, ensure_special_days, ensure_trends, ensure_next_series, draft_series_ahead,
+    step(refresh_cards_step, cfg, state)
+    step(clean_old_cards, cfg, state)
+    step(daily_summary, cfg, state)
+    for fn in (make_replacements, learn_waiting, analyze_posts, nexttoppers_analysis, ensure_special_days, ensure_trends, ensure_next_series, draft_series_ahead,
                ensure_daily_lanes, daily_learning):
         step(fn, cfg, state, needs_ai=True)
     step(cleanup_old, cfg, state)
@@ -2146,7 +2344,12 @@ def listen(minutes):
         git_save()
         if time.time() >= end:
             return
-        time.sleep(10)
+        try:  # answers a tap the moment it arrives instead of up to 10 seconds later
+            state = load_state()
+            busy = (state.get("card_sweep") or {"left": 1})["left"] > 0
+            telegram.get_updates(state["telegram_offset"], wait=1 if busy else 10)
+        except Exception:
+            time.sleep(10)
 
 
 if __name__ == "__main__":

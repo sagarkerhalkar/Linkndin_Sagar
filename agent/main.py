@@ -258,6 +258,9 @@ def learn_waiting(cfg, state):
         writer.update_learnings(" | ".join(events[-10:]))
 
 
+NO_TITLE = ""  # his wish: only his name on a picture, never the job title
+
+
 def render(cfg, d, extra="", state=None, new_photo=False):
     """Post picture: your real photo on a professional background (default), or AI / card modes."""
     for old in (d.get("image"), d.get("media")):
@@ -292,7 +295,7 @@ def render(cfg, d, extra="", state=None, new_photo=False):
         if isinstance(d.get("visual"), dict) and d["visual"].get("type") and not new_photo:
             try:
                 av = ROOT / cfg["avatar_photo"] if cfg.get("avatar_photo") else ph  # clear face for the small name card
-                out = visuals.render_visual(path, d["visual"], cfg["name"], cfg["title"], av if av and av.exists() else ph)
+                out = visuals.render_visual(path, d["visual"], cfg["name"], NO_TITLE, av if av and av.exists() else ph)
                 d["image"] = str(path.relative_to(ROOT))
                 if out and str(out).endswith((".pdf", ".gif")):
                     d["media"] = str(Path(out).relative_to(ROOT))
@@ -306,14 +309,14 @@ def render(cfg, d, extra="", state=None, new_photo=False):
             style = d["image_style"] = "photo"
         if style == "series" and d.get("series") and len(d.get("tg_cards") or []) >= 4:
             sr = d["series"]
-            templates.infographic_card(path, d["headline"], d.get("subline", ""), d["tg_cards"], cfg["name"], cfg["title"],
+            templates.infographic_card(path, d["headline"], d.get("subline", ""), d["tg_cards"], cfg["name"], NO_TITLE,
                                        ph, label=f"{sr['name'].replace(' from Zero', '')} · Day {sr['ep']}/{sr['total']}")
             d["image"] = str(path.relative_to(ROOT))
             return
         if style == "series" and d.get("series"):
             sr = d["series"]
             templates.series_card(path, sr["name"], sr["ep"], sr["total"], d["headline"], d.get("points") or [],
-                                  cfg["name"], cfg["title"], ph)
+                                  cfg["name"], NO_TITLE, ph)
             d["image"] = str(path.relative_to(ROOT))
             return
         if style == "stat" and not d.get("big_number"):
@@ -322,22 +325,22 @@ def render(cfg, d, extra="", state=None, new_photo=False):
             try:
                 if style == "quote":
                     templates.quote_card(path, d["topic"], d.get("statement") or d["headline"], cfg["name"],
-                                         cfg["title"], ph, dark=theme == "dark")
+                                         NO_TITLE, ph, dark=theme == "dark")
                 elif style == "photo":
                     templates.photo_card(path, d["topic"], d["headline"], d.get("subline", ""), cfg["name"],
-                                         cfg["title"], ph)
+                                         NO_TITLE, ph)
                 elif style == "stat":
                     templates.stat_card(path, d["topic"], d["big_number"], d.get("big_number_label") or d["headline"],
-                                        d.get("subline", ""), cfg["name"], cfg["title"], ph)
+                                        d.get("subline", ""), cfg["name"], NO_TITLE, ph)
                 elif style == "terminal":
                     templates.terminal_card(path, d["topic"], d["headline"], d.get("points") or [], cfg["name"],
-                                            cfg["title"], ph)
+                                            NO_TITLE, ph)
                 d["image"] = str(path.relative_to(ROOT))
                 return
             except Exception:
                 traceback.print_exc()  # fall back to the leader card
         leader.make_leader_card(path, d["topic"], d["tag"], d["headline"], d.get("points") or [], cfg["name"],
-                                cfg["title"], ROOT / d["photo"] if d.get("photo") else None, theme=theme,
+                                NO_TITLE, ROOT / d["photo"] if d.get("photo") else None, theme=theme,
                                 subline=d.get("subline", ""))
         d["image"] = str(path.relative_to(ROOT))
         return
@@ -353,7 +356,7 @@ def render(cfg, d, extra="", state=None, new_photo=False):
                 except Exception:
                     traceback.print_exc()
             points = d.get("points") or [d.get("subline", "")]
-            creator.make_creator_card(path, d["topic"], d["tag"], d["headline"], points, cfg["name"], cfg["title"],
+            creator.make_creator_card(path, d["topic"], d["tag"], d["headline"], points, cfg["name"], NO_TITLE,
                                       photo, seed=d["photo_seed"], framing=[0.6, 0.5, 0.7][d["photo_seed"] % 3])
             d["image"] = str(path.relative_to(ROOT))
             return
@@ -386,7 +389,7 @@ def render(cfg, d, extra="", state=None, new_photo=False):
         except Exception:
             traceback.print_exc()
     path = IMAGES_DIR / f"post-{d['id']}.jpg"
-    image.make_image(path, d["topic"], d["tag"], d["headline"], d["subline"], cfg["name"], cfg["title"],
+    image.make_image(path, d["topic"], d["tag"], d["headline"], d["subline"], cfg["name"], NO_TITLE,
                      photo, style=d.get("style", image.STYLES[0]))
     d["image"] = str(path.relative_to(ROOT))
 
@@ -420,24 +423,21 @@ def too_similar(data, state):
     return False
 
 
-# Every other post moves or asks for a vote (GIF animation / native poll); almost all looks come from the design
-# engine (73,728 looks x 25 families, never the same look twice). Fixed templates are kept to a few.
-SERIES_VISUALS = ["gif", "blocks:notes", "blocks:animated_flow", "blocks:cheat_code", "poll", "blocks:myth_fact",
-                  "quiz_gif", "blocks:qa", "blocks:animated_tree", "blocks:before_after", "gif", "blocks:do_dont",
-                  "blocks:animated_timeline", "blocks:flowchart", "poll", "numbers", "quiz", "chat"]
-POST_VISUALS = ["blocks:animated_flow", "blocks:before_after", "poll", "blocks:stat_card", "blocks:animated_timeline",
-                "blocks:decision_tree", "quiz_gif", "blocks:myth_fact", "blocks:animated_tree", "blocks:notes", "poll",
-                "blocks:story_slides", "blocks:animated_flow", "blocks:checklist", "chat", "blocks:bar_chart",
-                "blocks:animated_timeline", "blocks:mind_map", "poll", "blocks:do_dont", "blocks:animated_tree",
-                "blocks:qa", "quiz_gif", "blocks:three_pillars", "blocks:poster", "blocks:scorecard", "blocks:quote_card"]
-INVOLVING = {"poll", "quiz", "gif", "animated_flow", "animated_timeline", "animated_tree", "story_slides", "numbers"}  # people vote, answer, watch or swipe
+# His choice on 29 Dec 2026: the premium designs (agent/premium.py, 'look:<design>') replace the old boxes-and-lists pages.
+# In between come posts people take part in (native poll, quiz) and, for the series, a real terminal or a number deck.
+SERIES_VISUALS = ["look:parcel", "poll", "look:cover", "look:flood", "look:redline", "quiz_gif", "look:versus", "gif",
+                  "look:giant", "look:lockscreen", "poll", "look:receipt", "quiz", "look:cover", "numbers"]
+POST_VISUALS = ["look:lockscreen", "look:cover", "poll", "look:redline", "look:receipt", "look:giant", "quiz_gif", "look:versus",
+                "look:flood", "look:cover", "numbers", "look:parcel"]
+INVOLVING = {"poll", "quiz", "gif", "animated_flow", "animated_timeline", "animated_tree", "story_slides", "numbers",
+             "lockscreen", "receipt", "flood"}  # people vote, answer, watch or swipe
 NO_REPEAT = 6  # a format can't come back within the last 6 posts (2 days)
 
 
 def visual_family(t):
-    """quiz and quiz_gif look alike to him; treat them as one format. 'blocks:x' counts as family x."""
+    """quiz and quiz_gif look alike to him; treat them as one format. 'blocks:x' and 'look:x' count as family x."""
     t = t or ""
-    if t.startswith("blocks:"):
+    if t.startswith(("blocks:", "look:")):
         t = t.split(":", 1)[1]
     return {"quiz_gif": "quiz"}.get(t, t)
 
@@ -450,7 +450,7 @@ def medium(t):
     f = visual_family(t)
     if f in ("quiz", "carousel", "story_slides", "numbers"):
         return "pdf"
-    return "gif" if f == "gif" or f.startswith("animated_") else "poll" if f == "poll" else "image"
+    return "gif" if f in ("gif", "lockscreen", "receipt", "flood") or f.startswith("animated_") else "poll" if f == "poll" else "image"
 
 
 def neighbour_media(drafts, kind, pos=None):
@@ -2134,6 +2134,38 @@ def rewrite_requested(cfg, state):
                 slot = d.get("reserved_slot")
                 send_draft(d, note="✅ Aapka chuna hua version. " + (f"Approve dabao, {nice_date(slot[0])} {slot[1]} ko "
                                                                       "jayega.\n\n" if slot else "\n\n"))
+        for it in items.get("new_look", []):  # new picture and hashtags, not a word changed; he approves it again
+            d = find_draft(state, it["id"])
+            if not d or d["status"] not in ("pending", "approved"):
+                continue
+            before = {k: d.get(k) for k in ("text", "visual", "image", "media", "image_style")}
+            try:
+                if it.get("hashtags"):
+                    lines = d["text"].rstrip().split("\n")
+                    if all(w.startswith("#") for w in lines[-1].split()):
+                        lines = lines[:-1]
+                    d["text"] = "\n".join(lines).rstrip() + "\n\n" + it["hashtags"]
+                if it.get("visual"):
+                    d["visual"], d["image_style"] = it["visual"], "leader"
+                    if it["visual"].get("type") == "look":  # a failed drawing must never replace his approved picture
+                        from . import premium
+                        premium.render(ROOT / "data" / "images" / "check.jpg", it["visual"], cfg["name"])
+                        for f in ("check.jpg", "check.gif"):
+                            (ROOT / "data" / "images" / f).unlink(missing_ok=True)
+                render(cfg, d, state=state)
+            except Exception:
+                traceback.print_exc()
+                d.update(before)
+                continue
+            if not it.get("visual") and not it.get("hashtags"):  # same picture, only his job title is gone: stays approved
+                save_state(state)
+                continue
+            if d["status"] == "approved":
+                if d.get("scheduled_date"):
+                    d["reserved_slot"] = [d["scheduled_date"], d.get("scheduled_time") or cfg["post_time"]]
+                d["status"], d["scheduled_date"] = "pending", None
+            save_state(state)
+            send_draft(d, note=it.get("note", ""), force=True)
         for i in items.get("unschedule", []):  # back to pending, slot kept, nothing posts until he approves
             d = find_draft(state, i)
             if d and d["status"] == "approved":

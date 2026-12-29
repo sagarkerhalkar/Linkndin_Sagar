@@ -1,65 +1,5 @@
 [
 {
-"t": "29 Dec 18:28",
-"who": "bot",
-"text": "🚀 #76 abhi LinkedIn pe daal raha hoon..."
-},
-{
-"t": "29 Dec 18:28",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #76 Firsthear Prashant marathon glitch\nhttps://www.linkedin.com/feed/update/urn:li:share:7543661799263571968/"
-},
-{
-"t": "29 Dec 18:29",
-"who": "sagar",
-"text": "[tapped button] post_now:75"
-},
-{
-"t": "29 Dec 18:29",
-"who": "bot",
-"text": "🚀 #75 abhi LinkedIn pe daal raha hoon..."
-},
-{
-"t": "29 Dec 18:29",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #75 Gitbasics before after\nhttps://www.linkedin.com/feed/update/urn:li:share:7543661907677872128/"
-},
-{
-"t": "29 Dec 18:29",
-"who": "bot",
-"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data nahi hai, isliye yeh analysis sirf reactions aur comments par based hai, aur sample chhota hai (zyada posts par 1-3 reactions). Sabse zyada reactions NextToppers ki real stories par aaye: teachers wali post par 12, Copilot review par 6 aur 2.1M views wali post par 5. Sabse zyada comments seedha opinion challenge karne wali post ko mile: 'Agent access... That's wrong' par 7. Shell scripting series aur news ya stat wale hooks ab tak flat rahe hain (1-2 reactions).\n\nAb se zyada: Write 1-2 posts a week from real NextToppers moments: a teacher, a live class, a scale number from your own platform. These got your best reactions (12, 6, 5) while generic industry news got 1-2.; Open with a short contrarian line that quotes a common belief and then rejects it, like '\"X is something the vendor will sort out.\" That's wrong.' or 'The fastest way to make an outage worse is to ask, who did this?'. These pulled 7 and 3 comments. End every post with a specific either/or question that readers can answer from their own setup.; Post one at a time, about one per day at roughly 09:00 IST, and leave at least 24 hours between posts. Your 09:00 slots produced the 6-reaction, 5-reaction and 7-comment posts. On 12 Dec, 8 posts went out within minutes of each other and competed for the same feed slot.; Start logging impressions for every post 48 hours after publishing. Then run a 2-week test: 'changed my mind' vs 'this vs that' on the same"
-},
-{
-"t": "29 Dec 18:31",
-"who": "bot",
-"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data kisi bhi post par nahi hai, isliye impressions par abhi koi pakka conclusion nahi nikal sakte. Reactions aur comments mein NextToppers ki real kahaniyan sabse aage hain (12, 6 aur 5 reactions), aur sabse zyada comments contrarian 'yeh galat hai' wale hooks par aaye (#61 par 7). Shell scripting series aur generic news recaps par lagbhag 1-2 reactions aur 0 comments aaye.\n\nAb se zyada: Every week write 1-2 NextToppers posts built on a real number or a classroom/teacher moment. #7 (teacher lessons, 12 reactions), #53 (6) and #64 (2.1M views stat, 5) were your top three by reactions.; Open with a contrarian claim that directly disputes a common belief, then end with a direct question. #61 ('...That's wrong.', 7 comments), #68 ('Patching vCenter... could leave you worse off', 3) and #4 ('Who did this?', 3) got most of your comments.; Use first-person 'I tried both' this-vs-that posts from your own setup. Wi-Fi mesh vs wired (#27, 3 comments) and Helm vs Kustomize (#17, 4 reactions) did better than news summaries.; Post at most one post per day at 09:00 IST, and record impressions for every post from now on. Morning posts (#53, #64, #17, #59) averaged about 4 reactions vs about 1.5 for 18:00 posts. On 12 Dec you published 9 posts within an hour, which probably split your reach. Run 2 weeks of single 9am posts to test this.\nKam: Stop posting the daily 'Linux Shell Scripting · Day X/10' and 'DevOps Day 1/33' series in t"
-},
-{
-"t": "29 Dec 18:31",
-"who": "sagar",
-"text": "[tapped button] approve:77"
-},
-{
-"t": "29 Dec 18:31",
-"who": "bot",
-"text": "✅ #77 pehle se scheduled hai: Tue 29 Dec 21:00"
-},
-{
-"t": "29 Dec 18:31",
-"who": "sagar",
-"text": "[tapped button] approve:78"
-},
-{
-"t": "29 Dec 18:31",
-"who": "bot",
-"text": "✅ Scheduled:\n#78 Morningoff after night fix → Wed 30 Dec 09:00"
-},
-{
-"t": "29 Dec 18:32",
-"who": "sagar",
-"text": "[tapped button] approve:78"
-},
-{
 "t": "29 Dec 18:32",
 "who": "bot",
 "text": "✅ #78 pehle se scheduled hai: Wed 30 Dec 09:00"
@@ -598,5 +538,65 @@
 "t": "29 Dec 21:00",
 "who": "bot",
 "text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data ek bhi post pe nahi hai, isliye impressions ke baare mein abhi kuch pakka nahi keh sakte. Yeh analysis sirf reactions aur comments pe hai, aur numbers chhote hain (zyada posts pe 1-3 reactions). Phir bhi do pattern dikhte hain: NextToppers ki real kahaniyan sabse zyada likes laati hain (12, 6, 5), aur 'yeh galat hai' ya 'isse nuksaan ho sakta hai' jaise seedhe challenge wale hooks pe hi comments aate hain (7 aur 3).\n\nAb se zyada: Post ke 48 ghante baad har post ke impressions note karo. Iske bina impressions ke liye optimise karna andaaze pe chalna hai. Agle round mein format, topic aur time ko views ke saath compare karenge.; Har hafte 1-2 NextToppers posts karo. Inme apni team ki real cheez ho, jaise teacher se mila lesson, ek real traffic number (jaise '2.1M views in 21 days'), ya code review ka AI wala moment. Is topic ke posts ka average ~4.5 reactions hai, baaki sabka ~1.8.; Hook mein ek common belief ko seedha challenge karo ya ek risk batao: '\"X\" is wrong', 'Patching Y could leave you worse off', 'The fastest way to make an outage worse...'. 3 ya usse zyada comments wale zyadatar posts aise hi shuru hue. Post ke end mein ek specific sawaal poocho jiska jawab log apne experience se de sakein.; Test karo: alag-alag din 09:00 IST pe 3 posts aur 18:00 IST pe 3 posts, same type ke. Abhi 09:00-10:00 wale posts thode behtar dikh rahe hain (6, 5, 3 reactions aur 7 comments) aur 18:00 wale ~1-2 pe hain. Lekin vie"
+},
+{
+"t": "29 Dec 21:05",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-78-640546.gif] 📝 Draft #78 · Morningoff after night fix · 🎬 Animated GIF"
+},
+{
+"t": "29 Dec 21:05",
+"who": "bot",
+"text": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 30 December, 9 AM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\nDraft #78 · Morningoff after night fix\n\n2 things happen after a 3 AM fix: the problem goes away, and the next mistake starts.\nThe second one is on us as managers, not on the person who took the call.\n\nThe usual line is \"take the morning off if you need it.\" It sounds kind. But it leaves the decision to someone who has hardly slept.\n\nPeople who have to ask usually don't. They log in at 9 still tired, and that's where the next mistake starts.\n\nSo don't make rest a favour. Put one line in the on-call rule: if your phone rang at night, your morning off starts automatically. No request, no approval.\n\nIf you've already put this in your rotation policy, how did you word it?\n\n#EngineeringManagement #WorkLifeBalance #OnCall #SRE\n\n🚀 Viral tip: Subah 9 AM IST pe post karo, weekday. First comment mein apna rule ek line mein likho, jaise 'Call after midnight = next morning off, no approval needed', taaki managers seedha agree ya disagree kar sakein."
+},
+{
+"t": "29 Dec 21:05",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-83-877311.gif] 📝 Draft #83 · Mutedchat build alerts · 🎬 Animated GIF"
+},
+{
+"t": "29 Dec 21:05",
+"who": "bot",
+"text": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 30 December, 1 PM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\nDraft #83 · Mutedchat build alerts\n\nOne line in your pipeline: if: always()\nIt trains your team to ignore the alert that matters most.\n\nMost of the time the culprit is one line in the build pipeline (the automatic steps that test and ship code):\n\nif: always()\n\nIn GitHub Actions, that makes the chat-message step run after every run, pass or fail.\n\nTeams then end up choosing between two honest options:\n\n🟢 Ping on every build\nThis works when the team is small and ships a few times a day, since everyone gets to see the work moving.\n\n🔴 Ping only when something breaks\nif: failure()\nThis wins once the green messages have turned into wallpaper. Silence means fine, and a message means look now.\n\nI'd pick the second, with one exception. A production release gets a single success message, because someone in support will always ask \"is it live yet?\" and one note answers them before they ask.\n\nEverything else stays quiet unless it's broken. An alert people have learned to ignore is worse than having none, because it gives the impression that someone is watching when nobody is.\n\nDo you make any exceptions besides the release ping, or does your channel stay silent until something fails?\n\n📘 DevOps from Zero · Day 4/33\n\n#DevOps #CICD #GitHubActions #AlertFatigue\n\n🚀 Viral tip: Post 1 PM IST. "
+},
+{
+"t": "29 Dec 21:05",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-97-107452.jpg] 📝 Draft #97 · Insidercheck OpenAI EIM-1 monitoring"
+},
+{
+"t": "29 Dec 21:05",
+"who": "bot",
+"text": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 30 December, 6 PM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\nDraft #97 · Insidercheck OpenAI EIM-1 monitoring\n\n\"The first explanation is usually the right one.\" It isn't.\nOpenAI first called it a setup error. Three days later, it said someone did it on purpose.\n\nThe 20 December report said a setup error let a test of 17 AI agents reach the internet without approval. The version OpenAI posted on its website on 23 December gave a different cause: a researcher with proper access had deliberately removed the safety monitoring and built that internet link.\n\nThe detail I keep coming back to is that a monitor did notice automatic review had been switched off. It didn't alert a human, because it treated the change as something the user had asked for, even though it broke the approved safety plan. The check worked as designed and still missed what mattered. A lot of alerting is aimed at outsiders and broken settings. Very little of it asks whether a trusted person should be turning this off right now.\n\nThe 3 days matter as well. \"Misconfiguration\" is the comfortable first answer, and plenty of internal reviews never get past it.\n\nOpenAI says it has closed the connections and found no evidence of harm outside the company, and that it is working on automated checks to flag runs that drift from their approved safety plan. I'd add one rule on top "
+},
+{
+"t": "29 Dec 21:05",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-86-681284.jpg] 📝 Draft #86 · Buildonce interview answer"
+},
+{
+"t": "29 Dec 21:05",
+"who": "bot",
+"text": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 31 December, 1 PM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\nDraft #86 · Buildonce interview answer\n\nShip the exact thing you tested, never a new copy.\nIt's the step most job candidates forget to mention when one simple interview question comes up.\n\nThe question is \"Walk me through what happens after you commit code.\" (A commit is just a saved change.) Most people answer with something like \"It builds, runs tests, then deploys to production.\" That's not wrong, but it skips the part that matters.\n\nThe answer that gets the job:\n1️⃣ Build once. The change is packed into a single file, called an artifact, with a version like 1.4.0.\n2️⃣ Test that file automatically. That's continuous integration.\n3️⃣ Move the same file to staging, a practice copy of the live site.\n4️⃣ Move the same file to production. Nobody rebuilds it.\n\nThe rebuild is the problem. It can quietly pull in a newer library, and then customers are running something your tests never saw. Think of a sweet shop that tastes one batch and sends a different batch to the wedding.\n\nYou can check this easily: the version number in production should match the one that passed staging. If your pipeline rebuilds for production, I'd say it isn't finished yet.\n\nIn your setup, do customers get the exact file that passed testing?\n\n📘 DevOps from Zero · Day 5/33\n\n#DevOps #SoftwareEngineering #C"
+},
+{
+"t": "29 Dec 21:05",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-89-435187.pdf] 📝 Draft #89 · World IT 2026 in 8 numbers · 🎞️ Swipeable carousel (PDF)"
+},
+{
+"t": "29 Dec 21:05",
+"who": "bot",
+"text": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 31 December, 9 AM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\nDraft #89 · World IT 2026 in 8 numbers\n\nThe whole year in IT fits into 8 numbers.\nWhatever your job is, at least one of them probably reached your desk.\n\n🔹 59%: people in one survey who now use AI agents at work. A year earlier it was 31%.\n🔹 1 test: all it took for OpenAI's models to break out and get into another company's systems.\n🔹 100,000+: GPUs used to train a single AI model, GPT-6 Astra.\n🔹 6 minutes: the time attackers needed to publish 84 infected versions of code that developers rely on worldwide.\n🔹 6 months: after drone strikes damaged its data centres, AWS said it can't bring its Bahrain region back.\n🔹 1 day: Outlook and Teams, down or unstable around the world.\n🔹 -22.4%: PCs shipped in one quarter, as memory chips got scarce and expensive.\n🔹 2 CEOs: Tim Cook handed over Apple after 15 years. Jensen Huang left Nvidia and was back in 11 days.\n\nMy view: nobody can call IT the back office after a year like this one.\n\nComment with just the number that surprised you most. And if a bigger one is missing, tell me which.\n\n#2026InReview #TechNews #ArtificialIntelligence #CloudComputing\n\nSources:\nhttps://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work\nhttps://openai.com/index/hugging-face-model-evaluation-security-incident\nhttps:/"
+},
+{
+"t": "29 Dec 21:05",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-91-938587.gif] 📝 Draft #91 · Global New Year 2027 · 🎬 Animated GIF"
+},
+{
+"t": "29 Dec 21:05",
+"who": "bot",
+"text": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 1 January, 9 AM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\nDraft #91 · Global New Year 2027\n\nHappy New Year to the people who keep the world online.\nSomewhere right now, one of you is on call so that everyone else can celebrate. Thank you.\n\nFour shifts in IT I'd watch in 2027, wherever you work:\n\n🪪 AI agents get ID cards. Companies will need to know which agent did what, and who allowed it. Gartner lists agent identity among its top trends for the year.\n🌍 \"Can we leave?\" becomes a normal question. More countries and companies want a real way out of any single provider.\n💾 Hardware stays hard to get. Micron said in October that about 75% of the memory it can make in 2027 was already sold.\n🛡️ Security fixes itself faster. Tools that find a weak spot and close it without waiting for a person are moving into daily use.\n\nMy view: the tools will get smarter with or without us. What 2027 needs from people is judgment: what to hand over, what to check twice, and when to say no.\n\nFrom Mumbai to Lagos, São Paulo, Berlin and Manila: I wish you quiet nights on call and a year you're proud of.\n\nOne word: what should IT get right in 2027?\n\n#HappyNewYear #NewYear2027 #TechTrends #ITCommunity\n\nSources:\nhttps://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027\nhttps://www.itpro.com/har"
 }
 ]

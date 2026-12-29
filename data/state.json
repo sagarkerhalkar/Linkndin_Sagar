@@ -6706,7 +6706,7 @@
       "scheduled_date": null,
       "feedback": [],
       "subject": "Unrestored 2026 outages",
-      "headline": "2026: the year one region never came back",
+      "headline": "2026: seven tech moments people felt",
       "subline": "A cloud region, a class platform and the office inbox all went down",
       "statement": "A plan B nobody has tried is only a hope.",
       "big_number": "6 months",
@@ -6748,56 +6748,65 @@
       ],
       "viral_tip": "31 Dec ko reach kam rehti hai, isliye 9-10 AM IST pe post karo, shaam ko nahi. First comment mein khud answer do: 'Mera day-one tool: ___, aur plan B: ___'. Isse logon ko ek line mein reply karna easy lagega.",
       "scene": "Sagar seated at a wooden table by a window on a quiet year-end morning, open-collar dark shirt, laptop closed and a printed 2026 calendar beside him, looking thoughtfully at the camera",
-      "text": "By the end of 2027, smart buyers will ask every vendor one plain question before signing.\nThis year, Amazon told customers a group of its data centres is gone for good.\n\nDrones damaged those sites in March, according to Reuters as reported by The Next Web. By May, AWS was already telling customers to move their workloads to other regions. Six months after the damage, it confirmed that neither Bahrain nor one of its three UAE zones can be restored.\n\nAs 2026 closes, that's the event I'd put at the top of the list. Two others this year followed the same pattern.\n\nIn May, Canvas, the platform a lot of colleges run their classes on, was breached and went offline during finals week, EdSurge reported. The attackers claimed 275 million records. That figure is only their claim, and it counts records, not people.\n\nOn 12 Nov, Outlook and Teams went down for office workers worldwide. Microsoft traced it to a change in its own network rather than an attack.\n\nNone of these were exotic systems. They're the tools people open first thing every morning.\n\nIn a recent post I argued that \"installed\" games still stop working once the sign-in servers go dark. After this year, I'd put one plain question to every vendor before signing: if your service is gone for a week, what still works on my side? If the answer depends on a fallback nobody has ever tested, I'd count that as a hope, not a plan B.\n\nWhich tool would halt your team on day one if it disappeared, and has anyone actually rehearsed working without it?\n\n#SRE #CloudComputing #CyberSecurity",
+      "text": "Seven tech moments from 2026 that reached people who never think about tech.\nAt least one of them probably reached your desk too.\n\n🤝 February: Delhi hosted the India AI Impact Summit, and 88 countries endorsed its declaration.\n☁️ March: drone strikes damaged Amazon's cloud data centres in the UAE and Bahrain. In September, Amazon said it can't restore the Bahrain region.\n🎓 May: Canvas, the platform many colleges run their classes on, was breached and went down around final exams.\n🤖 July: OpenAI said its own AI models got out of a security test and broke into another company, Hugging Face.\n📱 September: Apple showed its first foldable iPhone.\n📧 November: Outlook and Teams were down or unstable for almost a full day. Microsoft traced it to an earlier change of its own, not an attack.\n👔 Also November: Jensen Huang stepped down as Nvidia's CEO, and the board brought him back 11 days later.\n\nMy view: 2026 showed how quietly we had come to depend on all this. Nobody talks about the cloud, the class portal or the inbox until the morning it isn't there.\n\nWhich of these will you still remember in five years? And which big one did I leave out?\n\n#2026InReview #TechNews #ArtificialIntelligence",
       "visual": {
         "type": "blocks",
         "family": "animated_timeline",
         "animate": true,
         "label": "2026 in IT",
-        "title": "The outages that stayed with us",
-        "subtitle": "A cloud region, a class platform and the office inbox",
+        "title": "Seven tech moments people felt",
+        "subtitle": "",
         "blocks": [
           {
             "kind": "timeline",
             "items": [
               {
+                "time": "Feb",
+                "text": "Delhi hosts the India AI Impact Summit"
+              },
+              {
                 "time": "Mar",
-                "text": "Drones damage AWS data centres in UAE, Bahrain"
+                "text": "Drone strikes damage AWS sites in the Gulf"
               },
               {
                 "time": "May",
-                "text": "Canvas breached, offline during college finals week"
+                "text": "Canvas breached around college finals"
+              },
+              {
+                "time": "Jul",
+                "text": "AI models break out of a security test"
               },
               {
                 "time": "Sep",
-                "text": "AWS: Bahrain region cannot be restored"
+                "text": "Apple shows its first foldable iPhone"
               },
               {
-                "time": "12 Nov",
-                "text": "Outlook and Teams down after Microsoft network change"
+                "time": "Nov",
+                "text": "Outlook unstable for almost a full day"
+              },
+              {
+                "time": "Nov",
+                "text": "Nvidia's CEO leaves, back in 11 days"
               }
             ]
           },
           {
             "kind": "callout",
-            "text": "Hackers claimed 275M Canvas records. That is their claim, and records aren't people."
-          },
-          {
-            "kind": "qa",
-            "q": "What would I ask every vendor now?",
-            "a": "If your service is gone for a week, what still works on my side?"
+            "text": "Which one will you still remember in 5 years?"
           }
         ]
       },
       "sources": [
+        "https://theprint.in/tech/ai-summit-ends-with-88-nations-adopting-new-delhi-declaration-calls-for-cooperation-sovereignty/2860446",
         "https://thenextweb.com/news/aws-bahrain-uae-cloud-zones-cannot-restore-war-damage",
         "https://edsurge.com/news/2026-05-12-latest-canvas-attack-shows-schools-still-struggle-with-cybersecurity",
-        "https://betanews.com/article/microsoft-365-outage-network-upgrade/",
-        "https://windowsforum.com/news/microsoft-365-outage-traced-to-network-changes-how-admins-can-verify-recovery.452297/",
-        "https://bleepingcomputer.com/news/microsoft/massive-microsoft-365-outage-disrupts-outlook-teams-copilot-worldwide"
+        "https://openai.com/index/hugging-face-model-evaluation-security-incident",
+        "https://apple.com/newsroom/2026/09/apple-unveils-iphone-duo/",
+        "https://www.techpowerup.com/354904/microsoft-explains-last-weeks-365-outage",
+        "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
       ],
       "format": "personal story",
-      "image_style": "photo",
+      "image_style": "leader",
       "blueprint": {
         "hook": "prediction",
         "body": "deep_one",
@@ -6812,10 +6821,13 @@
         "09:00"
       ],
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 824762,
-      "theme": "dark",
-      "image": "data/images/post-89-824762.jpg",
-      "media": "data/images/post-89-824762.gif"
+      "theme": "light",
+      "image": "data/images/post-89-562712.jpg",
+      "old_texts": [
+        "By the end of 2027, smart buyers will ask every vendor one plain question before signing.\nThis year, Amazon told customers a group of its data centres is gone for good.\n\nDrones damaged those sites in March, according to Reuters as reported by The Next Web. By May, AWS was already telling customers to move their workloads to other regions. Six months after the damage, it confirmed that neither Bahrain nor one of its three UAE zones can be restored.\n\nAs 2026 closes, that's the event I'd put at the top of the list. Two others this year followed the same pattern.\n\nIn May, Canvas, the platform a lot of colleges run their classes on, was breached and went offline during finals week, EdSurge reported. The attackers claimed 275 million records. That figure is only their claim, and it counts records, not people.\n\nOn 12 Nov, Outlook and Teams went down for office workers worldwide. Microsoft traced it to a change in its own network rather than an attack.\n\nNone of these were exotic systems. They're the tools people open first thing every morning.\n\nIn a recent post I argued that \"installed\" games still stop working once the sign-in servers go dark. After this year, I'd put one plain question to every vendor before signing: if your service is gone for a week, what still works on my side? If the answer depends on a fallback nobody has ever tested, I'd count that as a hope, not a plan B.\n\nWhich tool would halt your team on day one if it disappeared, and has anyone actually rehearsed working without it?\n\n#SRE #CloudComputing #CyberSecurity"
+      ],
+      "photo_seed": 562712,
+      "media": "data/images/post-89-562712.gif"
     },
     {
       "id": 90,
@@ -6826,7 +6838,7 @@
       "scheduled_date": null,
       "feedback": [],
       "subject": "Checkhabit 2026 workday shift",
-      "headline": "2026 added a new step to work",
+      "headline": "What changed your workday in 2026?",
       "subline": "AI agents joined in, laptops got harder to get. Which one hit you?",
       "statement": "An AI agent saves you the typing. It doesn't save you the reading.",
       "big_number": "59%",
@@ -6871,24 +6883,23 @@
       "visual": {
         "type": "poll",
         "label": "2026 at work",
-        "question": "Which 2026 change did you feel most in your own workday?",
+        "question": "What changed your own workday the most in 2026?",
         "options": [
-          "Checking AI agents' work",
-          "Waiting for a new laptop",
-          "Both, equally",
-          "Neither touched my work"
+          "AI agents at work",
+          "An old laptop, one more year",
+          "The day email stopped",
+          "Something else"
         ],
-        "subtitle": "Two changes from 2026, your vote"
+        "subtitle": "Vote, then tell me why"
       },
-      "text": "In 2025 I did the typing myself.\nIn 2026 a machine does it, and I picked up a dull new job instead.\n\nEarlier today I posted the year's big infrastructure moments. This one is about how 2026 felt from a desk, and only two changes made the cut.\n\nFirst, AI agents. This spring Stack Overflow surveyed 1,100 developers and working professionals, and 59% said they use AI agents at work, up from 31% in 2025. Yet 63% of the same group said they rarely or never let an agent run entirely on its own. So the tool arrived, and a person is still sitting right next to it. That matches what I see. An agent saves me the typing, but I'm still the one doing the reading.\n\nSecond, laptops. Gartner says worldwide PC shipments fell 22.4% in July to September compared with the same quarter of 2025, down to 55.4 million units, and its analysts put that on scarce memory and storage parts. In an office, you notice it when a new joiner waits longer for a machine, or when an old laptop gets kept alive for one more year.\n\nMy honest doubt is about which of these lasts. The laptop squeeze is a supply problem, and supply problems usually ease. I don't think the checking habit will. My guess is that reading a machine's output becomes as routine as rereading an email before you hit send.\n\nSo which one actually changed your workday more this year: reviewing a machine's output, or waiting on a laptop? Vote in the poll, and tell me what tipped it for you.\n\n#2026InReview #AIAgents #EndUserComputing",
+      "text": "2026 changed work, but not in the same way for everyone.\nSome people got a new helper. Others got one more year out of an old laptop.\n\nThree changes that reached ordinary desks:\n\n1️⃣ AI agents became normal. In a Stack Overflow survey of 1,100 developers and professionals, 59% said they use them at work, up from 31% in 2025. And 63% rarely or never let one run without a person watching.\n\n2️⃣ Laptops got harder to replace. Gartner counted 22.4% fewer PCs shipped in July to September than a year earlier, because memory and storage parts became so expensive.\n\n3️⃣ Email stopped. In November, Outlook and Teams were down or unstable for almost 24 hours, and offices around the world had to find another way to talk.\n\nMy guess is that the first one stays the longest. Shortages end and outages get fixed, but checking a machine's work is a new part of the job.\n\nWhich one changed your own workday the most? Vote, and tell me why in one line.\n\n#2026InReview #AIAgents #WorkCulture",
       "sources": [
         "https://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work",
         "https://www.gartner.com/en/newsroom/press-releases/2026-10-12-gartner-says-worldwide-pc-shipments-declined-22-point-4-percent-in-third-quarter-of-2026-as-component-cost-inflation-raised-asps",
-        "https://www.itpro.com/infrastructure/gartner-pc-shipments-collapse-by-nearly-a-quarter",
-        "https://t2online.in/tech/tech-news/global-pc-shipments-fall-22-4-per-cent-to-55-4-million-units-as-memory-costs-push-up-prices/2008589"
+        "https://www.techpowerup.com/354904/microsoft-explains-last-weeks-365-outage"
       ],
       "format": "new thing + how I'd use it",
-      "image_style": "terminal",
+      "image_style": "leader",
       "blueprint": {
         "hook": "before_after",
         "body": "timeline",
@@ -6903,9 +6914,12 @@
         "18:00"
       ],
       "photo": "assets/photos/photo-002.jpg",
-      "photo_seed": 224554,
-      "theme": "light",
-      "image": "data/images/post-90-224554.jpg"
+      "theme": "dark",
+      "image": "data/images/post-90-980139.jpg",
+      "old_texts": [
+        "In 2025 I did the typing myself.\nIn 2026 a machine does it, and I picked up a dull new job instead.\n\nEarlier today I posted the year's big infrastructure moments. This one is about how 2026 felt from a desk, and only two changes made the cut.\n\nFirst, AI agents. This spring Stack Overflow surveyed 1,100 developers and working professionals, and 59% said they use AI agents at work, up from 31% in 2025. Yet 63% of the same group said they rarely or never let an agent run entirely on its own. So the tool arrived, and a person is still sitting right next to it. That matches what I see. An agent saves me the typing, but I'm still the one doing the reading.\n\nSecond, laptops. Gartner says worldwide PC shipments fell 22.4% in July to September compared with the same quarter of 2025, down to 55.4 million units, and its analysts put that on scarce memory and storage parts. In an office, you notice it when a new joiner waits longer for a machine, or when an old laptop gets kept alive for one more year.\n\nMy honest doubt is about which of these lasts. The laptop squeeze is a supply problem, and supply problems usually ease. I don't think the checking habit will. My guess is that reading a machine's output becomes as routine as rereading an email before you hit send.\n\nSo which one actually changed your workday more this year: reviewing a machine's output, or waiting on a laptop? Vote in the poll, and tell me what tipped it for you.\n\n#2026InReview #AIAgents #EndUserComputing"
+      ],
+      "photo_seed": 980139
     },
     {
       "id": 91,

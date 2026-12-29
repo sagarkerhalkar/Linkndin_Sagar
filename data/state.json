@@ -5362,7 +5362,7 @@
         885
       ],
       "tg_buttons": 885,
-      "tg_shown": null
+      "tg_shown": "✅ Approved · Tue 29 Dec 21:00"
     },
     {
       "id": 78,
@@ -8045,8 +8045,8 @@
   },
   "special_fails": {},
   "card_sweep": {
-    "next": 846,
-    "left": 1380,
+    "next": 806,
+    "left": 1340,
     "start": 967,
     "deleted": 52
   }

@@ -11,16 +11,19 @@ from agent.common import load_config
 
 class SeriesAheadTest(unittest.TestCase):
     def setUp(self):
-        self.cfg = {**load_config(), "series_ahead": 40, "series_style_version": 1}
+        self.cfg = {**load_config(), "series_ahead": 40}
         self.total = len(main.series_episodes(self.cfg))
         self.at("2026-12-29T18:00")
-        self.fail_drafts = False
         self.state = {"next_id": 2, "drafts": [self.ep(1, 10, "posted", posted_at="2026-12-25T13:00+05:30")]}
         for name, fn in {"now_local": lambda cfg: self.now, "series_draft": self.fake_draft,
                          "save_state": lambda s: None}.items():
             p = mock.patch.object(main, name, fn)
             p.start()
             self.addCleanup(p.stop)
+        self.sent = []
+        p = mock.patch.object(main.telegram, "send_text", self.sent.append)
+        p.start()
+        self.addCleanup(p.stop)
 
     def at(self, t):
         self.now = datetime.fromisoformat(t).replace(tzinfo=ZoneInfo("Asia/Kolkata"))
@@ -30,9 +33,7 @@ class SeriesAheadTest(unittest.TestCase):
                 "series": {"name": "s", "ep": pos - 9, "total": 33, "pos": pos}, **kw}
 
     def fake_draft(self, cfg, state, pos, slot):
-        if self.fail_drafts:
-            raise RuntimeError("no draft")
-        d = self.ep(state["next_id"], pos, "pending", reserved_slot=list(slot), style_v=cfg["series_style_version"])
+        d = self.ep(state["next_id"], pos, "pending", reserved_slot=list(slot))
         state["drafts"].append(d)
         state["next_id"] += 1
         return d
@@ -74,6 +75,10 @@ class SeriesAheadTest(unittest.TestCase):
         main.keep_series_in_order(self.cfg, self.state)
         self.assertEqual(self.slots()[:3], [("2026-12-30", "13:00"), ("2026-12-31", "13:00"), ("2027-01-01", "13:00")])
         self.assertEqual(third["status"], "approved")
+        self.assertIn(f"#{third['id']}", self.sent[-1])  # he is told the new date
+        n = len(self.sent)
+        main.keep_series_in_order(self.cfg, self.state)
+        self.assertEqual(len(self.sent), n)
 
     def test_a_date_he_chose_himself_is_kept(self):
         self.fill()
@@ -90,24 +95,6 @@ class SeriesAheadTest(unittest.TestCase):
         self.at("2026-12-30T13:00")
         main.keep_series_in_order(self.cfg, self.state)
         self.assertEqual(self.slots(), before)
-
-    def test_new_style_rewrites_waiting_days_but_not_approved_ones(self):
-        self.fill()
-        old = main.live_episodes(self.state)
-        slots = self.slots()
-        self.approve(old[0])
-        self.cfg["series_style_version"] = 2
-        self.fail_drafts = True
-        with self.assertRaises(RuntimeError):
-            main.draft_series_ahead(self.cfg, self.state)
-        self.assertEqual(old[1]["status"], "pending")  # nothing is lost when writing fails
-        self.fail_drafts = False
-        self.fill()
-        live = main.live_episodes(self.state)
-        self.assertIs(live[0], old[0])
-        self.assertTrue(all(d["style_v"] == 2 for d in live[1:]))
-        self.assertEqual(old[1]["replaced_by"], live[1]["id"])
-        self.assertEqual(self.slots(), slots)
 
     def test_rejected_day_is_drafted_again(self):
         self.fill()

@@ -101,6 +101,7 @@ class CardsTest(unittest.TestCase):
         texts = [m["text"] for i, m in self.chat.msgs.items() if i > waiting[1]]
         self.assertEqual(len(texts), 1)  # the "cleaning" line is gone, one summary is left
         self.assertIn("18:29 s3", texts[0])
+        self.assertIn("Wed 30 Dec: 1 approved, 3 baaki", texts[0])
         self.assertIn("13:00 s2 ✅ approved", texts[0])
         self.assertIn("09:00 s4 ⏳", texts[0])
 

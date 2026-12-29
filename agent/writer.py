@@ -1063,12 +1063,13 @@ COMMAND_SCHEMA = {
 }
 
 
-def parse_command(message, pending, scheduled, last_id=None):
+def parse_command(message, pending, scheduled, last_id=None, plan=""):
     """Turn a free-text (English/Hindi/Hinglish) Telegram message into actions."""
     lines = ["Drafts waiting for approval (in this order):"]
     lines += [f"#{d['id']} subject: {d['subject']}" for d in pending] or ["(none)"]
     lines += ["Approved & scheduled:"]
     lines += [f"#{d['id']} subject: {d['subject']} on {d['scheduled_date']}" for d in scheduled] or ["(none)"]
+    lines += ["The coming days as he sees them:", plan] if plan else []
     import datetime as _dt
     from zoneinfo import ZoneInfo
     _t = _dt.datetime.now(ZoneInfo(CFG.get("timezone", "Asia/Kolkata"))).date()
@@ -1115,7 +1116,11 @@ Convert it to actions on the drafts above.
 - image: also when he says the photo is wrong / not him ("ye main nahi hu", "not me", "photo galat hai").
 - stats: he reports how a published post performed (likes, comments, impressions/views, reposts),
   e.g. "stats 3: 2500 views 40 likes 6 comments"; ids = that post; instructions = the message.
-- list: show the queue. help: show commands. chat: anything else (instructions = short friendly reply in his language).
+- list: he asks which posts are coming, waiting or approved, or HOW MANY are approved
+  day by day ("kal kaun se post hain", "cal ke kon se post", "kitne post approve hain", "schedule batao", "list").
+  If he asks about ONE day, date = that day as YYYY-MM-DD ("kal"/"cal"/"tomorrow" = tomorrow), otherwise "".
+- help: show commands. chat: anything else. instructions = a short, direct answer to exactly what he asked, in his
+  language, using only the facts above. If you don't know, say so and say what he can write instead. Never empty.
 He types fast, informal Hinglish with many spelling mistakes ("aprove", "chnage", "kal subha 8 baje", "15 dec
 mrng 8am", "posr", "linkndin"). Read his INTENT, not the exact words. Also fill "understood": one short Hinglish
 line saying exactly what you understood (e.g. "#38 ko 15 Dec subah 8:00 baje schedule karna hai").

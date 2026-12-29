@@ -124,6 +124,7 @@ def refresh_cards_step(cfg, state):
 def clean_old_cards(cfg, state, per_loop=40, reach=1500):
     """Once: go back through the chat, delete the cards of drafts that are gone and every older copy of the others."""
     import re as _re
+    import time
     sw = state.get("card_sweep")
     if sw is None:
         first = telegram.send_text("🧹 Purane drafts chat se hata raha hoon, 2-3 minute...")
@@ -133,7 +134,11 @@ def clean_old_cards(cfg, state, per_loop=40, reach=1500):
     if sw["left"] <= 0:
         return
     known = {x for d in state["drafts"] for x in d.get("tg_cards") or []}
+    served = time.time()
     for _ in range(per_loop):
+        if time.time() - served > 3:  # Telegram takes about a second for each message: his taps come first
+            quick_taps(cfg, state)
+            served = time.time()
         mid = sw["next"]
         if mid > 0 and mid not in known:
             ok, res, wait = telegram.set_buttons(mid, [])  # works only on the bot's own messages that still have buttons

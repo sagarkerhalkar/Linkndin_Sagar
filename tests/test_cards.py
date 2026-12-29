@@ -104,6 +104,15 @@ class CardsTest(unittest.TestCase):
         self.assertIn("13:00 s2 ✅ approved", texts[0])
         self.assertIn("09:00 s4 ⏳", texts[0])
 
+    def test_taps_are_answered_during_the_clean_up(self):
+        for i in range(5):
+            self.old_card(9)
+        state = {"drafts": [self.draft(9, "rejected")]}
+        clock = iter(range(0, 1000, 2))
+        with mock.patch("time.time", lambda: next(clock)), mock.patch.object(main, "quick_taps") as taps:
+            main.clean_old_cards(self.cfg, state)
+        self.assertGreater(taps.call_count, 5)
+
     def test_one_summary_a_day(self):
         state = {"drafts": [], "card_sweep": {"left": 0}}
         main.daily_summary(self.cfg, state)

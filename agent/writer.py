@@ -674,10 +674,16 @@ def drop_invented_life(data, told=""):
               "preferences are fine and stay ('I'd start with one job', 'my view', 'my guess'). For each, return quote "
               "(copied character for character from the post, one sentence or part of one) and replacement (the same "
               "point as a general observation or his opinion, about the same length, fitting the text around it; empty "
-              "if the sentence can simply go). Return an empty list if there is nothing.")
+              "if the sentence can simply go).\n\n"
+              "ALSO check the facts with web search: open these sources and confirm every name, date, number, cause and "
+              "quote in the post and its image: " + (", ".join(data.get("sources") or []) or "(none given: search for each claim)") +
+              ". For anything wrong or that no reliable page supports, add a fix with the correct fact, or with a sentence "
+              "that no longer claims it. A claim someone made must be called a claim. Don't touch wording that is correct. "
+              "Return an empty list if there is nothing to fix.")
     try:
         fixes = parse_json_obj(_call("You protect a real person from false statements in their name.",
-                                     [{"role": "user", "content": prompt}], max_tokens=3000, effort="medium",
+                                     [{"role": "user", "content": prompt}], max_tokens=6000, effort="medium",
+                                     tools=[{"type": "web_search_20260318", "name": "web_search", "max_uses": 6}],
                                      output_format={"type": "json_schema", "schema": INVENTED_SCHEMA}))["fixes"]
     except Exception:
         return data
@@ -884,10 +890,10 @@ def winning_check(text):
     """Would strangers around the world stop for this series post? Returns {"score", "fix"} like editor_check."""
     return parse_json_obj(_call(
         "You decide which LinkedIn posts deserve to go out. You are hard to please and specific.",
-        [{"role": "user", "content": "Score this learning post from 1 to 10 for a worldwide audience.\n\n" + text +
-          "\n\n10 = a stranger in any country stops at line 1, feels it touches their own work, learns one true thing, and "
+        [{"role": "user", "content": "Score this LinkedIn post from 1 to 10 for a worldwide audience.\n\n" + text +
+          "\n\n10 = a stranger in any country stops at line 1, feels it touches their own work, learns or feels one true thing, and "
           "wants to answer. 5 = correct but ordinary. Take points off for: a first line without a striking real fact, no real "
-          "story of worldwide interest, a story that doesn't really match the lesson, more than one idea, jargon, a "
+          "story or subject of worldwide interest, a story that doesn't match its point, more than one idea, jargon, a "
           "lecture, a question nobody would answer. In fix, say in at most 3 sentences exactly what to change (empty if 8 or more)."}],
         max_tokens=2000, effort="medium", output_format={"type": "json_schema", "schema": EDITOR_SCHEMA}))
 

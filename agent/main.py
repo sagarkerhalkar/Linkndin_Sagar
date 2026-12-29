@@ -709,6 +709,8 @@ def ensure_special_days(cfg, state):
     if state.get("paused"):
         return
     now = now_local(cfg)
+    if now.hour < 9:  # never a new draft in the middle of the night
+        return
     fails = state.setdefault("special_fails", {})
     for n in range(cfg.get("special_days_ahead", 3) + 1):
         day = now.date() + timedelta(days=n)
@@ -805,6 +807,17 @@ def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note=
                                      previous=data["text"], fmt=fmt, recent_openings=openings, own_idea=topic_hint,
                                      visual=vis)
     except Exception:
+        traceback.print_exc()
+    try:  # only strong posts reach him: a weak one is written again once and the better version is kept
+        verdict = writer.winning_check(data["text"])
+        if verdict["score"] < 8:
+            again = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
+                                      change_request="A tough editor says what keeps this from winning; fix exactly this: "
+                                      + verdict["fix"], previous=data["text"], fmt=fmt, recent_openings=openings,
+                                      own_idea=topic_hint, visual=vis)
+            if writer.winning_check(again["text"])["score"] >= verdict["score"]:
+                data = again
+    except Exception:  # the check is a bonus: never lose a finished draft because of it
         traceback.print_exc()
     if too_similar(data, state):  # one retry with a stronger nudge
         fmt = next_format(state)

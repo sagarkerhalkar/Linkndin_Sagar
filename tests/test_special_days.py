@@ -13,7 +13,7 @@ from agent.common import ROOT, load_config
 
 class SpecialDaysTest(unittest.TestCase):
     def setUp(self):
-        self.cfg = load_config()
+        self.cfg = {**load_config(), "special_days_ahead": 3}
         writer.init(self.cfg)
         self.now = datetime(2026, 12, 29, 19, 0, tzinfo=ZoneInfo("Asia/Kolkata"))
         self.state = {"drafts": [], "next_id": 1}

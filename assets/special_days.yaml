@@ -1,4 +1,4 @@
-# Special posts for important days. Each one is drafted a few days ahead, waits for approval in Telegram, and takes the
+# Special posts for important days. Each one is drafted the day before (special_days_ahead), waits for approval in Telegram, and takes the
 # place of that day's leadership (09:00) or news (18:00) post. The learning series keeps its own slot.
 # date: "MM-DD" = every year; "YYYY-MM-DD" = that year only (it wins over an "MM-DD" entry on the same day).
 # Moving festivals follow the central government's 2027 holiday list. Add their 2028 dates when that list is out.

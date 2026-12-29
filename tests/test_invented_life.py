@@ -28,6 +28,19 @@ class InventedLifeTest(unittest.TestCase):
         with mock.patch.object(writer, "_call", side_effect=ValueError):
             self.assertEqual(writer.drop_invented_life({"text": t})["text"], t)
 
+    def test_facts_are_checked_against_the_sources(self):
+        seen = {}
+
+        def call(system, messages, tools=None, **k):
+            seen.update(p=messages[0]["content"], tools=tools)
+            return json.dumps({"fixes": [{"quote": "a network change", "replacement": "an earlier fix of its own"}]})
+        with mock.patch.object(writer, "_call", call):
+            d = writer.drop_invented_life({"text": "Microsoft traced the outage to a network change, not an attack.",
+                                           "sources": ["https://example.com/report"]})
+        self.assertIn("https://example.com/report", seen["p"])
+        self.assertTrue(seen["tools"])
+        self.assertIn("an earlier fix of its own", d["text"])
+
     def test_quiz_with_short_key_shows_its_questions(self):
         seen = []
         with mock.patch.object(visuals, "quiz_gif", lambda out, v, *a: seen.append(v)):

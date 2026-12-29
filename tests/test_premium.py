@@ -80,7 +80,7 @@ class PremiumTest(unittest.TestCase):
         new = {"id": 5, "subject": "s", "text": "new", "image": "data/images/n.jpg", "media": "data/images/n.gif", "scheduled_date": None,
                "reserved_slot": ["2026-12-30", "13:00"]}
         for status, clock, want in (("pending", "12:59", ("pending", "new", None)), ("pending", "13:00", ("approved", "old", "2026-12-30")),
-                                    ("rejected", "09:00", ("approved", "old", "2026-12-30")), ("approved", "09:00", ("approved", "new", None))):
+                                    ("rejected", "09:00", ("rejected", "new", None)), ("rejected", "13:00", ("rejected", "new", None)), ("approved", "09:00", ("approved", "new", None))):
             with tempfile.TemporaryDirectory() as t, mock.patch.object(main, "ROOT", Path(t)), mock.patch.object(main, "save_state"), \
                     mock.patch.object(main.telegram, "send_text"), \
                     mock.patch.object(main, "now_local", lambda c: datetime.fromisoformat(f"2026-12-30T{clock}").replace(tzinfo=ZoneInfo("Asia/Kolkata"))):
@@ -93,7 +93,7 @@ class PremiumTest(unittest.TestCase):
                     d["being_replaced"] = True
                 main.settle_new_looks({}, {"drafts": [d]})
                 self.assertEqual((d["status"], d["text"], d["scheduled_date"]), want)
-                self.assertNotIn("being_replaced", d)
+                self.assertEqual("being_replaced" in d, status == "rejected")  # a Reject always brings a different draft
                 if d["text"] == "old":
                     self.assertEqual(main.post_file(d).name, "approved-o.jpg")
 

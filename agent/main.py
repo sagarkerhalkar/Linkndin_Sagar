@@ -188,7 +188,7 @@ def coming_plan(cfg, state, also=()):
         slot = slot_of(cfg, d) if d["status"] == "approved" and d.get("scheduled_date") else tuple(d.get("reserved_slot") or ())
         if slot and slot[0] >= today:
             plan.setdefault(slot[0], []).append(
-                (slot[1], post_label(d) + (" ✅ approved" if d["status"] == "approved" else f" ⏳ aapke Approve ka wait (#{d['id']})"), d))
+                (slot[1], post_label(d) + (" ✅ approved" if d["status"] == "approved" else f" ⏳ {'naya design, ' if d.get('approved_version') else ''}aapke Approve ka wait (#{d['id']})"), d))
     for iso in sorted({(now.date() + timedelta(days=n)).isoformat() for n in (1, 2)} | {x for x in also if x > today}):
         day = date.fromisoformat(iso)
         have = plan.setdefault(iso, [])
@@ -979,26 +979,26 @@ def keep_approved_version(d):
 
 
 def settle_new_looks(cfg, state):
-    """An approved post got a new look. He approves it: the old version is dropped. He rejects it, or its time comes and he
-    has not answered: the version he had approved goes out as planned."""
+    """An approved post got a new look. He approves it: the old version is dropped. Its time comes and he has not
+    answered: the version he had approved goes out as planned (the card says so). He rejects it: nothing goes out without a
+    new approval, and he gets a different draft like after every Reject."""
     now = now_local(cfg)
     key = (now.date().isoformat(), now.strftime("%H:%M"))
     for d in [x for x in state["drafts"] if x.get("approved_version")]:
         old = d["approved_version"]
-        rejected = d["status"] == "rejected"
-        if d["status"] in ("approved", "posted"):
+        if d["status"] in ("approved", "posted", "rejected"):
             for k in ("image", "media"):
                 if old.get(k):
                     (ROOT / old[k]).unlink(missing_ok=True)
-        elif rejected or (old["scheduled_date"], old["scheduled_time"]) <= key:
+        elif d["id"] != BUSY["id"] and (old["scheduled_date"], old["scheduled_time"]) <= key:
             for k in ("image", "media"):
                 if d.get(k) and d[k] != old.get(k):
                     (ROOT / d[k]).unlink(missing_ok=True)
             d.update(old, status="approved")
             for k in ("reserved_slot", "being_replaced", "reject_reason"):
                 d.pop(k, None)
-            telegram.send_text(f"↩️ #{d['id']} {d['subject']}: " + ("naya design reject hua, isliye" if rejected else "naya design approve nahi hua tha, isliye")
-                               + f" aapka pehle wala approved version hi jayega ({nice_date(d['scheduled_date'])} {d['scheduled_time']}).")
+            telegram.send_text(f"↩️ #{d['id']} {post_label(d)}: naya design approve nahi hua tha, isliye"
+                               f" aapka pehle wala approved version hi jayega ({nice_date(d['scheduled_date'])} {d['scheduled_time']}).")
         else:
             continue
         d.pop("approved_version")
@@ -1993,6 +1993,7 @@ def quick_taps(cfg, state):
                 telegram.send_text("👍 Message mil gaya. Abhi ek draft likh raha hoon, uske baad 2-3 minute me jawab deta hoon.")
             break
         handle_tap(cfg, state, upd)
+    settle_new_looks(cfg, state)
     approval_notices(cfg, state)
     keep_series_in_order(cfg, state)
     publish_due(cfg, state)
@@ -2364,7 +2365,8 @@ def approval_notices(cfg, state):
             if d.get("created", "")[:16] < (at - timedelta(hours=2)).isoformat()[:16]:  # else its card has only just arrived
                 items = coming_plan(cfg, state).get(slot[0]) or []
                 send_draft(d, note=f"⏰ Aaj {day_line(slot[0], items)}\n{slot[1]} baje jana hai aur abhi approve nahi hua: {name}\n"
-                                   "Approve nahi kiya to ye post nahi jayega.\n\n")
+                                   + ("Naya design approve nahi kiya to pehle wala approved version jayega.\n\n"
+                                      if d.get("approved_version") else "Approve nahi kiya to ye post nahi jayega.\n\n"))
 
 
 def remind(cfg, state):
@@ -2397,6 +2399,8 @@ def remind(cfg, state):
             when = "kal" if x["reserved_slot"][0] == tomorrow else "aaj"
             what = f"🎓 Learning series Day {sr['ep']} {when} {x['reserved_slot'][1]} baje jana hai, abhi approve nahi hua" if sr \
                 else "ye draft abhi approve nahi hua"
+            if x.get("approved_version"):
+                what = "naya design approve karna baaki hai, warna pehle wala approved version jayega"
             send_draft(x, note=f"⏰ Reminder: {what} "
                                f"({nice_date(x['reserved_slot'][0])} {x['reserved_slot'][1]} slot). "
                                "✅ Approve = post hoga, ✏️ Change = isi ko better, ❌ Reject = naya draft.\n\n")
@@ -2459,9 +2463,9 @@ def run():
     if not telegram.CHAT["id"]:
         print("Waiting for you to send 'hi' to the Telegram bot.")
         return
+    step(settle_new_looks, cfg, state)  # first: a post with an approved version is neither skipped nor moved
     step(approval_notices, cfg, state)
     step(keep_series_in_order, cfg, state)
-    step(settle_new_looks, cfg, state)
     step(publish_due, cfg, state)
     step(remind, cfg, state)
     step(ask_for_stats, cfg, state)

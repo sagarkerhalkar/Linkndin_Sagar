@@ -761,6 +761,41 @@ def similarity(a, b):
     return difflib.SequenceMatcher(None, strip(a), strip(b)).ratio()
 
 
+TRENDS_SCHEMA = {
+    "type": "object",
+    "properties": {"trends": {"type": "array", "items": {
+        "type": "object",
+        "properties": {"area": {"type": "string"}, "story": {"type": "string"}, "why": {"type": "string"},
+                       "angle": {"type": "string"}, "date": {"type": "string"}, "source": {"type": "string"},
+                       "score": {"type": "integer"}},
+        "required": ["area", "story", "why", "angle", "date", "source", "score"], "additionalProperties": False}}},
+    "required": ["trends"], "additionalProperties": False,
+}
+
+
+def find_trends(today, areas, recent_subjects, performance):
+    """What people are talking about right now in his areas, strongest first. Only items with a real source link."""
+    prompt = (f"Today is {today}. Use web search to find what people in tech are really talking about in the last 7 "
+              "days, in EACH of these areas:\n" + "\n".join(f"- {a['key']}: {a['look_for']}" for a in areas) +
+              "\n\nReturn 1-2 stories per area; leave an area out if nothing real is trending. For each: area (the key "
+              "above), story (what happened, one plain sentence, facts from the source only), why (the evidence that "
+              "people are talking about it: several outlets, a busy discussion, many users affected), angle (the "
+              "question or disagreement in it that a company owner, a manager AND a fresher would all have a view on), "
+              "date (YYYY-MM-DD the story broke), source (the URL you actually found), score (1-10: how many different "
+              "kinds of people would stop and answer; a niche patch note is 3, something that touches everyone's work "
+              "is 9). Work quickly: at most 10 searches in total, several at once. Never invent a story, a date or a URL. No finance or pricing stories.\n\n"
+              "He posted these recently, so skip the same stories AND the same themes: " + ("; ".join(recent_subjects) or "(none)") +
+              "\n\nHow his posts did so far (use it when scoring):\n" + performance)
+    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 10}]
+    out = parse_json_obj(_call("You are a careful tech trend researcher. You report only what you found, with links.",
+                               [{"role": "user", "content": prompt}], tools=tools,
+                               output_format={"type": "json_schema", "schema": TRENDS_SCHEMA}))
+    keys = {a["key"] for a in areas}
+    good = [t for t in out.get("trends", []) if t.get("area") in keys and t.get("story")
+            and str(t.get("source", "")).startswith("http")]
+    return sorted(good, key=lambda t: int(t.get("score") or 0), reverse=True)
+
+
 STRATEGY_SCHEMA = {
     "type": "object",
     "properties": {
@@ -777,11 +812,12 @@ STRATEGY_SCHEMA = {
 
 def review_strategy(rows, topic_keys, format_names):
     """Look at how his posts actually performed and decide what to do more / less of."""
-    prompt = ("Here are his published LinkedIn posts with their numbers (views = impressions):\n\n" +
+    prompt = ("Here are his published LinkedIn posts with their numbers (views = impressions; where views are missing "
+              "they are unknown, not zero):\n\n" +
               "\n\n".join(rows) +
               "\n\nAct as a LinkedIn growth strategist. Compare the posts: which topics, formats, image styles, "
               "hooks, lengths, posting times and hashtag sets got the most views, reactions and especially "
-              "comments? Be concrete and honest; with little data, say what to test next. "
+              "comments? He cares about impressions most, then comments, then likes. Be concrete and honest; with little data, say what to test next. "
               f"best_topics must be chosen from: {topic_keys}. best_formats from: {format_names}. "
               "summary: 2-3 short sentences in simple Hinglish for him. do_more / do_less: 2-4 concrete rules each "
               "for the writer.")

@@ -66,6 +66,10 @@ topics:
     tag: "AI INFRASTRUCTURE"
     brief: "Infrastructure for AI: GPU clusters, AI data centres, model hosting on cloud vs on-prem, MLOps, AI in IT operations (AIOps)."
     news: true
+  - key: ai_agents
+    tag: "AI AGENTS"
+    brief: "AI and AI agents at work: new models and agent tools, what agents can and can't be trusted with, how teams really use them, guardrails and mistakes in public cases. Plain words, no hype."
+    news: true
   - key: security_infra
     tag: "IT SECURITY"
     brief: "Infrastructure and IT security: a recent vulnerability, ransomware or outage and what he changed after it, identity and access, patching, endpoint security, backup immutability."
@@ -121,6 +125,18 @@ series_every: 0   # series runs on its own: one episode per day, in order
 series_ahead: 40   # keep this many coming episodes ready for approval (1 = only the next day)
 series_time: "13:00"   # learning-series episode posts at 1 PM IST
 
+# ---- Trend check: once a day the agent searches what people are talking about in these areas ----
+trend_check_time: "07:00"
+trend_areas:
+  - {key: devops_news, look_for: "DevOps: tools, releases, practices"}
+  - {key: cloud, look_for: "AWS, Microsoft Azure and Google Cloud (GCP): check all three"}
+  - {key: ai_agents, look_for: "AI and AI agents"}
+  - {key: ai_infra, look_for: "AI infrastructure: GPUs, data centres, model hosting"}
+  - {key: networking, look_for: "networking and big internet outages"}
+  - {key: it_hardware, look_for: "IT hardware: servers, storage, laptops, chips"}
+  - {key: security_infra, look_for: "IT security: breaches and vulnerabilities many companies face"}
+  - {key: nexttoppers, look_for: "Next Toppers (Indian ed-tech, their public YouTube, Instagram, Facebook, news) and Indian school-exam news its students care about"}
+
 # ---- 3 posts a day: learning series (series_time) + these two lanes, each with its own draft and time ----
 daily_lanes:
   - key: it_leadership
@@ -130,7 +146,9 @@ daily_lanes:
   - key: it_news
     time: "18:00"
     brief: "IT NEWS post. One real piece of IT news from the last few days (with sources) explained simply: first what it means for ordinary teams and customers, then his view. No finance."
-    topics: [devops_news, cloud, security_infra, ai_infra, networking, onprem_infra, software_dev, it_hardware]
+    topics: [devops_news, cloud, ai_agents, security_infra, ai_infra, networking, onprem_infra, software_dev, it_hardware]
+    trending: true        # picks the day's strongest trending story from these topics; the order above is only the fallback
+    draft_from: "08:00"   # written the same morning, so the news is fresh when it posts
   - key: sunday_fun
     time: "11:00"
     days: [6]

@@ -55,7 +55,8 @@ class CardsTest(unittest.TestCase):
             self.addCleanup(p.stop)
 
     def draft(self, i, status, **kw):
-        return {"id": i, "status": status, "subject": f"s{i}", "text": "text", "scheduled_date": None, **kw}
+        return {"id": i, "status": status, "subject": f"s{i}", "text": "text", "scheduled_date": None,
+                "cards": [{"title": "part of the post, not of the chat"}], **kw}
 
     def old_card(self, i):
         pic = self.chat.add(f"Draft #{i}", media=True)
@@ -68,15 +69,15 @@ class CardsTest(unittest.TestCase):
         d = self.draft(5, "pending")
         state = {"drafts": [d]}
         main.send_draft(d)
-        first = d["buttons"]
+        first = d["tg_buttons"]
         main.send_draft(d)
         self.assertNotIn(first, self.chat.msgs)
         d.update(status="approved", scheduled_date="2026-12-31", scheduled_time="13:00")
         main.refresh_cards(state)
-        self.assertEqual(self.labels(d["buttons"])[0], "✅ Approved · Thu 31 Dec 13:00")
+        self.assertEqual(self.labels(d["tg_buttons"])[0], "✅ Approved · Thu 31 Dec 13:00")
         d.update(status="rejected", being_replaced=True)
         main.refresh_cards(state)
-        self.assertEqual(len(self.labels(d["buttons"])), 1)
+        self.assertEqual(len(self.labels(d["tg_buttons"])), 1)
         d.pop("being_replaced")
         main.refresh_cards(state)
         self.assertEqual(self.chat.msgs, {})
@@ -92,6 +93,7 @@ class CardsTest(unittest.TestCase):
         for _ in range(60):
             main.clean_old_cards(self.cfg, state)
             main.refresh_cards(state)
+        self.assertTrue(all(len(d["cards"]) == 1 and isinstance(d["cards"][0], dict) for d in state["drafts"]))
         self.assertEqual([m for m in self.chat.msgs if m <= waiting[1]], [his, note, *posted, *new, *waiting])
         self.assertEqual(self.labels(new[1])[0], "✅ Approved · Wed 30 Dec 13:00")
         self.assertEqual(self.labels(waiting[1])[0], "✅ Approve")

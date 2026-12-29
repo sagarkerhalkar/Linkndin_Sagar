@@ -70,7 +70,7 @@ def send_draft(d, note="", force=False):
     """Sends the draft's card. Only one card per draft stays in the chat: the older ones are deleted."""
     if HOLD["on"] and not force:
         return  # held: the setup chat checks it first, then sends it with resend_after
-    old, ids = d.get("cards") or [], []
+    old, ids = d.get("tg_cards") or [], []
     if d.get("media") and (ROOT / d["media"]).exists():
         kind = "🎞️ Swipeable carousel (PDF)" if d["media"].endswith(".pdf") else "🎬 Animated GIF"
         try:
@@ -89,7 +89,7 @@ def send_draft(d, note="", force=False):
     shown, rows = card_buttons(d)
     mid = telegram.send_buttons(f"{note}Draft #{d['id']} · {d['subject']}\n\n{d['text']}{src}", rows)
     if mid:
-        d["cards"], d["buttons"], d["shown"] = [x for x in ids if x] + [mid], mid, shown
+        d["tg_cards"], d["tg_buttons"], d["tg_shown"] = [x for x in ids if x] + [mid], mid, shown
         for x in old:
             telegram.delete(x)
 
@@ -98,20 +98,20 @@ def refresh_cards(state):
     """Every card shows its draft's real state; the card of a draft that is gone is deleted."""
     changed = False
     for d in state["drafts"]:
-        if not d.get("buttons"):
+        if not d.get("tg_buttons"):
             continue
         if d["status"] not in ("pending", "approved", "posted") and not d.get("being_replaced"):
-            for x in d.pop("cards", None) or [d["buttons"]]:
+            for x in d.pop("tg_cards", None) or [d["tg_buttons"]]:
                 telegram.delete(x)
-            d.pop("buttons")
-            d.pop("shown", None)
+            d.pop("tg_buttons")
+            d.pop("tg_shown", None)
             changed = True
             continue
         shown, rows = card_buttons(d)
-        if d.get("shown") != shown:
-            wait = telegram.set_buttons(d["buttons"], rows)[2]
+        if d.get("tg_shown") != shown:
+            wait = telegram.set_buttons(d["tg_buttons"], rows)[2]
             if not wait:  # "slow down": try again in the next loop
-                d["shown"] = shown
+                d["tg_shown"] = shown
                 changed = True
     if changed:
         save_state(state)
@@ -132,7 +132,7 @@ def clean_old_cards(cfg, state, per_loop=40, reach=1500):
         sw = state["card_sweep"] = {"next": first - 1, "left": reach, "start": first, "deleted": 0}
     if sw["left"] <= 0:
         return
-    known = {x for d in state["drafts"] for x in d.get("cards") or []}
+    known = {x for d in state["drafts"] for x in d.get("tg_cards") or []}
     for _ in range(per_loop):
         mid = sw["next"]
         if mid > 0 and mid not in known:
@@ -143,13 +143,13 @@ def clean_old_cards(cfg, state, per_loop=40, reach=1500):
             m = _re.search(r"Draft #(\d+) ·", res.get("text", "")) if ok and isinstance(res, dict) else None
             d = find_draft(state, int(m.group(1))) if m else None
             if d:
-                keep = d["status"] in ("pending", "approved") and not d.get("buttons")
+                keep = d["status"] in ("pending", "approved") and not d.get("tg_buttons")
                 # the picture is the message just before; the caption call fails on anything else, so nothing else is deleted
                 ok, res, _ = telegram.try_call("editMessageCaption", message_id=mid - 1,
                                                caption=draft_caption(d) if keep else "🗑️")
                 pic = [mid - 1] if ok or "not modified" in str(res) else []
                 if keep:
-                    d["cards"], d["buttons"], d["shown"] = pic + [mid], mid, None
+                    d["tg_cards"], d["tg_buttons"], d["tg_shown"] = pic + [mid], mid, None
                 elif d["status"] != "posted":
                     sw["deleted"] += sum(telegram.delete(x) for x in pic + [mid])
                 elif pic:
@@ -273,9 +273,9 @@ def render(cfg, d, extra="", state=None, new_photo=False):
             return
         if style == "none":
             style = d["image_style"] = "photo"
-        if style == "series" and d.get("series") and len(d.get("cards") or []) >= 4:
+        if style == "series" and d.get("series") and len(d.get("tg_cards") or []) >= 4:
             sr = d["series"]
-            templates.infographic_card(path, d["headline"], d.get("subline", ""), d["cards"], cfg["name"], cfg["title"],
+            templates.infographic_card(path, d["headline"], d.get("subline", ""), d["tg_cards"], cfg["name"], cfg["title"],
                                        ph, label=f"{sr['name'].replace(' from Zero', '')} · Day {sr['ep']}/{sr['total']}")
             d["image"] = str(path.relative_to(ROOT))
             return
@@ -1220,9 +1220,9 @@ def handle_button(cfg, state, cb):
                                       "edit": "✏️ Kya badalna hai, likh do", "image": "🖼️ Nayi photo bana raha hoon"}.get(act, "👍"))
     d = find_draft(state, int(sid)) if sid.isdigit() else None
     mid = (cb.get("message") or {}).get("message_id")
-    if d and mid and mid not in (d.get("cards") or []):
-        d["cards"] = [mid] + (d.get("cards") or [])
-        d.setdefault("buttons", mid)
+    if d and mid and mid not in (d.get("tg_cards") or []):
+        d["tg_cards"] = [mid] + (d.get("tg_cards") or [])
+        d.setdefault("tg_buttons", mid)
     if act == "status":
         return
     if d and d["id"] == BUSY["id"]:

@@ -5946,7 +5946,7 @@
       "tag": "DEVOPS FROM ZERO · DAY 4",
       "status": "approved",
       "created": "2026-12-29T18:42+05:30",
-      "scheduled_date": "2026-12-31",
+      "scheduled_date": "2026-12-30",
       "feedback": [],
       "subject": "Mutedchat build alerts",
       "headline": "Why everyone mutes the alerts chat",
@@ -6373,7 +6373,7 @@
         "pos": 14
       },
       "reserved_slot": [
-        "2027-01-01",
+        "2026-12-31",
         "13:00"
       ],
       "photo": "assets/photos/photo-002.jpg",

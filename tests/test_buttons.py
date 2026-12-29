@@ -14,7 +14,7 @@ from agent.common import load_config
 
 class ButtonsTest(unittest.TestCase):
     def setUp(self):
-        self.cfg = {**load_config(), "series_ahead": 4, "daily_lanes": []}
+        self.cfg = {**load_config(), "series_days_before": 4, "daily_lanes": []}
         self.now = datetime(2026, 12, 29, 18, 0, tzinfo=ZoneInfo("Asia/Kolkata"))
         self.sent, self.drafts_sent, self.updates, self.posted = [], [], [], []
         self.n, self.version, self.during = 0, 0, []

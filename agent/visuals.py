@@ -390,6 +390,10 @@ def render_visual(out, v, name, role, photo):
     """v = {'type': ..., ...} as written by the writer."""
     v = _plain_arrows(v)
     t = v.get("type")
+    if t in ("quiz", "quiz_gif"):  # Claude sometimes shortens the key; without questions the quiz is an empty scoreboard
+        v = {**v, "questions": [{**q, "question": q.get("question") or q.get("q") or ""} for q in v.get("questions") or []]}
+        if len([q for q in v["questions"] if q["question"] and len(q.get("options") or []) >= 2]) < 2:
+            raise ValueError("quiz without usable questions")
     if t == "table":
         return table(out, v["title"], v.get("subtitle", ""), v.get("rows", []), name, role, photo)
     if t == "grid":

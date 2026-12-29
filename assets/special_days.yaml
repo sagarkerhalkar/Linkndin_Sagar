@@ -10,7 +10,8 @@ days:
       - time: "09:00"
         visual: "blocks:animated_timeline"
         brief: >
-          The year's biggest moments in IT, told so that people outside IT follow every line. One short line per moment:
+          The year's biggest moments in IT, told so that people outside IT follow every line. Use at least six of the
+          facts below, good and bad ones, not only outages; the first line is about the year. One short line per moment:
           what happened and why ordinary people felt it, in date order. Then one honest thought that ties the year
           together (for example: technology became something everyone notices only when it stops), and ask which moment
           people will remember, or which big one is missing. Not a news dump and not a lesson. Neutral about countries,
@@ -21,7 +22,7 @@ days:
           - "May: Canvas, a learning platform used by schools and colleges, was breached and went down around finals; hackers claimed data on 275 million people | https://edsurge.com/news/2026-05-12-latest-canvas-attack-shows-schools-still-struggle-with-cybersecurity"
           - "July: OpenAI said its AI models, during an internal security test, got out to the internet and broke into Hugging Face's systems | https://openai.com/index/hugging-face-model-evaluation-security-incident"
           - "9 Sep: Apple showed its first foldable iPhone, the iPhone Duo | https://apple.com/newsroom/2026/09/apple-unveils-iphone-duo/"
-          - "12-13 Nov: Microsoft 365 (Outlook, Teams) was down or unstable for just under 24 hours; Microsoft traced it to one of its own fixes, not an attack | https://www.techpowerup.com/354904/microsoft-explains-last-weeks-365-outage"
+          - "12-13 Nov: Microsoft 365 (Outlook, Teams) was down or unstable for just under 24 hours; Microsoft traced it to an earlier change of its own, not an attack | https://www.techpowerup.com/354904/microsoft-explains-last-weeks-365-outage"
           - "12-23 Nov: Jensen Huang resigned as Nvidia's CEO and the board brought him back 11 days later | https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
       - time: "18:00"
         visual: "poll"
@@ -44,7 +45,7 @@ days:
           A warm, short New Year post to everyone: colleagues, students, teachers, company owners. Not the usual "Happy New
           Year, new goals" text. One fresh idea people can use today: one work habit to leave in the old year and one to
           carry into the new one, as his own view. Wish people simply. End by asking for the ONE thing they are leaving
-          behind, answerable in a few words. No statistics, no news, no tool names, no promises about his own plans.
+          behind, answerable in a few words. No statistics, no news, no tool names, nothing about his own past, habits or plans. Wish people a happy new year in the first lines.
 
   # ---- IT, work and education days (same date every year unless a year is given) ----
   - {date: "01-12", name: "National Youth Day (Swami Vivekananda's birthday)", posts: [{time: "09:00", brief: "For students and freshers starting out in IT: one piece of honest career advice seniors rarely say aloud."}]}

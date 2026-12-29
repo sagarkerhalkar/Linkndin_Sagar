@@ -606,6 +606,7 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
         pass
     data["text"] = scrub_repeats(viral_hook(data["text"]))
     data = ensure_visual(data, visual)
+    data = drop_invented_life(data, told=" ".join(x for x in (own_idea, change_request) if x))
     for k in ("text", "headline", "subline"):
         data[k] = respectful(data[k])
     data["text"] = ensure_hashtags(data["text"], topic.get("key", ""))
@@ -635,6 +636,52 @@ def polish(text):
     out = _call("You are a world-class LinkedIn editor for senior tech people. You make writing human and specific.",
                 [{"role": "user", "content": prompt}], max_tokens=4000, effort="medium").strip()
     return out if len(out) > 0.6 * len(text) and "#" in out else text
+
+
+INVENTED_SCHEMA = {
+    "type": "object",
+    "properties": {"fixes": {"type": "array", "items": {
+        "type": "object", "properties": {"quote": {"type": "string"}, "replacement": {"type": "string"}},
+        "required": ["quote", "replacement"], "additionalProperties": False}}},
+    "required": ["fixes"], "additionalProperties": False,
+}
+
+
+def _map_strings(x, fn):
+    if isinstance(x, str):
+        return fn(x)
+    if isinstance(x, list):
+        return [_map_strings(i, fn) for i in x]
+    return {k: _map_strings(v, fn) for k, v in x.items()} if isinstance(x, dict) else x
+
+
+def drop_invented_life(data, told=""):
+    """The post goes out under his real name: take out anything it says he did, saw, felt or will do that he never told."""
+    part = {k: data[k] for k in ("text", "headline", "subline", "statement", "points", "visual") if data.get(k)}
+    prompt = ("This LinkedIn post is published under a real person's name, but a ghost-writer wrote it:\n\n" +
+              json.dumps(part, ensure_ascii=False) + "\n\nWhat he really told us: " + (told or "nothing about this post") +
+              "\nKnown about him: IT Manager at Next Toppers, works with servers, cloud and DevOps.\n\n"
+              "Find every place that states something about HIS life or work that he did not tell us: things he did, saw, "
+              "used to think, changed his mind about, a habit, his team, his plans or promises ('on teams I've watched', "
+              "'a year ago I thought', 'I'm telling my team this week', 'that matches what I see'). Opinions and "
+              "preferences are fine and stay ('I'd start with one job', 'my view', 'my guess'). For each, return quote "
+              "(copied character for character from the post, one sentence or part of one) and replacement (the same "
+              "point as a general observation or his opinion, about the same length, fitting the text around it; empty "
+              "if the sentence can simply go). Return an empty list if there is nothing.")
+    try:
+        fixes = parse_json_obj(_call("You protect a real person from false statements in their name.",
+                                     [{"role": "user", "content": prompt}], max_tokens=3000, effort="medium",
+                                     output_format={"type": "json_schema", "schema": INVENTED_SCHEMA}))["fixes"]
+    except Exception:
+        return data
+    for f in fixes:
+        if len(f.get("quote", "")) >= 8:
+            part = _map_strings(part, lambda t: t.replace(f["quote"], f["replacement"]))
+    if len(part.get("text", "")) < 0.5 * len(data["text"]):
+        return data
+    part["text"] = re.sub(r"\n{3,}", "\n\n", part["text"]).strip()
+    data.update(part)
+    return data
 
 
 HOOK_SCHEMA = {
@@ -799,6 +846,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         pass
     data["text"] = scrub_repeats(viral_hook(data["text"]))
     data = ensure_visual(data, visual)
+    data = drop_invented_life(data, told=change_request or "")
     data["text"] = place_series_label(ensure_hashtags(respectful(data["text"]), "devops_tools"), label)
     for k in ("sources", "points"):
         data.setdefault(k, [])

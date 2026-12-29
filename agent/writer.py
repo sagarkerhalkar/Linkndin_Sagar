@@ -808,7 +808,7 @@ def place_series_label(text, label):
 
 def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, today, change_request=None,
                       previous=None, style_index=0, avoid_texts=None, visual="table", stories=None, used=None,
-                      editor_note=""):
+                      editor_note="", occasion=None):
     """One episode of his learning series. Here teaching IS the point (he asked for it)."""
     style_name, style_how, search = SERIES_STYLES[style_index % len(SERIES_STYLES)]
     label = f"{series_name} · Day {ep}/{total}"
@@ -838,6 +838,10 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         "For the image: headline = the hook idea in max 6 everyday words (not the tool name alone); subline = the one thing "
         "they will learn; cards = 6 short plain points from this post; points = the 3 strongest. Every command must be correct.",
     ]
+    if occasion:
+        parts.append(f"IT IS POSTED ON {occasion['name']} ({occasion['date']}), and that matters most today. "
+                     f"{occasion['how']} The words \"{occasion['wish']}\" must be in the first 2 lines, and the image shows the "
+                     "occasion too. This wins over the first-line rule above.")
     if stories:
         parts.append("Trending worldwide right now. Use one ONLY if it truly fits this topic, otherwise search for a better "
                      "one:\n- " + "\n- ".join(stories))
@@ -876,6 +880,12 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
     data["text"] = scrub_repeats(viral_hook(data["text"]))
     data = ensure_visual(data, visual)
     data = drop_invented_life(data, told=change_request or "")
+    if occasion:  # the opening is rewritten several times on the way: make sure the wish is still there
+        wish = f"{occasion['wish']} {occasion['date'][:4]}"
+        if occasion["wish"].lower() not in "\n".join(data["text"].split("\n")[:3]).lower():
+            data["text"] = f"{wish}! 🎉\n{data['text']}"
+        if isinstance(data.get("visual"), dict):
+            data["visual"]["label"] = f"{wish} · Day {ep}/{total}"
     data["text"] = place_series_label(ensure_hashtags(respectful(data["text"]), "devops_tools"), label)
     for k in ("sources", "points"):
         data.setdefault(k, [])

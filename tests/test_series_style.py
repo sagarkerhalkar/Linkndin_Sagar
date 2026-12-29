@@ -59,6 +59,29 @@ class SeriesStyleTest(unittest.TestCase):
             self.assertIn("Big story", made[0]["stories"][0])
             self.assertEqual(len(made), len(scores))
 
+    def test_new_year_edition_always_carries_the_wish(self):
+        cfg = load_config()
+        writer.init(cfg)
+        self.assertIsNone(main.series_occasion("2027-01-02"))
+        self.assertEqual(main.series_occasion("2028-01-01")["wish"], "Happy New Year")
+        for opening, times in (("Six minutes was enough.", 1), ("Happy New Year! Six minutes was enough.", 1)):
+            draft = {"subject": "s", "headline": "h", "text": opening + "\n\nBody.\n\n#DevOps #Git #SRE",
+                     "visual": {"type": "quiz", "label": "x"}}
+            seen = []
+
+            def call(system, messages, tools=None, **k):
+                seen.append(messages[-1]["content"])
+                return "<post_json>" + json.dumps(draft) + "</post_json>"
+            with mock.patch.object(writer, "_call", call), mock.patch.object(writer, "polish", lambda t: t), \
+                    mock.patch.object(writer, "viral_hook", lambda t: t), \
+                    mock.patch.object(writer, "drop_invented_life", lambda d, **k: d), \
+                    mock.patch.object(writer, "winning_check", lambda t: {"score": 9, "fix": ""}):
+                got = main.write_episode(cfg, {"drafts": []}, 15, day="2027-01-01")
+            self.assertIn("New Year edition", seen[0])
+            self.assertEqual(got["text"].count("Happy New Year"), times)
+            self.assertTrue(got["text"].startswith("Happy New Year"))
+            self.assertEqual(got["visual"]["label"], "Happy New Year 2027 · Day 6/33")
+
 
 if __name__ == "__main__":
     unittest.main()

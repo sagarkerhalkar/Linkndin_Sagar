@@ -349,7 +349,17 @@ def episode_versions(state, pos):
     return out
 
 
-def write_episode(cfg, state, pos, change_request=None, current_text=None):
+def series_occasion(day):
+    """How the learning-series post joins in on a special day (e.g. a New Year edition), or None."""
+    import yaml
+    if not day:
+        return None
+    every = yaml.safe_load((ROOT / "assets" / "special_days.yaml").read_text(encoding="utf-8"))["days"]
+    e = next((e for key in (day, day[5:]) for e in every if e["date"] == key), None)
+    return {**e["series"], "name": e["name"], "date": day} if e and e.get("series") else None
+
+
+def write_episode(cfg, state, pos, change_request=None, current_text=None, day=None):
     """Write a series episode; when he didn't like earlier versions, use a new style and make sure it's different."""
     name, ep, total, topic, prev, nxt = series_episodes(cfg)[pos]
     avoid = episode_versions(state, pos) + ([current_text] if current_text else [])
@@ -361,14 +371,17 @@ def write_episode(cfg, state, pos, change_request=None, current_text=None):
     if str(pos - 1) in styles and style % n == styles[str(pos - 1)] % n:
         style += 1  # never the same style two days in a row
     data = None
-    vis = next_visual(state, "series", pos=pos)
+    occasion = series_occasion(day)
+    vis = (occasion or {}).get("visual") if occasion and not avoid else None
+    vis = vis or next_visual(state, "series", pos=pos)
     bp = fresh_content(state, "series", lock={"closing": "score"} if vis in ("quiz", "quiz_gif", "poll") else None)
     tr = state.get("trends") or {}
     fresh = tr.get("date", "") >= (now_local(cfg).date() - __import__("datetime").timedelta(days=2)).isoformat()
     ctx = {"stories": [f"{x['story']} (broke {x['date']}, {x['source']})" for x in tr.get("items", [])
                        if x["area"] != "nexttoppers"][:10] if fresh else [],
            "used": [d["text"].splitlines()[0][:140] for d in state["drafts"][-20:]
-                    if d.get("text") and d["status"] in ("posted", "approved", "pending")]}
+                    if d.get("text") and d["status"] in ("posted", "approved", "pending")],
+           "occasion": occasion}
     for _ in range(2):
         state["series_style"][str(pos)] = style
         data = writer.write_series_post(name, ep, total, topic, prev, nxt, now_local(cfg).date().isoformat(),
@@ -404,7 +417,7 @@ def series_draft(cfg, state, pos=None, slot=None):
         telegram.send_text("🎓 Learning series complete! Naya series chahiye to batao.")
         return None
     name, ep, total, topic, prev, nxt = eps[pos]
-    data = write_episode(cfg, state, pos)
+    data = write_episode(cfg, state, pos, day=slot[0] if slot else None)
     if advance:
         state["series_pos"] = pos + 1
     d = {"id": state["next_id"], "topic": "devops_tools", "tag": f"{name.upper()} · DAY {ep}", "status": "pending",
@@ -853,7 +866,8 @@ def change_series_draft(cfg, state, d, instructions):
     pos = d["series"].get("pos", d["series"]["ep"] - 1)
     name, ep, total, topic, prev, nxt = eps[pos]
     d.setdefault("old_texts", []).append(d["text"])
-    data = write_episode(cfg, state, pos, change_request=instructions or "make it better", current_text=d["text"])
+    data = write_episode(cfg, state, pos, change_request=instructions or "make it better", current_text=d["text"],
+                         day=d.get("scheduled_date") or (d.get("reserved_slot") or [None])[0])
     d.update(data)
     d["feedback"].append(instructions)
     if d["status"] == "approved" and d.get("scheduled_date"):

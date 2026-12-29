@@ -535,6 +535,13 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
     if own_idea:
         parts.append(f"This post is built on HIS OWN idea/thought (keep his view at the centre, expand it with real "
                      f"detail, don't replace it): {own_idea}")
+    elif topic.get("special"):
+        parts.append(f"This post is for {topic['special']}. It must feel made for THIS day and look nothing like his "
+                     "usual posts. Read every date in it as the day it is posted. Use web search to check each fact "
+                     "you use against its source: leave out or correct anything that doesn't hold up, and put the URLs "
+                     "you used in sources. The brief above decides the content and wins over the structure rules "
+                     "below. Never invent an event, number, quote or a moment from his life. Respect every religion "
+                     "and community; no politics, no selling, no finance.")
     elif not previous:
         parts.append("FRESHNESS: use web search first and build the post on something genuinely NEW from the last "
                      "7 days in this area (a release, an outage, a price change, a vulnerability, research, a launch). "

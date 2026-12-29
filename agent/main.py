@@ -211,9 +211,12 @@ def posted_lines(state, iso):
 
 
 def day_line(iso, items):
-    """"Wed 30 Dec: 2 approved, 1 baaki", because he wants to see how many are approved for each day."""
+    """"Wed 30 Dec: 2 approved, 1 approval pending", because he wants to see for each day what is still open."""
     n = sum(what.endswith("✅ approved") for _, what in items)
-    return f"{nice_date(iso)}: {n} approved" + (f", {len(items) - n} baaki" if len(items) > n else "")
+    wait = sum("aapke Approve ka wait" in what for _, what in items)
+    rest = len(items) - n - wait
+    return f"{nice_date(iso)}: {len(items)} post, {n} approved" + (f", {wait} approval pending" if wait else "") + \
+        (f", {rest} draft aana baaki" if rest else "")
 
 
 def plan_text(cfg, state, day=""):
@@ -2084,6 +2087,12 @@ def rewrite_requested(cfg, state):
                 send_draft(d, note=it.get("note", ""))
         if items.get("withdraw_series_from") is not None:  # episode position; approved days before it stay
             withdraw_series(cfg, state, items["withdraw_series_from"])
+        if items.get("answer"):  # a question he asked that the bot answered badly: answer it again, properly
+            ok = [a for a in writer.parse_command(items["answer"], drafts_with(state, "pending"), drafts_with(state, "approved"),
+                                                  None, plan_text(cfg, state)) if a["action"] in ("list", "chat")]
+            if ok:
+                telegram.send_text(f"💬 Aapne poocha tha: {items['answer']}")
+                do_actions(cfg, state, ok[:1], items["answer"])
         for i in items.get("drop", []):  # duplicate drafts: remove quietly (no replacement)
             d = find_draft(state, i)
             if d and d["status"] == "pending":
@@ -2266,7 +2275,8 @@ def approval_notices(cfg, state):
             d["warned"] = key
             save_state(state)
             if d.get("created", "")[:16] < (at - timedelta(hours=2)).isoformat()[:16]:  # else its card has only just arrived
-                send_draft(d, note=f"⏰ {slot[1]} baje jana hai aur abhi approve nahi hua: {name}\n"
+                items = coming_plan(cfg, state).get(slot[0]) or []
+                send_draft(d, note=f"⏰ Aaj {day_line(slot[0], items)}\n{slot[1]} baje jana hai aur abhi approve nahi hua: {name}\n"
                                    "Approve nahi kiya to ye post nahi jayega.\n\n")
 
 
@@ -2287,10 +2297,15 @@ def remind(cfg, state):
     tomorrow = (now.date() + __import__("datetime").timedelta(days=1)).isoformat()
     waiting = [x for x in drafts_with(state, "pending") if (x.get("reserved_slot") or [""])[0] and
                (x.get("reserved_slot") or [""])[0] <= tomorrow]
+    fresh = (now - __import__("datetime").timedelta(hours=2)).isoformat()[:16]
+    items = coming_plan(cfg, state).get(tomorrow) or []
     if waiting:
+        telegram.send_text(f"⏰ Kal {day_line(tomorrow, items)}")
         save_state(state)
         # the learning series first: he wants to be asked the day before each episode
-        for x in sorted(waiting, key=lambda x: (not x.get("series"), tuple(x["reserved_slot"])))[:4]:
+        for x in sorted(waiting, key=lambda x: (not x.get("series"), tuple(x["reserved_slot"])))[:5]:
+            if x.get("created", "")[:16] > fresh:
+                continue  # its card has only just arrived
             sr = x.get("series")
             when = "kal" if x["reserved_slot"][0] == tomorrow else "aaj"
             what = f"🎓 Learning series Day {sr['ep']} {when} {x['reserved_slot'][1]} baje jana hai, abhi approve nahi hua" if sr \

@@ -7914,7 +7914,8 @@
       12,
       14,
       16,
-      18
+      18,
+      19
     ]
   },
   "today_draft": 34,
@@ -8043,8 +8044,8 @@
   },
   "special_fails": {},
   "card_sweep": {
-    "next": 86,
-    "left": 620,
+    "next": 0,
+    "left": 0,
     "start": 967,
     "deleted": 52
   },

@@ -1,5 +1,8 @@
 # Special posts for important days. Each one is drafted the day before (special_days_ahead), waits for approval in Telegram, and takes the
-# place of that day's leadership (09:00) or news (18:00) post. The learning series keeps its own slot.
+# best time of the day. The learning series keeps its own slot; the usual leadership and news posts move to a free time.
+# How many posts a day gets: 1 special post here = 4 posts that day, 2 special posts = 5. Never more than 2. Give 2 only
+# to the days that matter most: year end, New Year, the first board exam, Republic Day, Holi, Independence Day, Teachers'
+# Day and Diwali.
 # date: "MM-DD" = every year; "YYYY-MM-DD" = that year only (it wins over an "MM-DD" entry on the same day).
 # Moving festivals follow the central government's 2027 holiday list. Add their 2028 dates when that list is out.
 # series: = how that day's learning-series post joins in (wish, format, idea).
@@ -53,6 +56,12 @@ days:
         facts:
           - "Gartner's top technology trends for 2027 include AI Agent Identity, Sovereign Tech (realistic exits from critical providers) and Autonomous Exposure Remediation | https://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027"
           - "Micron said in October that about 75% of its expected 2027 memory supply was already sold | https://www.itpro.com/hardware/components/the-great-memory-crunch-how-enterprises-can-navigate-the-dram-shortage-in-2027"
+      - time: "16:00"
+        visual: "poll"
+        ready: "assets/special/2027-01-01-1600.json"   # finished text and image, used for the first draft
+        brief: >
+          A light, funny poll for IT people everywhere: the New Year promises everyone in IT makes and breaks. Clearly
+          different from the 9 AM greeting and from the lesson. No statistics, nothing about his own habits.
 
   - date: "01-01"
     name: "New Year"
@@ -64,12 +73,17 @@ days:
           A New Year message to the whole world's IT community: thank the people on call, then three plain shifts to watch
           in IT this year, each found by web search with a source. End with a question anyone can answer in one word.
           Nothing about his own past, habits or plans.
+      - time: "16:00"
+        visual: "poll"
+        brief: >
+          A light, funny poll for IT people everywhere: the New Year promises everyone in IT makes and breaks. Clearly
+          different from the 9 AM greeting and from the lesson. No statistics, nothing about his own habits.
 
   # ---- IT, work and education days (same date every year unless a year is given) ----
   - {date: "01-12", name: "National Youth Day (Swami Vivekananda's birthday)", posts: [{time: "09:00", brief: "For students and freshers starting out in IT: one piece of honest career advice seniors rarely say aloud."}]}
   - {date: "01-28", name: "Data Privacy Day", posts: [{time: "18:00", brief: "What an ordinary person gives away in one normal day online, and one setting worth changing today."}]}
   - {date: "2027-02-09", name: "Safer Internet Day", posts: [{time: "18:00", brief: "Keeping children and parents safe online: one scam or trick families in India really face, and how to spot it."}]}
-  - {date: "2027-02-16", name: "First day of the CBSE Class 10 and 12 board exams", posts: [{time: "09:00", brief: "Good luck to every student, parent and teacher today, from someone who works with an education platform. Check the date sheet first. Calm and warm, no study tips lecture. Next Toppers may be mentioned once."}]}
+  - {date: "2027-02-16", name: "First day of the CBSE Class 10 and 12 board exams", posts: [{time: "09:00", brief: "Good luck to every student, parent and teacher today, from someone who works with an education platform. Check the date sheet first. Calm and warm, no study tips lecture. Next Toppers may be mentioned once."}, {time: "16:00", visual: "poll", brief: "A poll that takes grown-ups back to their own exam days: what they remember most. Warm and funny, clearly different from the morning wish."}]}
   - {date: "02-28", name: "National Science Day", posts: [{time: "09:00", brief: "The Raman effect in words a child gets, and why asking 'why' matters in every job."}]}
   - {date: "03-08", name: "International Women's Day", posts: [{time: "09:00", brief: "Women who built computing (one real story with a source) and what teams should do on the other 364 days. Never patronising."}]}
   - {date: "03-31", name: "World Backup Day", posts: [{time: "18:00", brief: "A true public story of lost data, or one saved by a backup, and the question: when did you last test a restore?"}]}
@@ -78,16 +92,16 @@ days:
   - {date: "05-11", name: "National Technology Day (India)", posts: [{time: "09:00", brief: "Why India marks this day, and one Indian technology the whole country uses without thinking about it."}]}
   - {date: "06-05", name: "World Environment Day", posts: [{time: "18:00", brief: "E-waste: what happens to old office laptops and phones, with one real sourced number and one easy step."}]}
   - {date: "2027-07-30", name: "SysAdmin Day", posts: [{time: "09:00", brief: "A thank-you to the people who keep the systems up: funny, true and easy to tag a colleague under, without asking for tags."}]}
-  - {date: "09-05", name: "Teachers' Day", posts: [{time: "09:00", brief: "Teachers, including the ones who teach lakhs of students through a screen. Next Toppers may be named, with public facts only."}]}
+  - {date: "09-05", name: "Teachers' Day", posts: [{time: "09:00", brief: "Teachers, including the ones who teach lakhs of students through a screen. Next Toppers may be named, with public facts only."}, {time: "16:00", visual: "poll", brief: "A poll anyone can answer: what did your best teacher really teach you? Clearly different from the morning post."}]}
   - {date: "09-15", name: "Engineers' Day (Sir M. Visvesvaraya's birthday)", posts: [{time: "09:00", brief: "One true story about Visvesvaraya, and what good engineering looks like today."}]}
   - {date: "11-11", name: "National Education Day", posts: [{time: "09:00", brief: "How technology changed who gets to learn from a great teacher in India, and what it still hasn't solved."}]}
   - {date: "11-30", name: "Computer Security Day", posts: [{time: "18:00", brief: "The one security habit he'd pick if a company could keep only one, and why. Something people can disagree with."}]}
   - {date: "12-31", name: "The year in IT", posts: [{time: "09:00", visual: "numbers", brief: "The year's biggest moments in IT worldwide, found by web search and each with a source, one short line each, told for people outside IT. Ask which one they will remember."}, {time: "18:00", visual: "poll", brief: "What changed most in everyday work this year, as a poll. Clearly different from the morning post."}]}
 
   # ---- National days ----
-  - {date: "01-26", name: "Republic Day", posts: [{time: "09:00", brief: "What the Constitution's promise of equality can mean at work or in access to learning. Proud and dignified, no politics."}]}
+  - {date: "01-26", name: "Republic Day", posts: [{time: "09:00", brief: "What the Constitution's promise of equality can mean at work or in access to learning. Proud and dignified, no politics."}, {time: "16:00", visual: "quiz_gif", brief: "A short quiz with 4 true, surprising facts about the Indian Constitution that people anywhere enjoy, each checked with a source. No politics."}]}
   - {date: "04-14", name: "Ambedkar Jayanti", posts: [{time: "09:00", brief: "Dr. B. R. Ambedkar's belief in education, with one true, sourced fact about his studies. Respectful, no politics."}]}
-  - {date: "08-15", name: "Independence Day", posts: [{time: "09:00", brief: "Freedom through skills and technology made in India, with one real example. Proud, no politics."}]}
+  - {date: "08-15", name: "Independence Day", posts: [{time: "09:00", brief: "Freedom through skills and technology made in India, with one real example. Proud, no politics."}, {time: "16:00", visual: "quiz_gif", brief: "A short quiz on things made or invented in India that the world uses in technology today, 4 true facts, each checked with a source. No politics."}]}
   - {date: "10-02", name: "Gandhi Jayanti", posts: [{time: "09:00", brief: "One of Gandhi's simple principles applied to work today. No invented quotes: use only a quote with a reliable source."}]}
   - {date: "2027-11-14", name: "Children's Day and Guru Nanak Jayanti", posts: [{time: "09:00", brief: "Children's curiosity and Guru Nanak's teaching of honest work and sharing, in one warm, simple post."}]}
   - {date: "11-14", name: "Children's Day", posts: [{time: "09:00", brief: "What children understand about technology that adults forget, and what we owe them online."}]}
@@ -96,11 +110,11 @@ days:
   - {date: "01-14", name: "Makar Sankranti, Pongal and Magha Bihu", posts: [{time: "09:00", brief: "One festival, many names across India: a warm wish and one light link to teams that are different and still work together."}]}
   - {date: "2027-02-11", name: "Basant Panchami", posts: [{time: "09:00", brief: "The day of learning and Saraswati Puja: what are you a beginner at right now?"}]}
   - {date: "2027-03-10", name: "Eid-ul-Fitr", moon: true, posts: [{time: "09:00", brief: "A warm Eid wish about sharing and gratitude, with one simple thought about people we work with."}]}
-  - {date: "2027-03-23", name: "Holi", posts: [{time: "09:00", brief: "Colourful, light and funny: Holi as IT people know it (for example, keeping phones and laptops safe from water)."}]}
+  - {date: "2027-03-23", name: "Holi", posts: [{time: "09:00", brief: "Colourful, light and funny: Holi as IT people know it (for example, keeping phones and laptops safe from water)."}, {time: "16:00", visual: "poll", brief: "A playful Holi poll for people at work anywhere: which colleague are you on Holi? Clearly different from the morning post."}]}
   - {date: "2027-05-17", name: "Eid-ul-Zuha", moon: true, posts: [{time: "09:00", brief: "A short, respectful Eid wish about giving and gratitude."}]}
   - {date: "2027-08-17", name: "Raksha Bandhan", posts: [{time: "09:00", brief: "Protection as a promise: helping your own family stay safe from online fraud, with one thing to set up for them today."}]}
   - {date: "2027-08-25", name: "Janmashtami", posts: [{time: "09:00", brief: "A warm wish and one thought about teamwork from the Dahi Handi pyramid: who is at the bottom of your pyramid?"}]}
   - {date: "2027-09-04", name: "Ganesh Chaturthi", posts: [{time: "09:00", brief: "New beginnings and removing obstacles: one blocker at work worth removing this week."}]}
   - {date: "2027-10-09", name: "Dussehra", posts: [{time: "09:00", brief: "Good over evil, lightly: the one bad work habit people would burn this year."}]}
-  - {date: "2027-10-29", name: "Diwali", posts: [{time: "09:00", brief: "A warm Diwali wish, and thanks to the people on duty tonight so that everyone else can celebrate."}]}
+  - {date: "2027-10-29", name: "Diwali", posts: [{time: "09:00", brief: "A warm Diwali wish, and thanks to the people on duty tonight so that everyone else can celebrate."}, {time: "16:00", visual: "blocks:animated_timeline", brief: "Diwali night in IT, hour by hour: what quietly keeps running (payments, calls, food orders, hospitals) while the world celebrates. A common picture, not a claimed event."}]}
   - {date: "12-25", name: "Christmas", posts: [{time: "09:00", brief: "A light, cheerful Christmas wish with one kind idea for colleagues working through the holidays."}]}

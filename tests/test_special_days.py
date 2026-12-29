@@ -1,5 +1,6 @@
 """Important days get their own post, in place of that slot's usual one, without touching drafts he already has.
 Run: python -m unittest discover tests"""
+import json
 import unittest
 from datetime import date, datetime
 from unittest import mock
@@ -9,6 +10,9 @@ import yaml
 
 from agent import main, writer
 from agent.common import ROOT, load_config
+
+
+NEW_DRAFT = main.new_draft
 
 
 class SpecialDaysTest(unittest.TestCase):
@@ -24,9 +28,9 @@ class SpecialDaysTest(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
 
-    def fake_new(self, cfg, state, topic=None, slot=None, lane=None, note="", visual=None, special=None):
+    def fake_new(self, cfg, state, topic=None, slot=None, lane=None, note="", visual=None, special=None, ready=None):
         d = {"id": state["next_id"], "status": "pending", "topic": topic["key"], "lane": lane, "special": special,
-             "reserved_slot": list(slot), "brief": topic["brief"], "visual": {"type": visual}, "note": note}
+             "reserved_slot": list(slot), "brief": topic["brief"], "visual": {"type": visual}, "note": note, "ready": ready}
         state["next_id"] += 1
         state["drafts"].append(d)
         self.calls.append(d)
@@ -37,11 +41,14 @@ class SpecialDaysTest(unittest.TestCase):
 
     def test_list_is_valid(self):
         days = yaml.safe_load((ROOT / "assets" / "special_days.yaml").read_text())["days"]
-        times = {l["time"] for l in self.cfg["daily_lanes"]}
+        times = {"09:00", "11:00", "16:00", "18:00", "20:00"}
         self.assertEqual(len(days), len({d["date"] for d in days}))
         for d in days:
             date.fromisoformat(d["date"] if len(d["date"]) == 10 else "2028-" + d["date"])
+            self.assertIn(len(d["posts"]), (1, 2))
             for p in d["posts"]:
+                if p.get("ready"):
+                    self.assertTrue(json.loads((ROOT / p["ready"]).read_text())["text"])
                 self.assertIn(p["time"], times)
                 self.assertTrue(p["brief"])
                 if p.get("visual"):
@@ -51,10 +58,11 @@ class SpecialDaysTest(unittest.TestCase):
         main.ensure_special_days(self.cfg, self.state)
         self.assertEqual(self.slots(), [("2026-12-31:09:00", ["2026-12-31", "09:00"]),
                                         ("2026-12-31:18:00", ["2026-12-31", "18:00"]),
-                                        ("2027-01-01:09:00", ["2027-01-01", "09:00"])])
+                                        ("2027-01-01:09:00", ["2027-01-01", "09:00"]),
+                                        ("2027-01-01:16:00", ["2027-01-01", "16:00"])])
         self.assertIn("Hugging Face", self.calls[0]["brief"])
         main.ensure_special_days(self.cfg, self.state)
-        self.assertEqual(len(self.calls), 3)
+        self.assertEqual(len(self.calls), 4)
 
     def test_rejected_comes_back_new_but_not_forever(self):
         for _ in range(5):
@@ -70,12 +78,38 @@ class SpecialDaysTest(unittest.TestCase):
         self.assertEqual(self.calls[0]["reserved_slot"], ["2026-12-31", "11:00"])
         self.assertEqual((old["status"], old["scheduled_time"]), ("approved", "09:00"))
 
-    def test_usual_posts_make_room(self):
-        self.now = datetime(2026, 12, 31, 8, 30, tzinfo=ZoneInfo("Asia/Kolkata"))
+    def test_three_posts_on_a_normal_day_and_four_or_five_on_a_special_one(self):
+        from datetime import timedelta
+        for n in range(366):
+            day = date(2026, 12, 30) + timedelta(days=n)
+            plan = main.day_plan(self.cfg, day)
+            times = [t for t, _, _ in plan]
+            self.assertEqual(len(plan), 3 + len(main.special_posts(day)), day)
+            self.assertEqual(len(times), len(set(times)), day)
+        self.assertEqual([x[:2] for x in main.day_plan(self.cfg, date(2027, 1, 1))],
+                         [("09:00", "special"), ("11:00", "lane"), ("13:00", "series"), ("16:00", "special"), ("18:00", "lane")])
+        self.assertEqual([t for t, _, _ in main.day_plan(self.cfg, date(2026, 12, 31))], ["09:00", "11:00", "13:00", "16:00", "18:00"])
+        self.assertNotIn("it_leadership", [x[2] for x in main.day_plan(self.cfg, date(2027, 1, 3))])
+
+    def test_usual_posts_move_to_a_free_time(self):
+        self.cfg = {**self.cfg, "daily_lanes": [{k: v for k, v in l.items() if k != "draft_from"} for l in self.cfg["daily_lanes"]]}
+        self.now = datetime(2026, 12, 30, 17, 30, tzinfo=ZoneInfo("Asia/Kolkata"))
         main.ensure_daily_lanes(self.cfg, self.state)
-        self.assertEqual([d for d in self.calls if d["reserved_slot"][0] == "2026-12-31"], [])
-        self.assertEqual(main.replaced_lanes(self.cfg, self.state, date(2027, 1, 1)), {"it_leadership"})
-        self.assertEqual(main.replaced_lanes(self.cfg, self.state, date(2027, 1, 5)), set())
+        self.assertEqual([d["reserved_slot"][1] for d in self.calls if d["reserved_slot"][0] == "2026-12-31"], ["11:00", "16:00"])
+
+    def test_finished_post_is_used_as_it_is(self):
+        self.now = datetime(2026, 12, 31, 9, 30, tzinfo=ZoneInfo("Asia/Kolkata"))
+        main.ensure_special_days(self.cfg, self.state)
+        d = next(x for x in self.calls if x["special"] == "2027-01-01:16:00")
+        self.state["drafts"] = []
+        sent = []
+        with mock.patch.object(main, "now_local", lambda cfg: self.now), mock.patch.object(main, "save_state"), \
+                mock.patch.object(main, "render"), mock.patch.object(main, "send_draft", lambda x, note="": sent.append(x)), \
+                mock.patch.object(writer, "_call", side_effect=AssertionError("no Claude call needed")):
+            new = NEW_DRAFT(self.cfg, self.state, topic=main.special_topic(d["special"]), slot=d["reserved_slot"],
+                            lane="special_day", visual="poll", special=d["special"], ready=d["ready"])
+        self.assertEqual(new["visual"]["type"], "poll")
+        self.assertEqual(sent, [new])
 
     def test_exact_date_wins_over_yearly(self):
         self.assertEqual(len(main.special_posts(date(2026, 12, 31))), 2)

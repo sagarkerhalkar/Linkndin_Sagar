@@ -194,11 +194,11 @@ def coming_plan(cfg, state, also=()):
         have = plan.setdefault(iso, [])
         if not any(d.get("series") for _, _, d in have):
             have.append((cfg.get("series_time", "13:00"), "🎓 Learning series 📝 draft ek din pehle aayega", {}))
-        room = replaced_lanes(cfg, state, day)
+        times = {name: t for t, kind, name in day_plan(cfg, day) if kind == "lane"}
         for l in cfg.get("daily_lanes") or []:
-            if l["key"] not in room and day.weekday() in l.get("days", range(7)) and not any(d.get("lane") == l["key"] for _, _, d in have):
+            if l["key"] in times and not any(d.get("lane") == l["key"] for _, _, d in have):
                 when = f"usi din {l['draft_from']} baje" if l.get("draft_from") else "ek din pehle"
-                have.append((l["time"], f"{l['key'].replace('it_', 'IT ').replace('_', ' ')} 📝 draft {when} aayega", {}))
+                have.append((times[l["key"]], f"{l['key'].replace('it_', 'IT ').replace('_', ' ')} 📝 draft {when} aayega", {}))
         for key, name, item, _ in special_posts(day):
             if not any(d.get("special") == key for _, _, d in have):
                 have.append((item["time"], f"🎉 {name} 📝 draft ek din pehle aayega", {}))
@@ -930,7 +930,8 @@ def ensure_special_days(cfg, state):
                 topic["brief"] += " He rejected the version before this one. Write a clearly different one: new opening, new angle."
             try:
                 new_draft(cfg, state, topic=topic, slot=(day.isoformat(), t), lane="special_day", note=note,
-                          visual=None if mine else item.get("visual"), special=key)
+                          visual=None if mine else item.get("visual"), special=key,
+                          ready=None if mine else item.get("ready"))
             except writer.ClaudeUnavailable:
                 raise
             except Exception:
@@ -939,11 +940,21 @@ def ensure_special_days(cfg, state):
                 save_state(state)
 
 
-def replaced_lanes(cfg, state, day):
-    """Lanes that make room on a special day: the one at the time of each special post (not if that post failed)."""
-    fails = state.get("special_fails", {})
-    times = {item["time"] for key, _, item, _ in special_posts(day) if fails.get(key, 0) < 3}
-    return {lane["key"] for lane in cfg.get("daily_lanes") or [] if lane["time"] in times}
+def day_plan(cfg, day):
+    """[(time, kind, name)] of every post a date should have; kind is special, series or lane (name = the lane's key).
+    A normal day has 3 (on Sunday the fun post replaces leadership). Each special post comes on top, so a special day
+    has 4 or 5, and a usual post whose time is needed moves to a free one."""
+    st = cfg.get("series_time", "13:00")
+    plan = [(item["time"], "special", name) for _, name, item, _ in special_posts(day)] + [(st, "series", "")]
+    lanes = [l for l in cfg.get("daily_lanes") or [] if day.weekday() in l.get("days", range(7))]
+    if any(l["key"] == "sunday_fun" for l in lanes):
+        lanes = [l for l in lanes if l["key"] != "it_leadership"]
+    for l in lanes:
+        taken = {t for t, _, _ in plan} | {x["time"] for x in lanes if x is not l}
+        t = next((t for t in (l["time"], "11:00", "16:00", "20:00", "09:00", "21:00") if t not in taken), None)
+        if t:
+            plan.append((t, "lane", l["key"]))
+    return sorted(plan)
 
 
 def make_replacements(cfg, state):
@@ -986,7 +997,7 @@ def make_replacements(cfg, state):
 
 
 def ensure_daily_lanes(cfg, state):
-    """3 posts a day: the learning series (its own slot) + one post per lane in cfg['daily_lanes']
+    """The usual posts of a day next to the learning series, at the times day_plan gives: one per lane in cfg['daily_lanes']
     (IT leadership, IT news). Each lane gets one draft per day with its slot reserved; nothing posts unapproved."""
     from datetime import timedelta
     lanes = cfg.get("daily_lanes") or []
@@ -996,21 +1007,19 @@ def ensure_daily_lanes(cfg, state):
     days = [now.date()] + ([now.date() + timedelta(days=1)] if now.hour >= 17 else [])
     for day in days:
         iso = day.isoformat()
-        room = replaced_lanes(cfg, state, day)
+        times = {name: t for t, kind, name in day_plan(cfg, day) if kind == "lane"}
         for lane in lanes:
-            if lane["key"] in room:
+            if lane["key"] not in times:  # not today, e.g. Sunday Fun only on Sunday (6)
                 continue
             if lane.get("draft_from") and (day > now.date() or not past_time(cfg, lane["draft_from"])):
                 continue  # news is written on the day itself, so it is still fresh when it posts
-            if "days" in lane and day.weekday() not in lane["days"]:  # e.g. Sunday Fun only on Sunday (6)
-                continue
             have = [x for x in state["drafts"] if x.get("lane") == lane["key"] and x["status"] in ("pending", "approved", "posted")
                     and (x.get("scheduled_date") == iso or (x.get("reserved_slot") or [""])[0] == iso)]
             if have or state.setdefault("lane_done", {}).get(f"{iso}:{lane['key']}"):
                 continue
             if writer.ai_blocked():
                 return
-            t = lane_slot(cfg, state, day, lane["time"])
+            t = lane_slot(cfg, state, day, times[lane["key"]])
             state["lane_done"][f"{iso}:{lane['key']}"] = True  # once per day, even if he rejects it
             if t:
                 make_lane_draft(cfg, state, lane, iso, t)
@@ -1018,7 +1027,7 @@ def ensure_daily_lanes(cfg, state):
         save_state(state)
 
 
-def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note="", visual=None, special=None):
+def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note="", visual=None, special=None, ready=None):
     every = cfg.get("series_every", 0)
     state["draft_counter"] = state.get("draft_counter", 0) + 1
     if not topic_hint and every and state["draft_counter"] % every == 0:
@@ -1038,33 +1047,36 @@ def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note=
     fmt = next_format(state)
     vis = visual or next_visual(state)
     bp = fresh_content(state, "post", lock={"closing": "vote"} if vis == "poll" else None)
-    data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
-                             recent_openings=openings, fmt=fmt, own_idea=topic_hint, visual=vis)
-    recent_texts = [x["text"] for x in state["drafts"][-12:] if x.get("text")]
-    try:  # tough editor: is this genuinely fresh compared with his recent posts? if not, rewrite once
-        review = writer.editor_check(data["text"], recent_texts)
-        if review["score"] < 8:
-            data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
-                                     change_request="Editor feedback (make it genuinely fresh): " + review["fix"],
-                                     previous=data["text"], fmt=fmt, recent_openings=openings, own_idea=topic_hint,
-                                     visual=vis)
-    except Exception:
-        traceback.print_exc()
-    try:  # only strong posts reach him: a weak one is written again once and the better version is kept
-        verdict = writer.winning_check(data["text"])
-        if verdict["score"] < 8:
-            again = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
-                                      change_request="A tough editor says what keeps this from winning; fix exactly this: "
-                                      + verdict["fix"], previous=data["text"], fmt=fmt, recent_openings=openings,
-                                      own_idea=topic_hint, visual=vis)
-            if writer.winning_check(again["text"])["score"] >= verdict["score"]:
-                data = again
-    except Exception:  # the check is a bonus: never lose a finished draft because of it
-        traceback.print_exc()
-    if too_similar(data, state):  # one retry with a stronger nudge
-        fmt = next_format(state)
-        data = writer.write_post(topic, recent + [data["subject"]], approved, now_local(cfg).date().isoformat(),
-                                 recent_openings=openings + [data["text"].splitlines()[0][:140]], fmt=fmt, visual=vis)
+    if ready:  # finished text and image from the repo, already checked
+        data = json.loads((ROOT / ready).read_text(encoding="utf-8"))
+    else:
+        data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
+                                 recent_openings=openings, fmt=fmt, own_idea=topic_hint, visual=vis)
+        recent_texts = [x["text"] for x in state["drafts"][-12:] if x.get("text")]
+        try:  # tough editor: is this genuinely fresh compared with his recent posts? if not, rewrite once
+            review = writer.editor_check(data["text"], recent_texts)
+            if review["score"] < 8:
+                data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
+                                         change_request="Editor feedback (make it genuinely fresh): " + review["fix"],
+                                         previous=data["text"], fmt=fmt, recent_openings=openings, own_idea=topic_hint,
+                                         visual=vis)
+        except Exception:
+            traceback.print_exc()
+        try:  # only strong posts reach him: a weak one is written again once and the better version is kept
+            verdict = writer.winning_check(data["text"])
+            if verdict["score"] < 8:
+                again = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
+                                          change_request="A tough editor says what keeps this from winning; fix exactly this: "
+                                          + verdict["fix"], previous=data["text"], fmt=fmt, recent_openings=openings,
+                                          own_idea=topic_hint, visual=vis)
+                if writer.winning_check(again["text"])["score"] >= verdict["score"]:
+                    data = again
+        except Exception:  # the check is a bonus: never lose a finished draft because of it
+            traceback.print_exc()
+        if too_similar(data, state):  # one retry with a stronger nudge
+            fmt = next_format(state)
+            data = writer.write_post(topic, recent + [data["subject"]], approved, now_local(cfg).date().isoformat(),
+                                     recent_openings=openings + [data["text"].splitlines()[0][:140]], fmt=fmt, visual=vis)
     d = {"id": state["next_id"], "topic": topic["key"], "tag": topic["tag"], "status": "pending",
          "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data,
          "format": fmt["name"], "image_style": fmt["image"],

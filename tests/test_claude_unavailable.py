@@ -4,6 +4,7 @@ import json
 import os
 import subprocess
 import tempfile
+import time
 import unittest
 from datetime import timedelta
 from pathlib import Path
@@ -122,6 +123,50 @@ class ClaudeUnavailableTest(unittest.TestCase):
                 writer._call("s", [{"role": "user", "content": "hi"}])
                 self.assertNotIn("abc", writer.token_shape())
             self.assertEqual(self.claude.call_args.kwargs["env"]["CLAUDE_CODE_OAUTH_TOKEN"], "sk-ant-oat01-abc_DEF-9")
+
+    def tap(self, data, n=1):
+        self.updates.append({"update_id": n, "callback_query": {"id": "c", "from": {"id": 1}, "data": data}})
+
+    def test_post_now_works_while_a_draft_is_being_written_and_posts_once(self):
+        self.draft(2)["status"] = "rejected"
+        telegram.CHAT["id"] = "1"
+        posted_during_draft = []
+
+        def slow_claude(*a, **k):
+            time.sleep(4)
+            posted_during_draft.append(list(self.posted))
+            return reply("ok", False)
+        self.claude.side_effect = slow_claude
+
+        def write_draft(cfg, state):
+            self.tap("post_now:3", 1)
+            self.tap("post_now:3", 2)
+            writer._call("s", [{"role": "user", "content": "write"}])
+        main.step(write_draft, self.cfg, self.state, needs_ai=True)
+        self.assertEqual(posted_during_draft[0], ["y"])
+        main.process_telegram(self.cfg, self.state)
+        self.assertEqual(self.posted, ["y"])
+        self.assertIn("pehle hi", " ".join(self.sent))
+        self.assertIsNone(writer.WHILE_WAITING["fn"])
+
+    def test_other_messages_wait_for_the_draft_to_finish(self):
+        self.draft(2)["status"] = "rejected"
+        telegram.CHAT["id"] = "1"
+        self.say("list")
+        main.quick_taps(self.cfg, self.state)
+        self.assertEqual(self.state["telegram_offset"], 0)
+
+    def test_post_now_on_a_later_series_day_asks_for_the_earlier_one(self):
+        for i, pos in ((4, 1), (5, 2)):
+            self.state["drafts"].append({"id": i, "status": "pending", "topic": "t", "subject": "s", "text": f"day{pos}",
+                                         "feedback": [], "scheduled_date": None,
+                                         "series": {"name": "L", "ep": pos + 1, "total": 10, "pos": pos}})
+        telegram.CHAT["id"] = "1"
+        self.tap("post_now:5")
+        main.process_telegram(self.cfg, self.state)
+        self.assertEqual(self.posted, [])
+        self.assertEqual([self.draft(i)["status"] for i in (4, 5)], ["pending", "pending"])
+        self.assertIn("Pehle Day 2", self.sent[-1])
 
     def test_ordinary_errors_are_not_account_errors(self):
         self.claude.return_value = reply("Something odd happened", True)

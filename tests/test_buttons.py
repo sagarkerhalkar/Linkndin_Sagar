@@ -170,6 +170,17 @@ class ButtonsTest(unittest.TestCase):
         self.assertIn("13:00 baje nahi gaya", notes[0])
         self.assertEqual(d3["reserved_slot"][0], "2026-12-31")
 
+    def test_unanswered_new_look_of_a_series_day_posts_the_approved_version_on_time(self):
+        self.loop()
+        d3 = self.day(3)
+        old = {"text": "approved words", "scheduled_date": "2026-12-30", "scheduled_time": "13:00", "image": None, "media": None}
+        d3["approved_version"] = old
+        self.now = self.now.replace(day=30, hour=13, minute=0)
+        with mock.patch.object(main, "send_draft") as card:
+            main.quick_taps(self.cfg, self.state)
+            card.assert_not_called()
+        self.assertEqual((d3["status"], self.posted), ("posted", ["approved words"]))
+
     def message(self, text):
         self.n += 1
         self.updates.append({"update_id": self.n, "message": {"chat": {"id": 1, "type": "private"}, **({"text": text} if text else {})}})

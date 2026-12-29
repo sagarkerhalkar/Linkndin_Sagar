@@ -69,7 +69,7 @@ def name_card(img, d, photo, name, title, y, x0=90, x1=W - 90, dark=False):
         d.ellipse([ax - 3, y + 14 - 3, ax + av + 3, y + 14 + av + 3], fill=(37, 99, 235))
         img.paste(face, (ax, y + 14), face)
     tx = ax + av + 24
-    d.text((tx, y + 16), name, font=F("Bold", 34), fill=(255, 255, 255) if dark else INK)
+    d.text((tx, y + (16 if title else 30)), name, font=F("Bold", 34), fill=(255, 255, 255) if dark else INK)
     d.text((tx, y + 60), clip(d, title, F("Regular", 22), x1 - tx - 20), font=F("Regular", 22),
            fill=(148, 163, 184) if dark else SUB)
     return y + h
@@ -368,8 +368,8 @@ def cover(out, top_label, headline, highlight, sub, name, role, photo, page=""):
             img.paste(face, ((W - av) // 2, H - av - 160), face)
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([W // 2 - 260, H - 120, W // 2 + 260, H - 60], radius=30, fill=gold)
-    nf = fit_font(d, f"{name} · {role.split('|')[0].strip()}", lambda s: F("Bold", s), 480, 26, 16)
-    d.text((W // 2, H - 90), f"{name} · {role.split('|')[0].strip()}", font=nf, fill=bg, anchor="mm")
+    nf = fit_font(d, name, lambda s: F("Bold", s), 480, 26, 16)
+    d.text((W // 2, H - 90), name, font=nf, fill=bg, anchor="mm")
     if page:
         d.text((W // 2, H - 30), page, font=F("Medium", 22), fill=(148, 163, 184), anchor="mm")
     return _save(img, out)
@@ -394,6 +394,9 @@ def render_visual(out, v, name, role, photo):
         v = {**v, "questions": [{**q, "question": q.get("question") or q.get("q") or ""} for q in v.get("questions") or []]}
         if len([q for q in v["questions"] if q["question"] and len(q.get("options") or []) >= 2]) < 2:
             raise ValueError("quiz without usable questions")
+    if t == "look":
+        from . import premium
+        return premium.render(out, v, name)
     if t in ("numbers", "new_year"):
         from . import specials
         return getattr(specials, t)(out, v, name, role, photo)

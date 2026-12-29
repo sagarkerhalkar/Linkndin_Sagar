@@ -541,6 +541,9 @@ REACH = ("REACH IS THE GOAL: the post must involve many people, not only special
 
 def visual_spec(visual):
     """'blocks:<family>' = the design engine with a suggested family; else a fixed template."""
+    if visual and visual.startswith("look:"):
+        from .premium import spec
+        return spec(visual.split(":", 1)[1])
     if visual and visual.startswith("blocks:"):
         from .design import FAMILIES
         fam = visual.split(":", 1)[1]
@@ -562,6 +565,9 @@ def ensure_visual(data, visual):
         except Exception:
             data.pop("visual", None)
             return data
+    if visual.startswith("look:") and isinstance(data.get("visual"), dict):
+        design = visual.split(":", 1)[1]
+        data["visual"].update(type="look", design=design, family=design)
     if visual.startswith("blocks:") and isinstance(data.get("visual"), dict):
         data["visual"]["type"] = "blocks"
         data["visual"]["family"] = visual.split(":", 1)[1]

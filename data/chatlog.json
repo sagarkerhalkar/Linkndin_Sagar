@@ -1,25 +1,5 @@
 [
 {
-"t": "23 Dec 13:02",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-69-612086.jpg] 📝 Draft #69 · Pipefail safe scripts Day10"
-},
-{
-"t": "23 Dec 13:02",
-"who": "bot",
-"text": "🎓 Learning series: Linux Shell Scripting from Zero, Day 10/10 · approve karo to Thu 24 Dec 13:00 ko jayega\n\nDraft #69 · Pipefail safe scripts Day10\n\nLinux Shell Scripting · Day 10/10\nIn 12 months, AI will write most of your bash scripts. It will also write this bug.\nA cron backup that reported success and saved an empty 20-byte file.\n\nThe script:\nmysqldump shop | gzip > shop.sql.gz\n\nThe log:\nmysqldump: Got error: 1045: Access denied for user 'backup'@'localhost' (using password: YES) when trying to connect\n\nCron still thinks everything went fine. Here's how I traced it:\n\n1️⃣ Check the exit code\necho $? → 0\nA pipeline (commands joined by |) returns the exit code of its LAST command only. gzip compressed nothing without complaint, so 0.\n\n2️⃣ Check every stage of the pipe\necho \"${PIPESTATUS[@]}\" → 2 0\nmysqldump exited with 2, and gzip swallowed it.\n\n3️⃣ Check the file\nls -l shows 20 bytes. That's an empty gzip, a sealed envelope with no letter in it.\n\nThe fix is one line at the top of the script:\nset -euo pipefail\n-e → stop at the first failing command\n-u → stop on an unset variable: \"./backup.sh: line 3: DB_NAME: unbound variable\"\n-o pipefail → the pipe fails if any stage fails\n\nI add two habits on top of that:\n✅ Quote variables: \"$OUT\", not $OUT. Unquoted, /srv/old builds splits into two words and rm gets two targets.\n✅ Run shellcheck backup.sh. It flags unquoted variables as SC2086 before they ever reach a server.\n\nThere's a gap you should know about. set -e doesn't fire for "
-},
-{
-"t": "23 Dec 13:03",
-"who": "sagar",
-"text": "[tapped button] approve:69"
-},
-{
-"t": "23 Dec 13:03",
-"who": "bot",
-"text": "✅ Scheduled:\n#69 Linux Shell Scripting Day 10 → Thu 24 Dec 13:00"
-},
-{
 "t": "23 Dec 17:02",
 "who": "bot",
 "text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-70-587106.jpg] 📝 Draft #70 · Driftwatch marathon memory rule"
@@ -598,5 +578,25 @@
 "t": "29 Dec 18:26",
 "who": "bot",
 "text": "🗓️ It Leadership · approve karo to Wed 30 Dec 09:00 ko jayega.\n\nDraft #78 · Morningoff after night fix\n\n2 things happen after a 3 AM fix: the problem goes away, and the next mistake starts.\nWhy that second one is on the rest of us, not them:\n\nPeople who have to ask usually don't. They log in at 9 still tired, and that's where the next mistake starts.\n\nIf you've already put this in your rotation policy, how did you word it?\n\n#OnCall #EngineeringManagement #Burnout\n\n🚀 Viral tip: Subah 9 AM IST pe post karo, weekday. First comment mein apna rule ek line mein likho, jaise 'Call after midnight = next morning off, no approval needed', taaki managers seedha agree ya disagree kar sakein."
+},
+{
+"t": "29 Dec 18:28",
+"who": "sagar",
+"text": "[tapped button] approve:77"
+},
+{
+"t": "29 Dec 18:28",
+"who": "bot",
+"text": "✅ Scheduled:\n#77 Offlinelicence Xbox sign-in prediction → Tue 29 Dec 21:00"
+},
+{
+"t": "29 Dec 18:28",
+"who": "sagar",
+"text": "[tapped button] post_now:76"
+},
+{
+"t": "29 Dec 18:28",
+"who": "bot",
+"text": "🚀 #76 abhi LinkedIn pe daal raha hoon..."
 }
 ]

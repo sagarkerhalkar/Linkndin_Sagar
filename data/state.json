@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569654,
+  "telegram_offset": 83569660,
   "next_id": 79,
   "topic_index": 41,
   "drafts": [
@@ -5145,9 +5145,9 @@
       "id": 76,
       "topic": "nexttoppers",
       "tag": "NEXT TOPPERS",
-      "status": "pending",
+      "status": "posted",
       "created": "2026-12-29T18:20+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-29",
       "feedback": [],
       "subject": "Firsthear Prashant marathon glitch",
       "headline": "4.48M views. Who hears first?",
@@ -5253,15 +5253,18 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 318784,
       "theme": "light",
-      "image": "data/images/post-76-318784.jpg"
+      "image": "data/images/post-76-318784.jpg",
+      "scheduled_time": "18:28",
+      "posted_urn": "urn:li:share:7543661799263571968",
+      "posted_at": "2026-12-29T18:28+05:30"
     },
     {
       "id": 77,
       "topic": "devops_news",
       "tag": "TECH NEWS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-29T18:24+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-29",
       "feedback": [],
       "subject": "Offlinelicence Xbox sign-in prediction",
       "headline": "Login went down. Owned games stopped too.",
@@ -5346,14 +5349,11 @@
         "length": "medium"
       },
       "lane": "it_news",
-      "reserved_slot": [
-        "2026-12-29",
-        "21:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 72301,
       "theme": "dark",
-      "image": "data/images/post-77-72301.jpg"
+      "image": "data/images/post-77-72301.jpg",
+      "scheduled_time": "21:00"
     },
     {
       "id": 78,
@@ -5479,7 +5479,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 58,
+      "approved": 59,
       "rejected": 26
     }
   },

@@ -5,6 +5,7 @@
 3. At 3 PM IST, publish the post approved for today to LinkedIn.
 Nothing is ever posted without your approval.
 """
+import contextlib
 import json
 import os
 from pathlib import Path
@@ -391,7 +392,7 @@ def series_draft(cfg, state, pos=None, slot=None):
         state["series_pos"] = pos + 1
     d = {"id": state["next_id"], "topic": "devops_tools", "tag": f"{name.upper()} · DAY {ep}", "status": "pending",
          "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data,
-         "style_v": cfg.get("series_style_version", 1), "format": "series", "image_style": "series", "series": {"name": name, "ep": ep, "total": total, "pos": pos}}
+         "format": "series", "image_style": "series", "series": {"name": name, "ep": ep, "total": total, "pos": pos}}
     if slot:
         d["reserved_slot"] = list(slot)
     state["next_id"] += 1
@@ -471,9 +472,10 @@ def keep_series_in_order(cfg, state):
     its slot moves to the next one and pushes the days behind it."""
     now = now_local(cfg)
     key = (now.date().isoformat(), now.strftime("%H:%M"))
-    prev = None
+    prev, moved = None, []
     for d in live_episodes(state):
         approved = d["status"] == "approved"
+        old_date = d.get("scheduled_date") if approved else (d.get("reserved_slot") or [None])[0]
         slot = slot_of(cfg, d) if approved and d.get("scheduled_date") else tuple(d.get("reserved_slot") or ())
         due_now = approved and prev is None and slot and slot <= key  # publish_due is about to send it
         if not due_now and (not slot or slot <= key or (prev and slot[0] <= prev[0])):
@@ -488,25 +490,19 @@ def keep_series_in_order(cfg, state):
                 d["scheduled_date"], d["scheduled_time"] = slot
             else:
                 d["reserved_slot"] = list(slot)
+        if old_date and slot[0] != old_date:
+            moved.append(f"{'✅' if approved else '⏳'} Day {d['series']['ep']} (#{d['id']}) → {nice_date(slot[0])} {slot[1]}")
         prev = slot
+    if moved:
+        save_state(state)
+        telegram.send_text("📅 Learning series ki sahi dates (✅ approved, ⏳ approve karna baaki):\n" + "\n".join(moved[:7])
+                           + (f"\n…aur baaki {len(moved) - 7} din, roz ek post isi order me." if len(moved) > 7 else ""))
 
 
 def draft_series_ahead(cfg, state):
     """Keep the next `series_ahead` episodes drafted, one per loop so that Telegram and posting stay responsive."""
     if state.get("paused") or not any(d.get("series") and d["status"] == "posted" for d in state["drafts"]):
         return
-    version = cfg.get("series_style_version", 1)
-    for d in live_episodes(state):  # drafts in an older style that he hasn't approved: write that day again
-        if d["status"] == "pending" and d.get("style_v", 1) != version:
-            d["status"] = "rejected"  # first, so that a tap can't approve it while the new one is written
-            try:
-                d["replaced_by"] = series_draft(cfg, state, pos=spos(d), slot=d.get("reserved_slot"))["id"]
-            except Exception:
-                d["status"] = "pending"
-                raise
-            finally:
-                save_state(state)
-            return
     first = series_next_pos(state)
     have = {spos(d): d for d in live_episodes(state)}
     for pos in range(first, min(first + cfg.get("series_ahead", 0), len(series_episodes(cfg)))):
@@ -1287,6 +1283,44 @@ def extract_when(cfg, text):
     return (day.isoformat() if day else ""), (hh or "")
 
 
+def closed_note(state, i):
+    """Why a tap on draft i does nothing any more, and which draft to use instead. "" while it is still open."""
+    d = find_draft(state, i)
+    if not d:
+        return f"#{i} nahi mila. 'list' bhejo to pending drafts dikhaunga."
+    if d["status"] == "posted":
+        return f"✅ #{i} pehle hi LinkedIn pe post ho chuka hai."
+    if d["status"] in ("pending", "approved"):
+        return ""
+    new = find_draft(state, newest_id(state, i))
+    if new is d and d.get("being_replaced"):
+        return f"⏳ #{i} aapne reject kiya tha. Uska naya version abhi ban raha hai, 2-3 min me aayega."
+    if not new or new is d or new["status"] == "rejected":
+        return f"#{i} reject ho chuka hai. 'list' bhejo to pending drafts dikhaunga."
+    now = {"pending": f"approval ka wait kar raha hai ('approve {new['id']}')", "approved": "approved hai", "posted": "post ho chuka hai"}
+    return f"#{i} purana version hai. Uski jagah naya #{new['id']} hai, jo {now[new['status']]}."
+
+
+def newest_id(state, i):
+    d = find_draft(state, i)
+    while d and d.get("replaced_by"):
+        i = d["replaced_by"]
+        d = find_draft(state, i)
+    return i
+
+
+@contextlib.contextmanager
+def taps_served(cfg, state):
+    """Handle Approve / Post now taps while Claude writes something new. Not for changes to an existing draft: that
+    must not be approved halfway through."""
+    before = writer.WHILE_WAITING["fn"]
+    writer.WHILE_WAITING["fn"] = lambda: quick_taps(cfg, state)
+    try:
+        yield
+    finally:
+        writer.WHILE_WAITING["fn"] = before
+
+
 def do_actions(cfg, state, actions, text):
     for a in actions:
         act, ids, ins = a["action"], a["ids"], a["instructions"]
@@ -1329,16 +1363,11 @@ def do_actions(cfg, state, actions, text):
                     continue
                 if d["status"] == "approved":
                     notes.append(f"✅ #{i} pehle se scheduled hai: {nice_date(d['scheduled_date'])} {d['scheduled_time']}")
-                elif d["status"] == "posted":
-                    notes.append(f"#{i} already LinkedIn pe post ho chuka hai.")
-                elif d["status"] == "rejected":
-                    nd = find_draft(state, d.get("replaced_by") or -1)
-                    if nd and nd["status"] == "pending":
-                        notes.append(f"#{i} purana version tha (reject hua). Naya version #{nd['id']} hai, "
-                                     f"usko approve karo: 'approve {nd['id']}'")
+                else:
+                    notes.append(closed_note(state, i))
+                    nd = next((x for x in drafts_with(state, "pending") if x["id"] == newest_id(state, i)), None)
+                    if nd and nd is not d:
                         send_draft(nd, note=f"👇 Ye #{i} ka naya version hai. ✅ Approve dabao.\n\n")
-                    else:
-                        notes.append(f"#{i} reject ho chuka hai. 'list' bhejo to pending drafts dikhaunga.")
             msg = ("✅ Scheduled:\n" + "\n".join(done) if done else "") + ("\n\n" if done and notes else "") + "\n".join(notes)
             telegram.send_text(msg or "Koi pending draft nahi mila. 'list' bhejo.")
         elif act == "series":
@@ -1388,8 +1417,8 @@ def do_actions(cfg, state, actions, text):
         elif act == "post_now":
             for i in ids:
                 d = find_draft(state, i)
-                if d and d["status"] == "posted":  # second tap: never post it twice
-                    telegram.send_text(f"✅ #{i} pehle hi LinkedIn pe post ho chuka hai.")
+                if closed_note(state, i):  # e.g. a second tap: never post it twice
+                    telegram.send_text(closed_note(state, i))
                 if d and d["status"] in ("pending", "approved"):
                     first = live_episodes(state)[0] if d.get("series") else d
                     if first is not d:  # posting a later day would drop the days before it
@@ -1417,31 +1446,45 @@ def do_actions(cfg, state, actions, text):
                 if d and d["status"] in ("pending", "approved"):
                     telegram.send_text(f"✏️ Draft #{i} change kar raha hoon...")
                     change_draft(cfg, state, d, ins or text)
+                else:
+                    telegram.send_text(closed_note(state, i))
         elif act == "image":
             for i in ids:
                 d = find_draft(state, i)
                 if d and d["status"] in ("pending", "approved"):
                     change_image(cfg, state, d, ins)
+                else:
+                    telegram.send_text(closed_note(state, i))
         elif act == "reject":
+            rejected = []
             for i in ids:
                 d = find_draft(state, i)
-                if d and d["status"] in ("pending", "approved"):
-                    d["status"] = "rejected"
-                    photos.feedback(state, d.get("photo"), "rejected")
-                    writer.update_learnings(f"He rejected a post about '{d['subject']}'. Reason (if any): {ins or 'none given'}")
-            telegram.send_text(f"🗑️ Rejected: {', '.join('#' + str(i) for i in ids)}. Naya draft bana raha hoon...")
-            for i in ids[:3]:  # reject = give me a different draft for that day
-                d = find_draft(state, i)
-                if not d or d["status"] != "rejected":
+                if closed_note(state, i):  # a second tap must not make a second new draft
+                    telegram.send_text(closed_note(state, i))
                     continue
+                if d["status"] == "approved" and d.get("scheduled_date"):  # the new version takes over its date
+                    d["reserved_slot"] = [d["scheduled_date"], d.get("scheduled_time") or cfg["post_time"]]
+                d["status"], d["scheduled_date"], d["being_replaced"] = "rejected", None, True
+                save_state(state)
+                rejected.append(i)
+            if not rejected:
+                continue
+            telegram.send_text(f"🗑️ Rejected: {', '.join('#' + str(i) for i in rejected)}. Naya draft bana raha hoon...")
+            for i in rejected:
+                d = find_draft(state, i)
+                photos.feedback(state, d.get("photo"), "rejected")
+                with taps_served(cfg, state):
+                    writer.update_learnings(f"He rejected a post about '{d['subject']}'. Reason (if any): {ins or 'none given'}")
+            for i in rejected[:3]:  # reject = give me a different draft for that day
+                d = find_draft(state, i)
                 try:
-                    if d.get("series"):
-                        nd = series_draft(cfg, state, pos=d["series"].get("pos", d["series"]["ep"] - 1),
-                                          slot=d.get("reserved_slot"))
-                    else:
-                        nd = new_draft(cfg, state, d.get("topic") if ins else "")
-                        if d.get("reserved_slot") and nd:
-                            nd["reserved_slot"] = d["reserved_slot"]
+                    with taps_served(cfg, state):
+                        if d.get("series"):
+                            nd = series_draft(cfg, state, pos=spos(d), slot=d.get("reserved_slot"))
+                        else:
+                            nd = new_draft(cfg, state, d.get("topic") if ins else "")
+                            if d.get("reserved_slot") and nd:
+                                nd["reserved_slot"] = d["reserved_slot"]
                     if nd:
                         d["replaced_by"] = nd["id"]
                     if nd and state.get("today_draft") == i:
@@ -1452,6 +1495,9 @@ def do_actions(cfg, state, actions, text):
                     raise
                 except Exception:
                     traceback.print_exc()
+                    telegram.send_text(f"⚠️ #{i} ki jagah naya draft nahi ban paya. 'next draft' likho to dobara banaunga.")
+                finally:
+                    d.pop("being_replaced", None)
         elif act == "unschedule":
             for i in ids:
                 d = find_draft(state, i)
@@ -1519,6 +1565,8 @@ def handle_tap(cfg, state, upd):
 
 def process_telegram(cfg, state):
     for upd in telegram.get_updates(state["telegram_offset"]):
+        if upd["update_id"] < state["telegram_offset"]:
+            continue  # already handled by quick_taps while an earlier one in this list was being worked on
         if upd.get("callback_query"):
             handle_tap(cfg, state, upd)
             continue

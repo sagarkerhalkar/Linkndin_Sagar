@@ -63,7 +63,7 @@ class ClaudeUnavailableTest(unittest.TestCase):
             self.addCleanup(p.stop)
 
     def say(self, text):
-        self.updates.append({"update_id": 1, "message": {"chat": {"id": 1, "type": "private"}, "text": text}})
+        self.updates.append({"update_id": self.state["telegram_offset"] + 1, "message": {"chat": {"id": 1, "type": "private"}, "text": text}})
 
     def draft(self, i):
         return main.find_draft(self.state, i)
@@ -88,7 +88,7 @@ class ClaudeUnavailableTest(unittest.TestCase):
             with self.subTest(how):
                 self.draft(3).update(status="pending", scheduled_date=None)
                 if how == "button":
-                    self.updates.append({"update_id": 1, "callback_query": {"id": "c", "from": {"id": 1}, "data": "approve:3"}})
+                    self.updates.append({"update_id": self.state["telegram_offset"] + 1, "callback_query": {"id": "c", "from": {"id": 1}, "data": "approve:3"}})
                 else:
                     self.say("Approve 3")
                 telegram.CHAT["id"] = "1"
@@ -97,7 +97,7 @@ class ClaudeUnavailableTest(unittest.TestCase):
                 self.assertFalse([s for s in self.sent if "Error" in s])
 
     def test_reject_stands_and_explains_missing_new_draft(self):
-        self.updates.append({"update_id": 1, "callback_query": {"id": "c", "from": {"id": 1}, "data": "reject:3"}})
+        self.updates.append({"update_id": self.state["telegram_offset"] + 1, "callback_query": {"id": "c", "from": {"id": 1}, "data": "reject:3"}})
         telegram.CHAT["id"] = "1"
         main.process_telegram(self.cfg, self.state)
         self.assertEqual(self.draft(3)["status"], "rejected")

@@ -114,8 +114,8 @@ VISUAL_SPECS = {
             'The post text sets up the question in simple words, does NOT give away the answer, and ends by asking '
             'people to vote and comment why',
     "numbers": 'a full-colour swipe PDF with one giant number per slide: {"type":"numbers","title":"max 6 characters, e.g. '
-               '2026","subtitle":"max 8 words","slides":[{"tag":"area, max 2 words","big":"a REAL number with its unit, max '
-               '9 characters","title":"what it is, max 9 words, reads on from the number","text":"one or two plain '
+               '2026","subtitle":"max 8 words","slides":[{"tag":"area, max 2 words","big":"a REAL number with its unit, or '
+               'one strong word, max 9 characters","title":"what it is, max 9 words, reads on from the number","text":"one or two plain '
                'sentences, max 28 words","source":"who says so, when"}] x6-8,"question":"max 6 words, about the numbers"}',
     "new_year": 'an animated New Year greeting: {"type":"new_year","year":the new year,"greetings":["Happy New Year" and the '
                 'same wish in 7 other languages, only Latin or Devanagari letters],"title":"who it is for, max 7 words",'
@@ -768,22 +768,21 @@ def editor_check(text, recent_texts):
     return {"score": int(r.get("score", 10)), "fix": r.get("fix", "")}
 
 
-SERIES_STYLES = [  # (name, how, may use web search for a real fact)
-    ("everyday situation", "Start from a moment everyone at work knows (a demo that fails, a file overwritten, a new "
-     "joiner waiting for access) and show how this topic solves it, with ONE everyday comparison carried through.", False),
-    ("spot the mistake", "Show one short, realistic command, setting or habit with a mistake in it and challenge the reader "
-     "to find it before they scroll. Then the answer, why people fall for it, and the safe way.", False),
-    ("real story behind it", "Use web search to find ONE real, public incident or company case where exactly this topic "
-     "mattered. Tell it as a short story in plain words (what people saw, what was behind it, what would have helped) and "
-     "put the URL in sources. If you can't find a real one, use the everyday-situation style instead.", True),
-    ("this or that", "Two honest options people really argue about for this topic. One plain line for when each wins, then "
-     "his pick and why. Make it easy to take a side.", False),
-    ("what AI changes", "What AI assistants and agents change about this topic today, and what a person must still "
-     "understand and check. Use web search for one real, current fact and put the URL in sources. No hype, no fear.", True),
-    ("myth everyone repeats", "One popular belief about this topic, quoted, that is wrong or half true. Show the proof "
-     "with one tiny demo, then what to believe instead.", False),
-    ("the interview question", "One question on this topic that sounds easy and trips people up. Give the answer most "
-     "people say, then the answer that gets the job, in plain words with one proof.", False),
+SERIES_STYLES = [  # (name, how the day's real story is told, may search the web: always, every day starts from a real story)
+    ("the story", "Tell the real case like a short thriller in plain words: what people saw, what was behind it, the one "
+     "thing that would have stopped it. The lesson is that one thing.", True),
+    ("spot the mistake", "Show the one small mistake at the heart of the real case (a setting, a line, a habit) and "
+     "challenge the reader to see it before you explain. Then why smart people miss it, and the safe way.", True),
+    ("the number", "Lead with the most surprising real number from the case. Explain in everyday words how it got that big, "
+     "and the one habit that keeps it small.", True),
+    ("this or that", "The case split opinions. Give two honest sides that people really argue about, one plain line for when "
+     "each wins, then his pick and why. Make it easy to take a side.", True),
+    ("what AI changes", "What AI agents change about this topic right now, shown through one real, current event, and what a "
+     "person must still understand and check. No hype, no fear.", True),
+    ("myth it broke", "One popular belief that this case proved wrong or half true. Quote the belief, show what really "
+     "happened, then what to believe instead.", True),
+    ("how the big ones do it", "How one company the whole world knows really does this, from its own engineering post or "
+     "report. The one part a small team can copy tomorrow.", True),
 ]
 
 SERIES_REFERENCE = Path(__file__).resolve().parent.parent / "assets" / "series" / "reference-trending.md"
@@ -802,13 +801,19 @@ def place_series_label(text, label):
 
 
 def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, today, change_request=None,
-                      previous=None, style_index=0, avoid_texts=None, visual="table"):
+                      previous=None, style_index=0, avoid_texts=None, visual="table", stories=None, used=None,
+                      editor_note=""):
     """One episode of his learning series. Here teaching IS the point (he asked for it)."""
     style_name, style_how, search = SERIES_STYLES[style_index % len(SERIES_STYLES)]
     label = f"{series_name} · Day {ep}/{total}"
     parts = [
         f"Today is {today}. Write Day {ep} of {total} of his LinkedIn learning series \"{series_name}\".",
         f"This episode's topic (stay exactly on it): {topic}.",
+        "START FROM A REAL STORY. Use web search to find ONE real event, incident, launch or company case that people around "
+        "the WORLD know or felt, and where exactly this topic mattered. The newer the better: first the last few weeks, "
+        "then the last 12 months; go further back only for a truly famous case. It must fit the topic honestly, so that the "
+        "lesson explains the story and the story proves the lesson. Open the source, check every name, date and number, "
+        "and put the URL in sources. Say when it happened. Never stretch or invent one.",
         f"STYLE for this version: {style_name}. {style_how}",
         "He wants this series in a TRENDING style that everyone takes an interest in, not like the old command-list "
         "posts. So: a post people enjoy even if they never use the tool, and that still teaches ONE useful thing "
@@ -818,12 +823,23 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         "(with exactly what it prints), and only if it helps. Explain any technical term in the same sentence. "
         "Simple everyday words, short lines, 110-180 words. One clear view of his own. It must stand alone: no recap, no "
         "'yesterday', no 'in this series'. No cheerleading, no engagement bait, no invented incident, person or number: "
-        "describe a common situation as common, never as something that happened to him.",
+        "never as something that happened to him.",
+        "THE FIRST LINE DECIDES EVERYTHING. It is the most striking true fact of the story, short and concrete: what "
+        "happened to people, how many, how fast. A company everyone knows may be named. If a stranger in Brazil or Japan "
+        "would scroll past it, write a stronger one. The last line asks one question about the reader, answerable in a few words.",
         "Do NOT write the series name or day number in the post; it is added automatically above the hashtags.",
         "3-4 focused hashtags on the last line.",
         "For the image: headline = the hook idea in max 6 everyday words (not the tool name alone); subline = the one thing "
         "they will learn; cards = 6 short plain points from this post; points = the 3 strongest. Every command must be correct.",
     ]
+    if stories:
+        parts.append("Trending worldwide right now. Use one ONLY if it truly fits this topic, otherwise search for a better "
+                     "one:\n- " + "\n- ".join(stories))
+    if used:
+        parts.append("Stories and openings he already used; pick a different one:\n- " + "\n- ".join(used))
+    if editor_note:
+        parts.append("A tough editor read your last version and says what keeps it from winning. Fix exactly this, and use a "
+                     "stronger story if that is the problem: " + editor_note)
     parts += _content_rules(skip_body=True)
     if SERIES_REFERENCE.exists():
         parts.append("The feel he wants (match the tone and simplicity for THIS episode; never copy its story, comparison or "
@@ -840,7 +856,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
                      f"3 seconds by anyone), about the SAME one idea as this post; every command must be correct: "
                      f"{visual_spec(visual)}")
     parts.append(POST_SCHEMA_HINT)
-    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 4}] if search else None
+    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 8}] if search else None
     text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}], tools=tools)
     m = re.search(r"<post_json>(.*?)</post_json>", text, re.S)
     data = parse_json_obj(m.group(1) if m else text)
@@ -862,6 +878,18 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
     data.setdefault("cards", [])
     data["series_style"] = style_name
     return data
+
+
+def winning_check(text):
+    """Would strangers around the world stop for this series post? Returns {"score", "fix"} like editor_check."""
+    return parse_json_obj(_call(
+        "You decide which LinkedIn posts deserve to go out. You are hard to please and specific.",
+        [{"role": "user", "content": "Score this learning post from 1 to 10 for a worldwide audience.\n\n" + text +
+          "\n\n10 = a stranger in any country stops at line 1, feels it touches their own work, learns one true thing, and "
+          "wants to answer. 5 = correct but ordinary. Take points off for: a first line without a striking real fact, no real "
+          "story of worldwide interest, a story that doesn't really match the lesson, more than one idea, jargon, a "
+          "lecture, a question nobody would answer. In fix, say in at most 3 sentences exactly what to change (empty if 8 or more)."}],
+        max_tokens=2000, effort="medium", output_format={"type": "json_schema", "schema": EDITOR_SCHEMA}))
 
 
 def similarity(a, b):

@@ -29,13 +29,15 @@ He gave all of this feedback himself, over many messages. Never forget any of it
 - Creator format: a strong hook, a scannable list (✅ or 1️⃣ 2️⃣ 3️⃣), one punchy line, ONE specific question,
   then 3-5 focused hashtags (no generic #Technology #Innovation).
 
-## Learning series in a trending style (29 Dec 2026: "everyone takes interest, not like the old posts")
+## Learning series: winning posts (29 Dec 2026: "I want winning posts", "global", "trending")
 This replaces every older rule and learning about how series posts look or how deep they go.
-- One idea per day that anyone at work can relate to, and one useful thing learned. Not a list of commands.
-- The first 2 lines are an everyday situation, a mistake to spot, a myth or a debate: no tool name, no command.
+- Every day starts from ONE real, checked story that people around the world know or felt, as new as possible, and
+  teaches the one thing that explains it. The story and the topic must truly belong together.
+- First line: the most striking true fact of the story, short and concrete. No command, no setting, no jargon.
+- One idea and one useful thing learned. Written for readers in any country, not only India.
 - Same day order and same topic as planned; "Day N/33" goes just above the hashtags, never in the first line.
 - At least every second day is a poll, quiz, animation or swipe post: his interactive posts were shown to more people.
-- A rejected day comes back as a NEW version: new situation, new structure, new image.
+- A rejected day comes back as a NEW version: new story, new structure, new image.
 
 ## Reach first (29 Dec 2026: "involve more people, impressions are more important than likes")
 For leadership, news and Next Toppers posts. The learning series has its own section above. Where this section and the general

@@ -21,10 +21,10 @@ class SeriesStyleTest(unittest.TestCase):
         texts = [f"word{i} alone{i}\n\n📘 DevOps from Zero · Day {i}/33\n\n#Git" for i in range(1, 6)]
         self.assertEqual(content.repeated_phrases(texts), content.ALWAYS_BANNED)
 
-    def test_every_style_writes_a_labelled_post_and_only_fact_styles_search(self):
+    def test_every_style_starts_from_a_real_story_and_searches(self):
         writer.init(load_config())
         draft = {"subject": "s", "headline": "h", "text": "Everyday line.\n\nBody.\n\nQuestion?\n\n#DevOps #Git #SRE"}
-        for i, (name, _, search) in enumerate(writer.SERIES_STYLES):
+        for i, (name, _, _) in enumerate(writer.SERIES_STYLES):
             calls = []
 
             def call(system, messages, tools=None, **k):
@@ -33,11 +33,31 @@ class SeriesStyleTest(unittest.TestCase):
             with mock.patch.object(writer, "_call", call), mock.patch.object(writer, "polish", lambda t: t), \
                     mock.patch.object(writer, "viral_hook", lambda t: t):
                 got = writer.write_series_post("DevOps from Zero", 3, 33, "Git hosting", "a", "b", "2026-12-29",
-                                               style_index=i, visual=None)
+                                               style_index=i, visual=None, stories=["A world story"])
             self.assertIn(name, calls[0][0])
-            self.assertEqual(bool(calls[0][1]), search)
+            self.assertTrue(calls[0][1])
+            self.assertIn("START FROM A REAL STORY", calls[0][0])
+            self.assertIn("A world story", calls[0][0])
             self.assertTrue(got["text"].startswith("Everyday line."))
             self.assertEqual(got["text"].count("Day 3/33"), 1)
+
+    def test_weak_post_is_written_again_and_the_better_one_kept(self):
+        cfg = load_config()
+        writer.init(cfg)
+        for scores, want in (([9], "v1"), ([5, 8], "v2"), ([6, 4], "v1")):
+            made, left = [], list(scores)
+
+            def write(*a, **k):
+                made.append(k)
+                return {"text": f"v{len(made)}"}
+            state = {"drafts": [], "trends": {"date": "2999-01-01", "items": [
+                {"area": "cloud", "story": "Big story", "date": "2026-12-29", "source": "https://x.y"}]}}
+            with mock.patch.object(writer, "write_series_post", write), mock.patch.object(main, "fresh_content", lambda *a, **k: None), \
+                    mock.patch.object(writer, "winning_check", lambda t: {"score": left.pop(0), "fix": "Stronger story"}):
+                got = main.write_episode(cfg, state, 15)
+            self.assertEqual(got["text"], want)
+            self.assertIn("Big story", made[0]["stories"][0])
+            self.assertEqual(len(made), len(scores))
 
 
 if __name__ == "__main__":

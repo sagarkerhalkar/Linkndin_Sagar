@@ -1,0 +1,21 @@
+{
+ "subject": "Promises IT people break",
+ "headline": "Which IT promise breaks first?",
+ "subline": "",
+ "points": [],
+ "sources": [],
+ "viral_tip": "",
+ "text": "Every IT person makes the same promises on 1 January.\nBy the second week, most of them are a ticket nobody opens.\n\n📝 \"This year I'll document everything.\"\nUntil the first urgent call. Then it lives in one person's head again.\n\n🚫 \"No big changes on a Friday.\"\nUntil somebody says the five dangerous words: \"It's just a small change.\"\n\n📧 \"I'll keep my inbox at zero.\"\nUntil the first Monday.\n\n🔄 \"I'll install updates on time.\"\nUntil the laptop asks in the middle of a meeting, and \"Remind me tomorrow\" wins again.\n\nMy view: one small promise kept is worth more than ten big ones. Pick the one that helps the next person, not only you.\n\nWhich promise breaks first? Vote honestly, and tell me the one you're making for 2027.\n\n#NewYear2027 #ITLife #SysAdmin #WorkCulture",
+ "visual": {
+  "type": "poll",
+  "label": "New Year in IT",
+  "question": "Which IT New Year promise breaks first?",
+  "options": [
+   "I'll document everything",
+   "No big changes on a Friday",
+   "I'll keep my inbox at zero",
+   "I'll install updates on time"
+  ],
+  "subtitle": "Vote honestly"
+ }
+}

@@ -458,6 +458,9 @@ def keep_series_in_order(cfg, state):
                 d["scheduled_date"], d["scheduled_time"] = slot
             else:
                 d["reserved_slot"] = list(slot)
+        elif not approved:  # an earlier day went out early ("Post now"): move up, so that no day stays empty
+            slot = min(slot, next_series_slot(cfg, state, after=prev))
+            d["reserved_slot"] = list(slot)
         prev = slot
 
 

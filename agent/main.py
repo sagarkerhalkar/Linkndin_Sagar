@@ -458,9 +458,12 @@ def keep_series_in_order(cfg, state):
                 d["scheduled_date"], d["scheduled_time"] = slot
             else:
                 d["reserved_slot"] = list(slot)
-        elif not approved:  # an earlier day went out early ("Post now"): move up, so that no day stays empty
-            slot = min(slot, next_series_slot(cfg, state, after=prev))
-            d["reserved_slot"] = list(slot)
+        elif not due_now and not d.get("own_date"):  # an earlier day went out early ("Post now"): move up, no empty day
+            slot = min(tuple(slot), next_series_slot(cfg, state, after=prev))
+            if approved:
+                d["scheduled_date"], d["scheduled_time"] = slot
+            else:
+                d["reserved_slot"] = list(slot)
         prev = slot
 
 
@@ -1279,6 +1282,7 @@ def do_actions(cfg, state, actions, text):
                         for t in [a.get("time") or cfg["post_time"], cfg["post_time"], "10:00", "12:00", "18:00", "21:00"]:
                             if t and (a["date"], t) not in taken:
                                 d["scheduled_date"], d["scheduled_time"] = a["date"], t
+                                d["own_date"] = True  # he chose this date himself: never move it up
                                 d.pop("reserved_slot", None)
                                 break
                         else:

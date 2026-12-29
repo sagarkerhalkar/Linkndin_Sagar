@@ -49,6 +49,12 @@ style advice differ, this section wins.
   with a source or facts Sagar gave. These got the most likes so far.
 - Never beg for likes, comments, tags or reposts. Never invent a story to get a reaction.
 
+## What reached the most people so far (his LinkedIn analytics, December 2026; small sample, keep testing)
+- Polls, quizzes, animations and swipe posts were shown to more people than plain image cards.
+- An honest, undecided work dilemma told plainly reached far more people than any lesson. (View, not an invented event.)
+- Posts about Next Toppers people did well; leadership advice and posts opening on a security advisory did worst.
+- Most viewers are not his followers: the first line must make sense to a stranger.
+
 ## Trending and involving (29 Dec 2026)
 - News posts start from what people are talking about now: DevOps, cloud (AWS, Azure, GCP), AI, AI agents,
   networking, IT hardware, security and Next Toppers. Never the same theme or story again soon.

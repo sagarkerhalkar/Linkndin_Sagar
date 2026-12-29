@@ -142,12 +142,57 @@ class ButtonsTest(unittest.TestCase):
             evening = remind_at(29, 20)
             self.assertEqual([i for i, _ in evening], [d3["id"]])  # once, and only tomorrow's day
             self.assertIn("Day 3 kal 13:00", evening[0][1])
-            morning = remind_at(30, 10)
-            self.assertIn("Day 3 aaj 13:00", morning[0][1])
-            main.do_actions(self.cfg, self.state, [{"action": "approve", "ids": [d3["id"]], "instructions": ""}], "")
-            self.assertEqual(remind_at(30, 12), [])  # approved: no more reminders
-            self.assertEqual([i for i, _ in remind_at(30, 18)], [d4["id"]])
+            self.assertEqual(remind_at(30, 10), [])  # the day itself is covered by approval_notices
         self.assertEqual(self.posted, [])
+
+    def test_every_unapproved_post_gets_one_warning_and_one_skip_notice(self):
+        news = {"id": 60, "status": "pending", "topic": "t", "subject": "internal", "headline": "News title", "text": "x",
+                "feedback": [], "created": "2026-12-30T08:05+05:30", "scheduled_date": None, "reserved_slot": ["2026-12-30", "18:00"]}
+        ok = {**news, "id": 61, "status": "approved", "scheduled_date": "2026-12-30", "scheduled_time": "18:00"}
+        self.state["drafts"] += [news, ok]
+        notes = []
+        with mock.patch.object(main, "send_draft", lambda d, note="", **k: notes.append((d["id"], note))):
+            for hour, minute in ((16, 59), (17, 0), (17, 30), (18, 0), (18, 1), (22, 0)):
+                self.now = self.now.replace(day=30, hour=hour, minute=minute)
+                main.approval_notices(self.cfg, self.state)
+        self.assertEqual([i for i, _ in notes], [60, 60])
+        self.assertIn("abhi approve nahi hua: News title", notes[0][1])
+        self.assertIn("nahi gaya", notes[1][1])
+        self.assertEqual(self.posted, [])
+
+    def test_a_skipped_series_day_is_told_before_it_moves(self):
+        self.loop()
+        d3 = self.day(3)
+        self.now = self.now.replace(day=30, hour=13, minute=0)
+        notes = []
+        with mock.patch.object(main, "send_draft", lambda d, note="", **k: notes.append(note)):
+            main.quick_taps(self.cfg, self.state)
+        self.assertIn("13:00 baje nahi gaya", notes[0])
+        self.assertEqual(d3["reserved_slot"][0], "2026-12-31")
+
+    def message(self, text):
+        self.n += 1
+        self.updates.append({"update_id": self.n, "message": {"chat": {"id": 1, "type": "private"}, **({"text": text} if text else {})}})
+        main.process_telegram(self.cfg, self.state)
+
+    def test_every_message_is_answered(self):
+        act = {"ids": [], "instructions": "", "count": 0, "days": 0, "start_offset": 0, "date": "", "time": ""}
+        with mock.patch.object(main.photos, "add_photo", lambda *a: None), \
+                mock.patch.object(writer, "parse_command", return_value=[{**act, "action": "list", "date": "2026-12-31"}]) as parse:
+            self.message("Cal ke kaun kaun se post hai")
+            self.assertIn("Thu 31 Dec", self.sent[-1])
+            self.assertNotIn("Wed 30 Dec", self.sent[-1])
+            parse.return_value = []
+            self.message("asdf")
+            self.assertIn("samajh nahi paya", self.sent[-1])
+            self.message("")  # a voice message or a sticker
+            self.assertIn("sirf text", self.sent[-1])
+
+    def test_message_during_writing_is_acknowledged_once(self):
+        self.updates.append({"update_id": 5, "message": {"chat": {"id": 1, "type": "private"}, "text": "hello"}})
+        main.quick_taps(self.cfg, self.state)
+        main.quick_taps(self.cfg, self.state)
+        self.assertEqual(sum("Message mil gaya" in s for s in self.sent), 1)
 
     def test_broken_connection_while_publishing_never_posts_twice(self):
         self.loop()

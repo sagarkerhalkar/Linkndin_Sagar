@@ -172,27 +172,25 @@ def clean_old_cards(cfg, state, per_loop=40, reach=1500):
 
 
 def post_label(d):
-    sr = d.get("series")
-    return f"🎓 {sr['name'].split(' from')[0]} Day {sr['ep']}" if sr else d["subject"]
+    """A name he recognises: the headline on the picture, not our internal subject."""
+    sr, title = d.get("series"), d.get("headline") or d["subject"]
+    return f"🎓 {sr['name'].split(' from')[0]} Day {sr['ep']}: {title}" if sr else title
 
 
-def send_summary(cfg, state):
-    """One message: what went out today and what comes next, day by day."""
-    from datetime import timedelta
+def coming_plan(cfg, state, also=()):
+    """{date: [(time, what)]} of everything still to come, with what is planned but not written yet for the next two
+    days and the dates in `also`."""
+    from datetime import date, timedelta
     now = now_local(cfg)
     today = now.date().isoformat()
-    out = sorted((d for d in drafts_with(state, "posted") if (d.get("posted_at") or "")[:10] == today), key=lambda d: d["posted_at"])
-    lines = [f"📋 Aaj ka hisaab, {nice_date(today)}", "", "🚀 Aaj post ho gaya:"]
-    lines += [f"• {d['posted_at'][11:16]} {post_label(d)}" for d in out] or ["• Abhi kuch nahi"]
     plan = {}
     for d in drafts_with(state, "pending", "approved"):
         slot = slot_of(cfg, d) if d["status"] == "approved" and d.get("scheduled_date") else tuple(d.get("reserved_slot") or ())
         if slot and slot[0] >= today:
             plan.setdefault(slot[0], []).append(
                 (slot[1], post_label(d) + (" ✅ approved" if d["status"] == "approved" else f" ⏳ aapke Approve ka wait (#{d['id']})"), d))
-    for n in (1, 2):  # what is planned but not written yet
-        day = now.date() + timedelta(days=n)
-        iso = day.isoformat()
+    for iso in sorted({(now.date() + timedelta(days=n)).isoformat() for n in (1, 2)} | {x for x in also if x > today}):
+        day = date.fromisoformat(iso)
         have = plan.setdefault(iso, [])
         if not any(d.get("series") for _, _, d in have):
             have.append((cfg.get("series_time", "13:00"), "🎓 Learning series 📝 draft ek din pehle aayega", {}))
@@ -204,11 +202,36 @@ def send_summary(cfg, state):
         for key, name, item, _ in special_posts(day):
             if not any(d.get("special") == key for _, _, d in have):
                 have.append((item["time"], f"🎉 {name} 📝 draft ek din pehle aayega", {}))
-    lines += ["", "📅 Aage ye aayega:"]
-    for iso in sorted(plan):
-        if plan[iso]:
-            lines += [f"{nice_date(iso)}"] + [f"• {t} {what}" for t, what, _ in sorted(plan[iso], key=lambda x: x[0])]
-    telegram.send_text("\n".join(lines))
+    return {iso: [(t, what) for t, what, _ in sorted(plan[iso], key=lambda x: x[0])] for iso in sorted(plan)}
+
+
+def posted_lines(state, iso):
+    out = sorted((d for d in drafts_with(state, "posted") if (d.get("posted_at") or "")[:10] == iso), key=lambda d: d["posted_at"])
+    return [f"• {d['posted_at'][11:16]} {post_label(d)}" for d in out]
+
+
+def day_line(iso, items):
+    """"Wed 30 Dec: 2 approved, 1 baaki", because he wants to see how many are approved for each day."""
+    n = sum(what.endswith("✅ approved") for _, what in items)
+    return f"{nice_date(iso)}: {n} approved" + (f", {len(items) - n} baaki" if len(items) > n else "")
+
+
+def plan_text(cfg, state, day=""):
+    """The answer to "kal kaun se post hain": that day only, or everything that is coming."""
+    plan = coming_plan(cfg, state, also=[day] if day else [])
+    if not day:
+        return "\n".join(["📅 Aage ye aayega:"] + [x for iso in plan if plan[iso] for x in
+                                                   [day_line(iso, plan[iso])] + [f"• {t} {what}" for t, what in plan[iso]]])
+    done, todo = posted_lines(state, day), [f"• {t} {what}" for t, what in plan.get(day, [])]
+    return "\n".join(["📅 " + (day_line(day, plan[day]) if plan.get(day) else nice_date(day))] + ([*done, "(ye post ho chuke)"] if done else []) + todo
+                     + ([] if done or todo else ["• Is din ke liye koi post nahi hai"]))
+
+
+def send_summary(cfg, state):
+    """One message: what went out today and what comes next, day by day."""
+    today = now_local(cfg).date().isoformat()
+    telegram.send_text("\n".join([f"📋 Aaj ka hisaab, {nice_date(today)}", "", "🚀 Aaj post ho gaya:"]
+                                 + (posted_lines(state, today) or ["• Abhi kuch nahi"]) + ["", plan_text(cfg, state)]))
 
 
 def daily_summary(cfg, state):
@@ -1564,12 +1587,16 @@ def handle_message(cfg, state, msg):
         return
     text = (msg.get("text") or msg.get("caption") or "").strip()
     if not text:
+        telegram.send_text("🙏 Abhi main sirf text, photo aur buttons samajhta hoon. Jo chahiye wo likh kar bhejo.")
         return
     if text.lower() in ("/start", "/help", "help"):
         telegram.send_text(HELP)
         return
     telegram.log("sagar", text)
-    telegram.send_text("👍 Samajh raha hoon...")
+    if state.get("told_wait"):
+        state.pop("told_wait")
+    else:
+        telegram.send_text("👍 Samajh raha hoon...")
     state["his_messages"] = (state.get("his_messages") or [])[-49:] + [text[:500]]
     if state.get("awaiting_edit"):
         i = state.pop("awaiting_edit")
@@ -1582,7 +1609,7 @@ def handle_message(cfg, state, msg):
     cur = current_draft(cfg, state)
     last = cur["id"] if cur else max((d["id"] for d in pend + sched), default=None)
     try:
-        actions = writer.parse_command(text, pend, sched, last)
+        actions = writer.parse_command(text, pend, sched, last, plan_text(cfg, state))
     except writer.ClaudeUnavailable:
         actions = simple_command(text, last)  # approving must work even without Claude
         if not actions:
@@ -1594,6 +1621,12 @@ def handle_message(cfg, state, msg):
             a["time"] = a.get("time") or t_ or ""
         elif a["action"] == "approve" and t_ and not a.get("time"):
             a["time"] = t_
+        elif a["action"] == "list" and not a.get("date"):
+            a["date"] = d_
+    if not actions:
+        telegram.send_text("🤔 Ye main samajh nahi paya. Thoda alag tarike se likho, jaise 'kal ke post dikhao', 'approve 78' ya "
+                           "'78 chhota karo'. Saare commands ke liye 'help' likho.")
+        return
     u = actions[0].get("_understood") if actions else ""
     if u and not any(a["action"] in ("chat", "help", "list") for a in actions):
         telegram.send_text(f"🧠 Samjha: {u}")
@@ -1877,7 +1910,8 @@ def do_actions(cfg, state, actions, text):
             for _ in range(max(0, min(missing, 6))):
                 new_draft(cfg, state)
         elif act == "list":
-            telegram.send_text(queue_text(state))
+            day = a.get("date") or ""
+            telegram.send_text(plan_text(cfg, state, day if len(day) == 10 and day >= "2026" else ""))
         elif act == "help":
             telegram.send_text(HELP)
         else:
@@ -1891,8 +1925,13 @@ def quick_taps(cfg, state):
     for upd in telegram.get_updates(state["telegram_offset"]):
         cb = upd.get("callback_query")
         if not cb or cb.get("data", "").partition(":")[0] not in ("approve", "post_now", "reject", "edit", "status"):
+            msg = upd.get("message") or {}
+            if msg.get("text") and str(msg["chat"]["id"]) == telegram.CHAT["id"] and state.get("told_wait") != upd["update_id"]:
+                state["told_wait"] = upd["update_id"]
+                telegram.send_text("👍 Message mil gaya. Abhi ek draft likh raha hoon, uske baad 2-3 minute me jawab deta hoon.")
             break
         handle_tap(cfg, state, upd)
+    approval_notices(cfg, state)
     keep_series_in_order(cfg, state)
     publish_due(cfg, state)
 
@@ -2187,11 +2226,40 @@ def publish_due(cfg, state, only=None):
                                f"30 min baad dobara try karunga.")
 
 
-REMIND_HOURS = [10, 12, 16, 18, 20]
+REMIND_HOURS = [19]  # the evening before; approval_notices covers the day itself
+
+
+def approval_notices(cfg, state):
+    """For every post: one notice an hour before its time if it isn't approved yet, and one if it did not go out."""
+    from datetime import datetime, timedelta
+    if state.get("paused"):
+        return
+    now = now_local(cfg)
+    for d in drafts_with(state, "pending"):
+        slot = d.get("reserved_slot")
+        if not slot or not slot[0] or d["id"] == BUSY["id"]:
+            continue
+        key = f"{slot[0]}T{slot[1]}"
+        at = datetime.fromisoformat(key).replace(tzinfo=now.tzinfo)
+        name = post_label(d)
+        if at <= now < at + timedelta(hours=12):
+            if d.get("skip_told") == key or d.get("created", "")[:16] >= key:
+                continue
+            d["skip_told"] = key
+            save_state(state)
+            later = "agle din isi time" if d.get("series") else "agle khaali time pe"
+            send_draft(d, note=f"⏭️ Ye post {slot[1]} baje nahi gaya, kyunki approve nahi hua tha: {name}\n"
+                               f"✅ Approve = {later} jayega. 🚀 Post now = abhi jayega.\n\n")
+        elif at - timedelta(hours=1) <= now < at and d.get("warned") != key:
+            d["warned"] = key
+            save_state(state)
+            if d.get("created", "")[:16] < (at - timedelta(hours=2)).isoformat()[:16]:  # else its card has only just arrived
+                send_draft(d, note=f"⏰ {slot[1]} baje jana hai aur abhi approve nahi hua: {name}\n"
+                                   "Approve nahi kiya to ye post nahi jayega.\n\n")
 
 
 def remind(cfg, state):
-    """A post must go out every day: until today's post is approved, keep asking (every 2 hours)."""
+    """Every evening: tomorrow's posts that he hasn't approved yet."""
     now = now_local(cfg)
     today = now.date().isoformat()
     if state.get("paused"):
@@ -2206,17 +2274,16 @@ def remind(cfg, state):
     # every daily slot (leadership, series, news) whose draft is still waiting gets re-sent until he approves it
     tomorrow = (now.date() + __import__("datetime").timedelta(days=1)).isoformat()
     waiting = [x for x in drafts_with(state, "pending") if (x.get("reserved_slot") or [""])[0] and
-               (x.get("reserved_slot") or [""])[0] <= (tomorrow if now.hour >= 18 else today)]
+               (x.get("reserved_slot") or [""])[0] <= tomorrow]
     if waiting:
         save_state(state)
-        n = len(state["reminders"][today])
         # the learning series first: he wants to be asked the day before each episode
         for x in sorted(waiting, key=lambda x: (not x.get("series"), tuple(x["reserved_slot"])))[:4]:
             sr = x.get("series")
             when = "kal" if x["reserved_slot"][0] == tomorrow else "aaj"
             what = f"🎓 Learning series Day {sr['ep']} {when} {x['reserved_slot'][1]} baje jana hai, abhi approve nahi hua" if sr \
                 else "ye draft abhi approve nahi hua"
-            send_draft(x, note=f"⏰ Reminder {n}: {what} "
+            send_draft(x, note=f"⏰ Reminder: {what} "
                                f"({nice_date(x['reserved_slot'][0])} {x['reserved_slot'][1]} slot). "
                                "✅ Approve = post hoga, ✏️ Change = isi ko better, ❌ Reject = naya draft.\n\n")
         return
@@ -2278,6 +2345,7 @@ def run():
     if not telegram.CHAT["id"]:
         print("Waiting for you to send 'hi' to the Telegram bot.")
         return
+    step(approval_notices, cfg, state)
     step(keep_series_in_order, cfg, state)
     step(publish_due, cfg, state)
     step(remind, cfg, state)

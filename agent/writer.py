@@ -224,6 +224,32 @@ def _call(system, messages, tools=None, max_tokens=16000, effort="high", output_
     return _call_api(system, messages, tools, max_tokens, effort, output_format)
 
 
+WHILE_WAITING = {"fn": None}  # called every few seconds while Claude writes, so button taps don't wait for the draft
+
+
+def _run(cmd, prompt, env, timeout=600):
+    """subprocess.run in a helper thread; this thread keeps serving WHILE_WAITING until Claude is done."""
+    from concurrent.futures import ThreadPoolExecutor
+    from concurrent.futures import TimeoutError as NotYet
+    go = lambda: subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout, env=env)
+    if not WHILE_WAITING["fn"]:
+        return go()
+    with ThreadPoolExecutor(1) as pool:
+        job = pool.submit(go)
+        while True:
+            try:
+                return job.result(timeout=3)
+            except NotYet:
+                fn = WHILE_WAITING["fn"]
+                WHILE_WAITING["fn"] = None  # a tap may ask Claude something itself: never nest
+                try:
+                    fn()
+                except Exception as e:
+                    print("Button check failed:", e)
+                finally:
+                    WHILE_WAITING["fn"] = fn
+
+
 def _call_subscription(system, prompt, tools, output_format):
     allowed = "WebSearch,WebFetch" if tools else ""
     if output_format:
@@ -235,12 +261,12 @@ def _call_subscription(system, prompt, tools, output_format):
     if CFG.get("claude_code_model"):
         cmd += ["--model", CFG["claude_code_model"]]
     env = _subscription_env()  # make sure the subscription is used
-    r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600, env=env)
+    r = _run(cmd, prompt, env)
     if CFG.get("claude_code_model") and ("model" in (r.stderr + r.stdout).lower() and
                                          ('"is_error":true' in r.stdout.replace(" ", "") or r.returncode)):
         i = cmd.index("--model")  # that model isn't available on this subscription: use Claude Code's default
         cmd = cmd[:i] + cmd[i + 2:]
-        r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600, env=env)
+        r = _run(cmd, prompt, env)
     try:
         out = json.loads(r.stdout)
     except json.JSONDecodeError:

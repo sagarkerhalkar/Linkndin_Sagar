@@ -1344,16 +1344,24 @@ def do_actions(cfg, state, actions, text):
         elif act == "post_now":
             for i in ids:
                 d = find_draft(state, i)
+                if d and d["status"] == "posted":  # second tap: never post it twice
+                    telegram.send_text(f"✅ #{i} pehle hi LinkedIn pe post ho chuka hai.")
                 if d and d["status"] in ("pending", "approved"):
-                    if d["status"] == "pending":
-                        photos.feedback(state, d.get("photo"), "approved")
-                        writer.update_learnings(f"He approved and posted immediately (strong example of what he likes): {d['subject']}")
+                    first = live_episodes(state)[0] if d.get("series") else d
+                    if first is not d:  # posting a later day would drop the days before it
+                        telegram.send_text(f"🎓 Pehle Day {first['series']['ep']} jayega (#{first['id']}), phir Day "
+                                           f"{d['series']['ep']}. #{first['id']} pe 'Post now' dabao.")
+                        continue
+                    was_pending = d["status"] == "pending"
                     d["status"] = "approved"
                     now = now_local(cfg)
                     d["scheduled_date"], d["scheduled_time"] = now.date().isoformat(), now.strftime("%H:%M")
                     save_state(state)
                     telegram.send_text(f"🚀 #{i} abhi LinkedIn pe daal raha hoon...")
                     publish_due(cfg, state, only=d)
+                    if was_pending:  # after posting, so that learning never delays the post
+                        photos.feedback(state, d.get("photo"), "approved")
+                        writer.update_learnings(f"He approved and posted immediately (strong example of what he likes): {d['subject']}")
         elif act == "stats":
             for i in ids or [last_posted_id(state)]:
                 d = find_draft(state, i)
@@ -1437,22 +1445,41 @@ def do_actions(cfg, state, actions, text):
         save_state(state)
 
 
+def quick_taps(cfg, state):
+    """While a draft is being written: handle Approve / Post now taps and send posts that are due. Anything else
+    (and whatever came after it) waits for process_telegram, so messages are still handled in order."""
+    for upd in telegram.get_updates(state["telegram_offset"]):
+        cb = upd.get("callback_query")
+        if not cb or cb.get("data", "").partition(":")[0] not in ("approve", "post_now"):
+            break
+        handle_tap(cfg, state, upd)
+    keep_series_in_order(cfg, state)
+    publish_due(cfg, state)
+
+
+def handle_tap(cfg, state, upd):
+    state["telegram_offset"] = upd["update_id"] + 1
+    save_state(state)
+    cb = upd["callback_query"]
+    if not telegram.CHAT["id"] or str(cb["from"]["id"]) != telegram.CHAT["id"]:
+        return
+    telegram.log("sagar", f"[tapped button] {cb.get('data')}")
+    try:
+        handle_button(cfg, state, cb)
+    except writer.ClaudeUnavailable as e:
+        telegram.send_text(AI_DOWN_TEXT[e.kind])
+    except Exception as e:
+        traceback.print_exc()
+        telegram.send_text(f"⚠️ Error: {e}")
+
+
 def process_telegram(cfg, state):
     for upd in telegram.get_updates(state["telegram_offset"]):
+        if upd.get("callback_query"):
+            handle_tap(cfg, state, upd)
+            continue
         state["telegram_offset"] = upd["update_id"] + 1
         save_state(state)
-        cb = upd.get("callback_query")
-        if cb:
-            if telegram.CHAT["id"] and str(cb["from"]["id"]) == telegram.CHAT["id"]:
-                telegram.log("sagar", f"[tapped button] {cb.get('data')}")
-                try:
-                    handle_button(cfg, state, cb)
-                except writer.ClaudeUnavailable as e:
-                    telegram.send_text(AI_DOWN_TEXT[e.kind])
-                except Exception as e:
-                    traceback.print_exc()
-                    telegram.send_text(f"⚠️ Error: {e}")
-            continue
         msg = upd.get("message") or upd.get("edited_message")
         if not msg or msg["chat"].get("type") != "private":
             continue
@@ -1684,6 +1711,7 @@ def publish_due(cfg, state, only=None):
             if d.get("series"):
                 retire_episode_copies(state, d)
             save_state(state)
+            git_save()  # at once: a run that dies later must not forget this and post it again
             link = f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
             telegram.send_text(f"🚀 Posted on LinkedIn: #{d['id']} {d['subject']}\n{link}")
         except Exception as e:
@@ -1806,6 +1834,8 @@ def step(fn, cfg, state, needs_ai=False):
     import time
     if needs_ai and (writer.ai_blocked() or time.time() < RETRY_AT.get(fn.__name__, 0)):
         return
+    # Only while the agent writes on its own: a draft he asked to change must not be approved halfway through
+    writer.WHILE_WAITING["fn"] = (lambda: quick_taps(cfg, state)) if needs_ai else None
     try:
         fn(cfg, state)
     except writer.ClaudeUnavailable as e:
@@ -1814,6 +1844,8 @@ def step(fn, cfg, state, needs_ai=False):
         traceback.print_exc()
         if needs_ai:  # don't spend his Claude usage on the same error every few seconds
             RETRY_AT[fn.__name__] = time.time() + 600
+    finally:
+        writer.WHILE_WAITING["fn"] = None
 
 
 def git_save(msg="agent: update state [skip ci]"):

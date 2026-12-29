@@ -1,20 +1,5 @@
 [
 {
-"t": "29 Dec 18:18",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-75-143252.jpg] 📝 Draft #75 · Gitbasics before after"
-},
-{
-"t": "29 Dec 18:18",
-"who": "bot",
-"text": "🎓 Learning series: DevOps from Zero, Day 2/33 · approve karo to Tue 29 Dec 19:00 ko jayega\n\nDraft #75 · Gitbasics before after\n\nDevOps · Day 2/33\nStop merging main into your branch every morning.\nYour log fills with \"Merge branch main\" noise. The cleaner fix has one catch:\n\n1️⃣ Before: one commit at the end of the day called \"updates\".\nAfter: one change per commit. A commit is a saved snapshot with a message.\ngit commit -m \"Fix OTP timeout\" → [main 3f2a1c9] Fix OTP timeout\nWhy: git revert 3f2a1c9 undoes that change and nothing else.\n\n2️⃣ Before: editing main directly.\nAfter: working on a branch, which is just a movable label for your own line of work.\ngit switch -c fix/otp → Switched to a new branch 'fix/otp'\nWhy: main stays ready to deploy.\n\n3️⃣ Before: merging main into your branch every morning until the log fills up with \"Merge branch main\" commits.\nAfter: git rebase main → Successfully rebased and updated refs/heads/fix/otp.\nWhy: rebase replays your commits on top of the latest main. Because it rewrites commit IDs, only use it on branches nobody else pulls. When you're done, run git merge fix/otp from main to bring the work back in.\n\n4️⃣ Before: \"GitHub is down, I can't work.\"\nAfter: git log --oneline still works.\nWhy: Git is distributed, so every clone holds the full history and each laptop doubles as a full backup.\n\nI'm still unsure about squash merges on big teams. They keep main tidy, but they bury the small commits from habit 1.\n\nIf you've worked on a large team, do"
-},
-{
-"t": "29 Dec 18:20",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-76-318784.jpg] 📝 Draft #76 · Firsthear Prashant marathon glitch"
-},
-{
 "t": "29 Dec 18:20",
 "who": "bot",
 "text": "🗓️ It Leadership · approve karo to Tue 29 Dec 20:00 ko jayega.\n\nDraft #76 · Firsthear Prashant marathon glitch\n\nFew teams get this right: when a live class breaks, the teacher should not hear first.\nBut there is one case where I think he has to.\n\nMy answer is the IT team, not the teacher. Halfway through a chapter, the whole class is following his train of thought, and a warning in his ear breaks that focus more than a short glitch would. So one named person behind the class has to watch the live video feed every minute it runs. The worst way to find out is from the chat, when students start typing \"Sir, audio nahi aa raha.\" By then the students already know, and the people who can fix it are learning about it from the same place they are.\n\nWhere I'm less sure is telling him mid-class. If the audio stays gone for more than a minute, I think he has to know, because only he can stop and speak to the students directly. I haven't decided where that cut-off should sit.\n\nIf you run anything live, I'd like to know how your team handles this. Does the person facing customers find out first, or the person who can actually fix it?\n\n#EdTech #LiveStreaming #IncidentResponse #Education #NextToppers\n\nSources:\nhttps://www.youtube.com/@nexttoppers23\nhttps://vidiq.com/youtube-stats/channel/nexttoppers23/\n\n🚀 Viral tip: Tuesday 9 AM IST pe daalo, 29-31 Dec ki holiday slowdown ki wajah se reach thodi kam ho sakti hai. First comment mein khud ek line likho ki tumhare hisaab se teacher ko kitne ti"
@@ -598,5 +583,20 @@
 "t": "29 Dec 19:46",
 "who": "bot",
 "text": "✅ Scheduled:\n#78 Morningoff after night fix → Wed 30 Dec 09:00"
+},
+{
+"t": "29 Dec 19:48",
+"who": "sagar",
+"text": "Cal ke कौन-कौन se post hai"
+},
+{
+"t": "29 Dec 19:48",
+"who": "bot",
+"text": "👍 Samajh raha hoon..."
+},
+{
+"t": "29 Dec 19:48",
+"who": "bot",
+"text": "📋 Waiting for approval:\n  (none)\n📅 Scheduled:\n  Tue 29 Dec 21:00: #77 Offlinelicence Xbox sign-in prediction\n  Wed 30 Dec 09:00: #78 Morningoff after night fix\n  Wed 30 Dec 13:00: #83 Mutedchat build alerts\n  Thu 31 Dec 09:00: #89 World IT 2026 in 8 numbers\n  Thu 31 Dec 13:00: #86 Buildonce interview answer\n  Thu 31 Dec 18:00: #90 Vote: IT moment of 2026\n  Fri 01 Jan 09:00: #91 Global New Year 2027"
 }
 ]

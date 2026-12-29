@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569685,
+  "telegram_offset": 83569686,
   "next_id": 97,
   "topic_index": 41,
   "drafts": [
@@ -7881,7 +7881,8 @@
     "Give me day 5 post",
     "You given day for post I want day 5 in the picture you given day 4",
     "Draft 48 image",
-    "Next draft"
+    "Next draft",
+    "Cal ke कौन-कौन se post hai"
   ],
   "learned_date": "2026-12-29",
   "series_style": {
@@ -8042,8 +8043,8 @@
   },
   "special_fails": {},
   "card_sweep": {
-    "next": 246,
-    "left": 780,
+    "next": 206,
+    "left": 740,
     "start": 967,
     "deleted": 52
   },

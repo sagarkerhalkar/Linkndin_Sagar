@@ -240,13 +240,13 @@ def too_similar(data, state):
 # engine (73,728 looks x 25 families, never the same look twice). Fixed templates are kept to a few.
 SERIES_VISUALS = ["gif", "blocks:notes", "blocks:animated_flow", "blocks:cheat_code", "poll", "blocks:myth_fact",
                   "quiz_gif", "blocks:qa", "blocks:animated_tree", "blocks:before_after", "gif", "blocks:do_dont",
-                  "blocks:animated_timeline", "blocks:flowchart", "poll", "blocks:story_slides", "quiz", "chat"]
+                  "blocks:animated_timeline", "blocks:flowchart", "poll", "numbers", "quiz", "chat"]
 POST_VISUALS = ["blocks:animated_flow", "blocks:before_after", "poll", "blocks:stat_card", "blocks:animated_timeline",
                 "blocks:decision_tree", "quiz_gif", "blocks:myth_fact", "blocks:animated_tree", "blocks:notes", "poll",
                 "blocks:story_slides", "blocks:animated_flow", "blocks:checklist", "chat", "blocks:bar_chart",
                 "blocks:animated_timeline", "blocks:mind_map", "poll", "blocks:do_dont", "blocks:animated_tree",
                 "blocks:qa", "quiz_gif", "blocks:three_pillars", "blocks:poster", "blocks:scorecard", "blocks:quote_card"]
-INVOLVING = {"poll", "quiz", "gif", "animated_flow", "animated_timeline", "animated_tree", "story_slides"}  # people vote, answer, watch or swipe
+INVOLVING = {"poll", "quiz", "gif", "animated_flow", "animated_timeline", "animated_tree", "story_slides", "numbers"}  # people vote, answer, watch or swipe
 NO_REPEAT = 6  # a format can't come back within the last 6 posts (2 days)
 
 
@@ -363,16 +363,33 @@ def write_episode(cfg, state, pos, change_request=None, current_text=None):
     data = None
     vis = next_visual(state, "series", pos=pos)
     bp = fresh_content(state, "series", lock={"closing": "score"} if vis in ("quiz", "quiz_gif", "poll") else None)
+    tr = state.get("trends") or {}
+    fresh = tr.get("date", "") >= (now_local(cfg).date() - __import__("datetime").timedelta(days=2)).isoformat()
+    ctx = {"stories": [f"{x['story']} (broke {x['date']}, {x['source']})" for x in tr.get("items", [])
+                       if x["area"] != "nexttoppers"][:10] if fresh else [],
+           "used": [d["text"].splitlines()[0][:140] for d in state["drafts"][-20:]
+                    if d.get("text") and d["status"] in ("posted", "approved", "pending")]}
     for _ in range(2):
         state["series_style"][str(pos)] = style
         data = writer.write_series_post(name, ep, total, topic, prev, nxt, now_local(cfg).date().isoformat(),
                                         change_request=change_request, previous=current_text, style_index=style,
-                                        avoid_texts=avoid, visual=vis)
+                                        avoid_texts=avoid, visual=vis, **ctx)
         if not avoid or max(writer.similarity(data["text"], t) for t in avoid) < 0.45:
             break
         style += 1
         if str(pos - 1) in styles and style % n == styles[str(pos - 1)] % n:
             style += 1  # still too close to a version he didn't like: try a different style
+    try:  # only strong posts reach him: a tough reader scores it, and a weak one is written again once
+        verdict = writer.winning_check(data["text"])
+        if verdict["score"] < 8:
+            again = writer.write_series_post(name, ep, total, topic, prev, nxt, now_local(cfg).date().isoformat(),
+                                             change_request=change_request, previous=current_text,
+                                             style_index=state["series_style"][str(pos)], avoid_texts=avoid, visual=vis,
+                                             editor_note=verdict["fix"] + "\n\nYour last version:\n" + data["text"], **ctx)
+            if writer.winning_check(again["text"])["score"] >= verdict["score"]:
+                data = again
+    except Exception:  # the check is a bonus: never lose a finished draft because of it
+        traceback.print_exc()
     if bp:
         content.record(bp)
         data["blueprint"] = {k: v[0] for k, v in bp.items()}

@@ -1,22 +1,23 @@
-EXAMPLE (topic: containers vs virtual machines; style: everyday situation)
+EXAMPLE (topic: releasing an update safely; style: the number)
 
-"But it works on my laptop."
-Every team has heard it, usually ten minutes before a demo.
+One update. 8.5 million computers down on the same morning.
+Airports, hospitals and banks found out before most IT teams were awake.
 
-The app is fine. The two computers are not the same: a different version here, a missing file there.
+On 19 July 2024, the security company CrowdStrike sent out a faulty update. Windows computers around the world crashed and could not start again. Microsoft counted 8.5 million of them.
 
-A container fixes this by packing the app together with everything it needs, like a tiffin box. You don't hope the other kitchen has the right spices. You bring the whole meal.
+The mistake inside the update was small. What made it huge was that everyone got it at once.
 
-A virtual machine solves it too, but it carries the whole kitchen: its own operating system, more memory, a slower start.
+Careful teams release in waves:
+1️⃣ Send it to 1 machine in 100.
+2️⃣ Wait, and watch for crashes.
+3️⃣ Only then send it to the rest.
 
-See it yourself:
-docker run --rm hello-world
-It downloads a tiny box, runs it, prints "Hello from Docker!" and cleans up.
+It is how a cook tastes the soup before serving the whole wedding.
 
-My view: a new joiner should get a working setup on day one, not after three days of installing things.
+My view: an update that fails on 1% of machines is a good day. The waves did their job.
 
-What took the longest to set up in your first week at a job?
+When a new update arrives, do you install it first, or wait for others to try it?
 
-📘 DevOps from Zero · Day 10/33
+📘 DevOps from Zero · Day 5/33
 
-#DevOps #Docker #Containers
+#DevOps #ReleaseManagement #CrowdStrike

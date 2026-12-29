@@ -1,4 +1,4 @@
-"""Designs only for special days, so they never look like the daily posts.
+"""Full-colour designs for special days; the number deck is also used in the learning series.
 numbers: a full-colour swipe PDF, one giant number per slide. new_year: an animated greeting for people everywhere."""
 import math
 import random
@@ -95,7 +95,7 @@ def numbers(out, v, name, role, photo):
         y = _lines(d, s["title"], lambda z: F("Bold", z), 670, W - 120, 260, 68, 42, txt)
         _lines(d, s.get("text", ""), lambda z: F("Medium", z), y + 24, W - 120, 1130 - y - 24, 40, 28, txt, 1.3)
         if s.get("source"):
-            d.text((60, H - 178), "Source: " + s["source"], font=F("Medium", 24), fill=txt)
+            d.text((60, H - 178), "Source: " + s["source"], font=fit_font(d, "Source: " + s["source"], lambda z: F("Medium", z), W - 120, 24, 14), fill=txt)
         name_card(img, d, photo, name, role, H - 132, x0=60, x1=W - 60, dark=sum(bg) < 420)
         pages.append(img)
 

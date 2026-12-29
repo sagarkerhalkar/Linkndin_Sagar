@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569687,
+  "telegram_offset": 83569689,
   "next_id": 98,
   "topic_index": 41,
   "drafts": [
@@ -5370,9 +5370,9 @@
       "id": 78,
       "topic": "it_leadership_team",
       "tag": "IT LEADERSHIP",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-29T18:26+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-30",
       "feedback": [],
       "subject": "Morningoff after night fix",
       "headline": "Fixed it at 3 AM. Now what?",
@@ -5466,48 +5466,12 @@
         985
       ],
       "tg_buttons": 985,
-      "tg_shown": "pending",
+      "tg_shown": "✅ Approved · Wed 30 Dec 09:00",
       "old_texts": [
         "2 things happen after a 3 AM fix: the problem goes away, and the next mistake starts.\nWhy that second one is on the rest of us, not them:\n\nPeople who have to ask usually don't. They log in at 9 still tired, and that's where the next mistake starts.\n\nIf you've already put this in your rotation policy, how did you word it?\n\n#OnCall #EngineeringManagement #Burnout"
       ],
       "photo_seed": 640546,
-      "media": "data/images/post-78-640546.gif",
-      "reserved_slot": [
-        "2026-12-30",
-        "09:00"
-      ],
-      "approved_version": {
-        "text": "2 things happen after a 3 AM fix: the problem goes away, and the next mistake starts.\nThe second one is on us as managers, not on the person who took the call.\n\nThe usual line is \"take the morning off if you need it.\" It sounds kind. But it leaves the decision to someone who has hardly slept.\n\nPeople who have to ask usually don't. They log in at 9 still tired, and that's where the next mistake starts.\n\nSo don't make rest a favour. Put one line in the on-call rule: if your phone rang at night, your morning off starts automatically. No request, no approval.\n\nIf you've already put this in your rotation policy, how did you word it?\n\n#OnCall #EngineeringManagement #Burnout",
-        "visual": {
-          "type": "blocks",
-          "family": "animated_flow",
-          "animate": true,
-          "label": "On-call rest",
-          "title": "Fixed it at 3 AM. Now what?",
-          "subtitle": "The morning off should be automatic, not asked for",
-          "blocks": [
-            {
-              "kind": "steps",
-              "items": [
-                "Phone rings at 3 AM",
-                "Problem fixed, customers never noticed",
-                "Morning off starts automatically",
-                "No request, no approval needed",
-                "Back at work after real rest"
-              ]
-            },
-            {
-              "kind": "callout",
-              "text": "People who have to ask usually don't. They log in tired at 9."
-            }
-          ]
-        },
-        "image_style": "quote",
-        "scheduled_date": "2026-12-30",
-        "scheduled_time": "09:00",
-        "image": "data/images/approved-post-78-640546.jpg",
-        "media": "data/images/approved-post-78-640546.gif"
-      }
+      "media": "data/images/post-78-640546.gif"
     },
     {
       "id": 79,
@@ -6005,9 +5969,9 @@
       "id": 83,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 4",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-29T18:42+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-30",
       "feedback": [],
       "subject": "Mutedchat build alerts",
       "headline": "Why everyone mutes the alerts chat",
@@ -6085,109 +6049,8 @@
         987
       ],
       "tg_buttons": 987,
-      "tg_shown": "pending",
-      "media": "data/images/post-83-877311.gif",
-      "reserved_slot": [
-        "2026-12-30",
-        "13:00"
-      ],
-      "approved_version": {
-        "text": "One line in your pipeline: if: always()\nIt trains your team to ignore the alert that matters most.\n\nMost of the time the culprit is one line in the build pipeline (the automatic steps that test and ship code):\n\nif: always()\n\nIn GitHub Actions, that makes the chat-message step run after every run, pass or fail.\n\nTeams then end up choosing between two honest options:\n\n🟢 Ping on every build\nThis works when the team is small and ships a few times a day, since everyone gets to see the work moving.\n\n🔴 Ping only when something breaks\nif: failure()\nThis wins once the green messages have turned into wallpaper. Silence means fine, and a message means look now.\n\nI'd pick the second, with one exception. A production release gets a single success message, because someone in support will always ask \"is it live yet?\" and one note answers them before they ask.\n\nEverything else stays quiet unless it's broken. An alert people have learned to ignore is worse than having none, because it gives the impression that someone is watching when nobody is.\n\nDo you make any exceptions besides the release ping, or does your channel stay silent until something fails?\n\n📘 DevOps from Zero · Day 4/33\n\n#DevOps #ChatOps #CICD #GitHubActions #Kubernetes",
-        "visual": {
-          "type": "blocks",
-          "family": "story_slides",
-          "label": "This or that",
-          "title": "Ping every build, or only failures?",
-          "subtitle": "One small setting decides if people read your alerts",
-          "hook": "Why everyone mutes the alerts chat",
-          "pages": [
-            {
-              "title": "The muted chat",
-              "blocks": [
-                {
-                  "kind": "text",
-                  "text": "The alert that matters lands in a chat nobody reads anymore."
-                },
-                {
-                  "kind": "callout",
-                  "text": "It pinged them all day about things that were fine."
-                }
-              ]
-            },
-            {
-              "title": "The line behind it",
-              "blocks": [
-                {
-                  "kind": "text",
-                  "text": "In GitHub Actions, this runs the chat step after every run, pass or fail."
-                },
-                {
-                  "kind": "callout",
-                  "text": "if: always()"
-                }
-              ]
-            },
-            {
-              "title": "Option 1: every build",
-              "blocks": [
-                {
-                  "kind": "text",
-                  "text": "Wins for a small team shipping a few times a day."
-                },
-                {
-                  "kind": "callout",
-                  "text": "Everyone sees the work moving."
-                }
-              ]
-            },
-            {
-              "title": "Option 2: only failures",
-              "blocks": [
-                {
-                  "kind": "text",
-                  "text": "Wins once green messages turn into wallpaper."
-                },
-                {
-                  "kind": "callout",
-                  "text": "if: failure()  →  silence means fine, a message means look now."
-                }
-              ]
-            },
-            {
-              "title": "My pick",
-              "blocks": [
-                {
-                  "kind": "text",
-                  "text": "Failures only, plus one success note for each production release."
-                },
-                {
-                  "kind": "callout",
-                  "text": "It answers \"is it live yet?\" before support asks."
-                }
-              ]
-            },
-            {
-              "title": "Your advice?",
-              "blocks": [
-                {
-                  "kind": "quote",
-                  "text": "A notification people have learned to ignore is worse than none.",
-                  "by": "Sagar Kerhalkar"
-                },
-                {
-                  "kind": "callout",
-                  "text": "What one tip would you give a new team lead?"
-                }
-              ]
-            }
-          ]
-        },
-        "image_style": "series",
-        "scheduled_date": "2026-12-30",
-        "scheduled_time": "13:00",
-        "image": "data/images/approved-post-83-877311.jpg",
-        "media": "data/images/approved-post-83-877311.pdf"
-      }
+      "tg_shown": "✅ Approved · Wed 30 Dec 13:00",
+      "media": "data/images/post-83-877311.gif"
     },
     {
       "id": 84,
@@ -8100,7 +7963,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 70,
+      "approved": 72,
       "rejected": 28
     }
   },
@@ -8424,5 +8287,7 @@
     "deleted": 52
   },
   "summary_date": "first",
-  "to_learn": []
+  "to_learn": [
+    "He approved this post (good example of what he likes): Mutedchat build alerts"
+  ]
 }

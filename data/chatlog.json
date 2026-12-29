@@ -1,25 +1,5 @@
 [
 {
-"t": "29 Dec 18:32",
-"who": "bot",
-"text": "✅ #78 pehle se scheduled hai: Wed 30 Dec 09:00"
-},
-{
-"t": "29 Dec 18:33",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-79-159172.gif] 📝 Draft #79 · Mergegate branch protection · 🎬 Animated GIF"
-},
-{
-"t": "29 Dec 18:33",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-79-159172.jpg] 📝 Draft #79 · Mergegate branch protection"
-},
-{
-"t": "29 Dec 18:33",
-"who": "bot",
-"text": "🎓 Learning series: DevOps from Zero, Day 3/33 · approve karo to Wed 30 Dec 13:00 ko jayega\n\nDraft #79 · Mergegate branch protection\n\nDevOps · Day 3/33\nNext year, code review stops being a team habit and becomes a server setting.\nAI agents with tokens are the reason. And one gap stays open by default.\n\nThe check that blocks a bad change lives on the server. Git only knows commits and branches. A pull request (GitHub, Bitbucket) and a merge request (GitLab) are the same idea under two names: a web page asking \"please merge my branch into main\", with room for review. Branch protection is a rule on that server, something like \"main needs 1 approval and a passing CI run\".\n\nFour commands show where the line falls:\n\n1️⃣ git switch main\n→ Switched to branch 'main'\n\n2️⃣ git commit -am \"quick fix\"\n→ [main 3f2a1c9] quick fix\n→ 1 file changed, 1 insertion(+)\nGit allowed it, because your laptop has no rules.\n\n3️⃣ git push origin main\n→ remote: error: GH006: Protected branch update failed for refs/heads/main.\n→ ! [remote rejected] main -> main (protected branch hook declined)\nThis time the server refused. On GitLab you'd see \"You are not allowed to push code to protected branches on this project.\"\n\n4️⃣ git switch -c fix/quick && git push -u origin fix/quick\n→ remote: Create a pull request for 'fix/quick' on GitHub by visiting:\nSame commit, but now it goes through review.\n\nGit behaves identically on all three platforms. The gate belongs to the platform, and it checks every push, whether it "
-},
-{
 "t": "29 Dec 18:35",
 "who": "bot",
 "text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-80-2018.jpg] 📝 Draft #80 · Jirachat cheat sheet Day4"
@@ -598,5 +578,25 @@
 "t": "29 Dec 21:05",
 "who": "bot",
 "text": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 1 January, 9 AM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\nDraft #91 · Global New Year 2027\n\nHappy New Year to the people who keep the world online.\nSomewhere right now, one of you is on call so that everyone else can celebrate. Thank you.\n\nFour shifts in IT I'd watch in 2027, wherever you work:\n\n🪪 AI agents get ID cards. Companies will need to know which agent did what, and who allowed it. Gartner lists agent identity among its top trends for the year.\n🌍 \"Can we leave?\" becomes a normal question. More countries and companies want a real way out of any single provider.\n💾 Hardware stays hard to get. Micron said in October that about 75% of the memory it can make in 2027 was already sold.\n🛡️ Security fixes itself faster. Tools that find a weak spot and close it without waiting for a person are moving into daily use.\n\nMy view: the tools will get smarter with or without us. What 2027 needs from people is judgment: what to hand over, what to check twice, and when to say no.\n\nFrom Mumbai to Lagos, São Paulo, Berlin and Manila: I wish you quiet nights on call and a year you're proud of.\n\nOne word: what should IT get right in 2027?\n\n#HappyNewYear #NewYear2027 #TechTrends #ITCommunity\n\nSources:\nhttps://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027\nhttps://www.itpro.com/har"
+},
+{
+"t": "29 Dec 21:07",
+"who": "sagar",
+"text": "[tapped button] approve:78"
+},
+{
+"t": "29 Dec 21:07",
+"who": "bot",
+"text": "✅ Scheduled:\n#78 Morningoff after night fix → Wed 30 Dec 09:00"
+},
+{
+"t": "29 Dec 21:07",
+"who": "sagar",
+"text": "[tapped button] approve:83"
+},
+{
+"t": "29 Dec 21:07",
+"who": "bot",
+"text": "✅ Scheduled:\n#83 DevOps Day 4 → Wed 30 Dec 13:00"
 }
 ]

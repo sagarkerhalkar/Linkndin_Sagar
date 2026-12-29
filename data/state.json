@@ -8054,29 +8054,27 @@
   },
   "visual_index_post": 29,
   "strategy": {
-    "summary": "Kisi bhi post ke views data mein nahi hain, isliye impressions par koi pakka nateeja nahi nikal sakte. Saare numbers chhote hain (zyada tar 1-3 reactions), toh yeh sirf shuruaati ishaare hain, final rules nahi. Abhi tak NextToppers ki real kahaniyan (teachers, 2.1M views, Copilot review) sabse zyada likes laayi hain, aur 'yeh galat hai' wale strong opinion posts sabse zyada comments.",
+    "summary": "Views ka data ek bhi post pe nahi hai, isliye impressions ke baare mein abhi kuch pakka nahi keh sakte. Yeh analysis sirf reactions aur comments pe hai, aur numbers chhote hain (zyada posts pe 1-3 reactions). Phir bhi do pattern dikhte hain: NextToppers ki real kahaniyan sabse zyada likes laati hain (12, 6, 5), aur 'yeh galat hai' ya 'isse nuksaan ho sakta hai' jaise seedhe challenge wale hooks pe hi comments aate hain (7 aur 3).",
     "do_more": [
-      "Record impressions for every post 48 hours after posting. No post here has views, so impressions, your top goal, can't be judged yet. Fill in views for past posts too if LinkedIn analytics still shows them.",
-      "Write more first-hand NextToppers posts with a real lesson or a concrete number. #7 (teachers' product lessons, 12 reactions), #53 (Copilot changing 10 to 5, 6 reactions) and #64 (2.1M views in 21 days, 5 reactions) are your top three for reactions. Keep them specific, though. Abstract ones like #70 (smoke alarm, 0) and #28 (dashboard teaser, 1) flopped.",
-      "Open with a clear claim people can disagree with, then end on a direct question. Your comment winners did this: #61 ('...That's wrong', 7 comments), #4 ('Who did this?', 3 comments) and #68 ('Patching vCenter before the freeze could leave you worse off', 3 comments). Test 'changed my mind' and 'this vs that' posts built from your own trials, like #27 (mesh vs wired backhaul, 3 comments).",
-      "Post once a day at about 09:00-10:00 IST and test that slot for two weeks against 18:00. Morning posts include #53, #61 and #64, while most 18:00 posts stayed at 1-2 reactions. This is a weak signal, so treat it as a test, not a rule."
+      "Post ke 48 ghante baad har post ke impressions note karo. Iske bina impressions ke liye optimise karna andaaze pe chalna hai. Agle round mein format, topic aur time ko views ke saath compare karenge.",
+      "Har hafte 1-2 NextToppers posts karo. Inme apni team ki real cheez ho, jaise teacher se mila lesson, ek real traffic number (jaise '2.1M views in 21 days'), ya code review ka AI wala moment. Is topic ke posts ka average ~4.5 reactions hai, baaki sabka ~1.8.",
+      "Hook mein ek common belief ko seedha challenge karo ya ek risk batao: '\"X\" is wrong', 'Patching Y could leave you worse off', 'The fastest way to make an outage worse...'. 3 ya usse zyada comments wale zyadatar posts aise hi shuru hue. Post ke end mein ek specific sawaal poocho jiska jawab log apne experience se de sakein.",
+      "Test karo: alag-alag din 09:00 IST pe 3 posts aur 18:00 IST pe 3 posts, same type ke. Abhi 09:00-10:00 wale posts thode behtar dikh rahe hain (6, 5, 3 reactions aur 7 comments) aur 18:00 wale ~1-2 pe hain. Lekin views ke bina yeh pakka nahi hai."
     ],
     "do_less": [
-      "Don't batch-publish. On 12 Dec you posted about 10 posts within 3.5 hours (#2-#12, #16, #27). They compete with each other and LinkedIn limits reach. Space posts at least 24 hours apart.",
-      "Rethink the daily Linux Shell Scripting and DevOps Day series. Nine of the ten series posts got 1-2 reactions, and only Day 9 drew comments (3). Try a single 'full guide' post or a carousel, or reshape each day into a problem-and-fix story instead of 'Day X/10'.",
-      "Drop generic and broken hashtags. Stop adding #Technology #Innovation #Leadership #AI to every post, and remove malformed tags like '#!/usr/bin/env', '#!' and '#!/bin/bash' (#44, #50, #69). Use 3-5 specific tags such as #Kubernetes #SRE #EdTech #NextToppers.",
-      "Cut news recaps that have no personal angle. Posts like #54 (Azure latency), #51 (Sygnia), #48 (vCenter attack), #71 (Oracle) and #73 (Next.js) each got 1 reaction and 0 comments. Only post news if you add what you did or would do at NextToppers."
+      "Ek din mein kai posts mat daalo. 12 Dec ko 18:07 se 18:08 ke beech 7 posts gaye, aur yeh ek doosre ki reach kha jaate hain. Har din maximum 1 post rakho, aur do posts ke beech kam se kam 18-24 ghante ka gap ho.",
+      "Linux/DevOps 'Day X/10' series ko roz ka main post mat banao. 12 series posts ka average ~1.5 reactions hai aur comments lagbhag zero hain. Isko hafte mein 1 baar karo, ya 'Day X' ki jagah hook mein ek specific problem likho, jaise 'The cron job that silently skipped 3 nights'.",
+      "Generic hashtags hatao (#Technology #Innovation #Leadership #AI) aur toote hue hashtags bhi (#!/usr/bin/env, #!/bin/bash). 3-5 specific hashtags rakho. Sabse zyada reactions wala post (#7) mein sirf 5 hashtags the.",
+      "News ko bina apni raay ke mat daalo, jaise 'Kubernetes 1.38 is out' ya 'Azure latency X to Y'. Aise posts 1-2 reactions pe atke rahe. News ke saath apna stand ya apni team pe uska asar zaroor likho."
     ],
     "best_topics": [
       "nexttoppers",
       "it_leadership_ai",
-      "devops_practice",
-      "networking",
-      "onprem_infra"
+      "onprem_infra",
+      "networking"
     ],
     "best_formats": [
       "changed my mind",
-      "this vs that",
       "new thing + how I'd use it",
       "prediction",
       "one number"
@@ -8084,7 +8082,7 @@
   },
   "strategy_sig": [
     44,
-    1393
+    1397
   ],
   "trends": {
     "date": "2026-12-29",

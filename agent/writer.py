@@ -116,7 +116,9 @@ VISUAL_SPECS = {
     "numbers": 'a full-colour swipe PDF with one giant number per slide: {"type":"numbers","title":"max 6 characters, e.g. '
                '2026","subtitle":"max 8 words","slides":[{"tag":"area, max 2 words","big":"a REAL number with its unit, or '
                'one strong word, max 9 characters","title":"what it is, max 9 words, reads on from the number","text":"one or two plain '
-               'sentences, max 28 words","source":"who says so, when"}] x6-8,"question":"max 6 words, about the numbers"}',
+               'sentences, max 28 words","source":"who says so, when","art":a drawing of the number, only if one truly fits: ["dots",percent] | ["clock",minutes] | '
+               '["drop",percent lost] | ["crowd"] a huge amount | ["escape"] something broke out | ["missing"] one of many is gone | '
+               '["hours"] a whole day | ["names",["old name","new name"],...]}] x6-8,"question":"max 6 words, about the numbers"}',
     "new_year": 'an animated New Year greeting: {"type":"new_year","year":the new year,"greetings":["Happy New Year" and the '
                 'same wish in 7 other languages, only Latin or Devanagari letters],"title":"who it is for, max 7 words",'
                 '"subtitle":"one short question, max 10 words"}',

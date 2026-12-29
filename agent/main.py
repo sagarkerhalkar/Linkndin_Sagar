@@ -1880,6 +1880,13 @@ def publish_due(cfg, state, only=None):
             git_save()  # at once: a run that dies later must not forget this and post it again
             link = f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
             telegram.send_text(f"🚀 Posted on LinkedIn: #{d['id']} {d['subject']}\n{link}")
+        except linkedin.MaybePosted:
+            traceback.print_exc()
+            d["status"], d["scheduled_date"] = "pending", None
+            save_state(state)
+            telegram.send_text(f"⚠️ #{d['id']} post karte waqt internet toot gaya, isliye pakka nahi ki post hua ya nahi. LinkedIn "
+                               f"profile dekho: agar post wahan nahi hai to 'Post now' dabao. Main khud dobara nahi "
+                               f"daalunga, taaki do baar na jaye.")
         except Exception as e:
             traceback.print_exc()
             d["scheduled_time"] = (now + __import__("datetime").timedelta(minutes=30)).strftime("%H:%M")  # retry later
@@ -1911,8 +1918,13 @@ def remind(cfg, state):
     if waiting:
         save_state(state)
         n = len(state["reminders"][today])
-        for x in sorted(waiting, key=lambda x: tuple(x["reserved_slot"]))[:3]:
-            send_draft(x, note=f"⏰ Reminder {n}: ye draft abhi approve nahi hua "
+        # the learning series first: he wants to be asked the day before each episode
+        for x in sorted(waiting, key=lambda x: (not x.get("series"), tuple(x["reserved_slot"])))[:4]:
+            sr = x.get("series")
+            when = "kal" if x["reserved_slot"][0] == tomorrow else "aaj"
+            what = f"🎓 Learning series Day {sr['ep']} {when} {x['reserved_slot'][1]} baje jana hai, abhi approve nahi hua" if sr \
+                else "ye draft abhi approve nahi hua"
+            send_draft(x, note=f"⏰ Reminder {n}: {what} "
                                f"({nice_date(x['reserved_slot'][0])} {x['reserved_slot'][1]} slot). "
                                "✅ Approve = post hoga, ✏️ Change = isi ko better, ❌ Reject = naya draft.\n\n")
         return
@@ -1920,7 +1932,7 @@ def remind(cfg, state):
         save_state(state)
         return
     d = current_draft(cfg, state)
-    if not d:
+    if not d or (d["status"] == "pending" and (d.get("reserved_slot") or [today])[0] > today):  # that one has its own later day
         save_state(state)
         return  # new drafts get made by the run loop; next reminder will show one
     state["today_draft"] = d["id"]

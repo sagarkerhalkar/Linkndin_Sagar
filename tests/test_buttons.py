@@ -126,6 +126,39 @@ class ButtonsTest(unittest.TestCase):
         self.assertEqual((d3["status"], d5["status"], d4["status"]), ("approved", "approved", "rejected"))
         self.assertEqual(sum("Scheduled" in s for s in self.sent), 2)  # each tap handled exactly once
 
+    def test_unapproved_series_day_is_reminded_the_day_before_and_on_the_day(self):
+        for _ in range(4):
+            self.loop()
+        d3, d4 = self.day(3), self.day(4)  # 30 and 31 December
+        notes = []
+        with mock.patch.object(main, "send_draft", lambda d, note="", **k: notes.append((d["id"], note))):
+            def remind_at(day, hour):
+                notes.clear()
+                self.now = self.now.replace(day=day, hour=hour)
+                main.remind(self.cfg, self.state)
+                main.remind(self.cfg, self.state)
+                return list(notes)
+            evening = remind_at(29, 20)
+            self.assertEqual([i for i, _ in evening], [d3["id"]])  # once, and only tomorrow's day
+            self.assertIn("Day 3 kal 13:00", evening[0][1])
+            morning = remind_at(30, 10)
+            self.assertIn("Day 3 aaj 13:00", morning[0][1])
+            main.do_actions(self.cfg, self.state, [{"action": "approve", "ids": [d3["id"]], "instructions": ""}], "")
+            self.assertEqual(remind_at(30, 12), [])  # approved: no more reminders
+            self.assertEqual([i for i, _ in remind_at(30, 18)], [d4["id"]])
+        self.assertEqual(self.posted, [])
+
+    def test_broken_connection_while_publishing_never_posts_twice(self):
+        self.loop()
+        d3 = self.day(3)
+        broken = mock.Mock(side_effect=linkedin.MaybePosted("reset"))
+        with mock.patch.object(linkedin, "create_post", broken):
+            self.loop(f"post_now:{d3['id']}")
+            self.now = self.now.replace(hour=19)
+            self.loop()
+        self.assertEqual((broken.call_count, d3["status"]), (1, "pending"))
+        self.assertIn("pakka nahi", " ".join(self.sent))
+
     def test_only_a_reject_ever_replaces_a_draft(self):
         for _ in range(4):
             self.loop()
@@ -133,6 +166,14 @@ class ButtonsTest(unittest.TestCase):
         for _ in range(5):
             self.loop()
         self.assertEqual([x["id"] for x in main.live_episodes(self.state)], before)
+
+    def test_telegram_rides_out_a_short_break(self):
+        ok = mock.Mock(status_code=200)
+        reset = telegram.requests.ConnectionError("reset")
+        with mock.patch.object(telegram.requests, "post", side_effect=[reset, mock.Mock(status_code=502), ok]) as post, \
+                mock.patch.object(telegram.time, "sleep"):
+            self.assertIs(telegram._request("post", "u"), ok)
+        self.assertEqual(post.call_count, 3)
 
 
 if __name__ == "__main__":

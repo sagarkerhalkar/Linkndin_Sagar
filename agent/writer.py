@@ -353,8 +353,8 @@ FORMATS = [
     {"name": "short take", "image": "quote",
      "how": "a short, punchy take of 40-80 words: one sharp opinion in 3-5 short lines, no list, no headings"},
     {"name": "personal story", "image": "photo",
-     "how": "a real first-person moment from his work (an outage night, a vendor call, a migration weekend) told "
-            "like a story in 120-200 words: what happened, what he felt, what he now does differently"},
+     "how": "a story about real people in 120-200 words: a public event from the sources, or a moment he told us "
+            "himself. If neither exists, give his view of a situation everyone knows. Never make up a moment"},
     {"name": "new thing + how I'd use it", "image": "terminal",
      "how": "something new that just came out (tool, release, hardware, cloud service). What it is in 2 lines, then "
             "how he would actually use it in his setup, and one honest doubt he still has"},
@@ -449,11 +449,23 @@ def scrub_repeats(text):
 
 
 ENDINGS = [
-    "End with a specific question about the reader's own setup or experience.",
-    "End with a plain statement of where he stands now. No question.",
+    "End with a specific question about the reader's own experience.",
+    "End by asking people to pick A or B and say why.",
     "End by inviting people who disagree to say why, in one short line.",
-    "End with what he will try next and that he'll share how it goes. No question.",
+    "End by asking what one piece of advice the reader would give someone facing this.",
 ]
+
+# He wants impressions first: posts that many kinds of people understand and answer (not the learning series).
+REACH = ("REACH IS THE GOAL: the post must involve many people, not only specialists. "
+         "1) The first 2 lines are about people or a situation that a company owner, a manager, an engineer and a "
+         "fresher all recognise. No tool name, version or CVE number in them. "
+         "2) Put people at the centre: the team, the customer, the student, the person on call. Technology is the "
+         "supporting detail: at most ONE technical detail, explained in plain words. "
+         "3) One idea people can honestly disagree about, with his clear view. "
+         "4) The ending must be answerable in one line by someone who has never used the tool. "
+         "5) Never beg for likes, comments, tags or reposts. "
+         "6) Never invent an incident, a conversation, a person or a number to make it human. Without a real one, "
+         "describe a common situation as common ('Every office has...') and give his view.")
 
 
 def visual_spec(visual):
@@ -499,7 +511,8 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
         parts.append("FRESHNESS: use web search first and build the post on something genuinely NEW from the last "
                      "7 days in this area (a release, an outage, a price change, a vulnerability, research, a launch). "
                      "Name it, put the source URL in sources, and give his own take on it. If nothing real is found, "
-                     "use a specific moment from his own work instead. Never write generic evergreen advice.")
+                     "give his clear view on a question people in the field are arguing about. Never make up a moment "
+                     "from his work. Never write generic evergreen advice.")
     if CONTENT.get("bp") and not previous:
         parts.append(f"Use {random.choice([3, 4, 5])} hashtags: niche ones that fit THIS post, not the same set as "
                      "last time, never #Technology #Innovation #Leadership.")
@@ -516,8 +529,8 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
                      "recent posts. Your post must use a completely different subject, angle, opening style, sentence "
                      "pattern and structure. Do NOT start with 'I work in', 'The most ... is', 'Most teams', "
                      "'Your company', or any pattern below:\n- " + "\n- ".join(recent_openings))
-    parts.append("Mix leader-level business impact with real hands-on technical depth (specific technologies, "
-                 "versions, specs, commands or architecture details) so engineers AND executives learn something.")
+    if topic["key"] != "fun_tech":  # Sunday puzzles are about commands on purpose
+        parts.append(REACH)
     if topic["key"] == "nexttoppers":
         parts.append(f"Context: {CFG.get('nexttoppers_note', '')}")
         if CFG.get("_nt_insights"):
@@ -647,7 +660,9 @@ def editor_check(text, recent_texts):
               "kind of hook (one-line provocative statement then short lines), same rhythm, same 'I used to... now I' "
               "arc, same ending, opening with a clock time or a late-night support message, invented-sounding personal incidents, generic evergreen advice, a lecturing/teaching tone, or marketing tone. Score high only "
               "if it reads like a different person on a different day: new shape, new rhythm, concrete news or a "
-              "real moment, a personal view. In 'fix' give 2-3 concrete instructions to make it fresh.")
+              "sourced real moment, a personal view. Also score below 8 if the first 2 lines only make sense to "
+              "specialists, or if a company owner or a fresher could not answer the ending. In 'fix' give 2-3 concrete "
+              "instructions to make it fresh and wide, without inventing any incident, person or number.")
     text_out = _call("You are a sharp, honest LinkedIn ghost-writing editor for senior tech people.",
                      [{"role": "user", "content": prompt}], max_tokens=3000, effort="medium",
                      output_format={"type": "json_schema", "schema": EDITOR_SCHEMA})

@@ -29,6 +29,18 @@ He gave all of this feedback himself, over many messages. Never forget any of it
 - Creator format: a strong hook, a scannable list (✅ or 1️⃣ 2️⃣ 3️⃣), one punchy line, ONE specific question,
   then 3-5 focused hashtags (no generic #Technology #Innovation).
 
+## Reach first (29 Dec 2026: "involve more people, impressions are more important than likes")
+For leadership, news and Next Toppers posts. The learning series stays a lesson. Where this section and the general
+style advice differ, this section wins.
+- Write for many people: a company owner, a manager, an engineer and a fresher must all understand the first
+  2 lines and have something to say. No tool name, version or CVE number in the first 2 lines.
+- People first, technology second: at most ONE technical detail, in plain words, with its real example.
+- News posts: say what it means for ordinary teams and customers before saying what changed technically.
+- One idea people can honestly disagree about, and an ending anyone can answer in one line.
+- Next Toppers posts are about its people (teachers, students, the teams behind a class), using only public facts
+  with a source or facts Sagar gave. These got the most likes so far.
+- Never beg for likes, comments, tags or reposts. Never invent a story to get a reaction.
+
 ## Unique every time
 - Every post must be clearly different from his recent posts: a new hook, a new structure, new examples.
   A rewrite must NOT come back almost the same; rejected wording is never reused.

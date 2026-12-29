@@ -1,10 +1,5 @@
 [
 {
-"t": "24 Dec 17:03",
-"who": "bot",
-"text": "🗓️ It Leadership · approve karo to Fri 25 Dec 09:00 ko jayega.\n\nDraft #73 · Nextpatch owner gap\n\n\"It is possible to bypass authorization checks\" - Next.js security advisory, March 2025.\nCISA just put it on its actively exploited list. The fix is 21 months old.\n\nTo check a repo, I'd run two commands, because each is good at something different.\n\nnpm ls next gives you precision. It prints the exact installed version, e.g. └── next@14.2.10, so one line tells you whether that repo is exposed. It also catches copies that other packages pull in as dependencies.\n\nnpm audit gives you reach. It checks every package against the advisory list, so it turns up bugs you weren't looking for. The downside is noise: in a big repo, a critical finding like this one can end up buried in a long list of minor warnings from dev tools.\n\nWhat neither command does is put a name next to the fix. That's how I read 8 old bugs out of 22. The patch existed, a scanner probably flagged it, and nobody owned it. Usually someone pinned a version \"to be safe\", or the team was afraid a bump would break the build right before a big release.\n\nSo my rule now is that a patch without an owner's name and a date next to it counts as still open, no matter how green the scanner looks. Old bugs that keep showing up on an exploited list tell me more about who owns what on a team than about which tools it runs.\n\n#DevSecOps #VulnerabilityManagement #NextJS\n\nSources:\nhttps://www.cisa.gov/news-events/alerts/2026/12/16/cisa-adds"
-},
-{
 "t": "24 Dec 17:06",
 "who": "bot",
 "text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-74-691497.jpg] 📝 Draft #74 · Solidigm medium-label offline CVE"
@@ -598,5 +593,10 @@
 "t": "29 Dec 18:37",
 "who": "bot",
 "text": "🚀 #79 abhi LinkedIn pe daal raha hoon..."
+},
+{
+"t": "29 Dec 18:37",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #79 Mergegate branch protection\nhttps://www.linkedin.com/feed/update/urn:li:share:7543664063449534465/"
 }
 ]

@@ -1,27 +1,101 @@
 # What Sagar likes (learned from feedback)
 
-- **Scheduling:** His latest stated slot is final and overrides any slot in the draft header. "15 dec 8AM" means 15 Dec at 08:00 IST. Never read "15 dec" as 15:00 or swap in 11:00. Restate the exact date and time in every confirmation and draft header. For "kal kon kon si post jayegi", list each post with its slot. With no slot given, default to about 8 AM IST on a weekday and spread posts out. For weekend, evening, holiday or late-December slots, keep the slot and flag the reach risk in one line.
-- **Replies and edits:** Reply to him in short Hinglish and write posts in professional English. On "next draft", "Day N post", "Draft N", "give me draft" or "Draft N image", send the full item at once with no questions. For a targeted edit, change only what he asks. "Dubara bana", "redesign" or "fresh version" means a new angle, hook, structure and ending in the same slot.
-- **Hook in line 1:** Open with a confession, a number, a dated moment, a real bug ("I approved a 40-file PR in six minutes") or a bold, debatable call, then add a tension line. For release news, lead with the one change that matters. Never open with a series label, "Yesterday we…", a recap, setup, a teaser or a bare question.
 - **Never invent:** Use only Sagar's real moments and his team's real actions. With no real moment, give his view: what he'd check first, why, and one concrete example. Cite every survey, breach, CVE, outage and vendor claim, and label vendor numbers as claims.
-- **Every post needs:** One clear opinion with reasoning, one concrete technical detail with its output, the fix, one honest caveat, a real number, "what I checked" proof, 2–3 steps readers can apply today, a rule of thumb and a quotable line.
+- **Scheduling:** His latest stated slot is final and overrides any slot in the draft header. "15 dec 8AM" means 15 Dec at 08:00 IST. Never read "15 dec" as 15:00 or swap in 11:00. Restate the exact date and time in every confirmation and draft header. For "kal kon kon si post jayegi", list each post with its slot. With no slot given, default to about 8 AM IST on a weekday and spread posts out. For weekend, evening, holiday or late-December slots, keep the slot and flag the reach risk in one line.
+- **Replies and edits:** Reply in short Hinglish and write posts in professional English. On "next draft", "Day N post", "Draft N", "give me draft" or "Draft N image", send the full item at once with no questions. For a targeted edit, change only what he asks. "Dubara bana", "redesign" or "fresh version" means a new angle, hook, structure and ending in the same slot.
+- **Hook in line 1:** Open with one of these, then add a tension line:
+  - a confession
+  - a number
+  - a dated moment
+  - a real bug ("I approved a 40-file PR in six minutes")
+  - a bold, debatable call
+
+  For release news, lead with the one change that matters. Never open with a series label, "Yesterday we…", a recap, setup, a teaser or a bare question.
+- **Voice:** Write in first person as Sagar, an IT Manager running real infrastructure. Be humble, confident and peer-like, with a buyer's doubt. Don't hedge with "I'd", "might" or "could". "I changed my mind" posts and self-confessions score highest.
+- **Every post needs:**
+  - one clear opinion with reasoning
+  - one concrete technical detail with its output
+  - the fix
+  - one honest caveat
+  - a real number
+  - "what I checked" proof
+  - 2–3 steps readers can apply today
+  - a rule of thumb
+  - a quotable line
 - **Numbers need context:** Say what was counted, where and against what. Make each claim verifiable with a short command or simple math (3008/18591 = 16.2%).
-- **Close every loop:** Resolve every story with the culprit, the fix and the outcome, and answer every question the post raises. Keep any "I don't know yet" to the caveat line.
+- **Close every loop:** Resolve every story with the culprit, the fix and the outcome. Answer every question the post raises. Keep any "I don't know yet" to the caveat line.
 - **Endings:** End with a varied, specific question about the reader's own experience that a CTO can also answer. Never close reflectively or restate the body. Use "Comment done" only on beginner series posts.
 - **One idea per post:** Use short sentences and simple words, with no repeats or vague referents. Include at most one short runnable command. Simplify further whenever he says a post is hard to follow.
-- **Voice:** Write in first person as Sagar, an IT Manager running real infrastructure. Be humble, confident and peer-like, with a buyer's doubt. Don't hedge with "I'd/might/could". "I changed my mind" posts and self-confessions score highest.
-- **Senior depth:** Skip basics unless they're framed as a sharp before → after (Gitbasics) that shows the wrong habit, the exact fix and the visible difference. Pitch copyable ownership, rollout or team-care rules, such as "one name on one ticket", "staging, one busy day, then production" or a morning off after a night fix. Copy-paste fixes for real production traps score highest.
-- **Shell series ("Linux Shell Scripting from Zero"):** Each episode stands alone and opens with a real production trap: the exact command, real output and a safe fix. Add a real-life comparison, one punchy line and one question, and rotate formats. Never revisit navigation, files, permissions, `rm` basics or exit-code explainers. Draft #38 was redesigned for this reason.
-- **Reach beyond niche:** Give niche tools or CVEs a risk, time or cost angle a CTO cares about, and tie the case to a universal pattern.
-- **Fresh angles:** Challenge a vendor claim, a severity label or a comfortable belief ("internal = safe", "backed up = recoverable"), or name the gap no one lists. Name one villain and give a decision rule. Grounded, specific, debatable predictions work (Offlinelicence Xbox sign-in). Avoid vague forecasts and "AI is great/risky" takes.
+- **Senior depth:** Skip basics unless they're framed as a sharp before → after (Gitbasics) that shows the wrong habit, the exact fix and the visible difference. Pitch copyable ownership, rollout, gating or team-care rules, such as "one name on one ticket", "staging, one busy day, then production", branch protection or a morning off after a night fix. Copy-paste fixes for real production traps score highest.
+- **Fresh angles with reach:**
+  - Challenge a vendor claim, a severity label or a comfortable belief ("internal = safe", "backed up = recoverable"), or name the gap no one lists.
+  - Name one villain and give a decision rule.
+  - Give niche tools or CVEs a risk, time or cost angle a CTO cares about, and tie the case to a universal pattern.
+  - Grounded, specific, debatable predictions work (Offlinelicence Xbox sign-in). Avoid vague forecasts and "AI is great/risky" takes.
 - **Timely and personal:** Build on cited news from the last 7 days or on a specific work moment, tied to his own CI, backups or infrastructure.
 - **Toppers ed-tech stories:** Real class-day incidents from Toppers score very high, such as the Firsthear Prashant marathon glitch. Cover exam-day spikes, live classes and cloud plus on-prem, with details a CXO can use. Mention Digraj Sir, Shobhit Sir and Prashant Sir respectfully, and only where it fits. Avoid soft behind-the-scenes pieces (Seqcheck was rejected).
-- **Topics in play:** Infra security and access (keys, tokens, revocation, backup shares, CVEs, breach first hours), outages, DNS and status communication, observability and capacity, CI/CD supply chain and IaC, Kubernetes, backup, rollback, failover and config drift, patch rollout, incident ownership and on-call recovery, AI agent guardrails and AI vendor claims, Linux, kernel and shell, Git habits and engineering culture.
-- **Rotate formats visibly:** Rotate through an interview question, a bold photo cover, a decision tree, a cheat sheet, before → after, Monday-morning questions, a "what I checked" walkthrough, a cited survey post-mortem, a quiz and the occasional chat-comic (120–180 words).
+- **Shell series ("Linux Shell Scripting from Zero"):** Each episode stands alone and opens with a real production trap: the exact command, real output and a safe fix. Add a real-life comparison, one punchy line and one question, and rotate formats. Never revisit navigation, files, permissions, `rm` basics or exit-code explainers.
+- **Topics in play:**
+  - infra security and access (keys, tokens, revocation, backup shares, CVEs, breach first hours)
+  - outages, DNS and status communication
+  - observability and capacity
+  - CI/CD supply chain, branch protection and merge gates, and IaC
+  - Kubernetes
+  - backup, rollback, failover and config drift
+  - patch rollout
+  - incident ownership and on-call recovery
+  - AI agent guardrails and AI vendor claims
+  - Linux, kernel and shell
+  - Git habits and engineering culture
+- **Rotate formats visibly:** Rotate through these, including the occasional chat-comic (120–180 words):
+  - an interview question
+  - a bold photo cover
+  - a decision tree
+  - a cheat sheet
+  - before → after
+  - Monday-morning questions
+  - a "what I checked" walkthrough
+  - a cited survey post-mortem
+  - a quiz
 - **Avoid:** "Lesson", "teach", "leaders should", preaching, an instructional tone, stacked tips, framework name-drops, hype, generic takeaways, "repost/follow/save" lines and thanking people by name.
 - **Analogies:** Use one vivid analogy where it helps (kitchen-to-SRE). Never use building, room or keycard analogies.
-- **Images:** Match the post's format, dialogue, claim and exact Day N, and keep the wording identical. He has flagged Day 4 shown on a Day 5 post, so check the image's Day N against the post before sending. A text fix changes only that text. A redesign gets a new scene for an Indian audience. Retired scenes: podium, standing desk, server aisle, traffic-graph wall and co-working desk.
+- **Images:** Match the post's format, dialogue, claim and exact Day N, and keep the wording identical. Check the image's Day N against the post before sending. A text fix changes only that text. A redesign gets a new scene for an Indian audience. Retired scenes: podium, standing desk, server aisle, traffic-graph wall and co-working desk.
 - **Hashtags:** Use 3 at most, and fewer is better. Each must match the exact topic and audience, with nothing generic or local.
 - **Proofread everything:** Check commands, outputs, math, slots, sources, CVE IDs and scores, Day N in the text and image, hashtags and the closing question. Guard empty arguments before any destructive command.
-- **Strong posts to emulate:** Gitbasics before → after, Firsthear Prashant marathon glitch, Morningoff after night fix, Devzero Day 1, Funcargs Day 6, Pipefail, Cronquiet, Redirect trap, Uniqsort, Nextpatch, Vitekeys, Revokegap, Lockfile, Driftwatch, Launchpeak, Burntpan, Approved in six minutes, Fabric B200 doubt, Offlinelicence Xbox sign-in and Floorcount Linux 7.4.
-- **Rejected angles (reuse only with a fresh take):** Shell basics (navigation, files, permissions), Cronpath, basic `git log` tip lists, K8s upgrade debt, Terraform saved plan, NVMe wear, egress bill, GPU rental, runner pricing, agent identity badge, changelog roundups, "status page shares fate", generic "3 beliefs" lists and the Seqcheck live-stream behind-the-scenes piece.
+- **Strong posts to emulate:**
+  - Mergegate branch protection (approved and posted immediately)
+  - Gitbasics before → after
+  - Firsthear Prashant marathon glitch
+  - Morningoff after night fix
+  - Devzero Day 1
+  - Funcargs Day 6
+  - Pipefail
+  - Cronquiet
+  - Redirect trap
+  - Uniqsort
+  - Nextpatch
+  - Vitekeys
+  - Revokegap
+  - Lockfile
+  - Driftwatch
+  - Launchpeak
+  - Burntpan
+  - Approved in six minutes
+  - Fabric B200 doubt
+  - Offlinelicence Xbox sign-in
+  - Floorcount Linux 7.4
+- **Rejected angles (reuse only with a fresh take):**
+  - shell basics (navigation, files, permissions)
+  - Cronpath
+  - basic `git log` tip lists
+  - K8s upgrade debt
+  - Terraform saved plan
+  - NVMe wear
+  - egress bill
+  - GPU rental
+  - runner pricing
+  - agent identity badge
+  - changelog roundups
+  - "status page shares fate"
+  - generic "3 beliefs" lists
+  - Seqcheck live-stream behind-the-scenes

@@ -627,6 +627,74 @@ def make_lane_draft(cfg, state, lane, iso, t, note=""):
         return None
 
 
+def special_posts(day):
+    """[(key, name, item, moon)] planned for a date in assets/special_days.yaml; an exact date wins over a yearly one."""
+    import yaml
+    every = yaml.safe_load((ROOT / "assets" / "special_days.yaml").read_text(encoding="utf-8"))["days"]
+    iso = day.isoformat()
+    today = [e for e in every if e["date"] == iso] or [e for e in every if e["date"] == iso[5:]]
+    return [(f"{iso}:{p['time']}", e["name"], p, bool(e.get("moon"))) for e in today for p in e["posts"]]
+
+
+def special_topic(key):
+    """Topic for one special post (also used when he asks to change it), or None if it is no longer planned."""
+    from datetime import date
+    found = next((x for x in special_posts(date.fromisoformat(key[:10])) if x[0] == key), None)
+    if not found:
+        return None
+    _, name, item, _ = found
+    facts = "".join(f"\n- {f}" for f in item.get("facts", []))
+    return {"key": "special_day", "tag": name.upper()[:40], "news": False, "special": f"{name}, {key[:10]}",
+            "brief": f"SPECIAL DAY POST for {name} ({key[:10]}). {item['brief']}"
+                     + (f" Facts to use (what happened | source):{facts}" if facts else "")}
+
+
+def special_time(state, iso, want):
+    """The planned time, or the nearest later free one: a draft he already has is never moved or replaced."""
+    taken = {x["scheduled_time"] for x in drafts_with(state, "approved", "posted")
+             if x.get("scheduled_date") == iso and x.get("scheduled_time")}
+    taken |= {x["reserved_slot"][1] for x in drafts_with(state, "pending") if (x.get("reserved_slot") or [""])[0] == iso}
+    return next((t for t in (want, "11:00", "16:00", "18:00", "20:00", "21:00") if t >= want and t not in taken), None)
+
+
+def ensure_special_days(cfg, state):
+    """Drafts the posts for important days a few days ahead. A rejected one comes back as a new version (3 at most)."""
+    from datetime import timedelta
+    if state.get("paused"):
+        return
+    now = now_local(cfg)
+    fails = state.setdefault("special_fails", {})
+    for n in range(cfg.get("special_days_ahead", 3) + 1):
+        day = now.date() + timedelta(days=n)
+        for key, name, item, moon in special_posts(day):
+            mine = [d for d in state["drafts"] if d.get("special") == key]
+            if any(d["status"] in ("pending", "approved", "posted") for d in mine) or len(mine) >= 3 or fails.get(key, 0) >= 3:
+                continue
+            t = special_time(state, day.isoformat(), item["time"])
+            if not t or (n == 0 and t <= (now + timedelta(minutes=60)).strftime("%H:%M")):
+                continue
+            note = f"🎉 Special post: {name}\n" + ("🌙 Chaand ke hisaab se date ek din badal sakti hai, approve karne se pehle dekh lena.\n" if moon else "") + "\n"
+            topic = special_topic(key)
+            if mine:
+                topic["brief"] += " He rejected the version before this one. Write a clearly different one: new opening, new angle."
+            try:
+                new_draft(cfg, state, topic=topic, slot=(day.isoformat(), t), lane="special_day", note=note,
+                          visual=None if mine else item.get("visual"), special=key)
+            except writer.ClaudeUnavailable:
+                raise
+            except Exception:
+                traceback.print_exc()
+                fails[key] = fails.get(key, 0) + 1
+                save_state(state)
+
+
+def replaced_lanes(cfg, state, day):
+    """Lanes that make room on a special day: the one at the time of each special post (not if that post failed)."""
+    fails = state.get("special_fails", {})
+    times = {item["time"] for key, _, item, _ in special_posts(day) if fails.get(key, 0) < 3}
+    return {lane["key"] for lane in cfg.get("daily_lanes") or [] if lane["time"] in times}
+
+
 def ensure_daily_lanes(cfg, state):
     """3 posts a day: the learning series (its own slot) + one post per lane in cfg['daily_lanes']
     (IT leadership, IT news). Each lane gets one draft per day with its slot reserved; nothing posts unapproved."""
@@ -638,7 +706,10 @@ def ensure_daily_lanes(cfg, state):
     days = [now.date()] + ([now.date() + timedelta(days=1)] if now.hour >= 17 else [])
     for day in days:
         iso = day.isoformat()
+        room = replaced_lanes(cfg, state, day)
         for lane in lanes:
+            if lane["key"] in room:
+                continue
             if lane.get("draft_from") and (day > now.date() or not past_time(cfg, lane["draft_from"])):
                 continue  # news is written on the day itself, so it is still fresh when it posts
             if "days" in lane and day.weekday() not in lane["days"]:  # e.g. Sunday Fun only on Sunday (6)
@@ -653,11 +724,11 @@ def ensure_daily_lanes(cfg, state):
             state["lane_done"][f"{iso}:{lane['key']}"] = True  # once per day, even if he rejects it
             if t:
                 make_lane_draft(cfg, state, lane, iso, t)
-        state["lane_done"] = {k: v for k, v in state["lane_done"].items() if k[:10] >= (now.date() - timedelta(days=3)).isoformat()}
+        state["lane_done"] = {k: v for k, v in state.get("lane_done", {}).items() if k[:10] >= (now.date() - timedelta(days=3)).isoformat()}
         save_state(state)
 
 
-def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note=""):
+def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note="", visual=None, special=None):
     every = cfg.get("series_every", 0)
     state["draft_counter"] = state.get("draft_counter", 0) + 1
     if not topic_hint and every and state["draft_counter"] % every == 0:
@@ -675,7 +746,7 @@ def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note=
     openings = [d["text"].splitlines()[0][:140] for d in state["drafts"][-15:] if d.get("text")]
     approved = []  # old approved posts all had one shape; don't copy it
     fmt = next_format(state)
-    vis = next_visual(state)
+    vis = visual or next_visual(state)
     bp = fresh_content(state, "post", lock={"closing": "vote"} if vis == "poll" else None)
     data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
                              recent_openings=openings, fmt=fmt, own_idea=topic_hint, visual=vis)
@@ -701,6 +772,8 @@ def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note=
         content.record(bp)
     if lane:
         d["lane"] = lane
+    if special:
+        d["special"] = special
     if slot:
         d["reserved_slot"] = list(slot)
     if isinstance(d.get("visual"), dict) and d["image_style"] == "none":
@@ -739,7 +812,8 @@ def change_draft(cfg, state, d, instructions, new_format=False, quiet=False):
     fresh_content(state, new=False)  # same draft, same story: only the worn-phrase ban applies
     if d.get("series"):
         return change_series_draft(cfg, state, d, instructions)
-    topic = next((t for t in cfg["topics"] if t["key"] == d["topic"]), cfg["topics"][0])
+    topic = (special_topic(d["special"]) if d.get("special") else None) or \
+        next((t for t in cfg["topics"] if t["key"] == d["topic"]), cfg["topics"][0])
     recent, approved = build_context(state)
     fmt = next_format(state) if new_format else None
     vis = next_visual(state, "series" if d.get("series") else "post", exclude_id=d["id"],
@@ -1904,7 +1978,7 @@ def run():
     step(publish_due, cfg, state)
     step(remind, cfg, state)
     step(ask_for_stats, cfg, state)
-    for fn in (analyze_posts, nexttoppers_analysis, ensure_next_series, draft_series_ahead, ensure_trends,
+    for fn in (analyze_posts, nexttoppers_analysis, ensure_special_days, ensure_next_series, draft_series_ahead, ensure_trends,
                ensure_daily_lanes, daily_learning):
         step(fn, cfg, state, needs_ai=True)
     step(cleanup_old, cfg, state)

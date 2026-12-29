@@ -8001,5 +8001,11 @@
       }
     ]
   },
-  "special_fails": {}
+  "special_fails": {},
+  "card_sweep": {
+    "next": 966,
+    "left": 1500,
+    "start": 967,
+    "deleted": 0
+  }
 }

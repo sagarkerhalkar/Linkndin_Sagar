@@ -1,15 +1,5 @@
 [
 {
-"t": "24 Dec 13:00",
-"who": "bot",
-"text": "🔍 Post analysis #66 Cronquiet beliefs Day 9\n\n*Hinglish summary: Post solid hai, real 2 AM pain point pakda, bas hook thoda tight karo aur hashtags kam karo.*\n\n## Score\n- **Hook: 7/10.** The \"test\" framing is strong, but \"say where the error goes\" reads a little awkwardly.\n- **Value: 9/10.** It gives three real production traps, each with a copy-paste fix.\n- **Originality: 7/10.** The cron PATH and mail problems are well known. The quiz format and the systemd catch-up add freshness.\n- **Reach potential: 6/10.** It is a niche topic, posted Dec 23 during the holiday slump, and Day 9 of a series limits new readers.\n\n## What worked\n- The myth → reality → fix structure is easy to skim.\n- You explain jargon (PATH, 2>&1) without talking down to readers.\n- \"Score out of 3\" invites easy comments, and the cron vs systemd question starts real debate.\n\n## What to improve\n- The systemd tip is incomplete. Readers need to know the lines go in a `.timer` file under `[Timer]`, paired with a `backup.service`. Add this as a pinned comment.\n- Mention anacron, because someone will.\n- A sharper hook: \"Your 2 AM cron job failed last night. Where's the error?\"\n\n## Hashtags\nTen is too many, and #CloudComputing and #SoftwareEngineering are too generic. Use 4–5 instead: **#Linux #DevOps #Bash #SRE #Systemd**.\n\n## Next post idea\nYour Day 10 (pipefail and safe scripts) is already written. After that, post a **bonus: \"Two cron jobs ran at once and corrupted my backup.\"** Show how to stop overlapping runs:\n"
-},
-{
-"t": "24 Dec 13:02",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-72-253488.gif] 📝 Draft #72 · Devzero Day 1 interview · 🎬 Animated GIF"
-},
-{
 "t": "24 Dec 13:02",
 "who": "bot",
 "text": "🎓 Learning series: DevOps from Zero, Day 1/33 · approve karo to Fri 25 Dec 13:00 ko jayega\n\nDraft #72 · Devzero Day 1 interview\n\nDevOps · Day 1/33\n2 AM. The deploy that \"worked yesterday\" just paged you.\nThat page is three DevOps interview questions in disguise, and three commands answer them.\n\ngit log -p -1 deploy.sh → the last change to that file, with author, date, and the exact lines added and removed.\n\n2️⃣ \"Walk me through the lifecycle.\"\nPlan → code → build → test → release → deploy → operate → monitor, then back to plan.\njournalctl -u nginx -p err --since \"1 hour ago\" → nginx errors from the last hour, or \"-- No entries --\" if you're lucky.\n\n3️⃣ \"How do you measure it?\"\nGoogle's DevOps research team defined four DORA metrics: deploy frequency, commit-to-production time, failed deploys, and recovery time.\ngit log --oneline --since=\"7 days ago\" main | wc -l → commits to main this week, as a single number. If every merge ships, it should sit close to your deploy count.\n\nAfter this, roadmap.sh puts Linux, Git and networking first, then containers, CI/CD and cloud.\n\nThe part I still haven't cracked is measuring culture with a command.\n\nIf an interviewer gave you two sentences for question 1, what would you say? Drop yours in the comments.\n\nDay 2: Git basics.\n\n#DevOps #Linux #SRE #Kubernetes #PlatformEngineering\n\nSources:\nhttps://roadmap.sh/devops\nhttps://dora.dev/guides/dora-metrics-four-keys/\n\n🚀 Viral tip: Kal Christmas Eve hai, 1 PM pe reach thodi kam rahegi, slot same ra"
@@ -598,5 +588,15 @@
 "t": "29 Dec 18:35",
 "who": "bot",
 "text": "✅ Claude wapas chal raha hai. Naye drafts ab phir se aayenge."
+},
+{
+"t": "29 Dec 18:37",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-81-524628.gif] 📝 Draft #81 · Pipeline misconceptions CI/CD · 🎬 Animated GIF"
+},
+{
+"t": "29 Dec 18:37",
+"who": "bot",
+"text": "🎓 Learning series: DevOps from Zero, Day 5/33 · approve karo to Fri 01 Jan 13:00 ko jayega\n\nDraft #81 · Pipeline misconceptions CI/CD\n\nDevOps · Day 5/33\nYour Jenkins jobs can all be green and your team still isn't doing CI.\nBeginners usually trip on the same three assumptions.\n\nCI/CD describes how a team works, and the tools just execute those habits. Beginners usually get tripped up by three assumptions:\n\n1️⃣ \"CI is a server you set up.\"\nContinuous integration means everyone merges small changes into main at least once a day, and every push gets built and tested automatically. The pipeline only cares about exit codes: 0 passes, anything else fails. For example:\nbash -n deploy.sh && echo \"syntax ok\" → prints syntax ok (-n checks syntax without running the script)\nSo if a step can't fail the job, it isn't checking anything.\n\n2️⃣ \"Delivery and deployment are the same.\"\nWith continuous delivery, every green change is ready to ship and a person presses the button. With continuous deployment there's no button, and changes go live on their own. I'd start with delivery, and the button can be as simple as a tag:\ngit tag v1.4.0 && git push origin v1.4.0 → git confirms [new tag] v1.4.0 -> v1.4.0\n\n3️⃣ \"A green pipeline means production is fine.\"\nGreen only tells you the tests passed on the build machine. Production runs different config against real data, so check it after every deploy:\ncurl -fsS -o /dev/null -w \"%{http_code}\\n\" https://example.com/health → 200\n\nEnd to end, the path is "
 }
 ]

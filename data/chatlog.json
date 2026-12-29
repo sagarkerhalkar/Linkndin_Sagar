@@ -1,45 +1,5 @@
 [
 {
-"t": "22 Dec 18:00",
-"who": "bot",
-"text": "📊 #57 \"Vitekeys token rotation view\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 57 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "22 Dec 18:00",
-"who": "bot",
-"text": "🔍 Post analysis #62 Fabric E2E B200 doubt\n\n**Hinglish summary:** Post solid hai, \"slowest link\" wali analogy mast hai, par hook ka number der se reveal hota hai aur hashtags bahut generic hain.\n\n## Score\n- **Hook: 6/10.** \"The one number I care about isn't in the news\" creates curiosity, but the number (busbw) only appears in paragraph 3, and \"That matters more\" in line 3 has no clear reference.\n- **Value: 8/10.** It gives a concrete, repeatable test: two nodes, all_reduce_perf, compare busbw.\n- **Originality: 7/10.** It turns launch news into a buyer's checklist, not a press-release repost.\n- **Reach potential: 5/10.** It is niche (NCCL plus an India-specific provider), and there are no numbers yet to share.\n\n## What worked\n- The group-call or bad-Wi-Fi analogy makes interconnect bottlenecks clear to non-HPC readers.\n- Saying \"I haven't tested it yet\" builds trust.\n- Splitting inference (an easy base_url swap) from training (a real commitment) is a sharp, useful distinction.\n\n## What to improve\n- Name the number in the hook: *\"E2E's new B200 cluster passed multi-node tests. The only number I'd check: two-node busbw.\"*\n- Fix line 3: say what \"that\" means (the multi-node pass).\n- No analytics are available, so there is no comparison with your other posts yet.\n\n## Hashtags\nEight tags is too many. #Technology, #Innovation and #GenerativeAI are broad and dilute targeting. Use 3–5 instead: **#AIInfrastructure #GPU #DistributedTraining #HPC #MLOps**.\n\n## Next post idea\nRun the test"
-},
-{
-"t": "23 Dec 09:00",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #67 Burntpan post-mortem survey\nhttps://www.linkedin.com/feed/update/urn:li:share:7541344340045107201/"
-},
-{
-"t": "23 Dec 09:00",
-"who": "bot",
-"text": "📊 #61 \"Revokegap shared agent keys\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 61 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "23 Dec 09:00",
-"who": "bot",
-"text": "🔍 Post analysis #64 Launchpeak Abhay capacity prediction\n\n**Hinglish summary:** Hook solid hai aur insight real hai, bas \"I'd\" wali hedging aur generic hashtags reach ko kam kar rahe hain.\n\n## Score\n- **Hook: 8/10.** \"2.1M views… wrong number to plan around\" sets up a clear contrast. The math checks out, which builds trust.\n- **Value: 7/10.** \"YouTube carries video, you own login/OTP/enrolment\" is a sharp, usable insight. The k6 line is concrete.\n- **Originality: 8/10.** The synchronized board-exam launch window is an angle few people outside Indian edtech know about.\n- **Reach potential: 6/10.** The India-specific framing and the hedged claims limit global shares.\n\n## What worked\n- Specific numbers in line one.\n- It names exactly what breaks (OTP, sign-in), not just \"infra.\"\n- It ends with a real technical question (unique users vs. requests per user) that invites expert replies.\n- The ownership and rollback point adds a people angle that SREs respect.\n\n## What to improve\n- \"I'm treating launch week as its own plan\" conflicts with \"I'd load test.\" Did you run it? Say so, or say \"next launch I will.\"\n- Add one global parallel, such as ticket drops or flash sales, so non-Indian readers relate.\n- Mention the SMS/OTP provider rate limit. It's often the real bottleneck and a strong detail.\n\n## Hashtags\nEight is too many. #Innovation, #Leadership and #Technology are noise. Keep about 4–5: **#SRE #LoadTesting #CapacityPlanning #EdTech #PlatformEngineering**. #NextToppers is fine fo"
-},
-{
-"t": "23 Dec 13:00",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #66 Cronquiet beliefs Day 9\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7541404748386684928/"
-},
-{
-"t": "23 Dec 13:00",
-"who": "bot",
-"text": "📊 #60 \"Uniqsort adjacent duplicates trap\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 60 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "23 Dec 13:01",
-"who": "bot",
-"text": "🔍 Post analysis #63 Pipestreams cheat sheet\n\n*Hinglish summary: Solid technical post hai, hook strong hai, bas cron wali story ko end tak close karna tha.*\n\n## Score\n- **Hook: 8/10.** \"Cron failed at 2 AM, log empty\" is a real pain point, and it promises a specific culprit.\n- **Value: 9/10.** Every example is accurate and copy-paste ready. The pipefail, `sudo tee` and `xargs -r` tips save real debugging hours.\n- **Originality: 6/10.** Redirection cheat sheets are common. The left-to-right explanation of `2>&1` lifts it.\n- **Reach potential: 6/10.** It is very saveable, but it is mid-series (Day 8) and dense, so non-followers may scroll past.\n\n## What worked\n- Explaining *why* order matters (\"copies wherever stdout points at that moment\") beats just stating the rule.\n- The `sudo echo >>` explanation is a genuine \"aha\" for many readers.\n- Each line shows both the default behaviour and the fix, which builds trust.\n\n## What to improve\n- Close the loop on the hook. Add one line: \"Under cron there's no screen, so that stderr goes to cron mail or nowhere.\" That ties the 2 AM story back to the fix.\n- Cut 2–3 items. `>>` and `wc -l <` dilute the core message.\n- For the image, show a file-descriptor table changing step by step for both `2>&1` orders. That visual would get saved and shared.\n\n## Hashtags\nEight is too many, and #CloudComputing and #SoftwareEngineering are too broad. Use 4–5: **#Linux #Bash #DevOps #SRE #ShellScripting**.\n\n## Next post idea\n**Standalone \"Spot the bug\" poll"
-},
-{
 "t": "23 Dec 13:02",
 "who": "bot",
 "text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-69-612086.jpg] 📝 Draft #69 · Pipefail safe scripts Day10"
@@ -598,5 +558,45 @@
 "t": "29 Dec 18:16",
 "who": "bot",
 "text": "🔍 Post analysis #32 Patchstream one-cluster doubt\n\n**Hinglish summary:** Honest aur relatable post hai, lekin hook slow hai aur hashtags bhatak gaye.\n\n## Score\n- **Hook: 6/10.** The \"patch gap\" idea is relatable, but the first line takes too long to reach the point.\n- **Value: 7/10.** The rule (staging, one busy day, then production) is concrete and easy to copy.\n- **Originality: 7/10.** Very few people talk about the risk of a single cluster when following patches.\n- **Reach potential: 5/10.** The ending is thoughtful but has no question, so comments will be low.\n\n## What worked\n- Saying \"no dramatic incident\" builds trust.\n- The real trade-off (churn vs. a stale version) feels real and is argued fairly.\n- The \"one production cluster\" problem gives smaller teams a reason to reply.\n\n## What to improve\n- **Open with the tension.** For example: \"I know our minor version. I don't know which patches we skipped.\"\n- **End with a direct question.** For example: \"One cluster teams: do you apply every patch, or only kubelet/control-plane ones?\"\n- **Make the image stat sharper.** Use something like \"1.36 → patches since April\" or \"N patches behind.\" The post doesn't show a clear number yet.\n- **No metrics are available yet**, and none for his other posts either, so there's nothing to compare. Track impressions and comments manually.\n\n## Hashtags\n#Kubernetes, #SRE and #DevOps are right. #Technology, #Innovation, #Leadership and #AI are generic, and #AI doesn't fit this topic. They add n"
+},
+{
+"t": "29 Dec 18:18",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-75-143252.jpg] 📝 Draft #75 · Gitbasics before after"
+},
+{
+"t": "29 Dec 18:18",
+"who": "bot",
+"text": "🎓 Learning series: DevOps from Zero, Day 2/33 · approve karo to Tue 29 Dec 19:00 ko jayega\n\nDraft #75 · Gitbasics before after\n\nDevOps · Day 2/33\nStop merging main into your branch every morning.\nYour log fills with \"Merge branch main\" noise. The cleaner fix has one catch:\n\n1️⃣ Before: one commit at the end of the day called \"updates\".\nAfter: one change per commit. A commit is a saved snapshot with a message.\ngit commit -m \"Fix OTP timeout\" → [main 3f2a1c9] Fix OTP timeout\nWhy: git revert 3f2a1c9 undoes that change and nothing else.\n\n2️⃣ Before: editing main directly.\nAfter: working on a branch, which is just a movable label for your own line of work.\ngit switch -c fix/otp → Switched to a new branch 'fix/otp'\nWhy: main stays ready to deploy.\n\n3️⃣ Before: merging main into your branch every morning until the log fills up with \"Merge branch main\" commits.\nAfter: git rebase main → Successfully rebased and updated refs/heads/fix/otp.\nWhy: rebase replays your commits on top of the latest main. Because it rewrites commit IDs, only use it on branches nobody else pulls. When you're done, run git merge fix/otp from main to bring the work back in.\n\n4️⃣ Before: \"GitHub is down, I can't work.\"\nAfter: git log --oneline still works.\nWhy: Git is distributed, so every clone holds the full history and each laptop doubles as a full backup.\n\nI'm still unsure about squash merges on big teams. They keep main tidy, but they bury the small commits from habit 1.\n\nIf you've worked on a large team, do"
+},
+{
+"t": "29 Dec 18:20",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-76-318784.jpg] 📝 Draft #76 · Firsthear Prashant marathon glitch"
+},
+{
+"t": "29 Dec 18:20",
+"who": "bot",
+"text": "🗓️ It Leadership · approve karo to Tue 29 Dec 20:00 ko jayega.\n\nDraft #76 · Firsthear Prashant marathon glitch\n\nFew teams get this right: when a live class breaks, the teacher should not hear first.\nBut there is one case where I think he has to.\n\nMy answer is the IT team, not the teacher. Halfway through a chapter, the whole class is following his train of thought, and a warning in his ear breaks that focus more than a short glitch would. So one named person behind the class has to watch the live video feed every minute it runs. The worst way to find out is from the chat, when students start typing \"Sir, audio nahi aa raha.\" By then the students already know, and the people who can fix it are learning about it from the same place they are.\n\nWhere I'm less sure is telling him mid-class. If the audio stays gone for more than a minute, I think he has to know, because only he can stop and speak to the students directly. I haven't decided where that cut-off should sit.\n\nIf you run anything live, I'd like to know how your team handles this. Does the person facing customers find out first, or the person who can actually fix it?\n\n#EdTech #LiveStreaming #IncidentResponse #Education #NextToppers\n\nSources:\nhttps://www.youtube.com/@nexttoppers23\nhttps://vidiq.com/youtube-stats/channel/nexttoppers23/\n\n🚀 Viral tip: Tuesday 9 AM IST pe daalo, 29-31 Dec ki holiday slowdown ki wajah se reach thodi kam ho sakti hai. First comment mein khud ek line likho ki tumhare hisaab se teacher ko kitne ti"
+},
+{
+"t": "29 Dec 18:24",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-77-72301.jpg] 📝 Draft #77 · Offlinelicence Xbox sign-in prediction"
+},
+{
+"t": "29 Dec 18:24",
+"who": "bot",
+"text": "🗓️ It News · approve karo to Tue 29 Dec 21:00 ko jayega.\n\nDraft #77 · Offlinelicence Xbox sign-in prediction\n\n\"Installed games don't need the servers.\" That's wrong.\nOn 22 December, Xbox owners with working internet couldn't start single-player games already on their consoles.\n\nI think more and more software will be judged by what still works when sign-in breaks. My prediction is that within 24 months, \"what keeps working if your login fails?\" will be a normal question when teams choose software, asked right next to uptime.\n\nWhy I believe that:\n1️⃣ Almost every app now checks who you are before it opens, even when everything it needs is already on your device.\n2️⃣ Sign-in is shared. One login system sits in front of many products, so when it breaks, they all go down together.\n3️⃣ People forget a slow day. They remember being locked out of something they own.\n\nThe rule I'd apply is simple. A new purchase or a new device can wait for the server, but anything that worked on that device yesterday should keep working while login is down.\n\nThe engineering fix is well understood. Keep a signed licence on the device with an expiry date, check it locally, and only call the server once it expires. The honest caveat is that the window works both ways. With a 7-day licence, someone who gets a refund or has their account revoked keeps access for up to 7 days. I accept that trade, because a few days of leaked access hurts less than locking out every honest customer at the same moment.\n\nSta"
+},
+{
+"t": "29 Dec 18:26",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-78-187158.gif] 📝 Draft #78 · Morningoff after night fix · 🎬 Animated GIF"
+},
+{
+"t": "29 Dec 18:26",
+"who": "bot",
+"text": "🗓️ It Leadership · approve karo to Wed 30 Dec 09:00 ko jayega.\n\nDraft #78 · Morningoff after night fix\n\n2 things happen after a 3 AM fix: the problem goes away, and the next mistake starts.\nWhy that second one is on the rest of us, not them:\n\nPeople who have to ask usually don't. They log in at 9 still tired, and that's where the next mistake starts.\n\nIf you've already put this in your rotation policy, how did you word it?\n\n#OnCall #EngineeringManagement #Burnout\n\n🚀 Viral tip: Subah 9 AM IST pe post karo, weekday. First comment mein apna rule ek line mein likho, jaise 'Call after midnight = next morning off, no approval needed', taaki managers seedha agree ya disagree kar sakein."
 }
 ]

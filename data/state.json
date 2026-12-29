@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569654,
-  "next_id": 75,
+  "next_id": 79,
   "topic_index": 41,
   "drafts": [
     {
@@ -4788,7 +4788,10 @@
       "scheduled_time": "13:00",
       "posted_urn": "urn:li:share:7542129511857856512",
       "posted_at": "2026-12-25T13:00+05:30",
-      "stats_asked": true
+      "stats_asked": true,
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 73,
@@ -4892,7 +4895,10 @@
       "scheduled_time": "09:00",
       "posted_urn": "urn:li:share:7542069147229392896",
       "posted_at": "2026-12-25T09:00+05:30",
-      "stats_asked": true
+      "stats_asked": true,
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 74,
@@ -5004,7 +5010,443 @@
       "scheduled_time": "18:00",
       "posted_urn": "urn:li:share:7542205202498482176",
       "posted_at": "2026-12-25T18:00+05:30",
-      "stats_asked": true
+      "stats_asked": true,
+      "analysis_done": [
+        "first"
+      ]
+    },
+    {
+      "id": 75,
+      "topic": "devops_tools",
+      "tag": "DEVOPS FROM ZERO · DAY 2",
+      "status": "pending",
+      "created": "2026-12-29T18:18+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Gitbasics before after",
+      "headline": "Git: Naive Habits vs Senior Habits",
+      "subline": "Repo, commit, branch, merge, rebase, and why every clone matters",
+      "statement": "Commit small, branch always, never rebase a branch someone else is using.",
+      "big_number": "4",
+      "big_number_label": "Git habits that separate beginners from seniors",
+      "cards": [
+        {
+          "title": "git init",
+          "body": "Turns a folder into a repo. Prints: Initialized empty Git repository in .../.git/"
+        },
+        {
+          "title": "git commit -m \"Fix OTP timeout\"",
+          "body": "Saves one snapshot with a message. Prints: [main 3f2a1c9] Fix OTP timeout"
+        },
+        {
+          "title": "git revert 3f2a1c9",
+          "body": "Adds a new commit that undoes only that one change. Other work stays."
+        },
+        {
+          "title": "git switch -c fix/otp",
+          "body": "Creates a branch and moves to it. Prints: Switched to a new branch 'fix/otp'"
+        },
+        {
+          "title": "git rebase main",
+          "body": "Replays your commits on top of the latest main. Rewrites commit IDs."
+        },
+        {
+          "title": "git merge fix/otp",
+          "body": "Run on main. Joins your branch back. Prints Updating ... then Fast-forward"
+        },
+        {
+          "title": "git log --oneline --graph",
+          "body": "Shows history as a short graph. Works offline from your own clone."
+        },
+        {
+          "title": "git clone <url>",
+          "body": "Copies the full repo with all history. Every clone is a complete backup."
+        }
+      ],
+      "points": [
+        "git commit -m \"Fix OTP timeout\"",
+        "git switch -c fix/otp",
+        "git rebase main"
+      ],
+      "viral_tip": "1 PM IST pe post karo. First comment me apna squash vs rebase view daalo, seniors debate karenge aur reach badhegi.",
+      "scene": "Sagar seated at a wooden table in a bright café-style breakout area, laptop open with a terminal on screen, grey henley, mid-explanation gesture with one hand, relaxed and curious expression.",
+      "text": "DevOps · Day 2/33\nStop merging main into your branch every morning.\nYour log fills with \"Merge branch main\" noise. The cleaner fix has one catch:\n\n1️⃣ Before: one commit at the end of the day called \"updates\".\nAfter: one change per commit. A commit is a saved snapshot with a message.\ngit commit -m \"Fix OTP timeout\" → [main 3f2a1c9] Fix OTP timeout\nWhy: git revert 3f2a1c9 undoes that change and nothing else.\n\n2️⃣ Before: editing main directly.\nAfter: working on a branch, which is just a movable label for your own line of work.\ngit switch -c fix/otp → Switched to a new branch 'fix/otp'\nWhy: main stays ready to deploy.\n\n3️⃣ Before: merging main into your branch every morning until the log fills up with \"Merge branch main\" commits.\nAfter: git rebase main → Successfully rebased and updated refs/heads/fix/otp.\nWhy: rebase replays your commits on top of the latest main. Because it rewrites commit IDs, only use it on branches nobody else pulls. When you're done, run git merge fix/otp from main to bring the work back in.\n\n4️⃣ Before: \"GitHub is down, I can't work.\"\nAfter: git log --oneline still works.\nWhy: Git is distributed, so every clone holds the full history and each laptop doubles as a full backup.\n\nI'm still unsure about squash merges on big teams. They keep main tidy, but they bury the small commits from habit 1.\n\nIf you've worked on a large team, do you squash or keep every commit, and what pushed you that way?\n\nDay 3: GitHub vs GitLab vs Bitbucket.\n\n#Git #DevOps #VersionControl #Kubernetes #PlatformEngineering",
+      "visual": {
+        "type": "blocks",
+        "family": "before_after",
+        "label": "DevOps Day 2",
+        "title": "Git habits: before vs after",
+        "subtitle": "Repo, commit, branch, merge, rebase, distributed history",
+        "blocks": [
+          {
+            "kind": "compare",
+            "left": {
+              "title": "BEFORE",
+              "items": [
+                "One daily commit called updates",
+                "Editing main directly",
+                "Merging main in every morning",
+                "GitHub down means no work"
+              ]
+            },
+            "right": {
+              "title": "AFTER",
+              "items": [
+                "git commit -m \"Fix OTP timeout\"",
+                "git switch -c fix/otp",
+                "git rebase main, then merge",
+                "git log works offline"
+              ]
+            }
+          },
+          {
+            "kind": "code",
+            "cmd": "git switch -c fix/otp",
+            "output": "Switched to a new branch 'fix/otp'"
+          },
+          {
+            "kind": "code",
+            "cmd": "git rebase main",
+            "output": "Successfully rebased and updated refs/heads/fix/otp."
+          },
+          {
+            "kind": "callout",
+            "text": "Rebase rewrites commit IDs. Use it only on branches nobody else pulls."
+          }
+        ]
+      },
+      "sources": [],
+      "series_style": "before / after",
+      "blueprint": {
+        "hook": "one_line_rule",
+        "body": "steps",
+        "closing": "advice",
+        "voice": "curious",
+        "length": "medium"
+      },
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "DevOps from Zero",
+        "ep": 2,
+        "total": 33,
+        "pos": 11
+      },
+      "reserved_slot": [
+        "2026-12-29",
+        "19:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 143252,
+      "theme": "dark",
+      "image": "data/images/post-75-143252.jpg"
+    },
+    {
+      "id": 76,
+      "topic": "nexttoppers",
+      "tag": "NEXT TOPPERS",
+      "status": "pending",
+      "created": "2026-12-29T18:20+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Firsthear Prashant marathon glitch",
+      "headline": "4.48M views. Who hears first?",
+      "subline": "If a live class breaks, I want IT to know before the teacher",
+      "statement": "The worst way to find out is from the chat, when students start typing \"Sir, audio nahi aa raha.\"",
+      "big_number": "4.48M",
+      "big_number_label": "views on Prashant Sir's Class 10 Science marathon",
+      "cards": [
+        {
+          "title": "4.48M views",
+          "body": "Prashant Sir's Class 10 Science Half Yearly Marathon on Next Toppers"
+        },
+        {
+          "title": "IT hears first",
+          "body": "A named person behind the class watches the live video feed every minute"
+        },
+        {
+          "title": "Teacher keeps teaching",
+          "body": "A warning in his ear mid-chapter breaks the class more than a short glitch"
+        },
+        {
+          "title": "Chat is the worst alarm",
+          "body": "\"Sir, audio nahi aa raha\" means students knew before anyone fixing it"
+        },
+        {
+          "title": "One name on the stream",
+          "body": "Watching only counts when one specific person owns it, not 'the team'"
+        },
+        {
+          "title": "The open question",
+          "body": "If audio stays gone for over a minute, the teacher likely has to be told"
+        }
+      ],
+      "points": [
+        "IT should hear first",
+        "Let the teacher keep teaching",
+        "Chat finding out first means it failed"
+      ],
+      "viral_tip": "Tuesday 9 AM IST pe daalo, 29-31 Dec ki holiday slowdown ki wajah se reach thodi kam ho sakti hai. First comment mein khud ek line likho ki tumhare hisaab se teacher ko kitne time baad batana chahiye, aur jo log live classes chalate hain ya shop owners hain, unke replies ka jawab do.",
+      "scene": "Sagar sitting at a control desk in a dim live-class production room, two monitors showing a video feed and chat, headset around his neck, navy shirt, calm focused look toward the screen.",
+      "text": "Few teams get this right: when a live class breaks, the teacher should not hear first.\nBut there is one case where I think he has to.\n\nMy answer is the IT team, not the teacher. Halfway through a chapter, the whole class is following his train of thought, and a warning in his ear breaks that focus more than a short glitch would. So one named person behind the class has to watch the live video feed every minute it runs. The worst way to find out is from the chat, when students start typing \"Sir, audio nahi aa raha.\" By then the students already know, and the people who can fix it are learning about it from the same place they are.\n\nWhere I'm less sure is telling him mid-class. If the audio stays gone for more than a minute, I think he has to know, because only he can stop and speak to the students directly. I haven't decided where that cut-off should sit.\n\nIf you run anything live, I'd like to know how your team handles this. Does the person facing customers find out first, or the person who can actually fix it?\n\n#EdTech #LiveStreaming #IncidentResponse #Education #NextToppers",
+      "visual": {
+        "type": "blocks",
+        "family": "scorecard",
+        "label": "Next Toppers live",
+        "title": "Who should hear first?",
+        "subtitle": "Prashant Sir's marathon: 4.48M views. My score for each option.",
+        "blocks": [
+          {
+            "kind": "stat",
+            "value": "4.48M",
+            "label": "views on the Class 10 Science marathon"
+          },
+          {
+            "kind": "bars",
+            "items": [
+              {
+                "label": "IT team first",
+                "value": 9,
+                "shown": "9/10"
+              },
+              {
+                "label": "Teacher first",
+                "value": 4,
+                "shown": "4/10"
+              },
+              {
+                "label": "Students' chat first",
+                "value": 1,
+                "shown": "1/10"
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "text": "IT should hear first. The teacher keeps teaching unless audio stays gone over a minute."
+          },
+          {
+            "kind": "quote",
+            "text": "Sir, audio nahi aa raha.",
+            "by": "the chat message you never want to see first"
+          }
+        ]
+      },
+      "sources": [
+        "https://www.youtube.com/@nexttoppers23",
+        "https://vidiq.com/youtube-stats/channel/nexttoppers23/"
+      ],
+      "format": "text only",
+      "image_style": "leader",
+      "blueprint": {
+        "hook": "challenge",
+        "body": "myth_fact",
+        "closing": "their_setup",
+        "voice": "punchy",
+        "length": "short"
+      },
+      "lane": "it_leadership",
+      "reserved_slot": [
+        "2026-12-29",
+        "20:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 318784,
+      "theme": "light",
+      "image": "data/images/post-76-318784.jpg"
+    },
+    {
+      "id": 77,
+      "topic": "devops_news",
+      "tag": "TECH NEWS",
+      "status": "pending",
+      "created": "2026-12-29T18:24+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Offlinelicence Xbox sign-in prediction",
+      "headline": "Login went down. Owned games stopped too.",
+      "subline": "22 December: Xbox players couldn't open games they'd bought, with working internet",
+      "statement": "A few days of leaked access hurts less than locking out every honest customer at once.",
+      "big_number": "~6 hrs",
+      "big_number_label": "Reported length of the 22 December Xbox sign-in outage",
+      "cards": [
+        {
+          "title": "22 Dec, ~5:30 AM ET",
+          "body": "Xbox status page logs an Account & Profile problem. Sign-in starts failing worldwide."
+        },
+        {
+          "title": "Ownership check",
+          "body": "Installed digital games asked the server 'do you own this?' and got no answer."
+        },
+        {
+          "title": "Shared sign-in",
+          "body": "One login system sits in front of many products, so they all fail together."
+        },
+        {
+          "title": "Signed licence on device",
+          "body": "A tamper-proof 'you own this' file. The device checks it without calling a server."
+        },
+        {
+          "title": "Expiry window",
+          "body": "The device asks the server again only when the licence expires, e.g. after 7 days."
+        },
+        {
+          "title": "The trade-off",
+          "body": "A 7-day window means a refunded or revoked user keeps access for up to 7 days."
+        },
+        {
+          "title": "The rule",
+          "body": "New purchase or new device: check the server. Worked yesterday: keep working."
+        }
+      ],
+      "points": [
+        "Login down shouldn't block owned things",
+        "Check signed licences on the device",
+        "Accept a short revocation delay"
+      ],
+      "viral_tip": "Post karo 6 PM IST pe. Late-December slowdown hai, isliye reach thodi kam ho sakti hai. First comment mein likho: 'Gamers: did offline mode or Home Xbox save you on 22 Dec?' Isse gamers aur engineers dono reply karenge.",
+      "scene": "Sagar sitting on a sofa in a warm, lamp-lit living room holding a game controller, with a laptop open beside him showing a sign-in error, smart-casual sweater, half-smile, relaxed but thoughtful mood",
+      "text": "\"Installed games don't need the servers.\" That's wrong.\nOn 22 December, Xbox owners with working internet couldn't start single-player games already on their consoles.\n\nI think more and more software will be judged by what still works when sign-in breaks. My prediction is that within 24 months, \"what keeps working if your login fails?\" will be a normal question when teams choose software, asked right next to uptime.\n\nWhy I believe that:\n1️⃣ Almost every app now checks who you are before it opens, even when everything it needs is already on your device.\n2️⃣ Sign-in is shared. One login system sits in front of many products, so when it breaks, they all go down together.\n3️⃣ People forget a slow day. They remember being locked out of something they own.\n\nThe rule I'd apply is simple. A new purchase or a new device can wait for the server, but anything that worked on that device yesterday should keep working while login is down.\n\nThe engineering fix is well understood. Keep a signed licence on the device with an expiry date, check it locally, and only call the server once it expires. The honest caveat is that the window works both ways. With a 7-day licence, someone who gets a refund or has their account revoked keeps access for up to 7 days. I accept that trade, because a few days of leaked access hurts less than locking out every honest customer at the same moment.\n\nStarting with my next tool review, the first question I'll put to any vendor is \"if your login fails, what still works?\" If you run a product behind a login, I'd like to hear whether your existing users would still get in tomorrow. And if you think I've got this wrong, tell me why in one line.\n\n#SRE #SystemDesign #IdentityAndAccess #DevOps #TechNews",
+      "visual": {
+        "type": "blocks",
+        "family": "quote_card",
+        "label": "Login down",
+        "title": "Owned games blocked by a login",
+        "subtitle": "22 December Xbox sign-in outage, roughly six hours",
+        "blocks": [
+          {
+            "kind": "quote",
+            "text": "A few days of leaked access hurts less than locking out every honest customer at once.",
+            "by": "Sagar Kerhalkar"
+          },
+          {
+            "kind": "list",
+            "style": "check",
+            "items": [
+              "New purchase or device: check the server",
+              "Worked yesterday: keep working offline",
+              "Signed licence on device, with expiry date"
+            ]
+          }
+        ]
+      },
+      "sources": [
+        "https://mmohuts.com/news/xbox-live-outage-disrupts-sign-ins-online-games-and-some-digital-titles",
+        "https://ctcnews.ca/2026/12/23/xbox-outage-resolved-sign-ins-games-december-2026/",
+        "https://thepcenthusiast.com/xbox-outage-locks-players-out-of-games-on-consoles-and-pc/",
+        "https://itechify.com/2026/12/29/xbox-live-outage-december-22-sign-in-fix/"
+      ],
+      "format": "prediction",
+      "image_style": "stat",
+      "blueprint": {
+        "hook": "myth",
+        "body": "explain_kid",
+        "closing": "vote",
+        "voice": "direct",
+        "length": "medium"
+      },
+      "lane": "it_news",
+      "reserved_slot": [
+        "2026-12-29",
+        "21:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 72301,
+      "theme": "dark",
+      "image": "data/images/post-77-72301.jpg"
+    },
+    {
+      "id": 78,
+      "topic": "it_leadership_team",
+      "tag": "IT LEADERSHIP",
+      "status": "pending",
+      "created": "2026-12-29T18:26+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Morningoff after night fix",
+      "headline": "Fixed it at 3 AM. Now what?",
+      "subline": "The morning off should be automatic, not a favour someone has to ask for.",
+      "statement": "People who have to ask for the morning off usually don't ask. They log in tired at 9 instead.",
+      "big_number": "3 AM",
+      "big_number_label": "when the fix happened, while everyone slept",
+      "cards": [
+        {
+          "title": "On call",
+          "body": "The person whose phone rings when something breaks at night."
+        },
+        {
+          "title": "The 3 AM fix",
+          "body": "Problem solved, customers never noticed, and one person lost a night of sleep."
+        },
+        {
+          "title": "Ask-first rest",
+          "body": "Rest depends on asking. Most people won't ask, so they log in tired."
+        },
+        {
+          "title": "Automatic rest",
+          "body": "Written into the on-call rule, so nobody has to ask and nobody has to approve."
+        },
+        {
+          "title": "The 9 AM login",
+          "body": "A tired login after a night call is where the next mistake usually starts."
+        },
+        {
+          "title": "Manager's job",
+          "body": "Make rest the default, so whoever got called doesn't have to ask for it."
+        }
+      ],
+      "points": [
+        "Night fix earns the morning",
+        "Automatic, not ask-first",
+        "Asking means most won't"
+      ],
+      "viral_tip": "Subah 9 AM IST pe post karo, weekday. First comment mein apna rule ek line mein likho, jaise 'Call after midnight = next morning off, no approval needed', taaki managers seedha agree ya disagree kar sakein.",
+      "scene": "Sagar seated at a cafe-style table in a bright office pantry in the early morning, light blue shirt with sleeves rolled up, holding a cup of chai, calm and thoughtful half-smile, phone face down on the table.",
+      "text": "2 things happen after a 3 AM fix: the problem goes away, and the next mistake starts.\nWhy that second one is on the rest of us, not them:\n\nPeople who have to ask usually don't. They log in at 9 still tired, and that's where the next mistake starts.\n\nIf you've already put this in your rotation policy, how did you word it?\n\n#OnCall #EngineeringManagement #Burnout",
+      "visual": {
+        "type": "blocks",
+        "family": "animated_flow",
+        "animate": true,
+        "label": "On-call rest",
+        "title": "Fixed it at 3 AM. Now what?",
+        "subtitle": "The morning off should be automatic, not asked for",
+        "blocks": [
+          {
+            "kind": "steps",
+            "items": [
+              "Phone rings at 3 AM",
+              "Problem fixed, customers never noticed",
+              "Morning off starts automatically",
+              "No request, no approval needed",
+              "Back at work after real rest"
+            ]
+          },
+          {
+            "kind": "callout",
+            "text": "People who have to ask usually don't. They log in tired at 9."
+          }
+        ]
+      },
+      "sources": [],
+      "format": "short take",
+      "image_style": "quote",
+      "blueprint": {
+        "hook": "list_tease",
+        "body": "qa",
+        "closing": "their_story",
+        "voice": "curious",
+        "length": "short"
+      },
+      "lane": "it_leadership",
+      "reserved_slot": [
+        "2026-12-30",
+        "09:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 187158,
+      "theme": "light",
+      "image": "data/images/post-78-187158.jpg",
+      "media": "data/images/post-78-187158.gif"
     }
   ],
   "last_reminder_date": null,
@@ -5167,14 +5609,14 @@
     ]
   },
   "paused": false,
-  "format_index": 53,
+  "format_index": 56,
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-28T19:10+05:30",
   "stats_api_blocked_at": "2026-12-28T19:10+05:30",
-  "series_pos": 11,
+  "series_pos": 12,
   "nt_analysis_date": "2026-12-28",
   "nt_insights": "- The main Next Toppers YouTube channel (@nexttoppers23) has about 5.15M subscribers and 568M total views (vidIQ, 21 Dec 2026), and the brand turned 3 on 26 Nov 2026.\n- The biggest recent video is Prashant Sir's Class 10 Science Half Yearly Marathon at 4.48M views. Exam-season marathons and \"25 Most Expected Questions\" videos regularly get 2–4.5M views.\n- In the Abhay 2027 launch, the Class 10 free first classes got 2.1M–2.7M views each within about 3 weeks (1–3 Dec 2026 uploads), which shows how big launch-week traffic can get.\n- Uploads come in bursts around the school calendar (July backlogs, September half-yearlies, October sample papers, late-November batch launches), and live sessions appear to be in the evening (5 PM / 7 PM reminders).\n- Prashant Sir's ExpHub channel (12.6M subs) gets its biggest numbers from life-skills topics, like \"5 Skills to Earn Money as a Student\" at 8.16M views.",
-  "draft_counter": 24,
+  "draft_counter": 27,
   "his_messages": [
     "Next draft",
     "#38 goes on 15 dec not 14 dec",
@@ -5205,7 +5647,8 @@
     "7": 1,
     "8": 2,
     "9": 3,
-    "10": 4
+    "10": 4,
+    "11": 5
   },
   "reminders": {
     "2026-12-29": [
@@ -5217,23 +5660,18 @@
     ]
   },
   "today_draft": 34,
-  "visual_index_series": 7,
+  "visual_index_series": 10,
   "hold_sends": false,
   "lane_done": {
-    "2026-12-22:it_leadership": true,
-    "2026-12-22:it_news": true,
-    "2026-12-23:it_leadership": true,
-    "2026-12-23:it_news": true,
-    "2026-12-24:it_leadership": true,
-    "2026-12-24:it_news": true,
-    "2026-12-25:it_leadership": true,
-    "2026-12-25:it_news": true
+    "2026-12-29:it_leadership": true,
+    "2026-12-29:it_news": true,
+    "2026-12-30:it_leadership": true
   },
   "lane_index": {
-    "it_leadership": 8,
-    "it_news": 8,
+    "it_leadership": 10,
+    "it_news": 9,
     "sunday_fun": 1
   },
-  "visual_index_post": 25,
+  "visual_index_post": 28,
   "ai_down_alert": "2026-12-29:account"
 }

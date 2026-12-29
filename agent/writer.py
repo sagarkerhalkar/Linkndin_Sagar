@@ -40,7 +40,7 @@ These make text read as cheap AI. Never use them:
 Format (modelled on the posts he admires from top DevOps/IT creators): a strong first line, 1-2 short lines of
 context, then the meat as a scannable list when it fits (✅ checklist lines, 1️⃣ 2️⃣ 3️⃣ numbered steps, or
 "X → what it does" lines; 4-8 items, each one concrete), then one punchy line, then ONE specific question.
-120-260 words unless the format says otherwise. Emojis only as list markers, never decoration. End as instructed, then one line of 3-5 focused niche hashtags people follow (#DevOps #Kubernetes #Linux #CyberSecurity ...),
+120-260 words unless the format says otherwise. Emojis only as list markers, never decoration. End as instructed, then one line of 3-5 hashtags that fit exactly this post: 2 worldwide topic tags (#CyberSecurity, #CloudComputing ...) and the rest for its own story,
 never generic ones like #Technology #Innovation #Leadership.
 No links in the body.
 
@@ -451,6 +451,42 @@ def ensure_hashtags(text, topic_key, minimum=3, maximum=5):
                 keep.append(t)
                 seen.add(t.lower())
     return body + ("\n\n" + " ".join(keep) if keep else "")
+
+
+HASHTAG_SCHEMA = {
+    "type": "object",
+    "properties": {"wide": {"type": "array", "items": {"type": "string"}}, "specific": {"type": "array", "items": {"type": "string"}}},
+    "required": ["wide", "specific"], "additionalProperties": False,
+}
+
+
+def choose_hashtags(text, recent=()):
+    """Hashtags for exactly this post: 2 that IT people everywhere use + 2 or 3 for its own story, looked up live.
+    Any problem leaves the post as it was."""
+    lines = text.rstrip().split("\n")
+    body = "\n".join(lines[:-1] if re.fullmatch(r"(\s*#\w+\s*)+", lines[-1]) else lines).rstrip()
+    try:
+        got = parse_json_obj(_call(
+            "You choose hashtags for LinkedIn posts read by IT people all over the world.",
+            [{"role": "user", "content": "The post:\n\n" + body + "\n\nUse web search to see which hashtags people post under "
+              "right now for this story and its field. Return wide = exactly 2 well-known worldwide topic tags that truly "
+              "describe this post (the field, such as #CyberSecurity, #ArtificialIntelligence, #CloudComputing, #DevOps), and "
+              "specific = 2 or 3 tags for exactly this story: the product, company, technology or event people search for. "
+              "The established spelling, capitals at each word, English. Never empty ones (#Technology, #Innovation, "
+              "#Leadership, #Success), never one that is only loosely related, never an invented one. The tags of his latest "
+              "posts are below; repeat one only when it is clearly the best fit:\n" + " ".join(recent)}],
+            max_tokens=3000, effort="low", tools=[{"type": "web_search_20260318", "name": "web_search", "max_uses": 3}],
+            output_format={"type": "json_schema", "schema": HASHTAG_SCHEMA}))
+        picked = got["wide"][:2] + got["specific"][:3]
+    except Exception:  # tags are a bonus: never lose a finished draft because of them
+        return text
+    empty, seen, tags = {t.lower() for t in GLOBAL_TAGS} - {"#ai"}, {t.lower() for t in re.findall(r"#\w+", body)}, []
+    for t in picked:
+        t = "#" + re.sub(r"\W", "", t)
+        if 2 < len(t) <= 31 and not t[1:].isdigit() and t.lower() not in empty | seen:
+            tags.append(t)
+            seen.add(t.lower())
+    return body + "\n\n" + " ".join(tags) if len(tags) >= 3 else text
 
 
 CONTENT = {"bp": None, "banned": []}  # set by main per draft: blueprint (content.py) + phrases that already repeat

@@ -41,6 +41,11 @@ style advice differ, this section wins.
   with a source or facts Sagar gave. These got the most likes so far.
 - Never beg for likes, comments, tags or reposts. Never invent a story to get a reaction.
 
+## Trending and involving (29 Dec 2026)
+- News posts start from what people are talking about now: DevOps, cloud (AWS, Azure, GCP), AI, AI agents,
+  networking, IT hardware, security and Next Toppers. Never the same theme or story again soon.
+- At least every second news or leadership post has an animation, a poll, a quiz or a swipe format.
+
 ## Unique every time
 - Every post must be clearly different from his recent posts: a new hook, a new structure, new examples.
   A rewrite must NOT come back almost the same; rejected wording is never reused.

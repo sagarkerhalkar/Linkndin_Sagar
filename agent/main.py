@@ -5,6 +5,7 @@
 3. At 3 PM IST, publish the post approved for today to LinkedIn.
 Nothing is ever posted without your approval.
 """
+import json
 import os
 from pathlib import Path
 import sys
@@ -244,6 +245,7 @@ POST_VISUALS = ["blocks:animated_flow", "blocks:before_after", "poll", "blocks:s
                 "blocks:story_slides", "blocks:animated_flow", "blocks:checklist", "chat", "blocks:bar_chart",
                 "blocks:animated_timeline", "blocks:mind_map", "poll", "blocks:do_dont", "blocks:animated_tree",
                 "blocks:qa", "quiz_gif", "blocks:three_pillars", "blocks:poster", "blocks:scorecard", "blocks:quote_card"]
+INVOLVING = {"poll", "quiz", "gif", "animated_flow", "animated_timeline", "animated_tree", "story_slides"}  # people vote, answer, watch or swipe
 NO_REPEAT = 6  # a format can't come back within the last 6 posts (2 days)
 
 
@@ -274,6 +276,14 @@ def next_visual(state, kind="post", exclude_id=None):
         return forced
     key = f"visual_index_{kind}"
     i = state.get(key, 0)
+    if kind == "post":  # at least every second news / leadership post moves or lets people take part
+        mine = [d for d in others if not d.get("series")]
+        if not set(recent_visuals({"drafts": mine}, 1)) & INVOLVING:
+            for k in range(len(lst)):
+                cand = lst[(i + k) % len(lst)]
+                if visual_family(cand) in INVOLVING - avoid:
+                    state[key] = i + k + 1
+                    return cand
     for k in range(len(lst)):
         cand = lst[(i + k) % len(lst)]
         if visual_family(cand) not in avoid:
@@ -500,19 +510,68 @@ def lane_slot(cfg, state, day, t):
     return cand
 
 
+def ensure_trends(cfg, state):
+    """Once a day: search what is trending across all his subjects, so the news post uses the strongest story."""
+    areas = cfg.get("trend_areas") or []
+    now = now_local(cfg)
+    today = now.date().isoformat()
+    if not areas or state.get("paused") or not past_time(cfg, cfg.get("trend_check_time", "07:00")):
+        return
+    if (state.get("trends") or {}).get("date") == today:
+        return
+    tries = state.get("trend_tries") or {}
+    n = tries.get("n", 0) if tries.get("date") == today else 0
+    if n >= 3:  # the news lane falls back to its normal topic order
+        return
+    recent = [f"{d['subject']} ({d['text'].splitlines()[0][:90]})" for d in state["drafts"][-25:] if d.get("text")]
+    try:
+        items = writer.find_trends(today, areas, recent, performance_text(state))
+    except writer.ClaudeUnavailable:  # not a failed search: doesn't count as a try
+        raise
+    except Exception:
+        state["trend_tries"] = {"date": today, "n": n + 1}
+        save_state(state)
+        raise
+    state["trends"] = {"date": today, "items": items}
+    save_state(state)
+    print(f"Trend check {today}: {len(items)} stories")
+
+
+def pick_trend(cfg, state, allowed):
+    """Strongest unused story from today's or yesterday's check, not in the same area as the last two news posts."""
+    from datetime import date
+    tr = state.get("trends") or {}
+    if not tr.get("date") or (now_local(cfg).date() - date.fromisoformat(tr["date"])).days > 1:
+        return None
+    free = [x for x in tr.get("items", []) if x["area"] in allowed and not x.get("used")]
+    last = [d["topic"] for d in state["drafts"] if d.get("lane") == "it_news"][-2:]
+    return next((x for x in free if x["area"] not in last), free[0] if free else None)
+
+
 def make_lane_draft(cfg, state, lane, iso, t, note=""):
     state.setdefault("lane_done", {})[f"{iso}:{lane['key']}"] = True
     keys = lane["topics"]
     i = state.setdefault("lane_index", {}).get(lane["key"], 0)
     state["lane_index"][lane["key"]] = i + 1
-    topic = next((dict(x) for x in cfg["topics"] if x["key"] == keys[i % len(keys)]), None)
+    key = keys[i % len(keys)]
+    trend = pick_trend(cfg, state, keys if lane.get("trending") else [key] if key == "nexttoppers" else [])
+    topic = next((dict(x) for x in cfg["topics"] if x["key"] == (trend["area"] if trend else key)), None)
     if not topic:
         return None
     topic["brief"] = f"{topic['brief']} LANE: {lane['brief']}"
+    if trend:
+        topic["brief"] += (f" TRENDING NOW, build the post on this story: {trend['story']} (broke {trend['date']}, "
+                           f"source {trend['source']}). Angle people have a view on: {trend['angle']}. Open the source "
+                           "and check the facts first; if they don't hold up, use another real story from this area.")
+        note += f"🔥 Trending: {trend['story']}\n\n"
     if lane.get("visuals"):  # e.g. Sunday Fun: puzzle / facts / meme / quiz, rotating
         state["force_visual"] = lane["visuals"][i % len(lane["visuals"])]
     try:
-        return new_draft(cfg, state, topic=topic, slot=(iso, t), lane=lane["key"], note=note)
+        d = new_draft(cfg, state, topic=topic, slot=(iso, t), lane=lane["key"], note=note)
+        if trend and d:
+            trend["used"] = d["id"]
+            save_state(state)
+        return d
     except writer.ClaudeUnavailable as e:  # not this draft's fault: keep its turn for when Claude is back
         print("Lane draft postponed:", e)
         state["lane_done"].pop(f"{iso}:{lane['key']}", None)
@@ -542,6 +601,8 @@ def ensure_daily_lanes(cfg, state):
     for day in days:
         iso = day.isoformat()
         for lane in lanes:
+            if lane.get("draft_from") and (day > now.date() or not past_time(cfg, lane["draft_from"])):
+                continue  # news is written on the day itself, so it is still fresh when it posts
             if "days" in lane and day.weekday() not in lane["days"]:  # e.g. Sunday Fun only on Sunday (6)
                 continue
             have = [x for x in state["drafts"] if x.get("lane") == lane["key"] and x["status"] in ("pending", "approved", "posted")
@@ -791,16 +852,29 @@ def save_stats(cfg, state, d, st):
                             f"'{d['text'].splitlines()[0][:120]}'): {s}. Compare with others and keep what works.")
 
 
+PUBLIC_STATS = ROOT / "data" / "public_stats.json"
+
+
+def post_numbers(d):
+    """A post's numbers: what he or LinkedIn gave us, else its public likes and comments (views unknown)."""
+    if d.get("stats"):
+        return d["stats"]
+    try:
+        return json.loads(PUBLIC_STATS.read_text(encoding="utf-8"))["posts"].get(str(d["id"]))
+    except (OSError, ValueError, KeyError):
+        return None
+
+
 def performance_summary(state):
     rows = []
     for d in drafts_with(state, "posted"):
-        st = d.get("stats")
+        st = post_numbers(d)
         if st:
             rows.append((st.get("impressions", 0), st.get("reactions", 0), st.get("comments", 0), d))
     if not rows:
         return "(no data yet)"
     rows.sort(key=lambda r: (r[0], r[1] + 3 * r[2]), reverse=True)
-    return "\n".join(f"- {d['topic']}: \"{d['text'].splitlines()[0][:110]}\" -> {i} views, {r} reactions, {c} comments"
+    return "\n".join(f"- {d['topic']}: \"{d['text'].splitlines()[0][:110]}\" -> {i or 'unknown'} views, {r} reactions, {c} comments"
                      for i, r, c, d in rows[:8])
 
 
@@ -840,9 +914,9 @@ def collect_stats(cfg, state):
 def stats_rows(state):
     rows = []
     for d in drafts_with(state, "posted"):
-        if d.get("stats"):
+        if post_numbers(d):
             rows.append(f"#{d['id']} topic={d['topic']} format={d.get('format', '?')} image={d.get('image_style', '?')} "
-                        f"posted={d.get('posted_at', '?')} words={len(d['text'].split())} stats={d['stats']}\n"
+                        f"posted={d.get('posted_at', '?')} words={len(d['text'].split())} stats={post_numbers(d)}\n"
                         f"hook: {d['text'].splitlines()[0][:150]}\n"
                         f"hashtags: {' '.join(w for w in d['text'].split() if w.startswith('#'))}")
     return rows
@@ -851,7 +925,7 @@ def stats_rows(state):
 def update_strategy(cfg, state):
     """When new numbers arrive, work out what's landing and steer the next drafts towards it."""
     rows = stats_rows(state)
-    sig = len(rows), sum(len(str(d.get("stats"))) for d in drafts_with(state, "posted"))
+    sig = len(rows), sum(len(str(post_numbers(d))) for d in drafts_with(state, "posted"))
     if len(rows) < 3 or state.get("strategy_sig") == list(sig):
         return
     try:
@@ -1710,7 +1784,7 @@ def run():
     step(publish_due, cfg, state)
     step(remind, cfg, state)
     step(ask_for_stats, cfg, state)
-    for fn in (analyze_posts, nexttoppers_analysis, ensure_next_series, ensure_daily_lanes, daily_learning,
+    for fn in (analyze_posts, nexttoppers_analysis, ensure_next_series, ensure_trends, ensure_daily_lanes, daily_learning,
                draft_series_ahead):
         step(fn, cfg, state, needs_ai=True)
     step(cleanup_old, cfg, state)

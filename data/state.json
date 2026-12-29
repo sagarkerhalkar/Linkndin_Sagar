@@ -5356,7 +5356,13 @@
       "photo_seed": 72301,
       "theme": "dark",
       "image": "data/images/post-77-72301.jpg",
-      "scheduled_time": "21:00"
+      "scheduled_time": "21:00",
+      "tg_cards": [
+        884,
+        885
+      ],
+      "tg_buttons": 885,
+      "tg_shown": null
     },
     {
       "id": 78,
@@ -5452,7 +5458,7 @@
         887
       ],
       "tg_buttons": 887,
-      "tg_shown": null
+      "tg_shown": "✅ Approved · Wed 30 Dec 09:00"
     },
     {
       "id": 79,
@@ -6112,7 +6118,7 @@
         913
       ],
       "tg_buttons": 913,
-      "tg_shown": null
+      "tg_shown": "✅ Approved · Wed 30 Dec 13:00"
     },
     {
       "id": 84,
@@ -6505,7 +6511,7 @@
         923
       ],
       "tg_buttons": 923,
-      "tg_shown": null
+      "tg_shown": "✅ Approved · Thu 31 Dec 13:00"
     },
     {
       "id": 87,
@@ -8039,9 +8045,9 @@
   },
   "special_fails": {},
   "card_sweep": {
-    "next": 886,
-    "left": 1420,
+    "next": 846,
+    "left": 1380,
     "start": 967,
-    "deleted": 42
+    "deleted": 52
   }
 }

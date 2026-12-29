@@ -276,14 +276,14 @@ def next_visual(state, kind="post", exclude_id=None):
         return forced
     key = f"visual_index_{kind}"
     i = state.get(key, 0)
-    if kind == "post":  # at least every second news / leadership post moves or lets people take part
-        mine = [d for d in others if not d.get("series")]
-        if not set(recent_visuals({"drafts": mine}, 1)) & INVOLVING:
-            for k in range(len(lst)):
-                cand = lst[(i + k) % len(lst)]
-                if visual_family(cand) in INVOLVING - avoid:
-                    state[key] = i + k + 1
-                    return cand
+    # at least every second post of each kind moves or lets people take part
+    mine = [d for d in others if bool(d.get("series")) == (kind == "series")]
+    if not set(recent_visuals({"drafts": mine}, 1)) & INVOLVING:
+        for k in range(len(lst)):
+            cand = lst[(i + k) % len(lst)]
+            if visual_family(cand) in INVOLVING - avoid:
+                state[key] = i + k + 1
+                return cand
     for k in range(len(lst)):
         cand = lst[(i + k) % len(lst)]
         if visual_family(cand) not in avoid:

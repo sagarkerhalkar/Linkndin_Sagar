@@ -701,56 +701,66 @@ def editor_check(text, recent_texts):
     return {"score": int(r.get("score", 10)), "fix": r.get("fix", "")}
 
 
-SERIES_STYLES = [
-    ("one concept, deep", "Pick the single most misunderstood idea of this episode and go deep on it: a surprising "
-     "true statement as the hook, a tiny reproducible demo (3-6 commands with what each prints), the rule behind it, "
-     "and how it shows up on real servers."),
-    ("cheat sheet worth saving", "A tight, scannable reference people will save: 3-4 small groups of commands, each "
-     "line 'command → what it does' (use →, never column alignment), then 2 sharp defaults worth changing early."),
-    ("misconceptions", "Three beliefs beginners hold about this topic, each quoted, each corrected with the real "
-     "reason and the right command."),
-    ("broken → fixed", "Start from a realistic error message or symptom people hit with this topic (show the exact "
-     "error text), walk through how to diagnose it step by step with commands, end with the fix and the habit that "
-     "prevents it. Present it as a common situation, not as a made-up personal story."),
-    ("interview-ready", "Two or three questions this topic comes up as in DevOps/SysAdmin interviews, with crisp, "
-     "correct answers and one command each that proves the answer."),
-    ("before / after", "Show the naive way most people do it and the way experienced engineers do it, side by side, "
-     "2-4 pairs, each with one line on why."),
+SERIES_STYLES = [  # (name, how, may use web search for a real fact)
+    ("everyday situation", "Start from a moment everyone at work knows (a demo that fails, a file overwritten, a new "
+     "joiner waiting for access) and show how this topic solves it, with ONE everyday comparison carried through.", False),
+    ("spot the mistake", "Show one short, realistic command, setting or habit with a mistake in it and challenge the reader "
+     "to find it before they scroll. Then the answer, why people fall for it, and the safe way.", False),
+    ("real story behind it", "Use web search to find ONE real, public incident or company case where exactly this topic "
+     "mattered. Tell it as a short story in plain words (what people saw, what was behind it, what would have helped) and "
+     "put the URL in sources. If you can't find a real one, use the everyday-situation style instead.", True),
+    ("this or that", "Two honest options people really argue about for this topic. One plain line for when each wins, then "
+     "his pick and why. Make it easy to take a side.", False),
+    ("what AI changes", "What AI assistants and agents change about this topic today, and what a person must still "
+     "understand and check. Use web search for one real, current fact and put the URL in sources. No hype, no fear.", True),
+    ("myth everyone repeats", "One popular belief about this topic, quoted, that is wrong or half true. Show the proof "
+     "with one tiny demo, then what to believe instead.", False),
+    ("the interview question", "One question on this topic that sounds easy and trips people up. Give the answer most "
+     "people say, then the answer that gets the job, in plain words with one proof.", False),
 ]
 
-SERIES_REFERENCE = Path(__file__).resolve().parent.parent / "assets" / "series" / "reference-day2.md"
+SERIES_REFERENCE = Path(__file__).resolve().parent.parent / "assets" / "series" / "reference-trending.md"
+SERIES_LABEL = re.compile(r".+[·|] Day \d+(/\d+)?$")
+
+
+def place_series_label(text, label):
+    """The opening line belongs to the hook, so 'Day N' sits just above the hashtags (and never twice)."""
+    lines = [l for l in text.rstrip().split("\n") if not SERIES_LABEL.match(l.strip())]
+    tags = []
+    while lines and (not lines[-1].strip() or re.fullmatch(r"(\s*#\w+\s*)+", lines[-1])):
+        tags.insert(0, lines.pop().strip())
+    tag_line = " ".join(t for t in tags if t)
+    body = "\n".join(lines).strip()
+    return f"{body}\n\n📘 {label}" + (f"\n\n{tag_line}" if tag_line else "")
 
 
 def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, today, change_request=None,
                       previous=None, style_index=0, avoid_texts=None, visual="table"):
     """One episode of his learning series. Here teaching IS the point (he asked for it)."""
-    style_name, style_how = SERIES_STYLES[style_index % len(SERIES_STYLES)]
-    short = series_name.replace(" from Zero", "")
+    style_name, style_how, search = SERIES_STYLES[style_index % len(SERIES_STYLES)]
+    label = f"{series_name} · Day {ep}/{total}"
     parts = [
         f"Today is {today}. Write Day {ep} of {total} of his LinkedIn learning series \"{series_name}\".",
         f"This episode's topic (stay exactly on it): {topic}.",
         f"STYLE for this version: {style_name}. {style_how}",
-        "This series teaches (it's the one place he teaches). Audience: engineers worldwide, from students to working "
-        "sysadmins. He said the wording was hard to understand, so: SIMPLE everyday words and short sentences; explain "
-        "every term in plain words the first time it appears; EVERY point = plain explanation + a real example (the "
-        "exact command AND what it prints, or a real file/situation). A short real-life comparison is welcome when it "
-        "makes a point click (an office/IT situation, not a children's story). Write like a senior engineer helping a "
-        "junior colleague, not a school lesson: no cheerleading, emojis only as list markers (✅, 1️⃣), no 'comment done', no 'follow the "
-        "series', no 'try this today' homework framing, no engagement bait. Every line must teach something exact and "
-        "correct. Real commands with real flags and real output where useful (plain text, no code fences, no column "
-        "alignment). 150-260 words.",
-        f"First line exactly: \"{short} · Day {ep}/{total}\". Second line: the hook (specific, surprising, true).",
-        (f"Last line before hashtags: one short line on what Day {ep + 1} covers ({next_topic.split(':')[0]})."
-         if next_topic else "This is the last episode: one closing line on what to learn next."),
-        "3-5 focused hashtags (#Linux #Bash #ShellScripting #DevOps ... as relevant).",
-        "For the image (a cheat-sheet infographic): headline = a sharp title for this episode (max 6 words); subline = "
-        "one line on what it covers; cards = 8 cards, each a real command/pattern from this episode and exactly what "
-        "it does. Every command must be correct for bash on Linux. points = 3 of those commands.",
+        "He wants this series in a TRENDING style that everyone takes an interest in, not like the old command-list "
+        "posts. So: a post people enjoy even if they never use the tool, and that still teaches ONE useful thing "
+        "correctly. A company owner, a student, an HR manager and an engineer must all understand the first 2 lines and "
+        "recognise the situation. No tool name, command or jargon in the first 2 lines.",
+        "ONE idea only: pick the part of the topic people feel most, and leave the rest out. At most ONE command or setting "
+        "(with exactly what it prints), and only if it helps. Explain any technical term in the same sentence. "
+        "Simple everyday words, short lines, 110-180 words. One clear view of his own. It must stand alone: no recap, no "
+        "'yesterday', no 'in this series'. No cheerleading, no engagement bait, no invented incident, person or number: "
+        "describe a common situation as common, never as something that happened to him.",
+        "Do NOT write the series name or day number in the post; it is added automatically above the hashtags.",
+        "3-4 focused hashtags on the last line.",
+        "For the image: headline = the hook idea in max 6 everyday words (not the tool name alone); subline = the one thing "
+        "they will learn; cards = 6 short plain points from this post; points = the 3 strongest. Every command must be correct.",
     ]
     parts += _content_rules(skip_body=True)
     if SERIES_REFERENCE.exists():
-        parts.append("Quality bar (three Day-2 posts in different styles; match this density and precision for "
-                     "THIS episode, never copy them):\n\n" + SERIES_REFERENCE.read_text())
+        parts.append("The feel he wants (match the tone and simplicity for THIS episode; never copy its story, comparison or "
+                     "wording):\n\n" + SERIES_REFERENCE.read_text(encoding="utf-8"))
     if previous and change_request:
         parts.append(f"He rejected or asked to change earlier versions of this same episode. His words (Hinglish, "
                      f"typos): {change_request}")
@@ -759,11 +769,12 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
                      "different hook, different structure, different examples and commands where possible, no "
                      "reused sentences:\n\n" + "\n\n=====\n\n".join(t[:1500] for t in avoid_texts[-4:]))
     if visual:
-        parts.append(f"Also add a key \"visual\" for the post image (a rich infographic like top DevOps creators "
-                     f"post), covering THIS episode in depth; every command must be correct for bash on Linux: "
+        parts.append(f"Also add a key \"visual\" for the post image (bold, few words, made to be understood in "
+                     f"3 seconds by anyone), about the SAME one idea as this post; every command must be correct: "
                      f"{visual_spec(visual)}")
     parts.append(POST_SCHEMA_HINT)
-    text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}])
+    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 4}] if search else None
+    text = _call(_system(), [{"role": "user", "content": "\n\n".join(parts)}], tools=tools)
     m = re.search(r"<post_json>(.*?)</post_json>", text, re.S)
     data = parse_json_obj(m.group(1) if m else text)
     for k in ("subject", "headline", "text"):
@@ -775,7 +786,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         pass
     data["text"] = scrub_repeats(viral_hook(data["text"]))
     data = ensure_visual(data, visual)
-    data["text"] = ensure_hashtags(respectful(data["text"]), "devops_tools")
+    data["text"] = place_series_label(ensure_hashtags(respectful(data["text"]), "devops_tools"), label)
     for k in ("sources", "points"):
         data.setdefault(k, [])
     data.setdefault("subline", "")

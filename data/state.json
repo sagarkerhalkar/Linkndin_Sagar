@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 83569673,
-  "next_id": 89,
+  "telegram_offset": 83569674,
+  "next_id": 93,
   "topic_index": 41,
   "drafts": [
     {
@@ -6696,6 +6696,408 @@
       "photo_seed": 439556,
       "theme": "light",
       "image": "data/images/post-88-439556.jpg"
+    },
+    {
+      "id": 89,
+      "topic": "special_day",
+      "tag": "2026 IN IT: THE BIG MOMENTS",
+      "status": "pending",
+      "created": "2026-12-29T18:58+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Unrestored 2026 outages",
+      "headline": "2026: the year one region never came back",
+      "subline": "A cloud region, a class platform and the office inbox all went down",
+      "statement": "A plan B nobody has tried is only a hope.",
+      "big_number": "6 months",
+      "big_number_label": "after the drone damage, AWS said Bahrain won't return",
+      "cards": [
+        {
+          "title": "Cloud region",
+          "body": "A group of data centres in one area where companies rent computers to run their apps"
+        },
+        {
+          "title": "Mar 2026: drone damage",
+          "body": "Drones damaged AWS data centres in the UAE and Bahrain, according to Reuters via The Next Web"
+        },
+        {
+          "title": "Sep 2026: no restore",
+          "body": "AWS said it can't restore its Bahrain region or one of its three UAE zones"
+        },
+        {
+          "title": "May 2026: Canvas at finals",
+          "body": "Class platform was breached and went offline during finals week at many colleges"
+        },
+        {
+          "title": "275M records (claimed)",
+          "body": "Only the hackers' claim, and it counts records, not people"
+        },
+        {
+          "title": "12 Nov: Outlook and Teams",
+          "body": "Microsoft linked the outage to a change in its own network, not to an attack"
+        },
+        {
+          "title": "Vendor question",
+          "body": "If your service is gone for a week, what still works on my side?"
+        }
+      ],
+      "points": [
+        "One cloud region never came back",
+        "Classes went offline during finals",
+        "Office inbox broke from inside"
+      ],
+      "viral_tip": "31 Dec ko reach kam rehti hai, isliye 9-10 AM IST pe post karo, shaam ko nahi. First comment mein khud answer do: 'Mera day-one tool: ___, aur plan B: ___'. Isse logon ko ek line mein reply karna easy lagega.",
+      "scene": "Sagar seated at a wooden table by a window on a quiet year-end morning, open-collar dark shirt, laptop closed and a printed 2026 calendar beside him, looking thoughtfully at the camera",
+      "text": "By the end of 2027, smart buyers will ask every vendor one plain question before signing.\nThis year, Amazon told customers a group of its data centres is gone for good.\n\nDrones damaged those sites in March, according to Reuters as reported by The Next Web. By May, AWS was already telling customers to move their workloads to other regions. Six months after the damage, it confirmed that neither Bahrain nor one of its three UAE zones can be restored.\n\nAs 2026 closes, that's the event I'd put at the top of the list. Two others this year followed the same pattern.\n\nIn May, Canvas, the platform a lot of colleges run their classes on, was breached and went offline during finals week, EdSurge reported. The attackers claimed 275 million records. That figure is only their claim, and it counts records, not people.\n\nOn 12 Nov, Outlook and Teams went down for office workers worldwide. Microsoft traced it to a change in its own network rather than an attack.\n\nNone of these were exotic systems. They're the tools people open first thing every morning.\n\nIn a recent post I argued that \"installed\" games still stop working once the sign-in servers go dark. After this year, I'd put one plain question to every vendor before signing: if your service is gone for a week, what still works on my side? If the answer depends on a fallback nobody has ever tested, I'd count that as a hope, not a plan B.\n\nWhich tool would halt your team on day one if it disappeared, and has anyone actually rehearsed working without it?\n\n#SRE #CloudComputing #CyberSecurity",
+      "visual": {
+        "type": "blocks",
+        "family": "animated_timeline",
+        "animate": true,
+        "label": "2026 in IT",
+        "title": "The outages that stayed with us",
+        "subtitle": "A cloud region, a class platform and the office inbox",
+        "blocks": [
+          {
+            "kind": "timeline",
+            "items": [
+              {
+                "time": "Mar",
+                "text": "Drones damage AWS data centres in UAE, Bahrain"
+              },
+              {
+                "time": "May",
+                "text": "Canvas breached, offline during college finals week"
+              },
+              {
+                "time": "Sep",
+                "text": "AWS: Bahrain region cannot be restored"
+              },
+              {
+                "time": "12 Nov",
+                "text": "Outlook and Teams down after Microsoft network change"
+              }
+            ]
+          },
+          {
+            "kind": "callout",
+            "text": "Hackers claimed 275M Canvas records. That is their claim, and records aren't people."
+          },
+          {
+            "kind": "qa",
+            "q": "What would I ask every vendor now?",
+            "a": "If your service is gone for a week, what still works on my side?"
+          }
+        ]
+      },
+      "sources": [
+        "https://thenextweb.com/news/aws-bahrain-uae-cloud-zones-cannot-restore-war-damage",
+        "https://edsurge.com/news/2026-05-12-latest-canvas-attack-shows-schools-still-struggle-with-cybersecurity",
+        "https://betanews.com/article/microsoft-365-outage-network-upgrade/",
+        "https://windowsforum.com/news/microsoft-365-outage-traced-to-network-changes-how-admins-can-verify-recovery.452297/",
+        "https://bleepingcomputer.com/news/microsoft/massive-microsoft-365-outage-disrupts-outlook-teams-copilot-worldwide"
+      ],
+      "format": "personal story",
+      "image_style": "photo",
+      "blueprint": {
+        "hook": "prediction",
+        "body": "deep_one",
+        "closing": "disagree",
+        "voice": "friendly",
+        "length": "short"
+      },
+      "lane": "special_day",
+      "special": "2026-12-31:09:00",
+      "reserved_slot": [
+        "2026-12-31",
+        "09:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 824762,
+      "theme": "dark",
+      "image": "data/images/post-89-824762.jpg",
+      "media": "data/images/post-89-824762.gif"
+    },
+    {
+      "id": 90,
+      "topic": "special_day",
+      "tag": "2026 IN IT: THE BIG MOMENTS",
+      "status": "pending",
+      "created": "2026-12-29T19:01+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Checkhabit 2026 workday shift",
+      "headline": "2026 added a new step to work",
+      "subline": "AI agents joined in, laptops got harder to get. Which one hit you?",
+      "statement": "An AI agent saves you the typing. It doesn't save you the reading.",
+      "big_number": "59%",
+      "big_number_label": "of surveyed tech workers use AI agents at work",
+      "cards": [
+        {
+          "title": "31% → 59%",
+          "body": "AI agent use at work, 2025 vs 2026, in Stack Overflow's survey of 1,100 people"
+        },
+        {
+          "title": "63% keep watch",
+          "body": "Rarely or never let an AI agent run on its own, says the same survey"
+        },
+        {
+          "title": "New daily step",
+          "body": "Read the agent's output before it goes to a customer, a repo or a colleague"
+        },
+        {
+          "title": "-22.4% PCs",
+          "body": "Gartner: worldwide PC shipments in Jul-Sep 2026 vs the same months of 2025"
+        },
+        {
+          "title": "55.4M units",
+          "body": "Gartner's preliminary Q3 2026 shipment count, down from 71.3M a year earlier"
+        },
+        {
+          "title": "Memory squeeze",
+          "body": "Gartner points to scarce memory and storage parts as the main reason"
+        },
+        {
+          "title": "On the ground",
+          "body": "New joiners wait longer for a machine. Old laptops stay in service another year"
+        }
+      ],
+      "points": [
+        "Agents arrived, people still watch",
+        "Laptops got harder to get",
+        "The checking habit will stay"
+      ],
+      "viral_tip": "31 Dec ko subah 9-10 AM IST post karo, morning list wali post se kam se kam 6-8 ghante ka gap rakhna. Year-end hai, to reach thodi kam ho sakti hai. Pehla comment khud karo: 'Mera vote: checking AI agents' work. Aapka?'",
+      "scene": "Sagar seated at a simple wooden desk by a window in soft winter morning light, light grey sweater, reading printed pages with a pen in hand and a closed laptop beside him, thoughtful half-smile",
+      "visual": {
+        "type": "poll",
+        "label": "2026 at work",
+        "question": "Which 2026 change did you feel most in your own workday?",
+        "options": [
+          "Checking AI agents' work",
+          "Waiting for a new laptop",
+          "Both, equally",
+          "Neither touched my work"
+        ],
+        "subtitle": "Two changes from 2026, your vote"
+      },
+      "text": "In 2025 I did the typing myself.\nIn 2026 a machine does it, and I picked up a dull new job instead.\n\nEarlier today I posted the year's big infrastructure moments. This one is about how 2026 felt from a desk, and only two changes made the cut.\n\nFirst, AI agents. This spring Stack Overflow surveyed 1,100 developers and working professionals, and 59% said they use AI agents at work, up from 31% in 2025. Yet 63% of the same group said they rarely or never let an agent run entirely on its own. So the tool arrived, and a person is still sitting right next to it. That matches what I see. An agent saves me the typing, but I'm still the one doing the reading.\n\nSecond, laptops. Gartner says worldwide PC shipments fell 22.4% in July to September compared with the same quarter of 2025, down to 55.4 million units, and its analysts put that on scarce memory and storage parts. In an office, you notice it when a new joiner waits longer for a machine, or when an old laptop gets kept alive for one more year.\n\nMy honest doubt is about which of these lasts. The laptop squeeze is a supply problem, and supply problems usually ease. I don't think the checking habit will. My guess is that reading a machine's output becomes as routine as rereading an email before you hit send.\n\nSo which one actually changed your workday more this year: reviewing a machine's output, or waiting on a laptop? Vote in the poll, and tell me what tipped it for you.\n\n#2026InReview #AIAgents #EndUserComputing",
+      "sources": [
+        "https://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work",
+        "https://www.gartner.com/en/newsroom/press-releases/2026-10-12-gartner-says-worldwide-pc-shipments-declined-22-point-4-percent-in-third-quarter-of-2026-as-component-cost-inflation-raised-asps",
+        "https://www.itpro.com/infrastructure/gartner-pc-shipments-collapse-by-nearly-a-quarter",
+        "https://t2online.in/tech/tech-news/global-pc-shipments-fall-22-4-per-cent-to-55-4-million-units-as-memory-costs-push-up-prices/2008589"
+      ],
+      "format": "new thing + how I'd use it",
+      "image_style": "terminal",
+      "blueprint": {
+        "hook": "before_after",
+        "body": "timeline",
+        "closing": "vote",
+        "voice": "punchy",
+        "length": "medium"
+      },
+      "lane": "special_day",
+      "special": "2026-12-31:18:00",
+      "reserved_slot": [
+        "2026-12-31",
+        "18:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 224554,
+      "theme": "light",
+      "image": "data/images/post-90-224554.jpg"
+    },
+    {
+      "id": 91,
+      "topic": "special_day",
+      "tag": "NEW YEAR",
+      "status": "pending",
+      "created": "2026-12-29T19:03+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Readinghour New Year habit",
+      "headline": "Fast replies aren't the whole job",
+      "subline": "Leaving instant replies in 2026. Keeping one quiet morning hour for reading.",
+      "statement": "Speed still matters. It just isn't the same thing as care.",
+      "big_number": "1 hour",
+      "big_number_label": "quiet reading time every morning, 9 to 10 AM",
+      "cards": [
+        {
+          "title": "A year ago",
+          "body": "I thought a fast reply proved I was a good IT manager."
+        },
+        {
+          "title": "What changed",
+          "body": "The agent does the typing now. I still have to do the reading."
+        },
+        {
+          "title": "Why reading needs quiet",
+          "body": "Every ping breaks focus, and that's how a wrong line gets approved."
+        },
+        {
+          "title": "9 to 10 AM",
+          "body": "Chat and mail closed. I only read changes, logs and plans."
+        },
+        {
+          "title": "The tradeoff",
+          "body": "A question sent at 9:15 waits until 10. That's a real cost."
+        },
+        {
+          "title": "Urgent = phone call",
+          "body": "Real emergencies still reach me right away by phone."
+        }
+      ],
+      "points": [
+        "Leave behind: instant replies",
+        "Keep: one quiet reading hour",
+        "Urgent things still get calls"
+      ],
+      "viral_tip": "1 Jan ko 9-10 AM IST ke beech post karo (holiday hai, isliye reach thodi kam ho sakti hai). Pehle comment mein apna jawab likho: \"I'm protecting 9-10 AM for reading.\" Is se doosre log bhi apna ek-line jawab likhenge.",
+      "scene": "Sagar sitting at a quiet wooden desk by a window in soft early-morning light, smart-casual sweater, laptop closed beside a printed page he is reading, phone face down, calm half-smile",
+      "text": "Answering every message within minutes can make you worse at your job.\nIn 2027 I'm dropping the habit I was most quietly proud of.\n\nA year ago I thought a fast reply proved I was a good IT manager. If a message sat unanswered for five minutes, I felt I was letting someone down.\n\nWhat changed my mind was a line I wrote last year: the agent saves the typing, but I'm still the one doing the reading. Most of my job now is reading something carefully before I say yes to it, whether that's a change someone wrote, the log from a bad night, or a plan an AI tool put together. Speed still matters, but it isn't the same thing as care, and I can't read like that while chat lights up every few minutes. Each ping pulls me out, the next paragraph gets half my attention, and that's exactly how a wrong line gets approved.\n\nWhere I've landed:\n✅ 9 to 10 AM, chat and mail closed, and I only read.\n✅ The tradeoff is real. A question sent at 9:15 waits until 10.\n✅ I'm telling my team this week, along with one rule: if it's urgent, phone me.\n\nIf you think instant replies are the job, tell me why in one line. And if you're blocking off an hour of your own in 2027, I'd like to know what it's for.\n\n#NewYear2027 #WorkCulture #ITManagement",
+      "sources": [],
+      "visual": {
+        "type": "cover",
+        "label": "2027 Habit Drop",
+        "title": "Instant replies can make you worse",
+        "highlight": "\"Speed still matters, but it isn't care\"",
+        "subtitle": "9 to 10 AM: I only read"
+      },
+      "format": "changed my mind",
+      "image_style": "photo",
+      "blueprint": {
+        "hook": "contrarian",
+        "body": "story_analogy",
+        "closing": "their_story",
+        "voice": "direct",
+        "length": "short"
+      },
+      "lane": "special_day",
+      "special": "2027-01-01:09:00",
+      "reserved_slot": [
+        "2027-01-01",
+        "09:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 877474,
+      "theme": "dark",
+      "image": "data/images/post-91-877474.jpg"
+    },
+    {
+      "id": 92,
+      "topic": "devops_tools",
+      "tag": "DEVOPS FROM ZERO · DAY 8",
+      "status": "pending",
+      "created": "2026-12-29T19:04+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Ownorrent Jenkins choice",
+      "headline": "Own your build server, or rent it?",
+      "subline": "When a self-run Jenkins still beats the built-in hosted option",
+      "statement": "Every add-on you install is one more thing someone on your team must keep updated.",
+      "big_number": "2,000+",
+      "big_number_label": "community add-ons (plugins) listed for Jenkins",
+      "cards": [
+        {
+          "title": "Jenkins",
+          "body": "Free automation server you run yourself. Builds, tests and ships code on every push."
+        },
+        {
+          "title": "Jenkinsfile",
+          "body": "Plain text file kept with the code. It lists the build steps, like a recipe card."
+        },
+        {
+          "title": "agent { label 'linux' }",
+          "body": "Runs the job on a helper machine tagged 'linux'. Those helpers are called agents."
+        },
+        {
+          "title": "Plugins (2,000+)",
+          "body": "Add-ons for nearly anything. Each one is yours to update and check for security fixes."
+        },
+        {
+          "title": "Own it wins when",
+          "body": "Code must stay inside your network, or you need special machines like a GPU box."
+        },
+        {
+          "title": "Rent it wins when",
+          "body": "Nobody on the team wants to patch a build server on a Saturday."
+        }
+      ],
+      "points": [
+        "Own it: control and private network",
+        "Rent it: no servers to patch",
+        "Small team? Start hosted"
+      ],
+      "viral_tip": "1 PM IST pe post karo. First comment mein khud ka answer daalo: 'Mera vote: small team = hosted. Tumhara?' Taaki log side choose karne mein comfortable feel karein.",
+      "scene": "Sitting at a wooden café table with a laptop and a cup of cutting chai, smart casual olive shirt, leaning forward mid-conversation with a curious, thoughtful smile, soft daylight from a window.",
+      "text": "2,000+ plugins, and the tool itself is free. Keeping them all updated is not.\nSome teams call that freedom. For a small team, I'd skip it.\n\nIf you haven't used it, Jenkins is a free automation server that builds, tests and ships your code every time someone pushes a change. You host it yourself.\n\nThe steps live in a Jenkinsfile, a plain text file that sits in the repo with your code, a bit like a recipe card stuck on the fridge. A line like this:\nagent { label 'linux' }\ntells Jenkins to run the job on a helper machine tagged linux. Those helpers are called agents.\n\nSo the decision comes down to two options:\n\n1️⃣ Run your own. This wins when code has to stay inside your network, or when you need special hardware like a GPU box or an old Windows build server.\n2️⃣ Use the CI built into your code platform, such as GitHub Actions or GitLab CI. This wins when nobody wants to spend a Saturday patching a build server.\n\nFor a small team I'd go hosted. Every plugin is one more thing to update, and a stale one can break your builds or leave a security hole open.\n\nI still haven't worked out the team size at which owning it starts to feel worth the effort.\n\nOwn it or rent it? Tell me which you picked and the one reason that decided it.\n\n📘 DevOps from Zero · Day 8/33\n\n#DevOps #Jenkins #CICD",
+      "visual": {
+        "type": "quiz_gif",
+        "title": "Own your build server, or rent it?",
+        "subtitle": "3 quick questions · 5 seconds each",
+        "questions": [
+          {
+            "q": "Where do Jenkins build steps usually live?",
+            "options": [
+              "In an email",
+              "In a Jenkinsfile next to the code",
+              "In a spreadsheet"
+            ],
+            "answer": 1,
+            "short_why": "A plain text file kept with the code, like a recipe card."
+          },
+          {
+            "q": "What does agent { label 'linux' } do?",
+            "options": [
+              "Installs Linux",
+              "Runs the job on a machine tagged 'linux'",
+              "Deletes old builds"
+            ],
+            "answer": 1,
+            "short_why": "Agents are helper machines that do the actual work."
+          },
+          {
+            "q": "Small team, no one wants to patch servers. Pick?",
+            "options": [
+              "Run your own Jenkins",
+              "Hosted CI in your code platform"
+            ],
+            "answer": 1,
+            "short_why": "2,000+ plugins means a lot to keep updated yourself."
+          }
+        ],
+        "end_card": "Own it or rent it? Comment your pick."
+      },
+      "sources": [
+        "https://plugins.jenkins.io/",
+        "https://www.jenkins.io/doc/book/pipeline/jenkinsfile/",
+        "https://www.jenkins.io/doc/book/using/using-agents/"
+      ],
+      "series_style": "this or that",
+      "blueprint": {
+        "hook": "number",
+        "body": "case",
+        "closing": "score",
+        "voice": "curious",
+        "length": "medium"
+      },
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "DevOps from Zero",
+        "ep": 8,
+        "total": 33,
+        "pos": 17
+      },
+      "reserved_slot": [
+        "2027-01-03",
+        "13:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 563922,
+      "theme": "light",
+      "image": "data/images/post-92-563922.jpg",
+      "media": "data/images/post-92-563922.gif"
     }
   ],
   "last_reminder_date": null,
@@ -6858,14 +7260,14 @@
     ]
   },
   "paused": false,
-  "format_index": 56,
+  "format_index": 58,
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-28T19:10+05:30",
   "stats_api_blocked_at": "2026-12-28T19:10+05:30",
-  "series_pos": 17,
+  "series_pos": 18,
   "nt_analysis_date": "2026-12-28",
   "nt_insights": "- The main Next Toppers YouTube channel (@nexttoppers23) has about 5.15M subscribers and 568M total views (vidIQ, 21 Dec 2026), and the brand turned 3 on 26 Nov 2026.\n- The biggest recent video is Prashant Sir's Class 10 Science Half Yearly Marathon at 4.48M views. Exam-season marathons and \"25 Most Expected Questions\" videos regularly get 2–4.5M views.\n- In the Abhay 2027 launch, the Class 10 free first classes got 2.1M–2.7M views each within about 3 weeks (1–3 Dec 2026 uploads), which shows how big launch-week traffic can get.\n- Uploads come in bursts around the school calendar (July backlogs, September half-yearlies, October sample papers, late-November batch launches), and live sessions appear to be in the evening (5 PM / 7 PM reminders).\n- Prashant Sir's ExpHub channel (12.6M subs) gets its biggest numbers from life-skills topics, like \"5 Skills to Earn Money as a Student\" at 8.16M views.",
-  "draft_counter": 27,
+  "draft_counter": 30,
   "his_messages": [
     "Next draft",
     "#38 goes on 15 dec not 14 dec",
@@ -6902,7 +7304,8 @@
     "13": 3,
     "14": 6,
     "15": 3,
-    "16": 2
+    "16": 2,
+    "17": 3
   },
   "reminders": {
     "2026-12-29": [
@@ -6914,7 +7317,7 @@
     ]
   },
   "today_draft": 34,
-  "visual_index_series": 24,
+  "visual_index_series": 25,
   "hold_sends": false,
   "lane_done": {
     "2026-12-29:it_leadership": true,
@@ -7036,5 +7439,6 @@
         "score": 5
       }
     ]
-  }
+  },
+  "special_fails": {}
 }

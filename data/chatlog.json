@@ -1,55 +1,5 @@
 [
 {
-"t": "26 Dec 16:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
-},
-{
-"t": "26 Dec 16:00",
-"who": "bot",
-"text": "⏰ Reminder 4: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
-},
-{
-"t": "26 Dec 18:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
-},
-{
-"t": "26 Dec 18:00",
-"who": "bot",
-"text": "⏰ Reminder 5: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
-},
-{
-"t": "26 Dec 18:00",
-"who": "bot",
-"text": "📊 #71 \"Oracle24Shell listener exposure view\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 71 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "26 Dec 20:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
-},
-{
-"t": "26 Dec 20:00",
-"who": "bot",
-"text": "⏰ Reminder 6: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
-},
-{
-"t": "27 Dec 09:00",
-"who": "bot",
-"text": "📊 #73 \"Nextpatch owner gap\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 73 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "27 Dec 10:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
-},
-{
-"t": "27 Dec 10:00",
-"who": "bot",
-"text": "⏰ Aaj ka LinkedIn post abhi approve nahi hua. Ye aaj ke liye ready hai 👇\n✅ Approve = aaj post hoga. ✏️ Edit text = isi draft ko better bana dunga (agle din ka nahi).\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm n"
-},
-{
 "t": "27 Dec 12:00",
 "who": "bot",
 "text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
@@ -598,5 +548,55 @@
 "t": "29 Dec 18:53",
 "who": "bot",
 "text": "🎓 Learning series: DevOps from Zero, Day 7/33 · approve karo to Sat 02 Jan 13:00 ko jayega\n\nDraft #88 · Releasecheck GitLab runner outage\n\n\"All the checks passed, so the release is fine.\" That belief is wrong.\nOne big software company found out from its own customers.\n\nOn 16 January 2025, GitLab released version 17.8.0 of its runner, the program that picks up pipeline jobs and runs them. Within hours, customer pipelines started failing, both on GitLab.com and on self-managed servers. Every job needs a helper image (a small ready-made package), and when the runners went to download it, there was nothing there.\n\nThe cause was a change to GitLab's own release pipeline that meant several images were never published. Their review counted 53,246 failed requests and was blunt about it: \"We have no way of testing a release.\" Fix releases 17.8.1 to 17.8.3 followed over the next week.\n\nIn a .gitlab-ci.yml file, stages run in order, and if one fails, the later ones don't run:\nstages: [build, test, publish, verify]\n\nThat last stage is the one teams tend to leave out. Skipping it is like a courier marking a parcel \"delivered\" without checking it reached the door. A verify job that pulls the image you just published will fail within seconds if the image isn't there.\n\nI don't count a release as done when it's uploaded. I count it as done once something has downloaded it and run it.\n\nAfter a release, which would you trust more: A) a green pipeline, or B) one real download? Reply with A or B."
+},
+{
+"t": "29 Dec 18:55",
+"who": "sagar",
+"text": "[tapped button] approve:86"
+},
+{
+"t": "29 Dec 18:55",
+"who": "bot",
+"text": "✅ #86 pehle se scheduled hai: Thu 31 Dec 13:00"
+},
+{
+"t": "29 Dec 18:58",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-89-824762.gif] 📝 Draft #89 · Unrestored 2026 outages · 🎬 Animated GIF"
+},
+{
+"t": "29 Dec 18:58",
+"who": "bot",
+"text": "🎉 Special post: 2026 in IT: the big moments\n\n🗓️ Special Day · approve karo to Thu 31 Dec 09:00 ko jayega.\n\nDraft #89 · Unrestored 2026 outages\n\nBy the end of 2027, smart buyers will ask every vendor one plain question before signing.\nThis year, Amazon told customers a group of its data centres is gone for good.\n\nDrones damaged those sites in March, according to Reuters as reported by The Next Web. By May, AWS was already telling customers to move their workloads to other regions. Six months after the damage, it confirmed that neither Bahrain nor one of its three UAE zones can be restored.\n\nAs 2026 closes, that's the event I'd put at the top of the list. Two others this year followed the same pattern.\n\nIn May, Canvas, the platform a lot of colleges run their classes on, was breached and went offline during finals week, EdSurge reported. The attackers claimed 275 million records. That figure is only their claim, and it counts records, not people.\n\nOn 12 Nov, Outlook and Teams went down for office workers worldwide. Microsoft traced it to a change in its own network rather than an attack.\n\nNone of these were exotic systems. They're the tools people open first thing every morning.\n\nIn a recent post I argued that \"installed\" games still stop working once the sign-in servers go dark. After this year, I'd put one plain question to every vendor before signing: if your service is gone for a week, what still works on my side? If the answer depends on a fallback nobody has ever tested, "
+},
+{
+"t": "29 Dec 19:01",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-90-224554.jpg] 📝 Draft #90 · Checkhabit 2026 workday shift"
+},
+{
+"t": "29 Dec 19:01",
+"who": "bot",
+"text": "🎉 Special post: 2026 in IT: the big moments\n\n🗓️ Special Day · approve karo to Thu 31 Dec 18:00 ko jayega.\n\nDraft #90 · Checkhabit 2026 workday shift\n\nIn 2025 I did the typing myself.\nIn 2026 a machine does it, and I picked up a dull new job instead.\n\nEarlier today I posted the year's big infrastructure moments. This one is about how 2026 felt from a desk, and only two changes made the cut.\n\nFirst, AI agents. This spring Stack Overflow surveyed 1,100 developers and working professionals, and 59% said they use AI agents at work, up from 31% in 2025. Yet 63% of the same group said they rarely or never let an agent run entirely on its own. So the tool arrived, and a person is still sitting right next to it. That matches what I see. An agent saves me the typing, but I'm still the one doing the reading.\n\nSecond, laptops. Gartner says worldwide PC shipments fell 22.4% in July to September compared with the same quarter of 2025, down to 55.4 million units, and its analysts put that on scarce memory and storage parts. In an office, you notice it when a new joiner waits longer for a machine, or when an old laptop gets kept alive for one more year.\n\nMy honest doubt is about which of these lasts. The laptop squeeze is a supply problem, and supply problems usually ease. I don't think the checking habit will. My guess is that reading a machine's output becomes as routine as rereading an email before you hit send.\n\nSo which one actually changed your workday more this year: reviewing a machi"
+},
+{
+"t": "29 Dec 19:03",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-91-877474.jpg] 📝 Draft #91 · Readinghour New Year habit"
+},
+{
+"t": "29 Dec 19:03",
+"who": "bot",
+"text": "🎉 Special post: New Year\n\n🗓️ Special Day · approve karo to Fri 01 Jan 09:00 ko jayega.\n\nDraft #91 · Readinghour New Year habit\n\nAnswering every message within minutes can make you worse at your job.\nIn 2027 I'm dropping the habit I was most quietly proud of.\n\nA year ago I thought a fast reply proved I was a good IT manager. If a message sat unanswered for five minutes, I felt I was letting someone down.\n\nWhat changed my mind was a line I wrote last year: the agent saves the typing, but I'm still the one doing the reading. Most of my job now is reading something carefully before I say yes to it, whether that's a change someone wrote, the log from a bad night, or a plan an AI tool put together. Speed still matters, but it isn't the same thing as care, and I can't read like that while chat lights up every few minutes. Each ping pulls me out, the next paragraph gets half my attention, and that's exactly how a wrong line gets approved.\n\nWhere I've landed:\n✅ 9 to 10 AM, chat and mail closed, and I only read.\n✅ The tradeoff is real. A question sent at 9:15 waits until 10.\n✅ I'm telling my team this week, along with one rule: if it's urgent, phone me.\n\nIf you think instant replies are the job, tell me why in one line. And if you're blocking off an hour of your own in 2027, I'd like to know what it's for.\n\n#NewYear2027 #WorkCulture #ITManagement\n\n🚀 Viral tip: 1 Jan ko 9-10 AM IST ke beech post karo (holiday hai, isliye reach thodi kam ho sakti hai). Pehle comment mein apna jawab likho"
+},
+{
+"t": "29 Dec 19:04",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-92-563922.gif] 📝 Draft #92 · Ownorrent Jenkins choice · 🎬 Animated GIF"
+},
+{
+"t": "29 Dec 19:04",
+"who": "bot",
+"text": "🎓 Learning series: DevOps from Zero, Day 8/33 · approve karo to Sun 03 Jan 13:00 ko jayega\n\nDraft #92 · Ownorrent Jenkins choice\n\n2,000+ plugins, and the tool itself is free. Keeping them all updated is not.\nSome teams call that freedom. For a small team, I'd skip it.\n\nIf you haven't used it, Jenkins is a free automation server that builds, tests and ships your code every time someone pushes a change. You host it yourself.\n\nThe steps live in a Jenkinsfile, a plain text file that sits in the repo with your code, a bit like a recipe card stuck on the fridge. A line like this:\nagent { label 'linux' }\ntells Jenkins to run the job on a helper machine tagged linux. Those helpers are called agents.\n\nSo the decision comes down to two options:\n\n1️⃣ Run your own. This wins when code has to stay inside your network, or when you need special hardware like a GPU box or an old Windows build server.\n2️⃣ Use the CI built into your code platform, such as GitHub Actions or GitLab CI. This wins when nobody wants to spend a Saturday patching a build server.\n\nFor a small team I'd go hosted. Every plugin is one more thing to update, and a stale one can break your builds or leave a security hole open.\n\nI still haven't worked out the team size at which owning it starts to feel worth the effort.\n\nOwn it or rent it? Tell me which you picked and the one reason that decided it.\n\n📘 DevOps from Zero · Day 8/33\n\n#DevOps #Jenkins #CICD\n\nSources:\nhttps://plugins.jenkins.io/\nhttps://www.jenkins.io/doc/book/pi"
 }
 ]

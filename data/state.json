@@ -5265,7 +5265,7 @@
       "id": 77,
       "topic": "devops_news",
       "tag": "TECH NEWS",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-29T18:24+05:30",
       "scheduled_date": "2026-12-29",
       "feedback": [],
@@ -5362,7 +5362,9 @@
         885
       ],
       "tg_buttons": 885,
-      "tg_shown": "✅ Approved · Tue 29 Dec 21:00"
+      "tg_shown": "✅ Approved · Tue 29 Dec 21:00",
+      "posted_urn": "urn:li:share:7543699885523533824",
+      "posted_at": "2026-12-29T21:00+05:30"
     },
     {
       "id": 78,

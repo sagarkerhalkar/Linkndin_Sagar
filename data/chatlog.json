@@ -1,11 +1,6 @@
 [
 {
 "t": "29 Dec 18:28",
-"who": "bot",
-"text": "✅ Scheduled:\n#77 Offlinelicence Xbox sign-in prediction → Tue 29 Dec 21:00"
-},
-{
-"t": "29 Dec 18:28",
 "who": "sagar",
 "text": "[tapped button] post_now:76"
 },
@@ -598,5 +593,10 @@
 "t": "29 Dec 20:06",
 "who": "bot",
 "text": "✅ Scheduled:\n#97 Insidercheck OpenAI EIM-1 monitoring → Wed 30 Dec 18:00"
+},
+{
+"t": "29 Dec 21:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #77 Offlinelicence Xbox sign-in prediction\nhttps://www.linkedin.com/feed/update/urn:li:share:7543699885523533824/"
 }
 ]

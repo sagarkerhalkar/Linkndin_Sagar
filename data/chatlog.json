@@ -1,15 +1,5 @@
 [
 {
-"t": "22 Dec 13:08",
-"who": "bot",
-"text": "✅ #66 pehle se scheduled hai: Wed 23 Dec 13:00"
-},
-{
-"t": "22 Dec 17:04",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-67-988998.gif] 📝 Draft #67 · Burntpan post-mortem survey · 🎬 Animated GIF"
-},
-{
 "t": "22 Dec 17:04",
 "who": "bot",
 "text": "🗓️ It Leadership · approve karo to Wed 23 Dec 09:00 ko jayega.\n\nDraft #67 · Burntpan post-mortem survey\n\nIT leaders just ranked post-mortems dead last as a way to stop outages.\nThey may be right, but not for the reason they'd give.\n\nI don't think the review itself is what's failing. Most teams treat it the way a lot of kitchens treat a burnt pan: they wash it and never ask why it burnt.\n\nA good restaurant kitchen the morning after a bad night does a few things that map almost directly onto IT:\n\n1️⃣ The chef wants to know which step went wrong and doesn't care who did it → A blameless review names the change (\"worker_connections 1024 → 4096\"), not the engineer.\n2️⃣ The orders go back on the rail in the sequence they came in → `git log --since=\"2 days ago\" --oneline` prints one line per change, a short hash and its message. That's your timeline, already built.\n3️⃣ The recipe card gets corrected while everyone still remembers the night → In my view, a runbook that isn't edited within 48 hours never gets edited.\n4️⃣ One cook owns the fix, with a date on it → One name on one ticket. \"Team to look into it\" means nobody is looking.\n5️⃣ The notes stay short and sit on the pass, where nobody has to dig through a binder → One page: what broke, what showed up first, what changes now.\n\nThe part I haven't worked out is the holiday freeze. 46% said they froze non-emergency changes over the holidays. Maybe that prevents fires. Or maybe it just stacks the rushed dishes up for the first week "
@@ -598,5 +588,15 @@
 "t": "29 Dec 10:00",
 "who": "bot",
 "text": "⏰ Aaj ka LinkedIn post abhi approve nahi hua. Ye aaj ke liye ready hai 👇\n✅ Approve = aaj post hoga. ✏️ Edit text = isi draft ko better bana dunga (agle din ka nahi).\n\nDraft #34 · Interconnect multicloud pilot\n\nIf the link between two clouds becomes a managed service, does multi-cloud finally make sense for a mid-sized company?\n\nAt re:Invent, AWS made Interconnect multicloud generally available, with Google Cloud, Azure and OCI, according to IDC's write-up on December 10. It was in preview a year ago.\n\nThe wiring was never my objection, because a company our size doesn't fail at multi-cloud on the cable, it fails during an incident, when two IAM models, two log pipelines and two on-call rotations have to agree on who can change what and where to look first.\n\nSo my decision is no second cloud for general workloads. I will run one pilot: a Postgres read replica feeding an analytics tool on another cloud, for a full month.\n\nIf the per-GB transfer charge and the extra identity setup stay small next to what the analytics gains, I will change my answer. If not, we stay on one.\n\nIf you have run a managed cross-cloud link in production, what did the data transfer line look like after the first full month?\n\n#CloudComputing #Multicloud #CTO #CloudInfrastructure #FinOps #Technology #Innovation #Leadership\n\n🚀 Viral tip: Post a reply in the first comment with the IDC link. Tag 2-3 cloud architects you know and ask what their cross-cloud transfer bill looked like. Post on a weekday morning "
+},
+{
+"t": "29 Dec 12:40",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-34-632892.jpg] 📝 Draft #34 · Interconnect multicloud pilot"
+},
+{
+"t": "29 Dec 12:40",
+"who": "bot",
+"text": "⏰ Reminder 2: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #34 · Interconnect multicloud pilot\n\nIf the link between two clouds becomes a managed service, does multi-cloud finally make sense for a mid-sized company?\n\nAt re:Invent, AWS made Interconnect multicloud generally available, with Google Cloud, Azure and OCI, according to IDC's write-up on December 10. It was in preview a year ago.\n\nThe wiring was never my objection, because a company our size doesn't fail at multi-cloud on the cable, it fails during an incident, when two IAM models, two log pipelines and two on-call rotations have to agree on who can change what and where to look first.\n\nSo my decision is no second cloud for general workloads. I will run one pilot: a Postgres read replica feeding an analytics tool on another cloud, for a full month.\n\nIf the per-GB transfer charge and the extra identity setup stay small next to what the analytics gains, I will change my answer. If not, we stay on one.\n\nIf you have run a managed cross-cloud link in production, what did the data transfer line look like after the first full month?\n\n#CloudComputing #Multicloud #CTO #CloudInfrastructure #FinOps #Technology #Innovation #Leadership\n\n🚀 Viral tip: Post a reply in the first comment with the IDC link. Tag 2-3 cloud architects you know and ask what their cross-cloud transfer bill looked like. Post on a weekday morning IST for the US and Europe overlap."
 }
 ]

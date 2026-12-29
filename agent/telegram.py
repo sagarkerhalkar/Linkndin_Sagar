@@ -55,10 +55,39 @@ def log(who, text):
     p.write_text(json.dumps(items, ensure_ascii=False, indent=0))
 
 
-def get_updates(offset):
-    r = _request("get", _url("getUpdates"), params={"offset": offset, "timeout": 0}, timeout=30)
+def get_updates(offset, wait=0):
+    """With `wait`, returns the moment something arrives, at the latest after that many seconds."""
+    r = _request("get", _url("getUpdates"), params={"offset": offset, "timeout": wait}, timeout=30 + wait)
     r.raise_for_status()
     return r.json()["result"]
+
+
+def _sent_id(r):
+    r.raise_for_status()
+    return r.json()["result"]["message_id"]
+
+
+def try_call(method, **data):
+    """One attempt, never raises: (ok, result or Telegram's reason, seconds to wait when it says "slow down")."""
+    try:
+        j = requests.post(_url(method), data={"chat_id": chat_id(), **data}, timeout=20).json()
+    except (requests.RequestException, ValueError) as e:
+        return False, type(e).__name__, 0  # the full text would contain the token
+    return bool(j.get("ok")), j.get("result") if j.get("ok") else j.get("description", ""), \
+        (j.get("parameters") or {}).get("retry_after", 0)
+
+
+def keyboard(rows):
+    import json
+    return json.dumps({"inline_keyboard": [[{"text": l, "callback_data": c} for l, c in row] for row in rows]})
+
+
+def set_buttons(message_id, rows):
+    return try_call("editMessageReplyMarkup", message_id=message_id, reply_markup=keyboard(rows))
+
+
+def delete(message_id):
+    return try_call("deleteMessage", message_id=message_id)[0]
 
 
 def send_text(text):
@@ -66,7 +95,8 @@ def send_text(text):
     for i in range(0, len(text), 4000):  # Telegram limit is 4096 chars
         r = _request("post", _url("sendMessage"), data={"chat_id": chat_id(), "text": text[i:i + 4000],
                                                      "disable_web_page_preview": "true"}, timeout=30)
-        r.raise_for_status()
+        mid = _sent_id(r)
+    return mid
 
 
 def send_photo(path, caption=""):
@@ -74,7 +104,7 @@ def send_photo(path, caption=""):
     with open(path, "rb") as f:
         r = _request("post", _url("sendPhoto"), data={"chat_id": chat_id(), "caption": caption[:1000]},
                           files={"photo": f}, timeout=60)
-    r.raise_for_status()
+    return _sent_id(r)
 
 
 def send_file(path, caption=""):
@@ -84,21 +114,19 @@ def send_file(path, caption=""):
     with open(path, "rb") as f:
         r = _request("post", _url(method), data={"chat_id": chat_id(), "caption": caption[:1000]},
                           files={field: f}, timeout=120)
-    r.raise_for_status()
+    return _sent_id(r)
 
 
 def send_buttons(text, rows):
     log("bot", text)
     """rows = [[(label, callback_data), ...], ...] shown as tap buttons under the message."""
-    import json
-    kb = {"inline_keyboard": [[{"text": l, "callback_data": c} for l, c in row] for row in rows]}
     parts = [text[i:i + 4000] for i in range(0, len(text), 4000)] or [""]
     for p in parts[:-1]:
         send_text(p)
     r = _request("post", _url("sendMessage"), data={"chat_id": chat_id(), "text": parts[-1],
                                                  "disable_web_page_preview": "true",
-                                                 "reply_markup": json.dumps(kb)}, timeout=30)
-    r.raise_for_status()
+                                                 "reply_markup": keyboard(rows)}, timeout=30)
+    return _sent_id(r)
 
 
 def answer_button(callback_id, text=""):

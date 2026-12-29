@@ -398,7 +398,11 @@ def render_visual(out, v, name, role, photo):
         from . import premium
         return premium.render(out, v, name)
     if t in ("numbers", "new_year"):
-        from . import specials
+        from . import premium, specials
+        try:
+            return (premium.deck if t == "numbers" else premium.new_year)(out, v, name)
+        except (RuntimeError, OSError, __import__("subprocess").SubprocessError) as e:  # no Chrome: the older design still works
+            print("Premium design failed, using the older one:", e)
         return getattr(specials, t)(out, v, name, role, photo)
     if t == "table":
         return table(out, v["title"], v.get("subtitle", ""), v.get("rows", []), name, role, photo)
@@ -429,6 +433,11 @@ def render_visual(out, v, name, role, photo):
     if t == "incident":
         return incident(out, v, name, role, photo)
     if t == "poll":  # preview card for Telegram (and the fallback image if LinkedIn refuses the poll)
+        from . import premium
+        try:
+            return premium.ballot(out, v, name)
+        except (RuntimeError, OSError, __import__("subprocess").SubprocessError) as e:
+            print("Premium design failed, using the older one:", e)
         from .design import render_blocks
         opts = [o if isinstance(o, str) else o.get("text", "") for o in v.get("options", [])][:4]
         pv = {"type": "blocks", "family": "poll_preview", "label": v.get("label") or "QUICK POLL",

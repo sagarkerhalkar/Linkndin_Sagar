@@ -45,6 +45,7 @@ def shoot(pages, css):
     """[page html] -> [picture]. All pages are one tall screenshot, cut into 1080x1350 pieces."""
     faces = "".join(f"@font-face{{font-family:{n};font-weight:{w};font-style:{s};src:url('{(WEB / f).as_uri()}.woff2')}}"
                     for n, f, w, s in FACES)
+    faces += f"@font-face{{font-family:Deva;font-weight:600;src:url('{(WEB.parent / 'Poppins-SemiBold.ttf').as_uri()}')}}"
     doc = (f"<!doctype html><meta charset=utf-8><style>{faces}*{{box-sizing:border-box;margin:0;padding:0}}"
            f"body{{width:{W}px;background:#fff;font-family:Sans,'Noto Color Emoji',sans-serif;-webkit-font-smoothing:antialiased}}"
            f".p{{position:relative;width:{W}px;height:{H}px;overflow:hidden}}.a{{position:absolute}}{css}</style>"
@@ -256,6 +257,143 @@ SPECS = {  # what Claude fills in; every word limit keeps the type large
 def spec(design):
     return ('a premium picture with ONE idea in large type, understood in 2 seconds by anyone. Few everyday words, no list of tips, '
             f'only facts from the post. {SPECS[design]}. Add "type":"look","design":"{design}" to that JSON.')
+
+
+# ---- the number deck (swipe PDF): every page gets its own picture of the number ----
+FIELDS = [("#ff4b1f", "#170a05", "#fff1e6"), ("#10131f", "#f5f2ea", "#7cf5c4"), ("#ffd02b", "#17120a", "#d3131f"), ("#e9e4d8", "#1c1a17", "#d3131f"),
+          ("#1f3cff", "#ffffff", "#ffe14d"), ("#5b1220", "#ffe9e4", "#ff7a5c"), ("#bfe3ff", "#0a2036", "#0b56c9"), ("#0f2e23", "#f4efe2", "#ffb52e")]
+
+
+def _art(s, ink, pop):
+    """A drawing that shows the number, 968 x 470. s['art'] = [kind, values...]; unknown or missing = no drawing."""
+    kind, *a = s.get("art") or [""]
+    svg = lambda x: f"<svg viewBox='0 0 968 470' width=968 height=470 style='display:block;overflow:visible'>{x}</svg>"
+    if kind == "dots":  # a[0] of 100 people
+        n = round(float(a[0]))
+        return svg("".join(f"<circle cx={24 + (i % 20) * 48.4} cy={50 + (i // 20) * 92} r=19 fill='{pop if i < n else 'none'}' stroke='{pop if i < n else ink}' stroke-width=4 />"
+                           for i in range(100)))
+    if kind == "clock":  # a[0] minutes of an hour
+        import math
+        t = float(a[0]) / 60 * 2 * math.pi
+        x, y = 484 + 215 * math.sin(t), 235 - 215 * math.cos(t)
+        ticks = "".join(f"<line x1=484 y1=8 x2=484 y2={34 if i % 5 else 52} stroke='{ink}' stroke-width={4 if i % 5 else 9} transform='rotate({i * 6} 484 235)'/>" for i in range(60))
+        return svg(f"{ticks}<path d='M484 235 L484 20 A215 215 0 0 1 {x:.0f} {y:.0f} Z' fill='{pop}'/><circle cx=484 cy=235 r=14 fill='{ink}'/>")
+    if kind == "drop":  # a[0] percent less than before
+        h = 440 * (1 - float(a[0]) / 100)
+        return svg(f"<rect x=0 y=20 width=460 height=440 fill='{ink}'/><rect x=508 y=20 width=460 height=440 fill='none' stroke='{ink}' stroke-width=4 stroke-dasharray='14 12'/>"
+                   f"<rect x=508 y={460 - h:.0f} width=460 height={h:.0f} fill='{pop}'/>")
+    if kind == "crowd":  # a wall of 2,500 squares
+        return svg("".join(f"<rect x={(i % 100) * 9.7:.1f} y={(i // 100) * 18.6:.1f} width=6.6 height=13 fill='{pop if (i * 7919) % 11 else ink}'/>" for i in range(2500)))
+    if kind == "escape":  # something leaves its box
+        return svg(f"<path d='M560 60 H60 V430 H560 V310 M560 190 V60' fill=none stroke='{ink}' stroke-width=18 />"
+                   f"<path d='M310 245 C420 245 470 250 560 250 S760 330 880 150' fill=none stroke='{pop}' stroke-width=8 stroke-dasharray='4 22' stroke-linecap=round /><circle cx=890 cy=135 r=46 fill='{pop}'/>")
+    if kind == "missing":  # one of many is gone
+        return svg("".join(f"<circle cx={60 + (i % 8) * 121} cy={60 + (i // 8) * 118} r=46 " + (f"fill=none stroke='{pop}' stroke-width=7 stroke-dasharray='12 12'" if i == 13 else f"fill='{ink}'") + "/>"
+                           for i in range(32)))
+    if kind == "hours":  # a whole day, hour by hour
+        return svg("".join(f"<rect x={i * 40.6:.0f} y={70 + (i * 37) % 60} width=29 height={390 - (i * 37) % 60} rx=6 fill='{pop}'/>" for i in range(24)))
+    if kind == "names":  # old name struck out, new one next to it
+        rows = "".join(f"<div style='display:flex;gap:34px;align-items:baseline;margin-bottom:44px;white-space:nowrap'><span style='opacity:.6;text-decoration:line-through {pop} 9px'>{esc(o)}</span>"
+                       f"<span style='color:{pop};font-style:italic'>{esc(n)}</span></div>" for o, n in a)
+        return f"<div style='font:400 90px/1 Editorial;padding-top:90px'>{rows}</div>"
+    return ""
+
+
+def deck(out, v, name):
+    slides = [s for s in v.get("slides", []) if s.get("big") and s.get("title")][:8]
+    if len(slides) < 3:
+        raise ValueError("a number deck needs at least 3 slides")
+    n, face = len(slides), PORTRAIT.as_uri()
+    pages = [f"""<div class='a' style='inset:0;background:#ff4b1f'></div>
+<div class='a' style='left:56px;right:56px;top:44px;display:flex;justify-content:space-between;font:600 30px Sans;color:#170a05;border-bottom:3px solid #170a05;padding-bottom:16px'><span>{esc(v.get('label'))}</span><span>{n} numbers</span></div>
+<div class='a' data-fit=160 style='left:40px;top:110px;width:1000px;height:640px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font:400 640px/1 Tall;letter-spacing:-14px;color:#170a05'><span>{esc(v['title'])}</span></div>
+<img class='a' src='{face}' style='width:900px;left:90px;bottom:-70px;filter:grayscale(1) contrast(1.12)'>
+<div class='a' style='left:0;right:0;bottom:0;height:480px;background:linear-gradient(transparent,rgba(12,6,3,.92) 62%)'></div>
+<div class='a' data-fit=50 style='left:56px;right:56px;bottom:112px;height:170px;display:flex;align-items:flex-end;font:400 92px/.95 Editorial;color:#fff1e6'><span>{esc(v.get('subtitle'))}</span></div>
+<div class='a' style='left:58px;right:56px;bottom:44px;display:flex;justify-content:space-between;font:600 28px Sans;color:#fff1e6'><span>{esc(name)}</span><span>Swipe &rarr;</span></div>"""]
+    for k, s in enumerate(slides):
+        bg, ink, pop = FIELDS[(k + 1) % len(FIELDS)]
+        art = _art(s, ink, pop)
+        top, size = (560, 250) if art else (130, 560)
+        pages.append(f"""<div class='a' style='inset:0;background:{bg}'></div>
+<div class='a' style='left:56px;right:56px;top:40px;display:flex;justify-content:space-between;font:600 30px Sans;color:{ink}'><span>{esc(s.get('tag'))}</span><span>{k + 1} / {n}</span></div>
+<div class='a' style='left:56px;top:100px;width:968px;height:470px;color:{ink}'>{art}</div>
+<div class='a' data-fit=90 style='left:52px;top:{top + 20}px;width:976px;height:{size}px;display:flex;align-items:center;white-space:nowrap;font:400 {int(size * .9)}px/1 Tall;letter-spacing:-4px;color:{ink}'><span>{esc(s['big'])}</span></div>
+<div class='a' data-fit=44 style='left:56px;top:846px;width:968px;height:170px;font:400 80px/1 Editorial;color:{ink}'>{esc(s['title'])}</div>
+<div class='a' data-fit=28 style='left:56px;top:1036px;width:940px;height:150px;font:600 36px/1.32 Sans;color:{ink};opacity:.88'>{esc(s.get('text'))}</div>
+<div class='a' style='left:56px;right:56px;bottom:40px;display:flex;align-items:center;gap:20px;border-top:3px solid {ink};padding-top:20px;color:{ink}'><div style='position:relative;width:64px;height:64px;border-radius:50%;overflow:hidden;background:{pop}'><img src='{face}' style='position:absolute;width:84px;left:-10px;bottom:-10px'></div><span style='font:800 27px Sans;white-space:nowrap'>{esc(name)}</span><span style='margin-left:auto;font:600 23px Sans;opacity:.8;text-align:right'>{esc(s.get('source'))}</span></div>""")
+    cells = "".join(f"<div data-fit=50 style='height:172px;border-top:4px solid #170a05;padding-top:6px;white-space:nowrap;font:400 138px/1.1 Tall;letter-spacing:-3px'>{esc(s['big'])}</div>" for s in slides)
+    pages.append(f"""<div class='a' style='inset:0;background:#ffd02b'></div>
+<div class='a' data-fit=60 style='left:56px;top:56px;width:968px;height:250px;font:400 132px/.95 Editorial;color:#170a05'>{esc(v.get('question'))}</div>
+<div class='a' style='left:56px;top:350px;width:968px;display:grid;grid-template-columns:1fr 1fr;column-gap:36px;row-gap:14px;color:#170a05'>{cells}</div>
+<div class='a' style='right:56px;bottom:0;width:230px;height:226px;overflow:hidden'><img src='{face}' style='position:absolute;width:270px;left:-20px;bottom:0;filter:grayscale(1) contrast(1.12)'></div>
+<div class='a' style='left:56px;bottom:56px;width:640px;font:600 34px/1.35 Sans;color:#170a05'>Write just the number in the comments.<br><span style='font-weight:800'>{esc(name)}</span></div>""")
+    shots = shoot(pages, "")
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shots[0].save(out, quality=95)
+    pdf = out.with_suffix(".pdf")
+    shots[0].save(pdf, save_all=True, append_images=shots[1:], resolution=150, quality=92)
+    return pdf
+
+
+# ---- New Year: midnight travels around the world on a departure board, then the greeting ----
+CITIES = [("AUCKLAND", "Happy New Year"), ("TOKYO", "Akemashite omedeto"), ("MANILA", "Manigong Bagong Taon"), ("MUMBAI", "नया साल मुबारक"),
+          ("BERLIN", "Frohes neues Jahr"), ("LAGOS", "Happy New Year"), ("SÃO PAULO", "Feliz Ano Novo"), ("NEW YORK", "Happy New Year")]  # in the order midnight arrives
+
+
+def new_year(out, v, name):
+    css = """.bd{inset:0;background:#0d0e10}.ro{display:flex;align-items:center;height:112px;border-bottom:3px solid #24272c;font:600 48px Mono;color:#f3efe4}
+.ro span{flex:none;width:370px;letter-spacing:3px}.ro b{font:600 40px Mono,Deva;color:#f2a83b;white-space:nowrap}.ro.y b{color:#0d0e10;background:#ffd02b;padding:12px 20px}"""
+    year, pages, ms = esc(v["year"]), [], []
+    for k in range(len(CITIES) + 1):
+        for flip in ((1, 0) if k else (0,)):
+            rows = ""
+            for i, (city, wish) in enumerate(CITIES):
+                on = i < k - flip
+                txt = "-/-:-/-/:-/-" if flip and i == k - 1 else wish if on else "ON CALL"
+                rows += f"<div class='ro{' y' if on else ''}'><span>{city}</span><b>{txt}</b></div>"
+            pages.append(f"""<div class='a bd'></div><div class='a' style='left:64px;right:64px;top:56px;display:flex;justify-content:space-between;align-items:flex-end;color:#f3efe4'><span style='font:400 104px/1 Tall;letter-spacing:-1px'>NOW ARRIVING</span><span style='font:400 104px/1 Tall;color:#ffd02b'>{year}</span></div>
+<div class='a' style='left:64px;right:64px;top:214px;border-top:3px solid #24272c'>{rows}</div>
+<div class='a' style='left:64px;bottom:48px;right:64px;display:flex;align-items:center;gap:20px;font:600 29px Sans;color:#f3efe4'><div style='position:relative;width:76px;height:76px;border-radius:50%;overflow:hidden;background:#ffd02b'><img src='{PORTRAIT.as_uri()}' style='position:absolute;width:100px;left:-12px;bottom:-12px'></div>{esc(name)}</div>""")
+            ms.append(160 if flip else 1400 if not k else 750)
+    ms[-1] = 1500
+    pages.append(f"""<div class='a' style='inset:0;background:#ffd02b'></div>
+<div class='a' data-fit=100 style='left:40px;top:36px;width:1000px;height:640px;display:flex;align-items:center;justify-content:center;white-space:nowrap;font:400 640px/1 Tall;letter-spacing:-14px;color:#17120a'><span>{year}</span></div>
+<img class='a' src='{PORTRAIT.as_uri()}' style='width:720px;left:180px;bottom:130px;filter:grayscale(1) contrast(1.12)'>
+<div class='a' style='left:0;right:0;bottom:0;height:520px;background:linear-gradient(transparent,rgba(16,12,4,.96) 42%)'></div>
+<div class='a' style='left:56px;bottom:250px;font:italic 400 124px/1 Editorial;color:#ffd02b'>{esc((v.get('greetings') or ['Happy New Year'])[0])}</div>
+<div class='a' data-fit=40 style='left:58px;bottom:166px;width:960px;height:90px;font:400 62px/1.1 Editorial;color:#fff8dd'>{esc(v['title'])}</div>
+<div class='a' style='left:58px;right:56px;bottom:52px;display:flex;justify-content:space-between;gap:30px;font:600 30px Sans;color:#fff8dd'><span>{esc(v.get('subtitle'))}</span><span style='white-space:nowrap;opacity:.8'>{esc(name)}</span></div>""")
+    ms.append(5000)
+    shots = [s for i in range(0, len(pages), 8) for s in shoot(pages[i:i + 8], css)]
+    small = [s.resize((864, 1080), Image.LANCZOS) for s in shots]
+    both = Image.new("RGB", (1728, 1080))
+    both.paste(small[-1], (0, 0))
+    both.paste(small[-2], (864, 0))
+    pal = both.quantize(colors=256, method=Image.Quantize.MEDIANCUT)
+    frames = [s.quantize(palette=pal, dither=Image.Dither.FLOYDSTEINBERG if s is small[-1] else Image.Dither.NONE) for s in small]
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    gif = out.with_suffix(".gif")
+    frames[0].save(gif, save_all=True, append_images=frames[1:], duration=ms, loop=0)
+    shots[-1].save(out, quality=95)
+    return gif
+
+
+def ballot(out, v, name):
+    """Telegram preview of a native poll, and the picture if LinkedIn refuses the poll."""
+    opts = [o if isinstance(o, str) else o.get("text", "") for o in v.get("options", [])][:4]
+    rows = "".join(f"<div style='display:flex;align-items:center;gap:30px;height:128px;border-top:3px solid #1c1a17'><i style='flex:none;width:62px;height:62px;border:6px solid #1c1a17'></i>"
+                   f"<div data-fit=30 style='width:640px;max-height:110px;font:800 44px/1.1 Sans'>{esc(o)}</div></div>" for o in opts)
+    page = f"""<div class='a' style='inset:0;background:#d3131f'></div><div class='a' style='left:120px;top:80px;width:840px;height:1050px;background:#fffdf7;color:#1c1a17;transform:rotate(-1.5deg);box-shadow:0 30px 60px rgba(60,0,5,.4);padding:50px 54px'>
+<div style='font:600 28px Mono;margin-bottom:26px'>{esc(v.get('label') or 'YOUR VOTE')}</div><div data-fit=50 style='height:330px;font:400 100px/1 Editorial'>{esc(v['question'])}</div><div style='margin-top:24px'>{rows}</div></div>
+<div class='a' style='left:0;right:0;bottom:0;height:200px;background:#1c1a17'></div><div class='a' style='left:240px;right:240px;bottom:176px;height:22px;border-radius:11px;background:#000'></div>
+<div class='a' style='left:64px;right:64px;bottom:44px;display:flex;align-items:center;gap:22px;color:#fffdf7;font:800 32px Sans'><div style='position:relative;width:100px;height:100px;border-radius:50%;overflow:hidden;background:#ffd02b'><img src='{PORTRAIT.as_uri()}' style='position:absolute;width:132px;left:-16px;bottom:-16px'></div>{esc(name)}<span style='margin-left:auto;font:600 28px Sans'>Vote in the poll</span></div>"""
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    shoot([page], "")[0].save(out, quality=95)
+    return out
 
 
 def render(out, v, name):

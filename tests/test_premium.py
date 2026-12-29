@@ -64,12 +64,47 @@ class PremiumTest(unittest.TestCase):
         self.assertEqual(d["text"], "Hook\n\nBody\n\n#New #Ones")
         self.assertEqual((d["status"], d["reserved_slot"]), ("pending", ["2026-12-30", "13:00"]))
         send.assert_called_once()
+        self.assertEqual(d["approved_version"]["text"], "Hook\n\nBody\n\n#Old #Tags")
         d, send = self.run_request(item, mock.Mock(side_effect=RuntimeError("no Chrome")))
-        self.assertEqual((d["status"], d["text"], d["image"]), ("approved", "Hook\n\nBody\n\n#Old #Tags", "a.jpg"))
+        self.assertEqual((d["status"], d["text"]), ("approved", "Hook\n\nBody\n\n#Old #Tags"))
+        self.assertNotIn("approved_version", d)
         send.assert_not_called()
         d, send = self.run_request({"id": 5}, mock.Mock())
         self.assertEqual(d["status"], "approved")
         send.assert_not_called()
+
+    def test_the_approved_version_goes_out_unless_he_approves_the_new_one(self):
+        from datetime import datetime
+        from zoneinfo import ZoneInfo
+        old = {"text": "old", "visual": {}, "image_style": "leader", "scheduled_date": "2026-12-30", "scheduled_time": "13:00"}
+        new = {"id": 5, "subject": "s", "text": "new", "image": "data/images/n.jpg", "media": "data/images/n.gif", "scheduled_date": None,
+               "reserved_slot": ["2026-12-30", "13:00"]}
+        for status, clock, want in (("pending", "12:59", ("pending", "new", None)), ("pending", "13:00", ("approved", "old", "2026-12-30")),
+                                    ("rejected", "09:00", ("approved", "old", "2026-12-30")), ("approved", "09:00", ("approved", "new", None))):
+            with tempfile.TemporaryDirectory() as t, mock.patch.object(main, "ROOT", Path(t)), mock.patch.object(main, "save_state"), \
+                    mock.patch.object(main.telegram, "send_text"), \
+                    mock.patch.object(main, "now_local", lambda c: datetime.fromisoformat(f"2026-12-30T{clock}").replace(tzinfo=ZoneInfo("Asia/Kolkata"))):
+                images = Path(t) / "data" / "images"
+                images.mkdir(parents=True)
+                for f in ("n.jpg", "n.gif", "approved-o.jpg"):
+                    (images / f).write_bytes(b"x")
+                d = {**new, "status": status, "approved_version": {**old, "image": "data/images/approved-o.jpg", "media": None}}
+                if status == "rejected":
+                    d["being_replaced"] = True
+                main.settle_new_looks({}, {"drafts": [d]})
+                self.assertEqual((d["status"], d["text"], d["scheduled_date"]), want)
+                self.assertNotIn("being_replaced", d)
+                if d["text"] == "old":
+                    self.assertEqual(main.post_file(d).name, "approved-o.jpg")
+
+    @unittest.skipUnless(has_chrome(), "needs Chrome")
+    def test_deck_and_new_year_draw(self):
+        arts = [["dots", 59], ["escape"], ["crowd"], ["clock", 6], ["missing"], ["hours"], ["drop", 22.4], ["names", ["a", "b"]]]
+        deck = {"type": "numbers", "title": "2026", "slides": [{"big": "1", "title": "t", "art": a} for a in arts]}
+        with tempfile.TemporaryDirectory() as t:
+            with mock.patch("agent.specials.numbers", side_effect=AssertionError), mock.patch("agent.specials.new_year", side_effect=AssertionError):
+                self.assertTrue(str(visuals.render_visual(Path(t) / "a.jpg", deck, "n", "", None)).endswith(".pdf"))
+                self.assertTrue(str(visuals.render_visual(Path(t) / "b.jpg", {"type": "new_year", "year": 2027, "title": "t"}, "n", "", None)).endswith(".gif"))
 
 
 if __name__ == "__main__":

@@ -965,6 +965,46 @@ def day_plan(cfg, day):
     return sorted(plan)
 
 
+def keep_approved_version(d):
+    """A copy of what he approved, so that a new look never leaves its day empty (see settle_new_looks)."""
+    keep = {k: d.get(k) for k in ("text", "visual", "image_style", "scheduled_date", "scheduled_time")}
+    for k in ("image", "media"):
+        f = ROOT / d[k] if d.get(k) else None
+        keep[k] = None
+        if f and f.exists():
+            copy = f.with_name("approved-" + f.name)
+            copy.write_bytes(f.read_bytes())
+            keep[k] = str(copy.relative_to(ROOT))
+    return keep
+
+
+def settle_new_looks(cfg, state):
+    """An approved post got a new look. He approves it: the old version is dropped. He rejects it, or its time comes and he
+    has not answered: the version he had approved goes out as planned."""
+    now = now_local(cfg)
+    key = (now.date().isoformat(), now.strftime("%H:%M"))
+    for d in [x for x in state["drafts"] if x.get("approved_version")]:
+        old = d["approved_version"]
+        rejected = d["status"] == "rejected"
+        if d["status"] in ("approved", "posted"):
+            for k in ("image", "media"):
+                if old.get(k):
+                    (ROOT / old[k]).unlink(missing_ok=True)
+        elif rejected or (old["scheduled_date"], old["scheduled_time"]) <= key:
+            for k in ("image", "media"):
+                if d.get(k) and d[k] != old.get(k):
+                    (ROOT / d[k]).unlink(missing_ok=True)
+            d.update(old, status="approved")
+            for k in ("reserved_slot", "being_replaced", "reject_reason"):
+                d.pop(k, None)
+            telegram.send_text(f"↩️ #{d['id']} {d['subject']}: " + ("naya design reject hua, isliye" if rejected else "naya design approve nahi hua tha, isliye")
+                               + f" aapka pehle wala approved version hi jayega ({nice_date(d['scheduled_date'])} {d['scheduled_time']}).")
+        else:
+            continue
+        d.pop("approved_version")
+        save_state(state)
+
+
 def make_replacements(cfg, state):
     """Reject = a different draft for that day. Written after the tap was answered, and never lost in a restart."""
     for d in [x for x in state["drafts"] if x.get("being_replaced")]:
@@ -2139,6 +2179,7 @@ def rewrite_requested(cfg, state):
             if not d or d["status"] not in ("pending", "approved"):
                 continue
             before = {k: d.get(k) for k in ("text", "visual", "image", "media", "image_style")}
+            keep = keep_approved_version(d) if d["status"] == "approved" and d.get("scheduled_date") else None
             try:
                 if it.get("hashtags"):
                     lines = d["text"].rstrip().split("\n")
@@ -2156,14 +2197,21 @@ def rewrite_requested(cfg, state):
             except Exception:
                 traceback.print_exc()
                 d.update(before)
+                if keep:
+                    d["image"], d["media"] = keep["image"], keep["media"]
                 continue
             if not it.get("visual") and not it.get("hashtags"):  # same picture, only his job title is gone: stays approved
+                for k in ("image", "media"):
+                    if keep and keep[k]:
+                        (ROOT / keep[k]).unlink(missing_ok=True)
                 save_state(state)
                 continue
             if d["status"] == "approved":
                 if d.get("scheduled_date"):
                     d["reserved_slot"] = [d["scheduled_date"], d.get("scheduled_time") or cfg["post_time"]]
                 d["status"], d["scheduled_date"] = "pending", None
+            if keep:
+                d["approved_version"] = keep
             save_state(state)
             send_draft(d, note=it.get("note", ""), force=True)
         for i in items.get("unschedule", []):  # back to pending, slot kept, nothing posts until he approves
@@ -2413,6 +2461,7 @@ def run():
         return
     step(approval_notices, cfg, state)
     step(keep_series_in_order, cfg, state)
+    step(settle_new_looks, cfg, state)
     step(publish_due, cfg, state)
     step(remind, cfg, state)
     step(ask_for_stats, cfg, state)

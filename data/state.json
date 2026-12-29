@@ -8044,8 +8044,8 @@
   },
   "special_fails": {},
   "card_sweep": {
-    "next": 6,
-    "left": 540,
+    "next": 0,
+    "left": 0,
     "start": 967,
     "deleted": 52
   },

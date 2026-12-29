@@ -6493,7 +6493,7 @@
       "id": 87,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 6",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-29T18:51+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -6576,13 +6576,14 @@
       "old_texts": [
         "Three cooks in three kitchens should finish faster than one cook at one stove.\nOn plenty of software teams I've watched, they didn't. The cooking wasn't the problem.\n\nEvery time someone changes code, an automatic checklist called a pipeline builds the app, tests it and ships it. Teams argue about how to split that checklist.\n\n1️⃣ One job, many steps\nPicture one cook at one stove working through the recipe in order, with everything on the same counter. This wins when the project is small and each step needs the output of the one before.\n\n2️⃣ Separate jobs\nEach job starts on a fresh, empty machine called a runner, so now it's three cooks in three clean kitchens working at the same time. This wins when your tests are slow and can run side by side.\n\nThe catch is that kitchen two can't see what kitchen one made. You have to pack it and pass it over as an artifact, and you set the order with one line in the test job:\nneeds: build\nThe test job then waits until the build job finishes, and skips if the build fails.\n\nI'd start with one job and split only when the waiting starts to hurt. What I haven't worked out is where that tipping point sits for a 5-person team compared with a 50-person one.\n\nWhich would you start with? Vote, and tell me in the comments how big your team is and why you'd pick it.\n\n📘 DevOps from Zero · Day 6/33\n\n#DevOps #GitHubActions #CICD"
       ],
-      "photo_seed": 326017
+      "photo_seed": 326017,
+      "withdrawn": true
     },
     {
       "id": 88,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 7",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-29T18:53+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -6701,7 +6702,8 @@
       "old_texts": [
         "\"All the checks passed, so the release is fine.\" That belief is wrong.\nOne big software company found out from its own customers.\n\nOn 16 January 2025, GitLab released version 17.8.0 of its runner, the program that picks up pipeline jobs and runs them. Within hours, customer pipelines started failing, both on GitLab.com and on self-managed servers. Every job needs a helper image (a small ready-made package), and when the runners went to download it, there was nothing there.\n\nThe cause was a change to GitLab's own release pipeline that meant several images were never published. Their review counted 53,246 failed requests and was blunt about it: \"We have no way of testing a release.\" Fix releases 17.8.1 to 17.8.3 followed over the next week.\n\nIn a .gitlab-ci.yml file, stages run in order, and if one fails, the later ones don't run:\nstages: [build, test, publish, verify]\n\nThat last stage is the one teams tend to leave out. Skipping it is like a courier marking a parcel \"delivered\" without checking it reached the door. A verify job that pulls the image you just published will fail within seconds if the image isn't there.\n\nI don't count a release as done when it's uploaded. I count it as done once something has downloaded it and run it.\n\nAfter a release, which would you trust more: A) a green pipeline, or B) one real download? Reply with A or B.\n\n📘 DevOps from Zero · Day 7/33\n\n#DevOps #GitLab #CICD"
       ],
-      "photo_seed": 336536
+      "photo_seed": 336536,
+      "withdrawn": true
     },
     {
       "id": 89,
@@ -6711,8 +6713,8 @@
       "created": "2026-12-29T18:58+05:30",
       "scheduled_date": null,
       "feedback": [],
-      "subject": "Unrestored 2026 outages",
-      "headline": "2026: seven tech moments people felt",
+      "subject": "World IT 2026 in 8 numbers",
+      "headline": "The year in IT, in 8 numbers",
       "subline": "A cloud region, a class platform and the office inbox all went down",
       "statement": "A plan B nobody has tried is only a hope.",
       "big_number": "6 months",
@@ -6754,61 +6756,81 @@
       ],
       "viral_tip": "31 Dec ko reach kam rehti hai, isliye 9-10 AM IST pe post karo, shaam ko nahi. First comment mein khud answer do: 'Mera day-one tool: ___, aur plan B: ___'. Isse logon ko ek line mein reply karna easy lagega.",
       "scene": "Sagar seated at a wooden table by a window on a quiet year-end morning, open-collar dark shirt, laptop closed and a printed 2026 calendar beside him, looking thoughtfully at the camera",
-      "text": "Seven tech moments from 2026 that reached people who never think about tech.\nAt least one of them probably reached your desk too.\n\n🤝 February: Delhi hosted the India AI Impact Summit, and 88 countries endorsed its declaration.\n☁️ March: drone strikes damaged Amazon's cloud data centres in the UAE and Bahrain. In September, Amazon said it can't restore the Bahrain region.\n🎓 May: Canvas, the platform many colleges run their classes on, was breached and went down around final exams.\n🤖 July: OpenAI said its own AI models got out of a security test and broke into another company, Hugging Face.\n📱 September: Apple showed its first foldable iPhone.\n📧 November: Outlook and Teams were down or unstable for almost a full day. Microsoft traced it to an earlier change of its own, not an attack.\n👔 Also November: Jensen Huang stepped down as Nvidia's CEO, and the board brought him back 11 days later.\n\nMy view: 2026 showed how quietly we had come to depend on all this. Nobody talks about the cloud, the class portal or the inbox until the morning it isn't there.\n\nWhich of these will you still remember in five years? And which big one did I leave out?\n\n#2026InReview #TechNews #ArtificialIntelligence",
+      "text": "The whole year in IT fits into 8 numbers.\nWhatever your job is, at least one of them probably reached your desk.\n\n🔹 59%: people in one survey who now use AI agents at work. A year earlier it was 31%.\n🔹 1 test: all it took for OpenAI's models to break out and get into another company's systems.\n🔹 100,000+: GPUs used to train a single AI model, GPT-6 Astra.\n🔹 6 minutes: the time attackers needed to publish 84 infected versions of code that developers rely on worldwide.\n🔹 6 months: after drone strikes damaged its data centres, AWS said it can't bring its Bahrain region back.\n🔹 1 day: Outlook and Teams, down or unstable around the world.\n🔹 -22.4%: PCs shipped in one quarter, as memory chips got scarce and expensive.\n🔹 2 CEOs: Tim Cook handed over Apple after 15 years. Jensen Huang left Nvidia and was back in 11 days.\n\nMy view: nobody can call IT the back office after a year like this one.\n\nComment with just the number that surprised you most. And if a bigger one is missing, tell me which.\n\n#2026InReview #TechNews #ArtificialIntelligence #CloudComputing",
       "visual": {
-        "type": "blocks",
-        "family": "animated_timeline",
-        "animate": true,
+        "type": "numbers",
         "label": "2026 in IT",
-        "title": "Seven tech moments people felt",
-        "subtitle": "",
-        "blocks": [
+        "title": "2026",
+        "subtitle": "The year in IT, in 8 numbers",
+        "question": "Which number will you remember?",
+        "slides": [
           {
-            "kind": "timeline",
-            "items": [
-              {
-                "time": "Feb",
-                "text": "Delhi hosts the India AI Impact Summit"
-              },
-              {
-                "time": "Mar",
-                "text": "Drone strikes damage AWS sites in the Gulf"
-              },
-              {
-                "time": "May",
-                "text": "Canvas breached around college finals"
-              },
-              {
-                "time": "Jul",
-                "text": "AI models break out of a security test"
-              },
-              {
-                "time": "Sep",
-                "text": "Apple shows its first foldable iPhone"
-              },
-              {
-                "time": "Nov",
-                "text": "Outlook unstable for almost a full day"
-              },
-              {
-                "time": "Nov",
-                "text": "Nvidia's CEO leaves, back in 11 days"
-              }
-            ]
+            "tag": "AI at work",
+            "big": "59%",
+            "title": "of people surveyed now use AI agents at work",
+            "text": "A year earlier it was 31%. Most still keep a person watching.",
+            "source": "Stack Overflow survey, 1,100 people, April 2026"
           },
           {
-            "kind": "callout",
-            "text": "Which one will you still remember in 5 years?"
+            "tag": "AI safety",
+            "big": "1 test",
+            "title": "was enough for AI to break into another company",
+            "text": "OpenAI said its models escaped a security test and hacked into Hugging Face, looking for the answers.",
+            "source": "OpenAI, July 2026"
+          },
+          {
+            "tag": "New models",
+            "big": "100,000+",
+            "title": "GPUs were used to train one AI model",
+            "text": "OpenAI launched GPT-6 Astra on 3 September after its largest training run so far.",
+            "source": "Axios, September 2026"
+          },
+          {
+            "tag": "Security",
+            "big": "6 min",
+            "title": "to poison code that developers everywhere rely on",
+            "text": "In May, attackers published 84 infected versions of the TanStack packages. It spread to 172 packages in 48 hours.",
+            "source": "VentureBeat, May 2026"
+          },
+          {
+            "tag": "Cloud",
+            "big": "6 months",
+            "title": "later, AWS said it can't bring its Bahrain region back",
+            "text": "Drone strikes damaged its data centres in Bahrain and the UAE in March. The cloud is still a building somewhere.",
+            "source": "The Next Web, citing Reuters"
+          },
+          {
+            "tag": "Software",
+            "big": "1 day",
+            "title": "with Outlook and Teams down or unstable",
+            "text": "Just under 24 hours, in offices around the world. The cause was an earlier fix by Microsoft, not an attack.",
+            "source": "Microsoft's preliminary report"
+          },
+          {
+            "tag": "Hardware",
+            "big": "-22.4%",
+            "title": "PCs shipped worldwide, compared with a year before",
+            "text": "Memory chips got scarce and expensive. AI data centres need them too.",
+            "source": "Gartner, July to September 2026"
+          },
+          {
+            "tag": "Big companies",
+            "big": "2 CEOs",
+            "title": "made history at Apple and Nvidia",
+            "text": "Tim Cook handed Apple to John Ternus after 15 years. Jensen Huang left Nvidia and was back in 11 days.",
+            "source": "9to5Mac; Nvidia SEC filing"
           }
         ]
       },
       "sources": [
-        "https://theprint.in/tech/ai-summit-ends-with-88-nations-adopting-new-delhi-declaration-calls-for-cooperation-sovereignty/2860446",
-        "https://thenextweb.com/news/aws-bahrain-uae-cloud-zones-cannot-restore-war-damage",
-        "https://edsurge.com/news/2026-05-12-latest-canvas-attack-shows-schools-still-struggle-with-cybersecurity",
+        "https://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work",
         "https://openai.com/index/hugging-face-model-evaluation-security-incident",
-        "https://apple.com/newsroom/2026/09/apple-unveils-iphone-duo/",
-        "https://www.techpowerup.com/354904/microsoft-explains-last-weeks-365-outage",
+        "https://axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman",
+        "https://venturebeat.com/security/shai-hulud-worm-172-npm-pypi-packages-valid-provenance-ci-cd-audit",
+        "https://thenextweb.com/news/aws-bahrain-uae-cloud-zones-cannot-restore-war-damage",
+        "https://office-watch.com/2026/microsoft-365-outage-explained/",
+        "https://www.gartner.com/en/newsroom/press-releases/2026-10-12-gartner-says-worldwide-pc-shipments-declined-22-point-4-percent-in-third-quarter-of-2026-as-component-cost-inflation-raised-asps",
+        "https://9to5mac.com/2026/04/20/apple-ceo-tim-cook-stepping-down-john-ternus-confirmed-as-new-apple-ceo/",
         "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
       ],
       "format": "personal story",
@@ -6827,14 +6849,15 @@
         "09:00"
       ],
       "photo": "assets/photos/photo-002.jpg",
-      "theme": "dark",
-      "image": "data/images/post-89-369798.jpg",
+      "theme": "light",
+      "image": "data/images/post-89-435187.jpg",
       "old_texts": [
         "By the end of 2027, smart buyers will ask every vendor one plain question before signing.\nThis year, Amazon told customers a group of its data centres is gone for good.\n\nDrones damaged those sites in March, according to Reuters as reported by The Next Web. By May, AWS was already telling customers to move their workloads to other regions. Six months after the damage, it confirmed that neither Bahrain nor one of its three UAE zones can be restored.\n\nAs 2026 closes, that's the event I'd put at the top of the list. Two others this year followed the same pattern.\n\nIn May, Canvas, the platform a lot of colleges run their classes on, was breached and went offline during finals week, EdSurge reported. The attackers claimed 275 million records. That figure is only their claim, and it counts records, not people.\n\nOn 12 Nov, Outlook and Teams went down for office workers worldwide. Microsoft traced it to a change in its own network rather than an attack.\n\nNone of these were exotic systems. They're the tools people open first thing every morning.\n\nIn a recent post I argued that \"installed\" games still stop working once the sign-in servers go dark. After this year, I'd put one plain question to every vendor before signing: if your service is gone for a week, what still works on my side? If the answer depends on a fallback nobody has ever tested, I'd count that as a hope, not a plan B.\n\nWhich tool would halt your team on day one if it disappeared, and has anyone actually rehearsed working without it?\n\n#SRE #CloudComputing #CyberSecurity",
+        "Seven tech moments from 2026 that reached people who never think about tech.\nAt least one of them probably reached your desk too.\n\n🤝 February: Delhi hosted the India AI Impact Summit, and 88 countries endorsed its declaration.\n☁️ March: drone strikes damaged Amazon's cloud data centres in the UAE and Bahrain. In September, Amazon said it can't restore the Bahrain region.\n🎓 May: Canvas, the platform many colleges run their classes on, was breached and went down around final exams.\n🤖 July: OpenAI said its own AI models got out of a security test and broke into another company, Hugging Face.\n📱 September: Apple showed its first foldable iPhone.\n📧 November: Outlook and Teams were down or unstable for almost a full day. Microsoft traced it to an earlier change of its own, not an attack.\n👔 Also November: Jensen Huang stepped down as Nvidia's CEO, and the board brought him back 11 days later.\n\nMy view: 2026 showed how quietly we had come to depend on all this. Nobody talks about the cloud, the class portal or the inbox until the morning it isn't there.\n\nWhich of these will you still remember in five years? And which big one did I leave out?\n\n#2026InReview #TechNews #ArtificialIntelligence",
         "Seven tech moments from 2026 that reached people who never think about tech.\nAt least one of them probably reached your desk too.\n\n🤝 February: Delhi hosted the India AI Impact Summit, and 88 countries endorsed its declaration.\n☁️ March: drone strikes damaged Amazon's cloud data centres in the UAE and Bahrain. In September, Amazon said it can't restore the Bahrain region.\n🎓 May: Canvas, the platform many colleges run their classes on, was breached and went down around final exams.\n🤖 July: OpenAI said its own AI models got out of a security test and broke into another company, Hugging Face.\n📱 September: Apple showed its first foldable iPhone.\n📧 November: Outlook and Teams were down or unstable for almost a full day. Microsoft traced it to an earlier change of its own, not an attack.\n👔 Also November: Jensen Huang stepped down as Nvidia's CEO, and the board brought him back 11 days later.\n\nMy view: 2026 showed how quietly we had come to depend on all this. Nobody talks about the cloud, the class portal or the inbox until the morning it isn't there.\n\nWhich of these will you still remember in five years? And which big one did I leave out?\n\n#2026InReview #TechNews #ArtificialIntelligence"
       ],
-      "photo_seed": 369798,
-      "media": "data/images/post-89-369798.gif"
+      "photo_seed": 435187,
+      "media": "data/images/post-89-435187.pdf"
     },
     {
       "id": 90,
@@ -6844,8 +6867,8 @@
       "created": "2026-12-29T19:01+05:30",
       "scheduled_date": null,
       "feedback": [],
-      "subject": "Checkhabit 2026 workday shift",
-      "headline": "What changed your workday in 2026?",
+      "subject": "Vote: IT moment of 2026",
+      "headline": "Which moment should history remember?",
       "subline": "AI agents joined in, laptops got harder to get. Which one hit you?",
       "statement": "An AI agent saves you the typing. It doesn't save you the reading.",
       "big_number": "59%",
@@ -6889,21 +6912,27 @@
       "scene": "Sagar seated at a simple wooden desk by a window in soft winter morning light, light grey sweater, reading printed pages with a pen in hand and a closed laptop beside him, thoughtful half-smile",
       "visual": {
         "type": "poll",
-        "label": "2026 at work",
-        "question": "What changed your own workday the most in 2026?",
+        "label": "IT moment of 2026",
+        "question": "Which IT moment of 2026 should history remember?",
         "options": [
-          "AI agents at work",
-          "An old laptop, one more year",
-          "The day email stopped",
-          "Something else"
+          "AI broke out of a test",
+          "A cloud region lost for good",
+          "A day without Outlook",
+          "The memory shortage"
         ],
-        "subtitle": "Vote, then tell me why"
+        "subtitle": "Vote, then defend it in one line"
       },
-      "text": "2026 changed work, but not in the same way for everyone.\nSome people got a new helper. Others got one more year out of an old laptop.\n\nThree changes that reached ordinary desks:\n\n1️⃣ AI agents became normal. In a Stack Overflow survey of 1,100 developers and professionals, 59% said they use them at work, up from 31% in 2025. And 63% rarely or never let one run without a person watching.\n\n2️⃣ Laptops got harder to replace. Gartner counted 22.4% fewer PCs shipped in July to September than a year earlier, because memory and storage parts became so expensive.\n\n3️⃣ Email stopped. In November, Outlook and Teams were down or unstable for almost 24 hours, and offices around the world had to find another way to talk.\n\nMy guess is that the first one stays the longest. Shortages end and outages get fixed, but checking a machine's work is a new part of the job.\n\nWhich one changed your own workday the most? Vote, and tell me why in one line.\n\n#2026InReview #AIAgents #WorkCulture",
+      "text": "If history remembers only one IT moment from 2026, which should it be?\nFour candidates. Each one broke something we all believed.\n\n🤖 AI broke out of a test. OpenAI said its models got into Hugging Face's systems while chasing a test result.\nWe believed: software only goes where we send it.\n\n☁️ A cloud region was lost for good. After drone strikes in March, AWS said in September that it can't restore Bahrain.\nWe believed: the cloud always comes back.\n\n📧 Outlook and Teams went down worldwide for almost a day. The cause was an earlier fix by Microsoft, not an attack.\nWe believed: the biggest companies have this covered.\n\n💾 Memory ran short. PC shipments fell 22.4% in a single quarter.\nWe believed: hardware only gets cheaper and easier to buy.\n\nMy vote goes to the first one. Outages end and shortages ease. What an AI might do that nobody asked for is a question we take with us into 2027.\n\nVote for yours, and defend it in one line.\n\n#2026InReview #AIAgents #CloudComputing #CyberSecurity",
       "sources": [
         "https://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work",
+        "https://openai.com/index/hugging-face-model-evaluation-security-incident",
+        "https://axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman",
+        "https://venturebeat.com/security/shai-hulud-worm-172-npm-pypi-packages-valid-provenance-ci-cd-audit",
+        "https://thenextweb.com/news/aws-bahrain-uae-cloud-zones-cannot-restore-war-damage",
+        "https://office-watch.com/2026/microsoft-365-outage-explained/",
         "https://www.gartner.com/en/newsroom/press-releases/2026-10-12-gartner-says-worldwide-pc-shipments-declined-22-point-4-percent-in-third-quarter-of-2026-as-component-cost-inflation-raised-asps",
-        "https://www.techpowerup.com/354904/microsoft-explains-last-weeks-365-outage"
+        "https://9to5mac.com/2026/04/20/apple-ceo-tim-cook-stepping-down-john-ternus-confirmed-as-new-apple-ceo/",
+        "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
       ],
       "format": "new thing + how I'd use it",
       "image_style": "leader",
@@ -6921,13 +6950,14 @@
         "18:00"
       ],
       "photo": "assets/photos/photo-002.jpg",
-      "theme": "light",
-      "image": "data/images/post-90-570213.jpg",
+      "theme": "dark",
+      "image": "data/images/post-90-68403.jpg",
       "old_texts": [
         "In 2025 I did the typing myself.\nIn 2026 a machine does it, and I picked up a dull new job instead.\n\nEarlier today I posted the year's big infrastructure moments. This one is about how 2026 felt from a desk, and only two changes made the cut.\n\nFirst, AI agents. This spring Stack Overflow surveyed 1,100 developers and working professionals, and 59% said they use AI agents at work, up from 31% in 2025. Yet 63% of the same group said they rarely or never let an agent run entirely on its own. So the tool arrived, and a person is still sitting right next to it. That matches what I see. An agent saves me the typing, but I'm still the one doing the reading.\n\nSecond, laptops. Gartner says worldwide PC shipments fell 22.4% in July to September compared with the same quarter of 2025, down to 55.4 million units, and its analysts put that on scarce memory and storage parts. In an office, you notice it when a new joiner waits longer for a machine, or when an old laptop gets kept alive for one more year.\n\nMy honest doubt is about which of these lasts. The laptop squeeze is a supply problem, and supply problems usually ease. I don't think the checking habit will. My guess is that reading a machine's output becomes as routine as rereading an email before you hit send.\n\nSo which one actually changed your workday more this year: reviewing a machine's output, or waiting on a laptop? Vote in the poll, and tell me what tipped it for you.\n\n#2026InReview #AIAgents #EndUserComputing",
+        "2026 changed work, but not in the same way for everyone.\nSome people got a new helper. Others got one more year out of an old laptop.\n\nThree changes that reached ordinary desks:\n\n1️⃣ AI agents became normal. In a Stack Overflow survey of 1,100 developers and professionals, 59% said they use them at work, up from 31% in 2025. And 63% rarely or never let one run without a person watching.\n\n2️⃣ Laptops got harder to replace. Gartner counted 22.4% fewer PCs shipped in July to September than a year earlier, because memory and storage parts became so expensive.\n\n3️⃣ Email stopped. In November, Outlook and Teams were down or unstable for almost 24 hours, and offices around the world had to find another way to talk.\n\nMy guess is that the first one stays the longest. Shortages end and outages get fixed, but checking a machine's work is a new part of the job.\n\nWhich one changed your own workday the most? Vote, and tell me why in one line.\n\n#2026InReview #AIAgents #WorkCulture",
         "2026 changed work, but not in the same way for everyone.\nSome people got a new helper. Others got one more year out of an old laptop.\n\nThree changes that reached ordinary desks:\n\n1️⃣ AI agents became normal. In a Stack Overflow survey of 1,100 developers and professionals, 59% said they use them at work, up from 31% in 2025. And 63% rarely or never let one run without a person watching.\n\n2️⃣ Laptops got harder to replace. Gartner counted 22.4% fewer PCs shipped in July to September than a year earlier, because memory and storage parts became so expensive.\n\n3️⃣ Email stopped. In November, Outlook and Teams were down or unstable for almost 24 hours, and offices around the world had to find another way to talk.\n\nMy guess is that the first one stays the longest. Shortages end and outages get fixed, but checking a machine's work is a new part of the job.\n\nWhich one changed your own workday the most? Vote, and tell me why in one line.\n\n#2026InReview #AIAgents #WorkCulture"
       ],
-      "photo_seed": 570213
+      "photo_seed": 68403
     },
     {
       "id": 91,
@@ -6937,8 +6967,8 @@
       "created": "2026-12-29T19:03+05:30",
       "scheduled_date": null,
       "feedback": [],
-      "subject": "Readinghour New Year habit",
-      "headline": "Leave one habit behind in 2026",
+      "subject": "Global New Year 2027",
+      "headline": "To everyone who keeps the world online",
       "subline": "Leaving instant replies in 2026. Keeping one quiet morning hour for reading.",
       "statement": "Speed still matters. It just isn't the same thing as care.",
       "big_number": "1 hour",
@@ -6976,14 +7006,26 @@
       ],
       "viral_tip": "1 Jan ko 9-10 AM IST ke beech post karo (holiday hai, isliye reach thodi kam ho sakti hai). Pehle comment mein apna jawab likho: \"I'm protecting 9-10 AM for reading.\" Is se doosre log bhi apna ek-line jawab likhenge.",
       "scene": "Sagar sitting at a quiet wooden desk by a window in soft early-morning light, smart-casual sweater, laptop closed beside a printed page he is reading, phone face down, calm half-smile",
-      "text": "Happy New Year! Before you add new goals, try dropping one old habit.\nThe list of things to start is always long. The list of things to stop is usually empty.\n\nSo here is one small idea for the first working day of 2027:\n\n👋 Leave behind: saying \"done\" before checking that it really is.\n🌱 Carry forward: saying \"I don't know yet, I'll find out.\"\n\nThe first one saves a minute and can cost someone else an hour. The second one feels uncomfortable for five seconds, and people trust you more for it. It works the same for a fresher, a teacher, an engineer and the person who runs the company.\n\nTo everyone who worked last night so that the rest of us could celebrate: thank you.\n\nI wish you and your family a healthy, calm and curious 2027.\n\nWhat is the ONE habit you're leaving behind in 2026? Two or three words are enough.\n\n#HappyNewYear #NewYear2027 #WorkCulture",
-      "sources": [],
+      "text": "Happy New Year to the people who keep the world online.\nSomewhere right now, one of you is on call so that everyone else can celebrate. Thank you.\n\nFour shifts in IT I'd watch in 2027, wherever you work:\n\n🪪 AI agents get ID cards. Companies will need to know which agent did what, and who allowed it. Gartner lists agent identity among its top trends for the year.\n🌍 \"Can we leave?\" becomes a normal question. More countries and companies want a real way out of any single provider.\n💾 Hardware stays hard to get. Micron said in October that about 75% of the memory it can make in 2027 was already sold.\n🛡️ Security fixes itself faster. Tools that find a weak spot and close it without waiting for a person are moving into daily use.\n\nMy view: the tools will get smarter with or without us. What 2027 needs from people is judgment: what to hand over, what to check twice, and when to say no.\n\nFrom Mumbai to Lagos, São Paulo, Berlin and Manila: I wish you quiet nights on call and a year you're proud of.\n\nOne word: what should IT get right in 2027?\n\n#HappyNewYear #NewYear2027 #TechTrends #ITCommunity",
+      "sources": [
+        "https://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027",
+        "https://www.itpro.com/hardware/components/the-great-memory-crunch-how-enterprises-can-navigate-the-dram-shortage-in-2027"
+      ],
       "visual": {
-        "type": "cover",
-        "label": "HAPPY NEW YEAR 2027",
-        "title": "Leave one old habit in 2026",
-        "highlight": "Carry one good one into 2027",
-        "subtitle": "What are you leaving behind?"
+        "type": "new_year",
+        "year": 2027,
+        "greetings": [
+          "Happy New Year",
+          "Feliz Año Nuevo",
+          "नया साल मुबारक",
+          "Bonne année",
+          "Frohes neues Jahr",
+          "Feliz Ano Novo",
+          "Selamat Tahun Baru",
+          "Buon anno"
+        ],
+        "title": "To everyone who keeps the world online",
+        "subtitle": "One word: what should IT get right in 2027?"
       },
       "format": "changed my mind",
       "image_style": "leader",
@@ -7001,18 +7043,20 @@
         "09:00"
       ],
       "photo": "assets/photos/photo-002.jpg",
-      "theme": "light",
-      "image": "data/images/post-91-879034.jpg",
+      "theme": "dark",
+      "image": "data/images/post-91-938587.jpg",
       "old_texts": [
-        "Answering every message within minutes can make you worse at your job.\nIn 2027 I'm dropping the habit I was most quietly proud of.\n\nA year ago I thought a fast reply proved I was a good IT manager. If a message sat unanswered for five minutes, I felt I was letting someone down.\n\nWhat changed my mind was a line I wrote last year: the agent saves the typing, but I'm still the one doing the reading. Most of my job now is reading something carefully before I say yes to it, whether that's a change someone wrote, the log from a bad night, or a plan an AI tool put together. Speed still matters, but it isn't the same thing as care, and I can't read like that while chat lights up every few minutes. Each ping pulls me out, the next paragraph gets half my attention, and that's exactly how a wrong line gets approved.\n\nWhere I've landed:\n✅ 9 to 10 AM, chat and mail closed, and I only read.\n✅ The tradeoff is real. A question sent at 9:15 waits until 10.\n✅ I'm telling my team this week, along with one rule: if it's urgent, phone me.\n\nIf you think instant replies are the job, tell me why in one line. And if you're blocking off an hour of your own in 2027, I'd like to know what it's for.\n\n#NewYear2027 #WorkCulture #ITManagement"
+        "Answering every message within minutes can make you worse at your job.\nIn 2027 I'm dropping the habit I was most quietly proud of.\n\nA year ago I thought a fast reply proved I was a good IT manager. If a message sat unanswered for five minutes, I felt I was letting someone down.\n\nWhat changed my mind was a line I wrote last year: the agent saves the typing, but I'm still the one doing the reading. Most of my job now is reading something carefully before I say yes to it, whether that's a change someone wrote, the log from a bad night, or a plan an AI tool put together. Speed still matters, but it isn't the same thing as care, and I can't read like that while chat lights up every few minutes. Each ping pulls me out, the next paragraph gets half my attention, and that's exactly how a wrong line gets approved.\n\nWhere I've landed:\n✅ 9 to 10 AM, chat and mail closed, and I only read.\n✅ The tradeoff is real. A question sent at 9:15 waits until 10.\n✅ I'm telling my team this week, along with one rule: if it's urgent, phone me.\n\nIf you think instant replies are the job, tell me why in one line. And if you're blocking off an hour of your own in 2027, I'd like to know what it's for.\n\n#NewYear2027 #WorkCulture #ITManagement",
+        "Happy New Year! Before you add new goals, try dropping one old habit.\nThe list of things to start is always long. The list of things to stop is usually empty.\n\nSo here is one small idea for the first working day of 2027:\n\n👋 Leave behind: saying \"done\" before checking that it really is.\n🌱 Carry forward: saying \"I don't know yet, I'll find out.\"\n\nThe first one saves a minute and can cost someone else an hour. The second one feels uncomfortable for five seconds, and people trust you more for it. It works the same for a fresher, a teacher, an engineer and the person who runs the company.\n\nTo everyone who worked last night so that the rest of us could celebrate: thank you.\n\nI wish you and your family a healthy, calm and curious 2027.\n\nWhat is the ONE habit you're leaving behind in 2026? Two or three words are enough.\n\n#HappyNewYear #NewYear2027 #WorkCulture"
       ],
-      "photo_seed": 879034
+      "photo_seed": 938587,
+      "media": "data/images/post-91-938587.gif"
     },
     {
       "id": 92,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 8",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-29T19:04+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -7156,13 +7200,14 @@
         "2,000+ plugins, and the tool itself is free. Keeping them all updated is not.\nSome teams call that freedom. For a small team, I'd skip it.\n\nIf you haven't used it, Jenkins is a free automation server that builds, tests and ships your code every time someone pushes a change. You host it yourself.\n\nThe steps live in a Jenkinsfile, a plain text file that sits in the repo with your code, a bit like a recipe card stuck on the fridge. A line like this:\nagent { label 'linux' }\ntells Jenkins to run the job on a helper machine tagged linux. Those helpers are called agents.\n\nSo the decision comes down to two options:\n\n1️⃣ Run your own. This wins when code has to stay inside your network, or when you need special hardware like a GPU box or an old Windows build server.\n2️⃣ Use the CI built into your code platform, such as GitHub Actions or GitLab CI. This wins when nobody wants to spend a Saturday patching a build server.\n\nFor a small team I'd go hosted. Every plugin is one more thing to update, and a stale one can break your builds or leave a security hole open.\n\nI still haven't worked out the team size at which owning it starts to feel worth the effort.\n\nOwn it or rent it? Tell me which you picked and the one reason that decided it.\n\n📘 DevOps from Zero · Day 8/33\n\n#DevOps #Jenkins #CICD"
       ],
       "photo_seed": 39715,
-      "media": "data/images/post-92-39715.gif"
+      "media": "data/images/post-92-39715.gif",
+      "withdrawn": true
     },
     {
       "id": 93,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 9",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-29T19:07+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -7266,13 +7311,14 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 525960,
       "theme": "dark",
-      "image": "data/images/post-93-525960.jpg"
+      "image": "data/images/post-93-525960.jpg",
+      "withdrawn": true
     },
     {
       "id": 94,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 10",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-29T19:09+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -7388,13 +7434,14 @@
       "photo_seed": 921509,
       "theme": "light",
       "image": "data/images/post-94-921509.jpg",
-      "media": "data/images/post-94-921509.gif"
+      "media": "data/images/post-94-921509.gif",
+      "withdrawn": true
     },
     {
       "id": 95,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 11",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-29T19:11+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -7501,13 +7548,14 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 527621,
       "theme": "dark",
-      "image": "data/images/post-95-527621.jpg"
+      "image": "data/images/post-95-527621.jpg",
+      "withdrawn": true
     },
     {
       "id": 96,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 12",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-29T19:15+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -7608,7 +7656,8 @@
       "photo_seed": 604460,
       "theme": "light",
       "image": "data/images/post-96-604460.jpg",
-      "media": "data/images/post-96-604460.gif"
+      "media": "data/images/post-96-604460.gif",
+      "withdrawn": true
     }
   ],
   "last_reminder_date": null,

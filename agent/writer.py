@@ -642,7 +642,10 @@ def viral_hook(text):
     lines = text.split("\n")
     head_n = 0
     shown = 0
+    label = bool(re.match(r".+ · Day \d+/\d+$", lines[0]))
     for i, l in enumerate(lines):  # the first ~210 characters = what shows before 'see more'
+        if not l.strip() and any(x.strip() for x in lines[1 if label else 0:i]):
+            break  # only the first paragraph: the next one carries the point, and replacing it left posts with a hole
         shown += len(l) + 1
         head_n = i + 1
         if shown >= 210:
@@ -654,7 +657,8 @@ def viral_hook(text):
     prompt = ("This is the opening of a LinkedIn post (what readers see before '...see more'):\n\n" + head +
               "\n\nThe full post, for facts only:\n\n" + text +
               "\n\nWrite 5 alternative openings (max 2 short lines, max 200 characters in total, simple words) that "
-              "make an engineer stop scrolling and tap 'see more'. " + (
+              "make an engineer stop scrolling and tap 'see more'. The rest of the post follows your opening unchanged, so it "
+              "must lead straight into it. " + (
                   f"ALL 5 must use this opening style (his last posts used other styles, so don't drift back to a "
                   f"number-first opening unless this style asks for it): {CONTENT['bp']['hook'][1]}. "
                   if CONTENT.get("bp") else

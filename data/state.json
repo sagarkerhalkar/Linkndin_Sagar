@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569691,
+  "telegram_offset": 83569692,
   "next_id": 98,
   "topic_index": 41,
   "drafts": [
@@ -6643,9 +6643,9 @@
       "id": 89,
       "topic": "special_day",
       "tag": "2026 IN IT: THE BIG MOMENTS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-29T18:58+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-31",
       "feedback": [],
       "subject": "World IT 2026 in 8 numbers",
       "headline": "The year in IT, in 8 numbers",
@@ -6827,86 +6827,9 @@
         993
       ],
       "tg_buttons": 993,
-      "tg_shown": "pending",
+      "tg_shown": "✅ Approved · Thu 31 Dec 09:00",
       "scheduled_time": "09:00",
-      "media": "data/images/post-89-435187.pdf",
-      "reserved_slot": [
-        "2026-12-31",
-        "09:00"
-      ],
-      "approved_version": {
-        "text": "The whole year in IT fits into 8 numbers.\nWhatever your job is, at least one of them probably reached your desk.\n\n🔹 59%: people in one survey who now use AI agents at work. A year earlier it was 31%.\n🔹 1 test: all it took for OpenAI's models to break out and get into another company's systems.\n🔹 100,000+: GPUs used to train a single AI model, GPT-6 Astra.\n🔹 6 minutes: the time attackers needed to publish 84 infected versions of code that developers rely on worldwide.\n🔹 6 months: after drone strikes damaged its data centres, AWS said it can't bring its Bahrain region back.\n🔹 1 day: Outlook and Teams, down or unstable around the world.\n🔹 -22.4%: PCs shipped in one quarter, as memory chips got scarce and expensive.\n🔹 2 CEOs: Tim Cook handed over Apple after 15 years. Jensen Huang left Nvidia and was back in 11 days.\n\nMy view: nobody can call IT the back office after a year like this one.\n\nComment with just the number that surprised you most. And if a bigger one is missing, tell me which.\n\n#2026InReview #TechNews #ArtificialIntelligence #CloudComputing",
-        "visual": {
-          "type": "numbers",
-          "label": "2026 in IT",
-          "title": "2026",
-          "subtitle": "The year in IT, in 8 numbers",
-          "question": "Which number will you remember?",
-          "slides": [
-            {
-              "tag": "AI at work",
-              "big": "59%",
-              "title": "of people surveyed now use AI agents at work",
-              "text": "A year earlier it was 31%. Most still keep a person watching.",
-              "source": "Stack Overflow survey, 1,100 people, April 2026"
-            },
-            {
-              "tag": "AI safety",
-              "big": "1 test",
-              "title": "was enough for AI to break into another company",
-              "text": "OpenAI said its models escaped a security test and hacked into Hugging Face, looking for the answers.",
-              "source": "OpenAI, July 2026"
-            },
-            {
-              "tag": "New models",
-              "big": "100,000+",
-              "title": "GPUs were used to train one AI model",
-              "text": "OpenAI launched GPT-6 Astra on 3 September after its largest training run so far.",
-              "source": "Axios, September 2026"
-            },
-            {
-              "tag": "Security",
-              "big": "6 min",
-              "title": "to poison code that developers everywhere rely on",
-              "text": "In May, attackers published 84 infected versions of the TanStack packages. It spread to 172 packages in 48 hours.",
-              "source": "VentureBeat, May 2026"
-            },
-            {
-              "tag": "Cloud",
-              "big": "6 months",
-              "title": "later, AWS said it can't bring its Bahrain region back",
-              "text": "Drone strikes damaged its data centres in Bahrain and the UAE in March. The cloud is still a building somewhere.",
-              "source": "The Next Web, citing Reuters"
-            },
-            {
-              "tag": "Software",
-              "big": "1 day",
-              "title": "with Outlook and Teams down or unstable",
-              "text": "Just under 24 hours, in offices around the world. The cause was an earlier fix by Microsoft, not an attack.",
-              "source": "Microsoft's preliminary report"
-            },
-            {
-              "tag": "Hardware",
-              "big": "-22.4%",
-              "title": "PCs shipped worldwide, compared with a year before",
-              "text": "Memory chips got scarce and expensive. AI data centres need them too.",
-              "source": "Gartner, July to September 2026"
-            },
-            {
-              "tag": "Big companies",
-              "big": "2 CEOs",
-              "title": "made history at Apple and Nvidia",
-              "text": "Tim Cook handed Apple to John Ternus after 15 years. Jensen Huang left Nvidia and was back in 11 days.",
-              "source": "9to5Mac; Nvidia SEC filing"
-            }
-          ]
-        },
-        "image_style": "leader",
-        "scheduled_date": "2026-12-31",
-        "scheduled_time": "09:00",
-        "image": "data/images/approved-post-89-435187.jpg",
-        "media": "data/images/approved-post-89-435187.pdf"
-      }
+      "media": "data/images/post-89-435187.pdf"
     },
     {
       "id": 90,
@@ -7865,7 +7788,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 74,
+      "approved": 75,
       "rejected": 28
     }
   },
@@ -8190,7 +8113,6 @@
   },
   "summary_date": "first",
   "to_learn": [
-    "He approved this post (good example of what he likes): Insidercheck OpenAI EIM-1 monitoring",
-    "He approved this post (good example of what he likes): Buildonce interview answer"
+    "He approved this post (good example of what he likes): World IT 2026 in 8 numbers"
   ]
 }

@@ -2,16 +2,6 @@
 {
 "t": "29 Dec 18:37",
 "who": "bot",
-"text": "🎓 Learning series: DevOps from Zero, Day 5/33 · approve karo to Fri 01 Jan 13:00 ko jayega\n\nDraft #81 · Pipeline misconceptions CI/CD\n\nDevOps · Day 5/33\nYour Jenkins jobs can all be green and your team still isn't doing CI.\nBeginners usually trip on the same three assumptions.\n\nCI/CD describes how a team works, and the tools just execute those habits. Beginners usually get tripped up by three assumptions:\n\n1️⃣ \"CI is a server you set up.\"\nContinuous integration means everyone merges small changes into main at least once a day, and every push gets built and tested automatically. The pipeline only cares about exit codes: 0 passes, anything else fails. For example:\nbash -n deploy.sh && echo \"syntax ok\" → prints syntax ok (-n checks syntax without running the script)\nSo if a step can't fail the job, it isn't checking anything.\n\n2️⃣ \"Delivery and deployment are the same.\"\nWith continuous delivery, every green change is ready to ship and a person presses the button. With continuous deployment there's no button, and changes go live on their own. I'd start with delivery, and the button can be as simple as a tag:\ngit tag v1.4.0 && git push origin v1.4.0 → git confirms [new tag] v1.4.0 -> v1.4.0\n\n3️⃣ \"A green pipeline means production is fine.\"\nGreen only tells you the tests passed on the build machine. Production runs different config against real data, so check it after every deploy:\ncurl -fsS -o /dev/null -w \"%{http_code}\\n\" https://example.com/health → 200\n\nEnd to end, the path is "
-},
-{
-"t": "29 Dec 18:37",
-"who": "sagar",
-"text": "[tapped button] post_now:79"
-},
-{
-"t": "29 Dec 18:37",
-"who": "bot",
 "text": "🚀 #79 abhi LinkedIn pe daal raha hoon..."
 },
 {
@@ -598,5 +588,15 @@
 "t": "29 Dec 21:08",
 "who": "bot",
 "text": "✅ Scheduled:\n#86 DevOps Day 5 → Thu 31 Dec 13:00"
+},
+{
+"t": "29 Dec 21:08",
+"who": "sagar",
+"text": "[tapped button] approve:89"
+},
+{
+"t": "29 Dec 21:08",
+"who": "bot",
+"text": "✅ Scheduled:\n#89 World IT 2026 in 8 numbers → Thu 31 Dec 09:00"
 }
 ]

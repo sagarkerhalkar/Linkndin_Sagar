@@ -415,6 +415,59 @@ def ensure_next_series(cfg, state):
     series_draft(cfg, state, pos=pos, slot=slot)
 
 
+def live_episodes(state):
+    """Series episodes still to go out, in day order."""
+    return sorted((d for d in state["drafts"] if d.get("series") and d["status"] in ("pending", "approved")), key=spos)
+
+
+def next_series_slot(cfg, state, after=None):
+    """First series_time slot in the future, on a later day than `after` and than the last posted episode."""
+    from datetime import date, timedelta
+    now = now_local(cfg)
+    st = cfg.get("series_time", "11:00")
+    day = now.date() if now.strftime("%H:%M") < st else now.date() + timedelta(days=1)
+    used = [d["posted_at"][:10] for d in state["drafts"] if d.get("series") and d["status"] == "posted" and d.get("posted_at")]
+    for last in used + ([after[0]] if after else []):
+        day = max(day, date.fromisoformat(last) + timedelta(days=1))
+    return day.isoformat(), st
+
+
+def keep_series_in_order(cfg, state):
+    """Many days can wait for approval at once, so a later day must never overtake an earlier one: a day that missed
+    its slot moves to the next one and pushes the days behind it."""
+    now = now_local(cfg)
+    key = (now.date().isoformat(), now.strftime("%H:%M"))
+    prev = None
+    for d in live_episodes(state):
+        approved = d["status"] == "approved"
+        slot = slot_of(cfg, d) if approved and d.get("scheduled_date") else tuple(d.get("reserved_slot") or ())
+        due_now = approved and prev is None and slot and slot <= key  # publish_due is about to send it
+        if not due_now and (not slot or slot <= key or (prev and slot[0] <= prev[0])):
+            slot = next_series_slot(cfg, state, after=prev)
+            if approved:
+                d["scheduled_date"], d["scheduled_time"] = slot
+            else:
+                d["reserved_slot"] = list(slot)
+        prev = slot
+
+
+def draft_series_ahead(cfg, state):
+    """Keep the next `series_ahead` episodes drafted, one per loop so that Telegram and posting stay responsive."""
+    if state.get("paused") or not any(d.get("series") and d["status"] == "posted" for d in state["drafts"]):
+        return
+    first = series_next_pos(state)
+    have = {spos(d): d for d in live_episodes(state)}
+    for pos in range(first, min(first + cfg.get("series_ahead", 0), len(series_episodes(cfg)))):
+        if pos not in have:
+            before = have.get(pos - 1)
+            after = None
+            if before:
+                after = slot_of(cfg, before) if before["status"] == "approved" else before.get("reserved_slot")
+            series_draft(cfg, state, pos=pos, slot=next_series_slot(cfg, state, after=after))
+            state["series_pos"] = max(state.get("series_pos", 0), pos + 1)
+            return
+
+
 def pick_topic(cfg, state):
     """Rotate through topics; half the time lean towards the topics that performed best."""
     import random
@@ -1653,10 +1706,12 @@ def run():
     if not telegram.CHAT["id"]:
         print("Waiting for you to send 'hi' to the Telegram bot.")
         return
+    step(keep_series_in_order, cfg, state)
     step(publish_due, cfg, state)
     step(remind, cfg, state)
     step(ask_for_stats, cfg, state)
-    for fn in (analyze_posts, nexttoppers_analysis, ensure_next_series, ensure_daily_lanes, daily_learning):
+    for fn in (analyze_posts, nexttoppers_analysis, ensure_next_series, ensure_daily_lanes, daily_learning,
+               draft_series_ahead):
         step(fn, cfg, state, needs_ai=True)
     step(cleanup_old, cfg, state)
     step(fill_buffer, cfg, state, needs_ai=True)
@@ -1669,9 +1724,13 @@ def fill_buffer(cfg, state):
         new_draft(cfg, state)
 
 
+RETRY_AT = {}
+
+
 def step(fn, cfg, state, needs_ai=False):
     """Run one part of the loop so that its failure can't stop the others (above all: publishing approved posts)."""
-    if needs_ai and writer.ai_blocked():
+    import time
+    if needs_ai and (writer.ai_blocked() or time.time() < RETRY_AT.get(fn.__name__, 0)):
         return
     try:
         fn(cfg, state)
@@ -1679,6 +1738,8 @@ def step(fn, cfg, state, needs_ai=False):
         print(f"{fn.__name__}: {e}")
     except Exception:
         traceback.print_exc()
+        if needs_ai:  # don't spend his Claude usage on the same error every few seconds
+            RETRY_AT[fn.__name__] = time.time() + 600
 
 
 def git_save(msg="agent: update state [skip ci]"):

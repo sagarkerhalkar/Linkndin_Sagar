@@ -38,6 +38,7 @@ class ClaudeUnavailableTest(unittest.TestCase):
                 {"id": 3, "status": "pending", "topic": "cloud", "subject": "Waiting", "text": "y", "feedback": [],
                  "scheduled_date": None}]}
         writer._blocked.update(until=0.0, kind="", ok=False)
+        main.RETRY_AT.clear()
         self.claude = mock.Mock(return_value=reply(REFUSED, True))
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)

@@ -25,6 +25,17 @@ class HookTest(unittest.TestCase):
             self.assertIn("The point.", got)
             self.assertNotIn("Old opening.", got)
 
+    def test_opening_is_written_for_everyone_and_sees_what_follows(self):
+        seen = []
+        with mock.patch.object(writer, "_call", lambda s, m, **k: seen.append(m[0]["content"]) or "{}"):
+            writer.viral_hook("Old opening.\n\nThe next paragraph.\n\n#Git")
+        self.assertIn("will be:\n\nThe next paragraph.", seen[0])
+        self.assertIn("NO tool name", seen[0])
+
+    def test_topic_tags_only_fill_a_gap(self):
+        self.assertNotIn("#Kubernetes", writer.ensure_hashtags("Hi\n\n#DevOps #Jira #Slack", "devops_tools"))
+        self.assertEqual(writer.ensure_hashtags("Hi\n\n#Jira", "devops_tools").count("#"), 3)
+
 
 if __name__ == "__main__":
     unittest.main()

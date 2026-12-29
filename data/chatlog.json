@@ -1,11 +1,6 @@
 [
 {
 "t": "29 Dec 18:39",
-"who": "bot",
-"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nKisi bhi post ke views data mein nahi hain, isliye impressions par koi pakka nateeja nahi nikal sakte. Saare numbers chhote hain (zyada tar 1-3 reactions), toh yeh sirf shuruaati ishaare hain, final rules nahi. Abhi tak NextToppers ki real kahaniyan (teachers, 2.1M views, Copilot review) sabse zyada likes laayi hain, aur 'yeh galat hai' wale strong opinion posts sabse zyada comments.\n\nAb se zyada: Record impressions for every post 48 hours after posting. No post here has views, so impressions, your top goal, can't be judged yet. Fill in views for past posts too if LinkedIn analytics still shows them.; Write more first-hand NextToppers posts with a real lesson or a concrete number. #7 (teachers' product lessons, 12 reactions), #53 (Copilot changing 10 to 5, 6 reactions) and #64 (2.1M views in 21 days, 5 reactions) are your top three for reactions. Keep them specific, though. Abstract ones like #70 (smoke alarm, 0) and #28 (dashboard teaser, 1) flopped.; Open with a clear claim people can disagree with, then end on a direct question. Your comment winners did this: #61 ('...That's wrong', 7 comments), #4 ('Who did this?', 3 comments) and #68 ('Patching vCenter before the freeze could leave you worse off', 3 comments). Test 'changed my mind' and 'this vs that' posts built from your own trials, like #27 (mesh vs wired backhaul, 3 comments).; Post once a day at about 09:00-10:00 IST and test that slot for two weeks against 18:00. M"
-},
-{
-"t": "29 Dec 18:39",
 "who": "sagar",
 "text": "[tapped button] reject:80"
 },
@@ -598,5 +593,10 @@
 "t": "29 Dec 21:08",
 "who": "bot",
 "text": "✅ Scheduled:\n#91 Global New Year 2027 → Fri 01 Jan 09:00"
+},
+{
+"t": "29 Dec 21:30",
+"who": "bot",
+"text": "📋 Aaj ka hisaab, Tue 29 Dec\n\n🚀 Aaj post ho gaya:\n• 18:28 4.48M views. Who hears first?\n• 18:29 🎓 DevOps Day 2: Git: Naive Habits vs Senior Habits\n• 18:37 🎓 DevOps Day 3: Pull Requests Aren't Part of Git\n• 21:00 Login went down. Owned games stopped too.\n\n📅 Aage ye aayega:\nWed 30 Dec: 3 post, 3 approved\n• 09:00 Fixed it at 3 AM. Now what? ✅ approved\n• 13:00 🎓 DevOps Day 4: Why everyone mutes the alerts chat ✅ approved\n• 18:00 3 days from 'misconfiguration' to 'insider' ✅ approved\nThu 31 Dec: 5 post, 3 approved, 2 draft aana baaki\n• 09:00 The year in IT, in 8 numbers ✅ approved\n• 11:00 IT leadership 📝 draft ek din pehle aayega\n• 13:00 🎓 DevOps Day 5: Ship exactly what you tested ✅ approved\n• 16:00 IT news 📝 draft ek din pehle aayega\n• 18:00 Which moment should history remember? ✅ approved\nFri 01 Jan: 1 post, 1 approved\n• 09:00 To everyone who keeps the world online ✅ approved"
 }
 ]

@@ -175,6 +175,23 @@ ACCOUNT_ERRORS = ("can't use your claude subscription", "settings/billing", "oau
 LIMIT_ERRORS = ("usage limit", "hit your limit", "limit reached", "rate_limit_error")
 
 
+def _subscription_env():
+    """Environment for Claude Code: subscription only, with a token that survived copy-paste from a terminal
+    (line breaks, spaces, quotes or "NAME=" around it)."""
+    env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+    token = re.sub(r"\s+", "", env.get("CLAUDE_CODE_OAUTH_TOKEN", ""))
+    m = re.search(r"sk-ant-oat[\w-]+", token)
+    env["CLAUDE_CODE_OAUTH_TOKEN"] = m.group(0) if m else token
+    return env
+
+
+def token_shape():
+    """What the saved token looks like, without showing any of it (the logs are public)."""
+    clean = _subscription_env()["CLAUDE_CODE_OAUTH_TOKEN"]
+    return (f"right start: {clean.startswith('sk-ant-oat')}, length: {len(clean)}, "
+            f"cleaned up: {clean != os.environ.get('CLAUDE_CODE_OAUTH_TOKEN', '')}")
+
+
 def ai_blocked():
     """"account" / "limit" while Claude is known to be unavailable, else ""."""
     return _blocked["kind"] if time.time() < _blocked["until"] else ""
@@ -194,6 +211,8 @@ def _claude_error(prefix, detail):
     if not kind:
         return RuntimeError(message)
     _blocked.update(until=time.time() + AI_RETRY_SECONDS, kind=kind, ok=False)
+    if kind == "account":
+        print("Claude token check:", token_shape(), flush=True)
     return ClaudeUnavailable(message, kind)
 
 
@@ -215,7 +234,7 @@ def _call_subscription(system, prompt, tools, output_format):
         cmd += ["--allowedTools", allowed]
     if CFG.get("claude_code_model"):
         cmd += ["--model", CFG["claude_code_model"]]
-    env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}  # make sure the subscription is used
+    env = _subscription_env()  # make sure the subscription is used
     r = subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=600, env=env)
     if CFG.get("claude_code_model") and ("model" in (r.stderr + r.stdout).lower() and
                                          ('"is_error":true' in r.stdout.replace(" ", "") or r.returncode)):
@@ -318,7 +337,7 @@ def read_stats(text="", image_path=None):
               + (f"the screenshot file {image_path} (use the Read tool)" if image_path else "this message")
               + f". Message: {text!r}. Use -1 for anything not shown. Reply with only JSON.")
     if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN") and image_path:
-        env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+        env = _subscription_env()
         r = subprocess.run(["claude", "-p", "--output-format", "json", "--tools", "Read", "--allowedTools", "Read",
                             "--max-turns", "4"], input=prompt + "\nSchema: " + json.dumps(STATS_SCHEMA),
                            capture_output=True, text=True, timeout=300, env=env)
@@ -959,7 +978,7 @@ def rate_photo(path):
               "large sharp face (it will be used as a close-up profile photo), eyes visible (no sunglasses), formal or smart-casual attire, not a wedding "
               "costume, natural confident pose, one person. Return JSON {score, reason}.")
     if os.environ.get("CLAUDE_CODE_OAUTH_TOKEN"):
-        env = {k: v for k, v in os.environ.items() if k != "ANTHROPIC_API_KEY"}
+        env = _subscription_env()
         prompt += "\nReply with only the JSON object."
         r = subprocess.run(["claude", "-p", "--output-format", "json", "--tools", "Read", "--allowedTools", "Read",
                             "--max-turns", "4"], input=prompt, capture_output=True, text=True, timeout=300,

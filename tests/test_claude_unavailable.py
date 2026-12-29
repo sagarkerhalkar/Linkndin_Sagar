@@ -115,6 +115,14 @@ class ClaudeUnavailableTest(unittest.TestCase):
         self.assertIn("wapas chal raha hai", self.sent[-1])
         self.assertNotIn("ai_down_alert", self.state)
 
+    def test_token_pasted_with_line_breaks_is_repaired(self):
+        self.claude.return_value = reply("ok", False)
+        for raw in ("sk-ant-oat01-abc_\n  DEF-9 \n", 'CLAUDE_CODE_OAUTH_TOKEN="sk-ant-oat01-abc_DEF-9"'):
+            with mock.patch.dict(os.environ, {"CLAUDE_CODE_OAUTH_TOKEN": raw}):
+                writer._call("s", [{"role": "user", "content": "hi"}])
+                self.assertNotIn("abc", writer.token_shape())
+            self.assertEqual(self.claude.call_args.kwargs["env"]["CLAUDE_CODE_OAUTH_TOKEN"], "sk-ant-oat01-abc_DEF-9")
+
     def test_ordinary_errors_are_not_account_errors(self):
         self.claude.return_value = reply("Something odd happened", True)
         with self.assertRaises(RuntimeError) as c:

@@ -168,6 +168,25 @@ class ClaudeUnavailableTest(unittest.TestCase):
         self.assertEqual([self.draft(i)["status"] for i in (4, 5)], ["pending", "pending"])
         self.assertIn("Pehle Day 2", self.sent[-1])
 
+    def test_rejected_series_day_comes_back_as_a_different_post_for_the_same_day(self):
+        self.state["drafts"].append({"id": 4, "status": "pending", "topic": "t", "subject": "s", "text": "old day two",
+                                     "feedback": [], "scheduled_date": None, "reserved_slot": ["2099-01-01", "13:00"],
+                                     "series": {"name": "L", "ep": 2, "total": 10, "pos": 1}})
+        self.state["next_id"] = 5
+        telegram.CHAT["id"] = "1"
+        self.tap("reject:4")
+        seen = {}
+
+        def write(name, ep, total, topic, *a, **k):
+            seen.update(ep=ep, avoid=k["avoid_texts"])
+            return {"subject": "fresh", "text": "a completely new take", "headline": "h", "points": [], "sources": []}
+        with mock.patch.object(writer, "write_series_post", write):
+            main.process_telegram(self.cfg, self.state)
+        new = self.draft(5)
+        self.assertEqual((new["status"], new["series"]["ep"], new["reserved_slot"]), ("pending", 2, ["2099-01-01", "13:00"]))
+        self.assertEqual((seen["ep"], seen["avoid"]), (2, ["old day two"]))
+        self.assertEqual(self.draft(4)["replaced_by"], 5)
+
     def test_ordinary_errors_are_not_account_errors(self):
         self.claude.return_value = reply("Something odd happened", True)
         with self.assertRaises(RuntimeError) as c:

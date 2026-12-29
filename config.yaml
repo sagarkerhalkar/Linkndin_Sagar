@@ -122,8 +122,8 @@ nexttoppers_note: >
 
 # Learning series (teaching is welcome here): one episode at a time, each builds on the last.
 series_every: 0   # series runs on its own: one episode per day, in order
-series_ahead: 3   # keep this many coming episodes ready for approval (1 = only the next day)
-series_style_version: 1   # raise by 1 after changing the series style: unapproved series drafts are then written again
+series_ahead: 40   # keep this many coming episodes ready for approval (1 = only the next day)
+series_style_version: 2   # raise by 1 after changing the series style: unapproved series drafts are then written again
 series_time: "13:00"   # learning-series episode posts at 1 PM IST
 
 # ---- Trend check: once a day the agent searches what people are talking about in these areas ----

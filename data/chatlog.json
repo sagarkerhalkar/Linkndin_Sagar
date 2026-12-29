@@ -1,15 +1,5 @@
 [
 {
-"t": "27 Dec 12:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-32-770093.jpg] 📝 Draft #32 · Patchstream one-cluster doubt"
-},
-{
-"t": "27 Dec 12:00",
-"who": "bot",
-"text": "⏰ Reminder 2: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #32 · Patchstream one-cluster doubt\n\nWhenever I look at our cluster version, I notice I can say the minor release straight away, but not which patch fixes sit between where we are and where upstream is. That gap bothers me more than the minor version does.\n\nI don't have a dramatic incident to hang this on, and I'd rather say so than invent one. Kubernetes 1.36 shipped on 22 April, according to kubernetes.io, and patch releases have followed since. A minor upgrade gets a ticket, a staging run and a date. The patches underneath get postponed quietly, because nothing is on fire and each one looks small.\n\nSo I'm weighing a plain rule. Every patch goes to staging first and runs through a real busy day of live classes. After that it goes to production, without a separate change window. The cost is more small changes, and every change can break something. I take that objection seriously. But a version we stopped reading release notes for is a risk too, and nobody has put it on a calendar.\n\nWhat I haven't settled is whether this fits a team with one production cluster. A large platform team can absorb the churn. With a single cluster, a bad patch has no second environment to hide behind.\n\nRight now I lean towards reading every patch changelog and applying the ones that touch the control plane or the kubelet. I'm not yet sure that following every single patch is worth it for a team our size.\n\n#Kubernetes #SRE #D"
-},
-{
 "t": "27 Dec 13:00",
 "who": "bot",
 "text": "📊 #72 \"Devzero Day 1 interview\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 72 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
@@ -598,5 +588,15 @@
 "t": "29 Dec 19:04",
 "who": "bot",
 "text": "🎓 Learning series: DevOps from Zero, Day 8/33 · approve karo to Sun 03 Jan 13:00 ko jayega\n\nDraft #92 · Ownorrent Jenkins choice\n\n2,000+ plugins, and the tool itself is free. Keeping them all updated is not.\nSome teams call that freedom. For a small team, I'd skip it.\n\nIf you haven't used it, Jenkins is a free automation server that builds, tests and ships your code every time someone pushes a change. You host it yourself.\n\nThe steps live in a Jenkinsfile, a plain text file that sits in the repo with your code, a bit like a recipe card stuck on the fridge. A line like this:\nagent { label 'linux' }\ntells Jenkins to run the job on a helper machine tagged linux. Those helpers are called agents.\n\nSo the decision comes down to two options:\n\n1️⃣ Run your own. This wins when code has to stay inside your network, or when you need special hardware like a GPU box or an old Windows build server.\n2️⃣ Use the CI built into your code platform, such as GitHub Actions or GitLab CI. This wins when nobody wants to spend a Saturday patching a build server.\n\nFor a small team I'd go hosted. Every plugin is one more thing to update, and a stale one can break your builds or leave a security hole open.\n\nI still haven't worked out the team size at which owning it starts to feel worth the effort.\n\nOwn it or rent it? Tell me which you picked and the one reason that decided it.\n\n📘 DevOps from Zero · Day 8/33\n\n#DevOps #Jenkins #CICD\n\nSources:\nhttps://plugins.jenkins.io/\nhttps://www.jenkins.io/doc/book/pi"
+},
+{
+"t": "29 Dec 19:07",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-93-525960.jpg] 📝 Draft #93 · Redbuild AI fix check"
+},
+{
+"t": "29 Dec 19:07",
+"who": "bot",
+"text": "🎓 Learning series: DevOps from Zero, Day 9/33 · approve karo to Mon 04 Jan 13:00 ko jayega\n\nDraft #93 · Redbuild AI fix check\n\nSoftware teams can now let an AI fix a failed build in one click.\nSome of those fixes turn the build green without fixing anything.\n\nA build pipeline is the robot that tests and ships every code change, and CircleCI and Azure DevOps both run that robot for you as a service. CircleCI tends to show up on cloud-first teams. Azure DevOps is more common in big companies that also plan their work inside it.\n\nWhat changed recently:\n✅ In August 2026 CircleCI added \"Fix with Claude Code.\" Press the wrench icon on a failed run and an AI helper reads the failure report.\n✅ Microsoft says Copilot can connect to Azure DevOps, read build history and summarise a failed run.\n\nWhat a person still checks:\n❌ Did it fix the code or just silence the test? A single added line, it.skip(...), tells the test to sit out, so the build goes green while checking nothing.\n❌ Did it touch the pipeline file, the rulebook every change has to pass? If so, read that diff twice.\n\nMy view is that your review habits matter more than which tool you pick. As the fixer gets faster, the reviewer has to slow down.\n\nIf you've ever stopped a junior from merging an AI's build fix, what did you tell them to check first?\n\n📘 DevOps from Zero · Day 9/33\n\n#DevOps #CICD #AzureDevOps #CircleCI\n\nSources:\nhttps://discuss.circleci.com/t/fix-failing-workflows-with-claude-code-directly-from-the-circleci-ui/548"
 }
 ]

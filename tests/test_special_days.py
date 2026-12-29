@@ -92,6 +92,32 @@ class SpecialDaysTest(unittest.TestCase):
         self.assertIn("made for THIS day", seen["p"])
         self.assertNotIn("FRESHNESS", seen["p"])
 
+    def test_special_designs_render_and_replace_the_old_version(self):
+        import json
+        import tempfile
+        from pathlib import Path
+        from agent import visuals
+        slide = {"tag": "Cloud", "big": "6 months", "title": "a title", "text": "a text", "source": "a source"}
+        with tempfile.TemporaryDirectory() as t:
+            for v, ext in (({"type": "numbers", "title": "2026", "subtitle": "s", "slides": [slide] * 3, "question": "q"}, ".pdf"),
+                           ({"type": "new_year", "year": 2027, "greetings": ["Happy New Year"], "title": "t"}, ".gif")):
+                out = visuals.render_visual(Path(t) / "x.jpg", v, "n", "r", None)
+                self.assertTrue(str(out).endswith(ext))
+            with self.assertRaises(ValueError):
+                visuals.render_visual(Path(t) / "x.jpg", {"type": "numbers", "title": "2026", "slides": []}, "n", "r", None)
+            (Path(t) / "data").mkdir()
+            (Path(t) / "data" / "requests-v2.json").write_text(json.dumps({"set_text": [
+                {"special": "2026-12-31:09:00", "text": "New text #A #B #C", "note": "new"}]}))
+            old = {"id": 7, "status": "approved", "special": "2026-12-31:09:00", "text": "Old", "topic": "special_day",
+                   "subject": "s", "scheduled_date": "2026-12-31", "scheduled_time": "09:00"}
+            self.state["drafts"].append(old)
+            with mock.patch.object(main, "ROOT", Path(t)), mock.patch.object(main, "render"), \
+                    mock.patch.object(main, "send_draft") as send:
+                main.rewrite_requested(self.cfg, self.state)
+        self.assertIn("New text", old["text"])
+        self.assertEqual((old["status"], old["reserved_slot"], old["scheduled_date"]), ("pending", ["2026-12-31", "09:00"], None))
+        send.assert_called_once()
+
 
 if __name__ == "__main__":
     unittest.main()

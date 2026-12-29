@@ -113,6 +113,13 @@ VISUAL_SPECS = {
             'or a which-is-right question about the post","options":["max 28 chars" x 3-4],"subtitle":"max 8 words"}. '
             'The post text sets up the question in simple words, does NOT give away the answer, and ends by asking '
             'people to vote and comment why',
+    "numbers": 'a full-colour swipe PDF with one giant number per slide: {"type":"numbers","title":"max 6 characters, e.g. '
+               '2026","subtitle":"max 8 words","slides":[{"tag":"area, max 2 words","big":"a REAL number with its unit, max '
+               '9 characters","title":"what it is, max 9 words, reads on from the number","text":"one or two plain '
+               'sentences, max 28 words","source":"who says so, when"}] x6-8,"question":"max 6 words, about the numbers"}',
+    "new_year": 'an animated New Year greeting: {"type":"new_year","year":the new year,"greetings":["Happy New Year" and the '
+                'same wish in 7 other languages, only Latin or Devanagari letters],"title":"who it is for, max 7 words",'
+                '"subtitle":"one short question, max 10 words"}',
     "cover": 'a bold photo cover (his real photo is added below the text): {"type":"cover","label":"max 3 words",'
              '"title":"the big claim, max 7 words","highlight":"a quoted myth or key line, max 8 words","subtitle":'
              '"max 7 words"}',
@@ -877,18 +884,22 @@ TRENDS_SCHEMA = {
 
 def find_trends(today, areas, recent_subjects, performance):
     """What people are talking about right now in his areas, strongest first. Only items with a real source link."""
-    prompt = (f"Today is {today}. Use web search to find what people in tech are really talking about in the last 7 "
-              "days, in EACH of these areas:\n" + "\n".join(f"- {a['key']}: {a['look_for']}" for a in areas) +
+    prompt = (f"Today is {today}. Use web search to find what people in tech ALL OVER THE WORLD are really talking about in "
+              "the last 7 days. Start with the worldwide picture: what led the technology pages of global outlets (Reuters, "
+              "BBC, The Verge, TechCrunch, Ars Technica, The Register) and the most discussed stories on Hacker News. "
+              "Then go through EACH of these areas:\n" + "\n".join(f"- {a['key']}: {a['look_for']}" for a in areas) +
               "\n\nReturn 1-2 stories per area; leave an area out if nothing real is trending. For each: area (the key "
               "above), story (what happened, one plain sentence, facts from the source only), why (the evidence that "
               "people are talking about it: several outlets, a busy discussion, many users affected), angle (the "
               "question or disagreement in it that a company owner, a manager AND a fresher would all have a view on), "
-              "date (YYYY-MM-DD the story broke), source (the URL you actually found), score (1-10: how many different "
-              "kinds of people would stop and answer; a niche patch note is 3, something that touches everyone's work "
-              "is 9). Work quickly: at most 10 searches in total, several at once. Never invent a story, a date or a URL. No finance or pricing stories.\n\n"
+              "date (YYYY-MM-DD the story broke), source (the URL of a page you opened: the company itself or a "
+              "well-known outlet, not a newsletter that only sums up others), score (1-10: how many different "
+              "kinds of people in different COUNTRIES would stop and answer; a niche patch note or a story that matters in "
+              "one country only is 3, something people everywhere feel at work is 9). A story that you found in only one "
+              "place gets at most 5. Work quickly: at most 14 searches in total, several at once. Never invent a story, a date or a URL. No finance or pricing stories.\n\n"
               "He posted these recently, so skip the same stories AND the same themes: " + ("; ".join(recent_subjects) or "(none)") +
               "\n\nHow his posts did so far (use it when scoring):\n" + performance)
-    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 10}]
+    tools = [{"type": "web_search_20260318", "name": "web_search", "max_uses": 14}]
     out = parse_json_obj(_call("You are a careful tech trend researcher. You report only what you found, with links.",
                                [{"role": "user", "content": prompt}], tools=tools,
                                output_format={"type": "json_schema", "schema": TRENDS_SCHEMA}))

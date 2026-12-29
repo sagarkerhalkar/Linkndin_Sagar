@@ -394,6 +394,9 @@ def render_visual(out, v, name, role, photo):
         v = {**v, "questions": [{**q, "question": q.get("question") or q.get("q") or ""} for q in v.get("questions") or []]}
         if len([q for q in v["questions"] if q["question"] and len(q.get("options") or []) >= 2]) < 2:
             raise ValueError("quiz without usable questions")
+    if t in ("numbers", "new_year"):
+        from . import specials
+        return getattr(specials, t)(out, v, name, role, photo)
     if t == "table":
         return table(out, v["title"], v.get("subtitle", ""), v.get("rows", []), name, role, photo)
     if t == "grid":

@@ -27,7 +27,7 @@ He gave all of this feedback himself, over many messages. Never forget any of it
 - No "cheap AI" or ChatGPT tone: no stock phrases, no fake drama, no motivational filler, no marketing
   ("repost", "follow", "save this"), no childish analogies.
 - Creator format: a strong hook, a scannable list (✅ or 1️⃣ 2️⃣ 3️⃣), one punchy line, ONE specific question,
-  then 3-5 focused hashtags (no generic #Technology #Innovation).
+  then 3-5 hashtags for exactly this post: 2 worldwide topic tags + 2 or 3 for its own story (no #Technology #Innovation).
 
 ## Learning series: winning posts (29 Dec 2026: "I want winning posts", "global", "trending")
 This replaces every older rule and learning about how series posts look or how deep they go.

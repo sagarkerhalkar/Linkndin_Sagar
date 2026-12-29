@@ -543,6 +543,10 @@ def series_occasion(day):
     return {**e["series"], "name": e["name"], "date": day} if e and e.get("series") else None
 
 
+def recent_tags(state):
+    return sorted({w for d in state["drafts"][-8:] for w in (d.get("text") or "").split() if w.startswith("#")})
+
+
 def write_episode(cfg, state, pos, change_request=None, current_text=None, day=None):
     """Write a series episode; when he didn't like earlier versions, use a new style and make sure it's different."""
     name, ep, total, topic, prev, nxt = series_episodes(cfg)[pos]
@@ -587,6 +591,7 @@ def write_episode(cfg, state, pos, change_request=None, current_text=None, day=N
                 data = again
     except Exception:  # the check is a bonus: never lose a finished draft because of it
         traceback.print_exc()
+    data["text"] = writer.choose_hashtags(data["text"], recent_tags(state))
     if bp:
         content.record(bp)
         data["blueprint"] = {k: v[0] for k, v in bp.items()}
@@ -1080,6 +1085,8 @@ def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note=
             fmt = next_format(state)
             data = writer.write_post(topic, recent + [data["subject"]], approved, now_local(cfg).date().isoformat(),
                                      recent_openings=openings + [data["text"].splitlines()[0][:140]], fmt=fmt, visual=vis)
+    if not ready:
+        data["text"] = writer.choose_hashtags(data["text"], recent_tags(state))
     d = {"id": state["next_id"], "topic": topic["key"], "tag": topic["tag"], "status": "pending",
          "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data,
          "format": fmt["name"], "image_style": fmt["image"],

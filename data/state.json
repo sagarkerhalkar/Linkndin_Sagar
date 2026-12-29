@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 83569665,
-  "next_id": 82,
+  "telegram_offset": 83569667,
+  "next_id": 83,
   "topic_index": 41,
   "drafts": [
     {
@@ -5565,7 +5565,7 @@
       "id": 80,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 4",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-29T18:35+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -5690,7 +5690,8 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 2018,
       "theme": "light",
-      "image": "data/images/post-80-2018.jpg"
+      "image": "data/images/post-80-2018.jpg",
+      "replaced_by": 82
     },
     {
       "id": 81,
@@ -5841,6 +5842,101 @@
       "theme": "dark",
       "image": "data/images/post-81-524628.jpg",
       "media": "data/images/post-81-524628.gif"
+    },
+    {
+      "id": 82,
+      "topic": "devops_tools",
+      "tag": "DEVOPS FROM ZERO · DAY 4",
+      "status": "pending",
+      "created": "2026-12-29T18:41+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Jiraslack myths Day 4",
+      "headline": "Jira and Slack: Three Beginner Myths",
+      "subline": "Tickets from Git, stuck cards on the board, and Slack alerts that matter",
+      "statement": "Twenty green Slack messages a day teach people to mute the channel, and then they miss the failure.",
+      "big_number": "3 days",
+      "big_number_label": "Untouched In Progress tickets the JQL search flags",
+      "cards": [
+        {
+          "title": "git log --oneline --grep=\"OPS-17\"",
+          "body": "Lists every commit whose message mentions ticket OPS-17, one line each"
+        },
+        {
+          "title": "git switch -c OPS-17-renew-cert",
+          "body": "New branch with the ticket key, so the Jira app for GitHub/GitLab links it"
+        },
+        {
+          "title": "git commit -m \"OPS-17 #comment ...\"",
+          "body": "Smart commit: adds that text as a comment on OPS-17 (Jira integration needed)"
+        },
+        {
+          "title": "status = \"In Progress\"",
+          "body": "JQL + AND updated <= -3d: In Progress tickets nobody touched in 3 days"
+        },
+        {
+          "title": "sprint in openSprints()",
+          "body": "JQL: only tickets in the sprint that is running right now"
+        },
+        {
+          "title": "./deploy.sh || curl ...",
+          "body": "Runs curl only if deploy.sh fails, so Slack hears about failures only"
+        },
+        {
+          "title": "/remind #devops ...",
+          "body": "/remind #devops \"standup\" every weekday at 9am posts a repeating reminder"
+        },
+        {
+          "title": "/github subscribe acme/api",
+          "body": "Posts that repo's PRs, issues, commits and releases into the channel"
+        }
+      ],
+      "points": [
+        "Ticket key in every commit",
+        "Stuck cards beat full boards",
+        "Alert Slack on failures only"
+      ],
+      "visual": {
+        "type": "poll",
+        "label": "Deploy approvals",
+        "question": "Where should a production deploy get its final approval?",
+        "options": [
+          "Slack button (ChatOps)",
+          "Jira ticket",
+          "CI pipeline screen",
+          "Pull request review"
+        ],
+        "subtitle": "Vote, then comment your reason"
+      },
+      "viral_tip": "1 PM IST pe post karo. First comment mein khud vote ka reason likho (jaise 'PR review, kyunki code aur approval ek jagah'), taaki discussion start ho. DevOps friends ko tag mat karo, comments pe 30 min tak reply karo.",
+      "scene": "Sagar in an office pantry during a tea break, light blue shirt with sleeves rolled up, holding a cup of chai and pointing at a Jira board on a laptop while a junior colleague leans in, relaxed and friendly mood",
+      "text": "DevOps · Day 4/33\nI update most of my Jira tickets without ever opening Jira.\nThree beginner beliefs explain why, starting with who Jira is really for.\n\n1️⃣ \"Jira is the manager's tool.\"\nAn issue is one piece of work with a key like OPS-17. Put that key in your commit message and the ticket shows the code behind it, provided you've installed the Jira app for GitHub or GitLab.\ngit log --oneline --grep=\"OPS-17\"\na1b2c3d OPS-17 renew expired nginx certificate\nWhen someone asks \"why did this change?\" six months from now, that line is the answer.\n\n2️⃣ \"A full board means a healthy team.\"\nA sprint is a fixed work window, often 2 weeks, and the board tracks cards from To Do → In Progress → Done. If ten cards are parked in the middle column, nothing is actually finishing. This Jira search (JQL) surfaces them:\nproject = OPS AND status = \"In Progress\" AND updated <= -3d\n\n3️⃣ \"Every build should ping Slack.\"\nAfter twenty green messages a day, people mute the channel. A webhook is a private URL that posts into one channel, so only call it when something breaks:\n./deploy.sh || curl -s -X POST -H 'Content-type: application/json' --data '{\"text\":\"deploy failed: api\"}' \"$SLACK_WEBHOOK_URL\"\nSlack replies: ok\nChatOps goes a step further: you run the deploy itself from chat, and the channel becomes the record of what shipped.\n\nTeams split hard on one question: where should a production deploy get approved? In Jira, in Slack, or in the pipeline? Vote, and tell me what your team does.\n\nDay 5: CI/CD explained.\n\n#DevOps #Jira #Slack #Kubernetes #PlatformEngineering",
+      "sources": [],
+      "series_style": "misconceptions",
+      "blueprint": {
+        "hook": "contrarian",
+        "body": "three_lessons",
+        "closing": "score",
+        "voice": "friendly",
+        "length": "medium"
+      },
+      "style_v": 1,
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "DevOps from Zero",
+        "ep": 4,
+        "total": 33,
+        "pos": 13
+      },
+      "reserved_slot": [
+        "2026-12-31",
+        "13:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 287189,
+      "theme": "light",
+      "image": "data/images/post-82-287189.jpg"
     }
   ],
   "last_reminder_date": null,
@@ -5874,7 +5970,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 63,
-      "rejected": 26
+      "rejected": 27
     }
   },
   "next_photo": 24,
@@ -6044,7 +6140,7 @@
     "10": 4,
     "11": 5,
     "12": 0,
-    "13": 1,
+    "13": 2,
     "14": 2,
     "15": 3
   },
@@ -6058,7 +6154,7 @@
     ]
   },
   "today_draft": 34,
-  "visual_index_series": 14,
+  "visual_index_series": 15,
   "hold_sends": false,
   "lane_done": {
     "2026-12-29:it_leadership": true,
@@ -6072,35 +6168,37 @@
   },
   "visual_index_post": 28,
   "strategy": {
-    "summary": "Views ka data kisi bhi post par nahi hai, isliye impressions par abhi koi pakka conclusion nahi nikal sakte. Reactions aur comments mein NextToppers ki real kahaniyan sabse aage hain (12, 6 aur 5 reactions), aur sabse zyada comments contrarian 'yeh galat hai' wale hooks par aaye (#61 par 7). Shell scripting series aur generic news recaps par lagbhag 1-2 reactions aur 0 comments aaye.",
+    "summary": "Kisi bhi post ke views data mein nahi hain, isliye impressions par koi pakka nateeja nahi nikal sakte. Saare numbers chhote hain (zyada tar 1-3 reactions), toh yeh sirf shuruaati ishaare hain, final rules nahi. Abhi tak NextToppers ki real kahaniyan (teachers, 2.1M views, Copilot review) sabse zyada likes laayi hain, aur 'yeh galat hai' wale strong opinion posts sabse zyada comments.",
     "do_more": [
-      "Every week write 1-2 NextToppers posts built on a real number or a classroom/teacher moment. #7 (teacher lessons, 12 reactions), #53 (6) and #64 (2.1M views stat, 5) were your top three by reactions.",
-      "Open with a contrarian claim that directly disputes a common belief, then end with a direct question. #61 ('...That's wrong.', 7 comments), #68 ('Patching vCenter... could leave you worse off', 3) and #4 ('Who did this?', 3) got most of your comments.",
-      "Use first-person 'I tried both' this-vs-that posts from your own setup. Wi-Fi mesh vs wired (#27, 3 comments) and Helm vs Kustomize (#17, 4 reactions) did better than news summaries.",
-      "Post at most one post per day at 09:00 IST, and record impressions for every post from now on. Morning posts (#53, #64, #17, #59) averaged about 4 reactions vs about 1.5 for 18:00 posts. On 12 Dec you published 9 posts within an hour, which probably split your reach. Run 2 weeks of single 9am posts to test this."
+      "Record impressions for every post 48 hours after posting. No post here has views, so impressions, your top goal, can't be judged yet. Fill in views for past posts too if LinkedIn analytics still shows them.",
+      "Write more first-hand NextToppers posts with a real lesson or a concrete number. #7 (teachers' product lessons, 12 reactions), #53 (Copilot changing 10 to 5, 6 reactions) and #64 (2.1M views in 21 days, 5 reactions) are your top three for reactions. Keep them specific, though. Abstract ones like #70 (smoke alarm, 0) and #28 (dashboard teaser, 1) flopped.",
+      "Open with a clear claim people can disagree with, then end on a direct question. Your comment winners did this: #61 ('...That's wrong', 7 comments), #4 ('Who did this?', 3 comments) and #68 ('Patching vCenter before the freeze could leave you worse off', 3 comments). Test 'changed my mind' and 'this vs that' posts built from your own trials, like #27 (mesh vs wired backhaul, 3 comments).",
+      "Post once a day at about 09:00-10:00 IST and test that slot for two weeks against 18:00. Morning posts include #53, #61 and #64, while most 18:00 posts stayed at 1-2 reactions. This is a weak signal, so treat it as a test, not a rule."
     ],
     "do_less": [
-      "Stop posting the daily 'Linux Shell Scripting · Day X/10' and 'DevOps Day 1/33' series in their current form. 10 posts averaged about 1.5 reactions and mostly 0 comments. If you keep a series, post it weekly and open with a problem hook, not 'Day N'.",
-      "Drop filler hashtags like #Technology #Innovation #Leadership #AI and fix broken tags like '#!/usr/bin/env' and '#!/bin/bash'. Use 3-5 specific tags; your top-comment posts mostly used 5 focused tags.",
-      "Avoid plain news recaps and vendor/stat dumps with no personal angle, such as K8s 1.38 changes, Azure latency, E2E B200 cluster and the Oracle 2002 post. These sat at 1-2 reactions and 0 comments.",
-      "Avoid stat-heavy openers that get cut off mid-sentence (#32, #48, #51). Keep the hook to one punchy line under about 15 words."
+      "Don't batch-publish. On 12 Dec you posted about 10 posts within 3.5 hours (#2-#12, #16, #27). They compete with each other and LinkedIn limits reach. Space posts at least 24 hours apart.",
+      "Rethink the daily Linux Shell Scripting and DevOps Day series. Nine of the ten series posts got 1-2 reactions, and only Day 9 drew comments (3). Try a single 'full guide' post or a carousel, or reshape each day into a problem-and-fix story instead of 'Day X/10'.",
+      "Drop generic and broken hashtags. Stop adding #Technology #Innovation #Leadership #AI to every post, and remove malformed tags like '#!/usr/bin/env', '#!' and '#!/bin/bash' (#44, #50, #69). Use 3-5 specific tags such as #Kubernetes #SRE #EdTech #NextToppers.",
+      "Cut news recaps that have no personal angle. Posts like #54 (Azure latency), #51 (Sygnia), #48 (vCenter attack), #71 (Oracle) and #73 (Next.js) each got 1 reaction and 0 comments. Only post news if you add what you did or would do at NextToppers."
     ],
     "best_topics": [
       "nexttoppers",
       "it_leadership_ai",
-      "onprem_infra",
-      "networking"
+      "devops_practice",
+      "networking",
+      "onprem_infra"
     ],
     "best_formats": [
       "changed my mind",
       "this vs that",
+      "new thing + how I'd use it",
       "prediction",
       "one number"
     ]
   },
   "strategy_sig": [
     44,
-    1389
+    1393
   ],
   "trends": {
     "date": "2026-12-29",

@@ -1,10 +1,5 @@
 [
 {
-"t": "22 Dec 17:10",
-"who": "bot",
-"text": "✅ Scheduled:\n#67 Burntpan post-mortem survey → Wed 23 Dec 09:00"
-},
-{
 "t": "22 Dec 17:11",
 "who": "sagar",
 "text": "[tapped button] approve:68"
@@ -598,5 +593,10 @@
 "t": "29 Dec 16:00",
 "who": "bot",
 "text": "⏰ Reminder 4: aaj ka post abhi bhi approval ka wait kar raha hai 👇\n\nDraft #34 · Interconnect multicloud pilot\n\nIf the link between two clouds becomes a managed service, does multi-cloud finally make sense for a mid-sized company?\n\nAt re:Invent, AWS made Interconnect multicloud generally available, with Google Cloud, Azure and OCI, according to IDC's write-up on December 10. It was in preview a year ago.\n\nThe wiring was never my objection, because a company our size doesn't fail at multi-cloud on the cable, it fails during an incident, when two IAM models, two log pipelines and two on-call rotations have to agree on who can change what and where to look first.\n\nSo my decision is no second cloud for general workloads. I will run one pilot: a Postgres read replica feeding an analytics tool on another cloud, for a full month.\n\nIf the per-GB transfer charge and the extra identity setup stay small next to what the analytics gains, I will change my answer. If not, we stay on one.\n\nIf you have run a managed cross-cloud link in production, what did the data transfer line look like after the first full month?\n\n#CloudComputing #Multicloud #CTO #CloudInfrastructure #FinOps #Technology #Innovation #Leadership\n\n🚀 Viral tip: Post a reply in the first comment with the IDC link. Tag 2-3 cloud architects you know and ask what their cross-cloud transfer bill looked like. Post on a weekday morning IST for the US and Europe overlap."
+},
+{
+"t": "29 Dec 17:46",
+"who": "bot",
+"text": "⚠️ Claude abhi mera token accept nahi kar raha (plan khatam, payment baaki, ya token purana). Isliye naye drafts aur text changes ruke hain.\n\n✅ Jo drafts ready hain unka Approve button chalega aur approved posts time pe jayenge.\n\n👉 Theek karne ke liye: claude.ai/settings/billing pe plan check karo, ya naya token banakar GitHub secret CLAUDE_CODE_OAUTH_TOKEN me daalo."
 }
 ]

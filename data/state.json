@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569680,
+  "telegram_offset": 83569683,
   "next_id": 97,
   "topic_index": 41,
   "drafts": [
@@ -6740,9 +6740,9 @@
       "id": 89,
       "topic": "special_day",
       "tag": "2026 IN IT: THE BIG MOMENTS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-29T18:58+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-31",
       "feedback": [],
       "subject": "World IT 2026 in 8 numbers",
       "headline": "The year in IT, in 8 numbers",
@@ -6875,10 +6875,6 @@
       },
       "lane": "special_day",
       "special": "2026-12-31:09:00",
-      "reserved_slot": [
-        "2026-12-31",
-        "09:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "theme": "light",
       "image": "data/images/post-89-435187.jpg",
@@ -6894,15 +6890,16 @@
         960
       ],
       "tg_buttons": 960,
-      "tg_shown": "pending"
+      "tg_shown": "✅ Approved · Thu 31 Dec 09:00",
+      "scheduled_time": "09:00"
     },
     {
       "id": 90,
       "topic": "special_day",
       "tag": "2026 IN IT: THE BIG MOMENTS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-29T19:01+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-31",
       "feedback": [],
       "subject": "Vote: IT moment of 2026",
       "headline": "Which moment should history remember?",
@@ -6982,10 +6979,6 @@
       },
       "lane": "special_day",
       "special": "2026-12-31:18:00",
-      "reserved_slot": [
-        "2026-12-31",
-        "18:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "theme": "dark",
       "image": "data/images/post-90-68403.jpg",
@@ -7000,7 +6993,8 @@
         962
       ],
       "tg_buttons": 962,
-      "tg_shown": "pending"
+      "tg_shown": "✅ Approved · Thu 31 Dec 18:00",
+      "scheduled_time": "18:00"
     },
     {
       "id": 91,
@@ -7736,7 +7730,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 66,
+      "approved": 68,
       "rejected": 28
     }
   },
@@ -8052,10 +8046,13 @@
   },
   "special_fails": {},
   "card_sweep": {
-    "next": 366,
-    "left": 900,
+    "next": 326,
+    "left": 860,
     "start": 967,
     "deleted": 52
   },
-  "summary_date": "first"
+  "summary_date": "first",
+  "to_learn": [
+    "He approved this post (good example of what he likes): Vote: IT moment of 2026"
+  ]
 }

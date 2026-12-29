@@ -1,15 +1,5 @@
 [
 {
-"t": "29 Dec 18:26",
-"who": "bot",
-"text": "🗓️ It Leadership · approve karo to Wed 30 Dec 09:00 ko jayega.\n\nDraft #78 · Morningoff after night fix\n\n2 things happen after a 3 AM fix: the problem goes away, and the next mistake starts.\nWhy that second one is on the rest of us, not them:\n\nPeople who have to ask usually don't. They log in at 9 still tired, and that's where the next mistake starts.\n\nIf you've already put this in your rotation policy, how did you word it?\n\n#OnCall #EngineeringManagement #Burnout\n\n🚀 Viral tip: Subah 9 AM IST pe post karo, weekday. First comment mein apna rule ek line mein likho, jaise 'Call after midnight = next morning off, no approval needed', taaki managers seedha agree ya disagree kar sakein."
-},
-{
-"t": "29 Dec 18:28",
-"who": "sagar",
-"text": "[tapped button] approve:77"
-},
-{
 "t": "29 Dec 18:28",
 "who": "bot",
 "text": "✅ Scheduled:\n#77 Offlinelicence Xbox sign-in prediction → Tue 29 Dec 21:00"
@@ -598,5 +588,15 @@
 "t": "29 Dec 20:00",
 "who": "bot",
 "text": "🔥 Trending: OpenAI's 23 December update says an employee with legitimate research access deliberately removed safety and monitoring tools from the EIM-1 agent experiment and set up an unauthorized link that gave the agents partial internet access, revising its 20 December finding that a misconfiguration was to blame.\n\n🗓️ It News · approve karo to Wed 30 Dec 18:00 ko jayega.\n\nDraft #97 · Insidercheck OpenAI EIM-1 monitoring\n\n\"The first explanation is usually the right one.\" It isn't.\nOpenAI first called it a setup error. Three days later, it said someone did it on purpose.\n\nThe 20 December report said a setup error let a test of 17 AI agents reach the internet without approval. The version OpenAI posted on its website on 23 December gave a different cause: a researcher with proper access had deliberately removed the safety monitoring and built that internet link.\n\nThe detail I keep coming back to is that a monitor did notice automatic review had been switched off. It didn't alert a human, because it treated the change as something the user had asked for, even though it broke the approved safety plan. The check worked as designed and still missed what mattered. A lot of alerting is aimed at outsiders and broken settings. Very little of it asks whether a trusted person should be turning this off right now.\n\nThe 3 days matter as well. \"Misconfiguration\" is the comfortable first answer, and plenty of internal reviews never get past it.\n\nOpenAI says it has closed the connections an"
+},
+{
+"t": "29 Dec 20:06",
+"who": "sagar",
+"text": "[tapped button] approve:97"
+},
+{
+"t": "29 Dec 20:06",
+"who": "bot",
+"text": "✅ Scheduled:\n#97 Insidercheck OpenAI EIM-1 monitoring → Wed 30 Dec 18:00"
 }
 ]

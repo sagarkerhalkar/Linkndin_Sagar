@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569686,
+  "telegram_offset": 83569687,
   "next_id": 98,
   "topic_index": 41,
   "drafts": [
@@ -7699,9 +7699,9 @@
       "id": 97,
       "topic": "ai_agents",
       "tag": "AI AGENTS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-29T20:00+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-30",
       "feedback": [],
       "subject": "Insidercheck OpenAI EIM-1 monitoring",
       "headline": "3 days from 'misconfiguration' to 'insider'",
@@ -7801,10 +7801,6 @@
         "length": "short"
       },
       "lane": "it_news",
-      "reserved_slot": [
-        "2026-12-30",
-        "18:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 107452,
       "theme": "dark",
@@ -7814,7 +7810,8 @@
         980
       ],
       "tg_buttons": 980,
-      "tg_shown": "pending"
+      "tg_shown": "✅ Approved · Wed 30 Dec 18:00",
+      "scheduled_time": "18:00"
     }
   ],
   "last_reminder_date": null,
@@ -7847,7 +7844,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 69,
+      "approved": 70,
       "rejected": 28
     }
   },

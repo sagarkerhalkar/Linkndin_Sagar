@@ -7970,35 +7970,35 @@
   },
   "visual_index_post": 29,
   "strategy": {
-    "summary": "Views ka data ek bhi post pe nahi hai, isliye impressions ke baare mein abhi kuch pakka nahi keh sakte. Yeh analysis sirf reactions aur comments pe hai, aur numbers chhote hain (zyada posts pe 1-3 reactions). Phir bhi do pattern dikhte hain: NextToppers ki real kahaniyan sabse zyada likes laati hain (12, 6, 5), aur 'yeh galat hai' ya 'isse nuksaan ho sakta hai' jaise seedhe challenge wale hooks pe hi comments aate hain (7 aur 3).",
+    "summary": "Views ka data kisi bhi post pe nahi hai, isliye ranking sirf reactions aur comments pe based hai, aur numbers itne chhote hain ki sab kuch abhi signal hai, proof nahi. NexTtoppers ki real kahaniyan aur numbers sabse zyada likes laate hain (teachers wali post 12, Copilot 6, 2.1M views 5), aur 'yeh galat hai' type contrarian hooks comments laate hain (agent access wali post 7, vCenter wali 3). Linux series aur generic news/stat posts lagbhag flat hain (1-2 reactions), toh unhe kam karo aur har post ke impressions note karna shuru karo.",
     "do_more": [
-      "Post ke 48 ghante baad har post ke impressions note karo. Iske bina impressions ke liye optimise karna andaaze pe chalna hai. Agle round mein format, topic aur time ko views ke saath compare karenge.",
-      "Har hafte 1-2 NextToppers posts karo. Inme apni team ki real cheez ho, jaise teacher se mila lesson, ek real traffic number (jaise '2.1M views in 21 days'), ya code review ka AI wala moment. Is topic ke posts ka average ~4.5 reactions hai, baaki sabka ~1.8.",
-      "Hook mein ek common belief ko seedha challenge karo ya ek risk batao: '\"X\" is wrong', 'Patching Y could leave you worse off', 'The fastest way to make an outage worse...'. 3 ya usse zyada comments wale zyadatar posts aise hi shuru hue. Post ke end mein ek specific sawaal poocho jiska jawab log apne experience se de sakein.",
-      "Test karo: alag-alag din 09:00 IST pe 3 posts aur 18:00 IST pe 3 posts, same type ke. Abhi 09:00-10:00 wale posts thode behtar dikh rahe hain (6, 5, 3 reactions aur 7 comments) aur 18:00 wale ~1-2 pe hain. Lekin views ke bina yeh pakka nahi hai."
+      "Write 2 NexTtoppers posts a week built on a real moment from your own platform: a teacher, a live class, an incident, or a real number such as '2.1M views in 21 days'. Your top 3 posts by reactions (12, 6, 5) all follow this pattern.",
+      "Open with a clear contrarian line, then prove it: '\"X\" — that's wrong.' or 'Doing Y could leave you worse off.' End with one specific question readers can answer from their own experience. This drew 7 comments on #61 and 3 on #68, while your neutral news hooks drew 0.",
+      "Use the 'I tried both' this-vs-that format with first-hand results (Wi-Fi mesh vs wired got 3 comments; Helm vs Kustomize got 4 reactions). Test it on topics where people hold strong opinions.",
+      "Starting now, record impressions for every post, about 48 hours after publishing. Then A/B test 09:00 vs 18:00 IST on similar posts for 2 weeks. The 09:00 slot currently holds your best results (6, 5, 3 reactions and 7 comments), but the sample is too small to be sure."
     ],
     "do_less": [
-      "Ek din mein kai posts mat daalo. 12 Dec ko 18:07 se 18:08 ke beech 7 posts gaye, aur yeh ek doosre ki reach kha jaate hain. Har din maximum 1 post rakho, aur do posts ke beech kam se kam 18-24 ghante ka gap ho.",
-      "Linux/DevOps 'Day X/10' series ko roz ka main post mat banao. 12 series posts ka average ~1.5 reactions hai aur comments lagbhag zero hain. Isko hafte mein 1 baar karo, ya 'Day X' ki jagah hook mein ek specific problem likho, jaise 'The cron job that silently skipped 3 nights'.",
-      "Generic hashtags hatao (#Technology #Innovation #Leadership #AI) aur toote hue hashtags bhi (#!/usr/bin/env, #!/bin/bash). 3-5 specific hashtags rakho. Sabse zyada reactions wala post (#7) mein sirf 5 hashtags the.",
-      "News ko bina apni raay ke mat daalo, jaise 'Kubernetes 1.38 is out' ya 'Azure latency X to Y'. Aise posts 1-2 reactions pe atke rahe. News ke saath apna stand ya apni team pe uska asar zaroor likho."
+      "Pause the daily Linux/DevOps tutorial series as a standalone feed. 11 posts averaged about 1.5 reactions. If you continue it, post it once a week and frame each day around a real mistake or story from your own work, not a lesson outline.",
+      "Stop publishing many posts within minutes of each other. On 12 Dec you published 7 posts at 18:07-18:08, and they compete with each other for reach. Post at most 1 per day with at least 24 hours between posts.",
+      "Drop generic filler hashtags such as #Technology #Innovation #Leadership #AI #DigitalTransformation, and stop adding broken tags like '#!/bin/bash'. Use 3-5 specific tags instead (e.g. #EdTech #SRE #Kubernetes #NextToppers).",
+      "Cut news recap and lone-statistic posts that carry no personal angle (K8s 1.38, Azure latency, B200 cluster, Oracle 2002). They get 1-2 reactions and 0 comments. Only cover news when you can add 'here is what we did at NexTtoppers' with a concrete decision."
     ],
     "best_topics": [
       "nexttoppers",
       "it_leadership_ai",
-      "onprem_infra",
-      "networking"
+      "networking",
+      "onprem_infra"
     ],
     "best_formats": [
       "changed my mind",
+      "this vs that",
       "new thing + how I'd use it",
-      "prediction",
-      "one number"
+      "prediction"
     ]
   },
   "strategy_sig": [
     44,
-    1397
+    1401
   ],
   "trends": {
     "date": "2026-12-30",

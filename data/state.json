@@ -7646,7 +7646,7 @@
       "id": 97,
       "topic": "ai_agents",
       "tag": "AI AGENTS",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-29T20:00+05:30",
       "scheduled_date": "2026-12-30",
       "feedback": [],
@@ -7732,7 +7732,9 @@
       ],
       "tg_buttons": 989,
       "tg_shown": "✅ Approved · Wed 30 Dec 18:00",
-      "scheduled_time": "18:00"
+      "scheduled_time": "18:00",
+      "posted_urn": "urn:li:share:7544017001414049793",
+      "posted_at": "2026-12-30T18:00+05:30"
     },
     {
       "id": 98,

@@ -1,10 +1,5 @@
 [
 {
-"t": "29 Dec 18:39",
-"who": "sagar",
-"text": "[tapped button] reject:80"
-},
-{
 "t": "29 Dec 18:40",
 "who": "bot",
 "text": "🗑️ Rejected: #80. Naya draft bana raha hoon..."
@@ -598,5 +593,10 @@
 "t": "29 Dec 21:30",
 "who": "bot",
 "text": "📋 Aaj ka hisaab, Tue 29 Dec\n\n🚀 Aaj post ho gaya:\n• 18:28 4.48M views. Who hears first?\n• 18:29 🎓 DevOps Day 2: Git: Naive Habits vs Senior Habits\n• 18:37 🎓 DevOps Day 3: Pull Requests Aren't Part of Git\n• 21:00 Login went down. Owned games stopped too.\n\n📅 Aage ye aayega:\nWed 30 Dec: 3 post, 3 approved\n• 09:00 Fixed it at 3 AM. Now what? ✅ approved\n• 13:00 🎓 DevOps Day 4: Why everyone mutes the alerts chat ✅ approved\n• 18:00 3 days from 'misconfiguration' to 'insider' ✅ approved\nThu 31 Dec: 5 post, 3 approved, 2 draft aana baaki\n• 09:00 The year in IT, in 8 numbers ✅ approved\n• 11:00 IT leadership 📝 draft ek din pehle aayega\n• 13:00 🎓 DevOps Day 5: Ship exactly what you tested ✅ approved\n• 16:00 IT news 📝 draft ek din pehle aayega\n• 18:00 Which moment should history remember? ✅ approved\nFri 01 Jan: 1 post, 1 approved\n• 09:00 To everyone who keeps the world online ✅ approved"
+},
+{
+"t": "30 Dec 09:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #78 Morningoff after night fix\nhttps://www.linkedin.com/feed/update/urn:li:share:7543881054445776896/"
 }
 ]

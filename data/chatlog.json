@@ -2,11 +2,6 @@
 {
 "t": "29 Dec 18:41",
 "who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-82-287189.jpg] 📝 Draft #82 · Jiraslack myths Day 4"
-},
-{
-"t": "29 Dec 18:41",
-"who": "bot",
 "text": "🎓 Learning series: DevOps from Zero, Day 4/33 · approve karo to Thu 31 Dec 13:00 ko jayega\n\nDraft #82 · Jiraslack myths Day 4\n\nDevOps · Day 4/33\nI update most of my Jira tickets without ever opening Jira.\nThree beginner beliefs explain why, starting with who Jira is really for.\n\n1️⃣ \"Jira is the manager's tool.\"\nAn issue is one piece of work with a key like OPS-17. Put that key in your commit message and the ticket shows the code behind it, provided you've installed the Jira app for GitHub or GitLab.\ngit log --oneline --grep=\"OPS-17\"\na1b2c3d OPS-17 renew expired nginx certificate\nWhen someone asks \"why did this change?\" six months from now, that line is the answer.\n\n2️⃣ \"A full board means a healthy team.\"\nA sprint is a fixed work window, often 2 weeks, and the board tracks cards from To Do → In Progress → Done. If ten cards are parked in the middle column, nothing is actually finishing. This Jira search (JQL) surfaces them:\nproject = OPS AND status = \"In Progress\" AND updated <= -3d\n\n3️⃣ \"Every build should ping Slack.\"\nAfter twenty green messages a day, people mute the channel. A webhook is a private URL that posts into one channel, so only call it when something breaks:\n./deploy.sh || curl -s -X POST -H 'Content-type: application/json' --data '{\"text\":\"deploy failed: api\"}' \"$SLACK_WEBHOOK_URL\"\nSlack replies: ok\nChatOps goes a step further: you run the deploy itself from chat, and the channel becomes the record of what shipped.\n\nTeams split hard on one question: where shou"
 },
 {
@@ -598,5 +593,10 @@
 "t": "30 Dec 09:00",
 "who": "bot",
 "text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data kisi bhi post pe nahi hai, isliye ranking sirf reactions aur comments pe based hai, aur numbers itne chhote hain ki sab kuch abhi signal hai, proof nahi. NexTtoppers ki real kahaniyan aur numbers sabse zyada likes laate hain (teachers wali post 12, Copilot 6, 2.1M views 5), aur 'yeh galat hai' type contrarian hooks comments laate hain (agent access wali post 7, vCenter wali 3). Linux series aur generic news/stat posts lagbhag flat hain (1-2 reactions), toh unhe kam karo aur har post ke impressions note karna shuru karo.\n\nAb se zyada: Write 2 NexTtoppers posts a week built on a real moment from your own platform: a teacher, a live class, an incident, or a real number such as '2.1M views in 21 days'. Your top 3 posts by reactions (12, 6, 5) all follow this pattern.; Open with a clear contrarian line, then prove it: '\"X\" — that's wrong.' or 'Doing Y could leave you worse off.' End with one specific question readers can answer from their own experience. This drew 7 comments on #61 and 3 on #68, while your neutral news hooks drew 0.; Use the 'I tried both' this-vs-that format with first-hand results (Wi-Fi mesh vs wired got 3 comments; Helm vs Kustomize got 4 reactions). Test it on topics where people hold strong opinions.; Starting now, record impressions for every post, about 48 hours after publishing. Then A/B test 09:00 vs 18:00 IST on similar posts for 2 weeks. The 09:00 slot currently holds your best results (6"
+},
+{
+"t": "30 Dec 13:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #83 Mutedchat build alerts\nhttps://www.linkedin.com/feed/update/urn:li:share:7543941477333200896/"
 }
 ]

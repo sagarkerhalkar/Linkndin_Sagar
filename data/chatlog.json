@@ -1,11 +1,6 @@
 [
 {
 "t": "29 Dec 18:45",
-"who": "sagar",
-"text": "[tapped button] approve:84"
-},
-{
-"t": "29 Dec 18:45",
 "who": "bot",
 "text": "#84 reject ho chuka hai. 'list' bhejo to pending drafts dikhaunga."
 },
@@ -598,5 +593,10 @@
 "t": "30 Dec 18:00",
 "who": "bot",
 "text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data kisi bhi post ka nahi hai, isliye impressions par koi pakka conclusion nahi; abhi sirf reactions aur comments se andaza laga rahe hain, aur numbers bahut chhote hain. NextToppers ki real stories sabse aage hain (teacher lessons post 12 reactions, Copilot agent wala 6, 2.1M views wala 5). Comments tab aaye jab aapne koi galat belief seedha challenge kiya (agent access wala post, 7 comments) ya ek clear trade-off rakha (mesh vs wired, blame culture, vCenter patching, 3-3 comments).\n\nAb se zyada: Har post ke 48 ghante baad uske impressions record karo. Impressions aapka #1 goal hai par abhi zero data hai. Agle 10 posts ke baad hi pata chalega kya reach laata hai.; Hafte mein 2 NextToppers posts likho jo real incident ya number se shuru hon (jaise '2.1M views in 21 days', ya 'teachers se product lessons'). Ye bucket aapke baaki posts se lagbhag 2-3x reactions laata hai.; Comments ke liye hook mein ek common belief quote karke turant bolo 'That's wrong' (jaise #61). Ya do options rakho jo aapne khud try kiye (jaise mesh vs wired). End mein ek specific sawaal pucho jiska jawab readers apne setup se de sakein.; Ek din mein sirf ek post daalo. 12 Dec ko 9+ posts kuch minute ke gap mein gaye, jo ek dusre ki reach kha jaate hain. Test karo: 2 hafte tak 9:00 AM IST vs 6:00 PM IST, same tarah ke topics ke saath, aur dono slots ke impressions compare karo.\nKam: Linux Shell Scripting / DevOps Day-X series kam karo. 9 posts ka"
+},
+{
+"t": "30 Dec 18:29",
+"who": "bot",
+"text": "🔍 Post analysis #76 Firsthear Prashant marathon glitch\n\n*Hinglish summary: Hook strong hai aur sawaal honest hai, bas \"1 minute\" ka answer khud dena chahiye tha.*\n\n## Score\n- **Hook: 8/10.** \"Teacher should not hear first\" goes against what most people expect, and \"but there is one case\" makes people read on.\n- **Value: 6/10.** The point that students should not be your alerting system is useful. The cut-off is left open, though.\n- **Originality: 8/10.** Applying incident-response thinking to a live classroom is fresh. The Hindi chat line feels real.\n- **Reach potential: 6/10.** The closing question invites replies, but the topic is niche and some hashtags are too local.\n\n## What worked\n- The tension between focus and transparency comes from real experience, not theory.\n- \"Sir, audio nahi aa raha\" shows the failure in one line.\n- The last question applies to anyone running something live, not only EdTech.\n\n## What to improve\n- Pick a cut-off, even a rough one like \"60 seconds, then a silent on-screen note.\" A firm number gets people to argue in the comments, and an open question gets fewer replies.\n- \"He\" assumes the teacher is male. \"The teacher\" or \"they\" reads better for a global audience.\n- Say how the IT person watches the class: a dashboard, a dummy student login, or audio-level alerts.\n\n## Hashtags\n#NextToppers and #Education add little reach here. Better: **#SRE #Observability #OnlineLearning #EdTech #IncidentResponse**.\n\n## Next post idea\n\"We tested the 1-minute rule"
 }
 ]

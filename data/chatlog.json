@@ -1,11 +1,6 @@
 [
 {
 "t": "29 Dec 18:41",
-"who": "bot",
-"text": "🎓 Learning series: DevOps from Zero, Day 4/33 · approve karo to Thu 31 Dec 13:00 ko jayega\n\nDraft #82 · Jiraslack myths Day 4\n\nDevOps · Day 4/33\nI update most of my Jira tickets without ever opening Jira.\nThree beginner beliefs explain why, starting with who Jira is really for.\n\n1️⃣ \"Jira is the manager's tool.\"\nAn issue is one piece of work with a key like OPS-17. Put that key in your commit message and the ticket shows the code behind it, provided you've installed the Jira app for GitHub or GitLab.\ngit log --oneline --grep=\"OPS-17\"\na1b2c3d OPS-17 renew expired nginx certificate\nWhen someone asks \"why did this change?\" six months from now, that line is the answer.\n\n2️⃣ \"A full board means a healthy team.\"\nA sprint is a fixed work window, often 2 weeks, and the board tracks cards from To Do → In Progress → Done. If ten cards are parked in the middle column, nothing is actually finishing. This Jira search (JQL) surfaces them:\nproject = OPS AND status = \"In Progress\" AND updated <= -3d\n\n3️⃣ \"Every build should ping Slack.\"\nAfter twenty green messages a day, people mute the channel. A webhook is a private URL that posts into one channel, so only call it when something breaks:\n./deploy.sh || curl -s -X POST -H 'Content-type: application/json' --data '{\"text\":\"deploy failed: api\"}' \"$SLACK_WEBHOOK_URL\"\nSlack replies: ok\nChatOps goes a step further: you run the deploy itself from chat, and the channel becomes the record of what shipped.\n\nTeams split hard on one question: where shou"
-},
-{
-"t": "29 Dec 18:41",
 "who": "sagar",
 "text": "[tapped button] reject:81"
 },
@@ -598,5 +593,10 @@
 "t": "30 Dec 13:00",
 "who": "bot",
 "text": "🚀 Posted on LinkedIn: #83 Mutedchat build alerts\nhttps://www.linkedin.com/feed/update/urn:li:share:7543941477333200896/"
+},
+{
+"t": "30 Dec 13:00",
+"who": "bot",
+"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data kisi bhi post me nahi hai, isliye abhi sirf reactions aur comments se andaza laga sakte hain, aur numbers bahut chhote hain (zyada posts pe 1-2 reactions). NextToppers ki real kahaniyan sabse zyada likes laati hain (12, 6, 5), aur jahan aap kisi common belief ko seedha galat bolte ho ('That's wrong', 'patching could leave you worse off'), wahan comments aate hain (7, 3). Shell scripting series, short quote posts aur ek din me 8 posts ek saath daalna kaam nahi kar raha.\n\nAb se zyada: Log impressions for every post 48h after publishing (LinkedIn analytics), because right now we can't rank anything by views, which is your #1 goal. Re-run this analysis once you have 15+ posts with views.; Open with a contrarian claim that names a common belief and rejects it: #61 ('...That's wrong') got 7 comments, #68 ('Patching vCenter... could leave you worse off') and #4 ('ask Who did this?') got 3 each. End these with a direct question about the reader's own setup.; Write 2 NextToppers / real-team posts a week grounded in your own numbers or moments: #7 teachers (12 reactions), #53 Copilot review (6), #64 2.1M views (5). Use a first-person, 'I tried both' angle like #27 Wi-Fi mesh vs wired (3 comments) or #17 Helm vs Kustomize (4 reactions).; Post one post a day, around 09:00 IST, and test that slot against 18:00. The 09:00 posts (#53, #64, #61, #59) did better than the 18:00 ones, which mostly got 1-2 reactions. Keep the 230-3"
 }
 ]

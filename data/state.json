@@ -7972,24 +7972,25 @@
   },
   "visual_index_post": 29,
   "strategy": {
-    "summary": "Views ka data kisi bhi post pe nahi hai, isliye ranking sirf reactions aur comments pe based hai, aur numbers itne chhote hain ki sab kuch abhi signal hai, proof nahi. NexTtoppers ki real kahaniyan aur numbers sabse zyada likes laate hain (teachers wali post 12, Copilot 6, 2.1M views 5), aur 'yeh galat hai' type contrarian hooks comments laate hain (agent access wali post 7, vCenter wali 3). Linux series aur generic news/stat posts lagbhag flat hain (1-2 reactions), toh unhe kam karo aur har post ke impressions note karna shuru karo.",
+    "summary": "Views ka data kisi bhi post me nahi hai, isliye abhi sirf reactions aur comments se andaza laga sakte hain, aur numbers bahut chhote hain (zyada posts pe 1-2 reactions). NextToppers ki real kahaniyan sabse zyada likes laati hain (12, 6, 5), aur jahan aap kisi common belief ko seedha galat bolte ho ('That's wrong', 'patching could leave you worse off'), wahan comments aate hain (7, 3). Shell scripting series, short quote posts aur ek din me 8 posts ek saath daalna kaam nahi kar raha.",
     "do_more": [
-      "Write 2 NexTtoppers posts a week built on a real moment from your own platform: a teacher, a live class, an incident, or a real number such as '2.1M views in 21 days'. Your top 3 posts by reactions (12, 6, 5) all follow this pattern.",
-      "Open with a clear contrarian line, then prove it: '\"X\" — that's wrong.' or 'Doing Y could leave you worse off.' End with one specific question readers can answer from their own experience. This drew 7 comments on #61 and 3 on #68, while your neutral news hooks drew 0.",
-      "Use the 'I tried both' this-vs-that format with first-hand results (Wi-Fi mesh vs wired got 3 comments; Helm vs Kustomize got 4 reactions). Test it on topics where people hold strong opinions.",
-      "Starting now, record impressions for every post, about 48 hours after publishing. Then A/B test 09:00 vs 18:00 IST on similar posts for 2 weeks. The 09:00 slot currently holds your best results (6, 5, 3 reactions and 7 comments), but the sample is too small to be sure."
+      "Log impressions for every post 48h after publishing (LinkedIn analytics), because right now we can't rank anything by views, which is your #1 goal. Re-run this analysis once you have 15+ posts with views.",
+      "Open with a contrarian claim that names a common belief and rejects it: #61 ('...That's wrong') got 7 comments, #68 ('Patching vCenter... could leave you worse off') and #4 ('ask Who did this?') got 3 each. End these with a direct question about the reader's own setup.",
+      "Write 2 NextToppers / real-team posts a week grounded in your own numbers or moments: #7 teachers (12 reactions), #53 Copilot review (6), #64 2.1M views (5). Use a first-person, 'I tried both' angle like #27 Wi-Fi mesh vs wired (3 comments) or #17 Helm vs Kustomize (4 reactions).",
+      "Post one post a day, around 09:00 IST, and test that slot against 18:00. The 09:00 posts (#53, #64, #61, #59) did better than the 18:00 ones, which mostly got 1-2 reactions. Keep the 230-300 word length, because the 66-151 word posts did not do better."
     ],
     "do_less": [
-      "Pause the daily Linux/DevOps tutorial series as a standalone feed. 11 posts averaged about 1.5 reactions. If you continue it, post it once a week and frame each day around a real mistake or story from your own work, not a lesson outline.",
-      "Stop publishing many posts within minutes of each other. On 12 Dec you published 7 posts at 18:07-18:08, and they compete with each other for reach. Post at most 1 per day with at least 24 hours between posts.",
-      "Drop generic filler hashtags such as #Technology #Innovation #Leadership #AI #DigitalTransformation, and stop adding broken tags like '#!/bin/bash'. Use 3-5 specific tags instead (e.g. #EdTech #SRE #Kubernetes #NextToppers).",
-      "Cut news recap and lone-statistic posts that carry no personal angle (K8s 1.38, Azure latency, B200 cluster, Oracle 2002). They get 1-2 reactions and 0 comments. Only cover news when you can add 'here is what we did at NexTtoppers' with a concrete decision."
+      "Stop publishing several posts in the same hour. On 12 Dec you posted 8 within about 2 hours, and they competed with each other and mostly got 1-3 reactions. Space them at least 24h apart.",
+      "Cut the 'Linux Shell Scripting Day X/10' style series to once a week at most, or move it to a carousel/newsletter. 8 of those posts averaged about 1.5 reactions, and the bland 'Day N' hook gives no reason to stop scrolling. If you keep it, put the day's one surprising lesson in the first line.",
+      "Drop the generic tail hashtags (#Technology #Innovation #Leadership #AI #DigitalTransformation) and broken tags like '#!/usr/bin/env' or '#!/bin/bash'. Use 3-5 specific tags. The 3-5 tag posts (#61, #68, #67) did no worse.",
+      "Avoid news recaps with no personal stake (K8s 1.38 changelog, E2E B200 cluster, Azure latency number). They got 1-2 reactions. Either add 'what I'm changing in our stack because of this' or skip them."
     ],
     "best_topics": [
       "nexttoppers",
       "it_leadership_ai",
       "networking",
-      "onprem_infra"
+      "onprem_infra",
+      "devops_tools"
     ],
     "best_formats": [
       "changed my mind",
@@ -8000,7 +8001,7 @@
   },
   "strategy_sig": [
     44,
-    1401
+    1405
   ],
   "trends": {
     "date": "2026-12-30",

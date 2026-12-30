@@ -5971,7 +5971,7 @@
       "id": 83,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 4",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-29T18:42+05:30",
       "scheduled_date": "2026-12-30",
       "feedback": [],
@@ -6052,7 +6052,9 @@
       ],
       "tg_buttons": 987,
       "tg_shown": "✅ Approved · Wed 30 Dec 13:00",
-      "media": "data/images/post-83-877311.gif"
+      "media": "data/images/post-83-877311.gif",
+      "posted_urn": "urn:li:share:7543941477333200896",
+      "posted_at": "2026-12-30T13:00+05:30"
     },
     {
       "id": 84,

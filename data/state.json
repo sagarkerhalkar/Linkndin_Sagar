@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569694,
+  "telegram_offset": 83569695,
   "next_id": 100,
   "topic_index": 41,
   "drafts": [
@@ -7825,9 +7825,9 @@
       "id": 99,
       "topic": "global_it",
       "tag": "WORLD IT NEWS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-30T17:10+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-31",
       "feedback": [],
       "subject": "Appealgap Gemini encryption refusals",
       "headline": "One company decides. No appeal.",
@@ -7899,10 +7899,6 @@
         "length": "long"
       },
       "lane": "it_news",
-      "reserved_slot": [
-        "2026-12-31",
-        "16:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 939118,
       "theme": "dark",
@@ -7912,7 +7908,8 @@
         1012
       ],
       "tg_buttons": 1012,
-      "tg_shown": "pending"
+      "tg_shown": "✅ Approved · Thu 31 Dec 16:00",
+      "scheduled_time": "16:00"
     }
   ],
   "last_reminder_date": null,
@@ -7945,7 +7942,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 77,
+      "approved": 78,
       "rejected": 28
     }
   },
@@ -8255,6 +8252,6 @@
   },
   "summary_date": "2026-12-29",
   "to_learn": [
-    "He approved this post (good example of what he likes): Quietlaunch Abhay homework"
+    "He approved this post (good example of what he likes): Appealgap Gemini encryption refusals"
   ]
 }

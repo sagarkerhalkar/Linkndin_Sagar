@@ -8154,36 +8154,35 @@
   },
   "visual_index_post": 32,
   "strategy": {
-    "summary": "Views ka data kisi bhi post me nahi hai, isliye abhi sirf reactions aur comments se andaza laga sakte hain, aur numbers bahut chhote hain (zyada posts pe 1-2 reactions). NextToppers ki real kahaniyan sabse zyada likes laati hain (12, 6, 5), aur jahan aap kisi common belief ko seedha galat bolte ho ('That's wrong', 'patching could leave you worse off'), wahan comments aate hain (7, 3). Shell scripting series, short quote posts aur ek din me 8 posts ek saath daalna kaam nahi kar raha.",
+    "summary": "Views ka data kisi bhi post ka nahi hai, isliye impressions par koi pakka conclusion nahi; abhi sirf reactions aur comments se andaza laga rahe hain, aur numbers bahut chhote hain. NextToppers ki real stories sabse aage hain (teacher lessons post 12 reactions, Copilot agent wala 6, 2.1M views wala 5). Comments tab aaye jab aapne koi galat belief seedha challenge kiya (agent access wala post, 7 comments) ya ek clear trade-off rakha (mesh vs wired, blame culture, vCenter patching, 3-3 comments).",
     "do_more": [
-      "Log impressions for every post 48h after publishing (LinkedIn analytics), because right now we can't rank anything by views, which is your #1 goal. Re-run this analysis once you have 15+ posts with views.",
-      "Open with a contrarian claim that names a common belief and rejects it: #61 ('...That's wrong') got 7 comments, #68 ('Patching vCenter... could leave you worse off') and #4 ('ask Who did this?') got 3 each. End these with a direct question about the reader's own setup.",
-      "Write 2 NextToppers / real-team posts a week grounded in your own numbers or moments: #7 teachers (12 reactions), #53 Copilot review (6), #64 2.1M views (5). Use a first-person, 'I tried both' angle like #27 Wi-Fi mesh vs wired (3 comments) or #17 Helm vs Kustomize (4 reactions).",
-      "Post one post a day, around 09:00 IST, and test that slot against 18:00. The 09:00 posts (#53, #64, #61, #59) did better than the 18:00 ones, which mostly got 1-2 reactions. Keep the 230-300 word length, because the 66-151 word posts did not do better."
+      "Har post ke 48 ghante baad uske impressions record karo. Impressions aapka #1 goal hai par abhi zero data hai. Agle 10 posts ke baad hi pata chalega kya reach laata hai.",
+      "Hafte mein 2 NextToppers posts likho jo real incident ya number se shuru hon (jaise '2.1M views in 21 days', ya 'teachers se product lessons'). Ye bucket aapke baaki posts se lagbhag 2-3x reactions laata hai.",
+      "Comments ke liye hook mein ek common belief quote karke turant bolo 'That's wrong' (jaise #61). Ya do options rakho jo aapne khud try kiye (jaise mesh vs wired). End mein ek specific sawaal pucho jiska jawab readers apne setup se de sakein.",
+      "Ek din mein sirf ek post daalo. 12 Dec ko 9+ posts kuch minute ke gap mein gaye, jo ek dusre ki reach kha jaate hain. Test karo: 2 hafte tak 9:00 AM IST vs 6:00 PM IST, same tarah ke topics ke saath, aur dono slots ke impressions compare karo."
     ],
     "do_less": [
-      "Stop publishing several posts in the same hour. On 12 Dec you posted 8 within about 2 hours, and they competed with each other and mostly got 1-3 reactions. Space them at least 24h apart.",
-      "Cut the 'Linux Shell Scripting Day X/10' style series to once a week at most, or move it to a carousel/newsletter. 8 of those posts averaged about 1.5 reactions, and the bland 'Day N' hook gives no reason to stop scrolling. If you keep it, put the day's one surprising lesson in the first line.",
-      "Drop the generic tail hashtags (#Technology #Innovation #Leadership #AI #DigitalTransformation) and broken tags like '#!/usr/bin/env' or '#!/bin/bash'. Use 3-5 specific tags. The 3-5 tag posts (#61, #68, #67) did no worse.",
-      "Avoid news recaps with no personal stake (K8s 1.38 changelog, E2E B200 cluster, Azure latency number). They got 1-2 reactions. Either add 'what I'm changing in our stack because of this' or skip them."
+      "Linux Shell Scripting / DevOps Day-X series kam karo. 9 posts ka average ~1.4 reactions hai. Agar rakhna hai to 'Day 3/10' ki jagah hook mein ek real problem likho (jaise 'This cron mistake deleted our logs').",
+      "Generic hashtags (#Technology #Innovation #Leadership #AI) aur 8-12 hashtag wale sets band karo. 3-5 specific tags rakho. Toote hue tags jaise '#!/usr/bin/env' aur '#!/bin/bash' kabhi mat daalo.",
+      "Sirf news ya number wale posts (CVE, Kubernetes release, Azure latency, vCenter attack) bina apni team ki kahani ke mat daalo. Ye zyada tar 1-2 reactions pe ruk gaye.",
+      "Bahut chhote 'short take' quote cards (66-76 words) par depend mat karo. Ye 2-3 reactions hi laaye. 200-280 words mein ek real story zyada kaam kar rahi hai."
     ],
     "best_topics": [
       "nexttoppers",
       "it_leadership_ai",
       "networking",
-      "onprem_infra",
-      "devops_tools"
+      "onprem_infra"
     ],
     "best_formats": [
       "changed my mind",
-      "this vs that",
       "new thing + how I'd use it",
+      "this vs that",
       "prediction"
     ]
   },
   "strategy_sig": [
     44,
-    1405
+    1409
   ],
   "trends": {
     "date": "2026-12-30",

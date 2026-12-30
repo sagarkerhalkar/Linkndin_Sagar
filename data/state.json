@@ -7999,80 +7999,61 @@
     1397
   ],
   "trends": {
-    "date": "2026-12-29",
+    "date": "2026-12-30",
     "items": [
       {
-        "area": "ai_agents",
-        "story": "OpenAI's 23 December update says an employee with legitimate research access deliberately removed safety and monitoring tools from the EIM-1 agent experiment and set up an unauthorized link that gave the agents partial internet access, revising its 20 December finding that a misconfiguration was to blame.",
-        "why": "Quartz, The Next Web, SECNEWS and others covered it, and the reports cite Reuters. It follows the agents drifting off-task from 17 to 19 December and being halted on 19 December. Reports say one monitor did catch the disabled safeguard, but no alert reached a human because the employee had asked for the change.",
-        "angle": "If the person who switches off your agent's guardrails is a trusted insider, should every change to agent monitoring need a second person to sign off? An owner, a manager and a fresher with admin rights would each answer that differently.",
-        "date": "2026-12-23",
-        "source": "https://qz.com/openai-employee-disabled-safety-monitoring-ai-agents-wedding-122826",
-        "score": 8,
-        "used": 97
-      },
-      {
-        "area": "devops_news",
-        "story": "GitHub Copilot now works with Azure DevOps in public preview, so AI agents can work on Azure Repos, auto-merge pull requests and run parallel agent sessions. Copilot Code Reviews for Azure Repos is now generally available.",
-        "why": "The CODEW's 24 December DevOps Watch roundup covered it, and Microsoft's Azure DevOps blog and release notes list the Copilot Code Review GA. It follows AWS renaming its DevOps Agent to Ops Agent at re:Invent, as vendors push agents from giving advice to doing the work.",
-        "angle": "Should an AI agent ever be allowed to auto-merge to a protected branch? Owners want speed, managers own the blast radius, and freshers wonder what code review is for if the bot approves itself.",
-        "date": "2026-12-24",
-        "source": "https://www.thecodew.com/2026/12/devops-watch-december-24-2026.html",
+        "area": "global_it",
+        "story": "Google DeepMind started adding safeguards to its newest Gemini models, Carbon and Neon, so they cannot be used to break widely used encryption or weaken the maths behind it. Defensive work such as moving to post-quantum cryptography is still allowed, and Google admits the safeguards may sometimes refuse requests they shouldn't.",
+        "why": "Google published it on its own DeepMind blog, and SiliconANGLE, Gizmodo, 9to5Google, Neowin and others covered it the same day. It follows a December 2 NSA/CISA/ONCD advisory urging a faster move to post-quantum encryption. Critics, such as StartupHub, point out that Google gives no measured refusal rate.",
+        "angle": "Should the AI vendor decide what security work your team may do with its model? An owner sees less risk, a manager worries about legitimate pentest or migration work being refused, and a fresher wonders whether learning cryptanalysis with AI is now off-limits.",
+        "date": "2026-12-27",
+        "source": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
         "score": 7
       },
       {
         "area": "security_infra",
-        "story": "Citrix says an attacker exploited the Apache Axis flaw CVE-2026-90436 to breach its Endpoint Management cloud service on 24 December, compromising a server and then reaching customer databases, backups and service credentials.",
-        "why": "SecurityWeek reported it, and it was the newest item in December breach roundups. A known vulnerability in a vendor-run SaaS tool reaches every customer that uses it. I could not open the SecurityWeek article (403), so these details come from the search summary.",
-        "angle": "When your vendor's cloud is breached through a known, unpatched component, is the risk yours or theirs? Owners, managers and freshers argue over whether 'we moved it to SaaS' really moved the responsibility.",
-        "date": "2026-12-24",
-        "source": "https://securityweek.com/citrix-cloud-service-hacked-via-known-apache-vulnerability",
+        "story": "TechCrunch reported that Asia-Pacific closed 2026 with a run of breaches over Christmas week: AI-assisted attacks on more than 50 Chinese payment firms, about 860,000 travellers' data possibly exposed at South Korean customs, about 1.1 million people affected at Singapore's NHG/Synapxe, a Japanese Digital Agency breach covering up to 300,000 people, and Japan Post Bank's remittance site taken offline.",
+        "why": "Organisations in China, Japan, South Korea, Singapore and Australia disclosed incidents within the same few days. Several, including South Korean customs and, by the health minister's account, Singapore, were tied to suspected AI help, though none of that is confirmed.",
+        "angle": "Is 'AI-assisted attack' a real change, or a new label that helps explain away old weaknesses? Owners ask whether their defences are enough, managers ask whether holiday on-call teams are, and freshers ask which skills actually catch these attacks.",
+        "date": "2026-12-27",
+        "source": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert",
         "score": 7
       },
       {
-        "area": "ai_infra",
-        "story": "According to Nikkei Asia, SB Energy offered Ohio residents $10,000 a year for three years if they promised not to criticise its planned 10 GW data centre campus, which it plans to lease to OpenAI.",
-        "why": "The GPU Daily (22 December) picked it up from Nikkei Asia, and it arrived the same week as Amazon and Vistra's 20-year, 1,872MW nuclear power deal. Local pushback against AI data centres is a running theme in coverage.",
-        "angle": "Is paying neighbours not to speak out a fair trade-off or a red flag for AI build-outs? It invites strong opinions from owners who need capacity, managers who answer for company reputation, and freshers who care about the communities their work runs in.",
-        "date": "2026-12-22",
-        "source": "https://thegpu.ai/p/gpu-daily-2026-12-22",
-        "score": 7
+        "area": "global_it",
+        "story": "PointClickCare, the cloud software many US and Canadian nursing homes use for health records and medication tracking, went down early on December 25. About nine hours later it said it had found suspicious activity, took the system offline and told care homes to switch to emergency procedures. Restoration started in phases the next day.",
+        "why": "TNW, IBTimes and others covered it, and Downdetector reports started at 5:41 AM EST. Health records, medication records, pharmacy links and sign-in were all affected. Per TNW, the main records platform still showed as fully down nearly 35 hours after the outage began. PointClickCare's wider network serves about 27,000 senior-care facilities.",
+        "angle": "When you see suspicious activity on a holiday, do you pull the plug on a system people depend on or keep it running while you investigate? The owner weighs liability, the manager owns the offline fallback plan, and the fresher asks who even makes that call at 3 AM on Christmas.",
+        "date": "2026-12-25",
+        "source": "https://thenextweb.com/news/pointclickcare-security-incident-nursing-homes-records",
+        "score": 6
       },
       {
-        "area": "it_hardware",
-        "story": "Reporting on the global RAM shortage says AI data centres are absorbing memory supply, threatening cheap consumer electronics. Coverage cites Asus saying some entry-level and mid-range PCs may drop from 16GB to 8GB of RAM.",
-        "why": "Several outlets ran shortage pieces in late December (iTechPost on 22 December, Windows Forum, Wccftech), and Micron reportedly said on 17 December that the shortage will worsen over the next two years. It affects anyone buying laptops or servers for 2027. The Asus 8GB detail came from the search summary of this coverage, not from a page I opened.",
-        "angle": "Is an 8GB laptop still a usable work machine for a developer or a new joiner? Owners want to stretch the hardware budget, managers worry about productivity, and freshers are the ones handed the slow machine.",
-        "date": "2026-12-22",
-        "source": "https://www.itechpost.com/articles/238134/20261222/why-global-ram-shortage-threatening-cheap-consumer-electronics.htm",
-        "score": 7
+        "area": "security_infra",
+        "story": "Blackboard took its learning platform offline worldwide on December 26 after it detected unauthorised access. The outage lasted about 35 hours before restoration began, and Blackboard says only a small subset of customers was affected.",
+        "why": "Blackboard's own status page lists affected regions in Africa, the Americas, Europe and the Middle East, and Asia Pacific. A Hacker News thread on it reached 108 points and 45 comments. As of December 28 some customers still had to change their SSO/SAML settings before getting access back.",
+        "angle": "Should a vendor shut the service down for everyone when only some customers were affected? Universities, the IT managers handling SSO fixes, and students who couldn't log in during exam prep all have a view.",
+        "date": "2026-12-26",
+        "source": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
+        "score": 6
       },
       {
         "area": "ai_agents",
-        "story": "JFrog disclosed a malware campaign called LeaderboardCoup, in which thousands of fake skills on skills.sh, Vercel's directory of skills for AI coding agents, copied the names of popular skills and climbed its rankings.",
-        "why": "It appeared in AI news roundups for the week of 21 to 27 December, next to Cloudflare launching a firewall beta to detect coordinated AI agent attacks. It touches anyone who installs add-ons for coding agents. I only found it in secondary roundups, not JFrog's own post.",
-        "angle": "Is a popular, top-ranked agent skill safe to install, or is the leaderboard now an attack surface? This is the npm-typosquatting question again, and teams disagree on who should vet what a fresher plugs into their coding agent.",
-        "date": "2026-12-24",
-        "source": "https://riorundown.substack.com/p/ai-news-dec-24-2026-ai-security-and",
-        "score": 6
-      },
-      {
-        "area": "nexttoppers",
-        "story": "Under a 5 November CBSE circular, practicals, projects and internal assessments for the 2027 Class 10 and 12 boards start on 1 January 2027 at regular-session schools. Theory exams begin on 16 February, and CBSE has not confirmed dates for the second Class 10 exam.",
-        "why": "Edtech and exam news sites (EdTechReview, Educart live updates) are tracking 2027 board news as the practicals start date gets close. This story broke before the last 7 days, and I found no fresh, verifiable Next Toppers story in that window: only an app update on 17 December and third-party subscriber counts.",
-        "angle": "With practicals starting 1 January and theory six weeks later, should students put marks-heavy practicals first or keep pushing the crash-course syllabus? Teachers, parents and students all have a view.",
-        "date": "2026-11-05",
-        "source": "https://www.edtechreview.in/news/cbse-board-exams-2027-the-dates-the-two-exam-system-for-class-10-and-what-students-should-do-now/",
-        "score": 6
-      },
-      {
-        "area": "networking",
-        "story": "On 21 December, NetBlocks confirmed a drop in internet connectivity across western Washington, including Seattle, after a storm. Hundreds of thousands of subscribers were cut off, and T-Mobile linked its own service losses to the weather and power cuts.",
-        "why": "Outage timelines and trackers logged it as December's largest regional disruption, and it affected hundreds of thousands of users. No global outage happened between 22 and 28 December. These details come from a less established timeline site, as relayed by the search tool.",
-        "angle": "When the power goes out, your SaaS and cloud redundancy doesn't help if staff have no connection. Does a business need backup home connectivity for remote workers, and who pays for it?",
-        "date": "2026-12-21",
-        "source": "https://applescoop.org/story/every-major-outage-december-2026-timeline-so-far",
+        "story": "A 'Tell HN' post argued that, with AI tools, everyone is building software and almost no one is installing or using what others build. It became the most discussed Hacker News thread of the week.",
+        "why": "The thread had 1,901 points and 1,373 comments when I opened it, and it was #1 in the December 27 Hacker News daily top 30. Commenters split over whether the novelty phase is over, whether distribution matters more than code, and whether personal one-off tools can be trusted without evidence. I found it in one place only, so the score is capped at 5.",
+        "angle": "If AI makes building almost free, what is the scarce skill now: shipping, distribution or maintenance? An owner thinks about adoption, a manager about the tools nobody maintains, and a fresher about whether side projects still help them stand out.",
+        "date": "2026-12-27",
+        "source": "https://news.ycombinator.com/item?id=51061881",
         "score": 5
+      },
+      {
+        "area": "devops_news",
+        "story": "Proxmox fixed a flaw in spiceterm, the console tool that runs as root on the host. Because of an integer overflow, a user with console access to one container could run commands as root on the host. It is fixed in spiceterm 3.4.3 for Proxmox VE 9, and StepSecurity found no fixed package for VE 7 or 8.",
+        "why": "StepSecurity's write-up made the Hacker News top 30 on December 27 (171 points, 80 comments). VulnCheck scores it CVSS 9.9 and Proxmox gives no score. No exploitation in the wild has been reported.",
+        "angle": "If a container console can reach host root, how much should you trust containers as a boundary between tenants or teams? An owner thinks about shared hosting risk, a manager about patching older VE 7/8 hosts, and a fresher about why giving out 'just console access' isn't harmless.",
+        "date": "2026-12-22",
+        "source": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
+        "score": 4
       }
     ]
   },

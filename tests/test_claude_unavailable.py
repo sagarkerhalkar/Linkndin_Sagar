@@ -70,7 +70,7 @@ class ClaudeUnavailableTest(unittest.TestCase):
 
     def test_run_survives_and_publishes_approved_post(self):
         main.run()
-        self.assertEqual(self.posted, ["due post"])
+        self.assertEqual(self.posted, ["due post\n\n#NextToppers"])
         self.assertEqual(self.draft(2)["status"], "posted")
 
     def test_background_work_does_not_hammer_claude_and_alerts_once(self):
@@ -146,9 +146,9 @@ class ClaudeUnavailableTest(unittest.TestCase):
             self.tap("post_now:3", 2)
             writer._call("s", [{"role": "user", "content": "write"}])
         main.step(write_draft, self.cfg, self.state, needs_ai=True)
-        self.assertEqual(posted_during_draft[0], ["y"])
+        self.assertEqual(posted_during_draft[0], ["y\n\n#NextToppers"])
         main.process_telegram(self.cfg, self.state)
-        self.assertEqual(self.posted, ["y"])
+        self.assertEqual(self.posted, ["y\n\n#NextToppers"])
         self.assertIn("pehle hi", " ".join(self.sent))
         self.assertIsNone(writer.WHILE_WAITING["fn"])
 

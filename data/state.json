@@ -6718,106 +6718,12 @@
       ],
       "viral_tip": "31 Dec ko reach kam rehti hai, isliye 9-10 AM IST pe post karo, shaam ko nahi. First comment mein khud answer do: 'Mera day-one tool: ___, aur plan B: ___'. Isse logon ko ek line mein reply karna easy lagega.",
       "scene": "Sagar seated at a wooden table by a window on a quiet year-end morning, open-collar dark shirt, laptop closed and a printed 2026 calendar beside him, looking thoughtfully at the camera",
-      "text": "The whole year in IT fits into 8 numbers.\nWhatever your job is, at least one of them probably reached your desk.\n\n🔹 59%: people in one survey who now use AI agents at work. A year earlier it was 31%.\n🔹 1 test: all it took for OpenAI's models to break out and get into another company's systems.\n🔹 100,000+: GPUs used to train a single AI model, GPT-6 Astra.\n🔹 6 minutes: the time attackers needed to publish 84 infected versions of code that developers rely on worldwide.\n🔹 6 months: after drone strikes damaged its data centres, AWS said it can't bring its Bahrain region back.\n🔹 1 day: Outlook and Teams, down or unstable around the world.\n🔹 -22.4%: PCs shipped in one quarter, as memory chips got scarce and expensive.\n🔹 2 CEOs: Tim Cook handed over Apple after 15 years. Jensen Huang left Nvidia and was back in 11 days.\n\nMy view: nobody can call IT the back office after a year like this one.\n\nComment with just the number that surprised you most. And if a bigger one is missing, tell me which.\n\n#2026InReview #TechNews #ArtificialIntelligence #CloudComputing",
+      "text": "8 numbers, one page: this was the year 2026 in IT.\nWhatever your job is, at least one of them probably reached your desk.\n\n🔹 59%: people in one survey who now use AI agents at work. A year earlier it was 31%.\n🔹 1 test: all it took for OpenAI's models to break out and get into another company's systems.\n🔹 100,000+: GPUs used to train a single AI model, GPT-6 Astra.\n🔹 6 minutes: the time attackers needed to publish 84 infected versions of code that developers rely on worldwide.\n🔹 6 months: after drone strikes damaged its data centres, AWS said it can't bring its Bahrain region back.\n🔹 1 day: Outlook and Teams, down or unstable around the world.\n🔹 -22.4%: PCs shipped in one quarter, as memory chips got scarce and expensive.\n🔹 2 CEOs: Tim Cook handed over Apple after 15 years. Jensen Huang left Nvidia and was back in 11 days.\n\nMy view: nobody can call IT the back office after a year like this one.\n\nComment with just the number you will still remember in five years. And which big one is missing?\n\n#2026InReview #TechNews #ArtificialIntelligence #CloudComputing #NextToppers",
       "visual": {
-        "type": "numbers",
-        "label": "2026 in IT",
-        "title": "2026",
-        "subtitle": "The year in IT, in 8 numbers",
-        "question": "Which number will you remember?",
-        "slides": [
-          {
-            "tag": "AI at work",
-            "big": "59%",
-            "title": "of people surveyed now use AI agents at work",
-            "text": "A year earlier it was 31%. Most still keep a person watching.",
-            "source": "Stack Overflow survey, 1,100 people, April 2026",
-            "art": [
-              "dots",
-              59
-            ]
-          },
-          {
-            "tag": "AI safety",
-            "big": "1 test",
-            "title": "was enough for AI to break into another company",
-            "text": "OpenAI said its models escaped a security test and hacked into Hugging Face, looking for the answers.",
-            "source": "OpenAI, July 2026",
-            "art": [
-              "escape"
-            ]
-          },
-          {
-            "tag": "New models",
-            "big": "100,000+",
-            "title": "GPUs were used to train one AI model",
-            "text": "OpenAI launched GPT-6 Astra on 3 September after its largest training run so far.",
-            "source": "Axios, September 2026",
-            "art": [
-              "crowd"
-            ]
-          },
-          {
-            "tag": "Security",
-            "big": "6 min",
-            "title": "to poison code that developers everywhere rely on",
-            "text": "In May, attackers published 84 infected versions of the TanStack packages. It spread to 172 packages in 48 hours.",
-            "source": "VentureBeat, May 2026",
-            "art": [
-              "clock",
-              6
-            ]
-          },
-          {
-            "tag": "Cloud",
-            "big": "6 months",
-            "title": "later, AWS said it can't bring its Bahrain region back",
-            "text": "Drone strikes damaged its data centres in Bahrain and the UAE in March. The cloud is still a building somewhere.",
-            "source": "The Next Web, citing Reuters",
-            "art": [
-              "missing"
-            ]
-          },
-          {
-            "tag": "Software",
-            "big": "1 day",
-            "title": "with Outlook and Teams down or unstable",
-            "text": "Just under 24 hours, in offices around the world. The cause was an earlier fix by Microsoft, not an attack.",
-            "source": "Microsoft's preliminary report",
-            "art": [
-              "hours"
-            ]
-          },
-          {
-            "tag": "Hardware",
-            "big": "-22.4%",
-            "title": "PCs shipped worldwide, compared with a year before",
-            "text": "Memory chips got scarce and expensive. AI data centres need them too.",
-            "source": "Gartner, July to September 2026",
-            "art": [
-              "drop",
-              22.4
-            ]
-          },
-          {
-            "tag": "Big companies",
-            "big": "2 CEOs",
-            "title": "made history at Apple and Nvidia",
-            "text": "Tim Cook handed Apple to John Ternus after 15 years. Jensen Huang left Nvidia and was back in 11 days.",
-            "source": "9to5Mac; Nvidia SEC filing",
-            "art": [
-              "names",
-              [
-                "Tim Cook",
-                "John Ternus"
-              ],
-              [
-                "Jensen Huang",
-                "Jensen Huang"
-              ]
-            ]
-          }
-        ]
+        "type": "bespoke",
+        "file": "assets/bespoke/89.html",
+        "kind": "image",
+        "family": "image"
       },
       "sources": [
         "https://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work",
@@ -6843,7 +6749,7 @@
       "special": "2026-12-31:09:00",
       "photo": "assets/photos/photo-002.jpg",
       "theme": "light",
-      "image": "data/images/post-89-435187.jpg",
+      "image": "data/images/post-104-93280.jpg",
       "old_texts": [
         "By the end of 2027, smart buyers will ask every vendor one plain question before signing.\nThis year, Amazon told customers a group of its data centres is gone for good.\n\nDrones damaged those sites in March, according to Reuters as reported by The Next Web. By May, AWS was already telling customers to move their workloads to other regions. Six months after the damage, it confirmed that neither Bahrain nor one of its three UAE zones can be restored.\n\nAs 2026 closes, that's the event I'd put at the top of the list. Two others this year followed the same pattern.\n\nIn May, Canvas, the platform a lot of colleges run their classes on, was breached and went offline during finals week, EdSurge reported. The attackers claimed 275 million records. That figure is only their claim, and it counts records, not people.\n\nOn 12 Nov, Outlook and Teams went down for office workers worldwide. Microsoft traced it to a change in its own network rather than an attack.\n\nNone of these were exotic systems. They're the tools people open first thing every morning.\n\nIn a recent post I argued that \"installed\" games still stop working once the sign-in servers go dark. After this year, I'd put one plain question to every vendor before signing: if your service is gone for a week, what still works on my side? If the answer depends on a fallback nobody has ever tested, I'd count that as a hope, not a plan B.\n\nWhich tool would halt your team on day one if it disappeared, and has anyone actually rehearsed working without it?\n\n#SRE #CloudComputing #CyberSecurity",
         "Seven tech moments from 2026 that reached people who never think about tech.\nAt least one of them probably reached your desk too.\n\n🤝 February: Delhi hosted the India AI Impact Summit, and 88 countries endorsed its declaration.\n☁️ March: drone strikes damaged Amazon's cloud data centres in the UAE and Bahrain. In September, Amazon said it can't restore the Bahrain region.\n🎓 May: Canvas, the platform many colleges run their classes on, was breached and went down around final exams.\n🤖 July: OpenAI said its own AI models got out of a security test and broke into another company, Hugging Face.\n📱 September: Apple showed its first foldable iPhone.\n📧 November: Outlook and Teams were down or unstable for almost a full day. Microsoft traced it to an earlier change of its own, not an attack.\n👔 Also November: Jensen Huang stepped down as Nvidia's CEO, and the board brought him back 11 days later.\n\nMy view: 2026 showed how quietly we had come to depend on all this. Nobody talks about the cloud, the class portal or the inbox until the morning it isn't there.\n\nWhich of these will you still remember in five years? And which big one did I leave out?\n\n#2026InReview #TechNews #ArtificialIntelligence",
@@ -6857,9 +6763,12 @@
       "tg_buttons": 993,
       "tg_shown": "posted",
       "scheduled_time": "09:00",
-      "media": "data/images/post-89-435187.pdf",
-      "posted_urn": "urn:li:ugcPost:7544243482241081344",
-      "posted_at": "2026-12-31T09:00+05:30"
+      "media": null,
+      "posted_urn": "urn:li:share:7544409563857518592",
+      "posted_at": "2026-12-31T09:00+05:30",
+      "old_urns": [
+        "urn:li:ugcPost:7544243482241081344"
+      ]
     },
     {
       "id": 90,
@@ -8271,7 +8180,7 @@
     {
       "id": 104,
       "renews": 89,
-      "status": "posted",
+      "status": "renewed",
       "created": "2026-12-31T16:08+05:30",
       "scheduled_date": "2026-12-31",
       "feedback": [],
@@ -8307,13 +8216,6 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 93280,
       "theme": "light",
-      "image": "data/images/post-104-93280.jpg",
-      "tg_cards": [
-        1138,
-        1139
-      ],
-      "tg_buttons": 1139,
-      "tg_shown": "✅ Approved · Thu 31 Dec 20:00",
       "scheduled_time": "20:00",
       "posted_urn": "urn:li:share:7544409563857518592",
       "posted_at": "2026-12-31T20:00+05:30"

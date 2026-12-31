@@ -1,15 +1,5 @@
 [
 {
-"t": "30 Dec 18:29",
-"who": "bot",
-"text": "🔍 Post analysis #75 Gitbasics before after\n\n*Hinglish summary: Hook solid hai aur rebase wala catch honest hai, par #Kubernetes galat tag hai aur basics thode zyada beginner-level hain.*\n\n## Score\n- **Hook: 7/10.** \"Stop merging main every morning\" is a relatable pain, and \"one catch\" creates curiosity.\n- **Value: 6/10.** The rebase warning is useful. Habits 1, 2 and 4 are beginner basics.\n- **Originality: 5/10.** The before/after format is clean, but the content is standard Git 101.\n- **Reach potential: 5/10.** It is Day 2 of a 33-day series with no analytics yet, and the tags are off-topic.\n\n## What worked\n- The hook pays off in habit 3, which shows the catch (rewritten commit IDs) honestly.\n- Real commands with real output (`[main 3f2a1c9]`) build trust.\n- The squash question is a genuine, debatable CTA, so it should pull comments from team leads.\n- The Day 3 teaser keeps readers following the series.\n\n## What to improve\n- Lead with habit 3. The hook promises rebase, but readers must scroll past two basics to reach it.\n- Habit 4 overclaims. A clone only backs up history up to your last fetch.\n- Add one line on `git pull --rebase` or `--force-with-lease`. Seniors will expect it.\n- Without numbers, there is no way to compare this post with his recent ones. Track impressions and comments manually for this series.\n\n## Hashtags\nDrop #Kubernetes and #PlatformEngineering, since neither matches this post. Use **#Git #DevOps #GitHub #SoftwareEngineering #DeveloperProductivity**.\n\n#"
-},
-{
-"t": "30 Dec 18:37",
-"who": "bot",
-"text": "🔍 Post analysis #79 Mergegate branch protection\n\n*Hinglish summary: Post solid hai, commands real lagte hain, lekin hook mein AI agent ka promise body mein poora nahi hua.*\n\n## Score\n- **Hook: 7/10.** A bold prediction plus \"one gap stays open by default\" creates curiosity. But the gap (admin bypass) only appears near the end.\n- **Value: 8/10.** The real error strings (GH006, GitLab's message) and the exact setting names make it practical to act on.\n- **Originality: 6/10.** The \"laptop vs server\" framing is clear, but branch protection is a common topic.\n- **Reach potential: 6/10.** It works well for beginners. Seniors may scroll past a Git basics post.\n\n## What worked\n- Showing the actual commands and outputs builds trust. Readers can test it themselves.\n- Covering GitHub, GitLab and Bitbucket side by side widens the audience.\n- The change-ticket analogy connects well with people from ops and ITIL backgrounds.\n- The closing question invites people to disagree, which is good for comments.\n\n## What to improve\n- The hook says AI agents are \"the reason,\" but the body gives them one line. Either deliver on that angle or soften the hook.\n- Name the gap in the first three lines, for example: \"GitHub admins can still push to main by default.\"\n- The post runs long for a \"Day 3\" entry. Cut the PR/MR definition paragraph down to one line.\n\n## Hashtags\n#Kubernetes doesn't fit this post and dilutes it. Better options: **#DevOps #Git #GitHub #DevSecOps #AIAgents**. #GitHub and #AIAgents g"
-},
-{
 "t": "30 Dec 21:00",
 "who": "bot",
 "text": "🔍 Post analysis #77 Offlinelicence Xbox sign-in prediction\n\n**Hinglish summary:** Hook zabardast hai aur fix practical hai, bas hashtags aur holiday-week timing reach kam kar sakte hain.\n\n## Score\n- **Hook: 8/10.** The quoted myth plus \"That's wrong\" creates tension quickly, and the 22 Dec Xbox example makes it real.\n- **Value: 8/10.** It gives a clear rule (\"worked yesterday → works today\") and a concrete fix (a signed licence with expiry, checked locally).\n- **Originality: 7/10.** Offline-first licensing is not new, but framing it as a vendor-selection question is fresh.\n- **Reach potential: 6/10.** Holiday week is slow, and the post is long for the topic.\n\n## What worked\n- The 7-day refund/revocation caveat shows honest trade-off thinking and builds credibility.\n- The three numbered reasons are easy to scan.\n- The CTA is low-friction (\"tell me why in one line\"), which invites comments.\n\n## What to improve\n- Before you reshare, double-check the Xbox claim and its date. This is a factual hook, so link a source in the first comment.\n- Cut about 20%. \"The rule I'd apply\" and \"The engineering fix\" overlap.\n- The \"image stat\" format needs one strong number, such as the outage duration or the number of users affected. Put it on the image.\n\n## Hashtags\n#TechNews and #IdentityAndAccess are weak for discovery. Try **#SRE #SystemDesign #SoftwareArchitecture #Resilience #IAM**. Keep it to five.\n\n## Next post idea\n**\"I asked 5 vendors: if your login fails, what still works?\"** Make it "
@@ -598,5 +588,15 @@
 "t": "31 Dec 19:28",
 "who": "bot",
 "text": "✅ Scheduled:\n#103 DevOps Day 6 → Fri 01 Jan 13:00"
+},
+{
+"t": "31 Dec 20:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #104 World IT 2026 in 8 numbers\nhttps://www.linkedin.com/feed/update/urn:li:share:7544409563857518592/"
+},
+{
+"t": "31 Dec 20:00",
+"who": "bot",
+"text": "🗑️ #89 World IT 2026 in 8 numbers: naya post lag gaya, purana delete kar diya."
 }
 ]

@@ -8271,7 +8271,7 @@
     {
       "id": 104,
       "renews": 89,
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-31T16:08+05:30",
       "scheduled_date": "2026-12-31",
       "feedback": [],
@@ -8314,7 +8314,9 @@
       ],
       "tg_buttons": 1139,
       "tg_shown": "✅ Approved · Thu 31 Dec 20:00",
-      "scheduled_time": "20:00"
+      "scheduled_time": "20:00",
+      "posted_urn": "urn:li:share:7544409563857518592",
+      "posted_at": "2026-12-31T20:00+05:30"
     },
     {
       "id": 105,

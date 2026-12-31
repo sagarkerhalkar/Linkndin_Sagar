@@ -21,7 +21,10 @@ FACES = [("Editorial", "instrument-serif-latin-400-normal", 400, "normal"), ("Ed
          ("Black", "archivo-black-latin-400-normal", 400, "normal"), ("Tall", "anton-latin-400-normal", 400, "normal"),
          ("Sans", "bricolage-grotesque-latin-600-normal", 600, "normal"), ("Sans", "bricolage-grotesque-latin-800-normal", 800, "normal"),
          ("Mono", "ibm-plex-mono-latin-400-normal", 400, "normal"), ("Mono", "ibm-plex-mono-latin-600-normal", 600, "normal"),
-         ("Text", "source-serif-4-latin-400-normal", 400, "normal"), ("Text", "source-serif-4-latin-600-normal", 600, "normal")]
+         ("Text", "source-serif-4-latin-400-normal", 400, "normal"), ("Text", "source-serif-4-latin-600-normal", 600, "normal"), ("Round", "bagel-fat-one-latin-400-normal", 400, "normal"),
+         ("Poster", "big-shoulders-display-latin-900-normal", 900, "normal"), ("Hand", "caveat-latin-700-normal", 700, "normal"),
+         ("Soft", "fraunces-latin-900-normal", 900, "normal"), ("Pixel", "pixelify-sans-latin-700-normal", 700, "normal"),
+         ("Wide", "syne-latin-800-normal", 800, "normal")]
 
 # every element with data-fit="N" shrinks (never below N px) until its text fits its box
 FIT = """<script>document.fonts.ready.then(()=>{for(const e of document.querySelectorAll('[data-fit]')){

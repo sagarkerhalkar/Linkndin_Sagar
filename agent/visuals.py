@@ -394,6 +394,9 @@ def render_visual(out, v, name, role, photo):
         v = {**v, "questions": [{**q, "question": q.get("question") or q.get("q") or ""} for q in v.get("questions") or []]}
         if len([q for q in v["questions"] if q["question"] and len(q.get("options") or []) >= 2]) < 2:
             raise ValueError("quiz without usable questions")
+    if t == "bespoke":  # drawn for this one post only
+        from . import bespoke
+        return bespoke.render(out, v, name)
     if t == "look":
         from . import premium
         return premium.render(out, v, name)

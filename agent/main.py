@@ -2190,9 +2190,8 @@ def rewrite_requested(cfg, state):
                     d["text"] = "\n".join(lines).rstrip() + "\n\n" + it["hashtags"]
                 if it.get("visual"):
                     d["visual"], d["image_style"] = it["visual"], "leader"
-                    if it["visual"].get("type") == "look":  # a failed drawing must never replace his approved picture
-                        from . import premium
-                        premium.render(ROOT / "data" / "images" / "check.jpg", it["visual"], cfg["name"])
+                    if it["visual"].get("type") in ("look", "bespoke"):  # a failed drawing must never replace his approved picture
+                        visuals.render_visual(ROOT / "data" / "images" / "check.jpg", it["visual"], cfg["name"], NO_TITLE, None)
                         for f in ("check.jpg", "check.gif"):
                             (ROOT / "data" / "images" / f).unlink(missing_ok=True)
                 render(cfg, d, state=state)

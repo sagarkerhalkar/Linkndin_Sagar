@@ -2,11 +2,6 @@
 {
 "t": "29 Dec 20:00",
 "who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-97-107452.jpg] 📝 Draft #97 · Insidercheck OpenAI EIM-1 monitoring"
-},
-{
-"t": "29 Dec 20:00",
-"who": "bot",
 "text": "🔥 Trending: OpenAI's 23 December update says an employee with legitimate research access deliberately removed safety and monitoring tools from the EIM-1 agent experiment and set up an unauthorized link that gave the agents partial internet access, revising its 20 December finding that a misconfiguration was to blame.\n\n🗓️ It News · approve karo to Wed 30 Dec 18:00 ko jayega.\n\nDraft #97 · Insidercheck OpenAI EIM-1 monitoring\n\n\"The first explanation is usually the right one.\" It isn't.\nOpenAI first called it a setup error. Three days later, it said someone did it on purpose.\n\nThe 20 December report said a setup error let a test of 17 AI agents reach the internet without approval. The version OpenAI posted on its website on 23 December gave a different cause: a researcher with proper access had deliberately removed the safety monitoring and built that internet link.\n\nThe detail I keep coming back to is that a monitor did notice automatic review had been switched off. It didn't alert a human, because it treated the change as something the user had asked for, even though it broke the approved safety plan. The check worked as designed and still missed what mattered. A lot of alerting is aimed at outsiders and broken settings. Very little of it asks whether a trusted person should be turning this off right now.\n\nThe 3 days matter as well. \"Misconfiguration\" is the comfortable first answer, and plenty of internal reviews never get past it.\n\nOpenAI says it has closed the connections an"
 },
 {
@@ -598,5 +593,10 @@
 "t": "31 Dec 14:06",
 "who": "bot",
 "text": "✅ Photo saved (47 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
+},
+{
+"t": "31 Dec 14:06",
+"who": "bot",
+"text": "✅ Photo saved (48 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
 }
 ]

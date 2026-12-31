@@ -1,11 +1,6 @@
 [
 {
 "t": "29 Dec 21:07",
-"who": "sagar",
-"text": "[tapped button] approve:78"
-},
-{
-"t": "29 Dec 21:07",
 "who": "bot",
 "text": "✅ Scheduled:\n#78 Morningoff after night fix → Wed 30 Dec 09:00"
 },
@@ -598,5 +593,10 @@
 "t": "31 Dec 15:00",
 "who": "bot",
 "text": "🚀 Posted on LinkedIn: #98 Quietlaunch Abhay homework\nhttps://www.linkedin.com/feed/update/urn:li:share:7544334077055725568/"
+},
+{
+"t": "31 Dec 15:00",
+"who": "bot",
+"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data kisi bhi post me nahi hai, isliye impressions ka koi pakka winner nahi bata sakte. Ab tak ka analysis sirf reactions aur comments par hai. NexTtoppers ki real kahaniyan sabse zyada likes laati hain (#7 ko 12, #53 ko 6, #64 ko 5). Comments tab aate hain jab hook kisi common soch ko seedha galat bolta hai, jaise #61 ka 'That's wrong.' jisko 7 comments mile. Shell scripting series, news recaps aur ek saath dher saare posts ka response sabse kam raha.\n\nAb se zyada: Har week kam se kam ek NexTtoppers post likho jisme real scale ya real incident ho, jaise live class traffic, teachers se seekhe lessons, ya 2.1M views jaisa number. Is topic ka average reaction rate baaki sab se kaafi upar hai.; Comments ke liye contrarian hook use karo: pehle ek popular belief quote karo, phir seedha 'That's wrong' bolo (#61 jaisa). Post ke end me ek specific sawal poochho jiska jawab log apne experience se de sakein, jaise 'Aapke yahan agent credentials kaun own karta hai?'.; 'Maine dono try kiya' wala this-vs-that likho, jisme apna real experiment ho (#17 Helm vs Kustomize ko 4 reactions, #27 mesh vs wired ko 3 comments). Personal test generic comparison se zyada engagement laata hai.; Din me sirf ek post karo, subah 9:00 ke aas-paas. Wahan #53, #64, #61 aur #59 ne achha kiya. Ab se har post ke views note karo, taaki agle analysis me impressions compare ho sakein. Agla test: 3 weeks tak 9am vs 6pm same format ke saath try karo.\nKam: 1"
 }
 ]

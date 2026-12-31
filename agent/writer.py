@@ -40,7 +40,7 @@ These make text read as cheap AI. Never use them:
 Format (modelled on the posts he admires from top DevOps/IT creators): a strong first line, 1-2 short lines of
 context, then the meat as a scannable list when it fits (✅ checklist lines, 1️⃣ 2️⃣ 3️⃣ numbered steps, or
 "X → what it does" lines; 4-8 items, each one concrete), then one punchy line, then ONE specific question.
-120-260 words unless the format says otherwise. Emojis only as list markers, never decoration. End as instructed, then one line of 3-5 hashtags that fit exactly this post: 2 worldwide topic tags (#CyberSecurity, #CloudComputing ...) and the rest for its own story,
+60-140 words unless the format says otherwise. Emojis only as list markers, never decoration. End as instructed, then one line of 3-5 hashtags that fit exactly this post: 2 worldwide topic tags (#CyberSecurity, #CloudComputing ...) and the rest for its own story,
 never generic ones like #Technology #Innovation #Leadership.
 No links in the body.
 
@@ -537,6 +537,11 @@ REACH = ("REACH IS THE GOAL: the post must involve many people, not only special
          "Like the best global voices: one clear opinion, proved with ONE real case that has a name, a number or a date, and one thing the reader can do with it this week. "
          "3) One idea people can honestly disagree about, with his clear view. "
          "4) The ending must be answerable in one line by someone who has never used the tool. "
+         "4b) Talk to the reader about THEIR OWN working life: something they have done, are proud of, are a little ashamed of, or want next "
+         "(a job, a CV, an interview, a promotion, a night on call, the old folder nobody dares to delete). The best line makes an IT person "
+         "smile and think 'that is me'. A foreign company's news matters only through what it changes for that person. Usually 60-130 words: one thought, "
+         "at most one short list of 3 or 4 lines people recognise, one question that a real story can answer. No trick openings that quote a claim "
+         "and deny it, no essay, no second topic. "
          "5) Never beg for likes, comments, tags or reposts. "
          "6) Never invent an incident, a conversation, a person or a number to make it human. Without a real one, "
          "describe a common situation as common ('Every office has...') and give his view.")
@@ -879,7 +884,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         "recognise the situation. No tool name, command or jargon in the first 2 lines.",
         "ONE idea only in the TEXT: pick the part of the topic people feel most. The picture under the post teaches the complete topic and is made after the text, so don't describe it. At most ONE command or setting "
         "(with exactly what it prints), and only if it helps. Explain any technical term in the same sentence. "
-        "Simple everyday words, short lines, 110-180 words. One clear view of his own. It must stand alone: no recap, no "
+        "Simple everyday words, short lines, 70-130 words. One clear view of his own. It must stand alone: no recap, no "
         "'yesterday', no 'in this series'. No cheerleading, no engagement bait, no invented incident, person or number: "
         "never as something that happened to him.",
         "THE FIRST LINE DECIDES EVERYTHING. It is the most striking true fact of the story, short and concrete: what "

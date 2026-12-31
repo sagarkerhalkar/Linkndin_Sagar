@@ -65,7 +65,8 @@ VOICES = [
     ("direct", "direct and opinionated, clear yes/no, no hedging"),
     ("friendly", "friendly conversation, like explaining to a colleague over tea"),
 ]
-LENGTHS = [("short", "60-110 words"), ("medium", "120-190 words"), ("long", "200-280 words")]
+# the DevOps posts that got the most answers for their number of followers had about 60 to 130 words (read on LinkedIn, 31 Dec 2026)
+LENGTHS = [("short", "50-80 words"), ("medium", "80-110 words"), ("long", "110-140 words")]
 
 TOTAL_BLUEPRINTS = len(HOOKS) * len(BODIES) * len(CLOSINGS) * len(VOICES) * len(LENGTHS)
 HIST = Path(__file__).resolve().parent.parent / "data" / "content_history.json"

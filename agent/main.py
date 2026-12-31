@@ -8,6 +8,7 @@ Nothing is ever posted without your approval.
 import contextlib
 import json
 import os
+import re
 from pathlib import Path
 import sys
 import traceback
@@ -473,7 +474,8 @@ def too_similar(data, state):
 
 # His rule since 31 Dec 2026: a new design in every post. 'fresh:<form>' = drawn for that one post by agent/designer.py and never used
 # again; only the form (still, moving, swipe) comes back. LinkedIn shows no picture on a poll.
-SERIES_VISUALS = ["fresh:image", "fresh:moving", "fresh:swipe", "poll", "fresh:image", "fresh:swipe", "fresh:moving"]
+# most days are a complete lesson to swipe or one sheet to save; next_visual keeps two of the same kind apart
+SERIES_VISUALS = ["fresh:swipe", "fresh:image", "fresh:swipe", "fresh:moving", "fresh:swipe", "fresh:image", "poll"]
 POST_VISUALS = ["fresh:moving", "fresh:image", "poll", "fresh:image", "fresh:swipe", "fresh:image"]
 INVOLVING = {"poll", "quiz", "gif", "animated_flow", "animated_timeline", "animated_tree", "story_slides", "numbers",
              "lockscreen", "receipt", "flood", "moving", "swipe"}  # people vote, answer, watch or swipe
@@ -600,6 +602,9 @@ def write_episode(cfg, state, pos, change_request=None, current_text=None, day=N
     """Write a series episode; when he didn't like earlier versions, use a new style and make sure it's different."""
     name, ep, total, topic, prev, nxt = series_episodes(cfg)[pos]
     avoid = episode_versions(state, pos) + ([current_text] if current_text else [])
+    ready = ROOT / "assets" / "series" / f"{re.sub(r'[^a-z0-9]+', '-', name.lower())}-{ep:02d}.json"
+    if ready.exists() and not avoid:  # finished and checked by hand; after a Reject he gets a different one
+        return {**json.loads(ready.read_text(encoding="utf-8")), "series_style": "ready"}
     n = len(writer.SERIES_STYLES)
     styles = state.setdefault("series_style", {})
     style = styles.get(str(pos), pos % n)
@@ -644,6 +649,7 @@ def write_episode(cfg, state, pos, change_request=None, current_text=None, day=N
             name, ep, total, topic, prev, nxt, now_local(cfg).date().isoformat(), change_request=wish, previous=data["text"],
             style_index=state["series_style"][str(pos)], avoid_texts=avoid, visual=vis, **ctx),
             skip={d["id"] for d in state["drafts"] if d.get("series") and spos(d) == pos})
+    data = writer.add_lesson(data, topic, vis, now_local(cfg).date().isoformat(), prev, nxt)
     data["text"] = writer.choose_hashtags(data["text"], recent_tags(state))
     if bp:
         content.record(bp)
@@ -1257,6 +1263,8 @@ def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note=
         data = not_told_before(state, data, lambda wish: writer.write_post(
             topic, recent, approved, now_local(cfg).date().isoformat(), recent_openings=openings, own_idea=topic_hint, visual=vis,
             fmt=fmt, change_request=wish, previous=data["text"]))
+        if vis == "fresh:swipe":  # a document people save needs real content too
+            data = writer.add_lesson(data, data["subject"], vis, now_local(cfg).date().isoformat())
     if not ready:
         data["text"] = writer.choose_hashtags(data["text"], recent_tags(state))
     d = {"id": state["next_id"], "topic": topic["key"], "tag": topic["tag"], "status": "pending",

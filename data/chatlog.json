@@ -1,35 +1,5 @@
 [
 {
-"t": "30 Dec 13:00",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #83 Mutedchat build alerts\nhttps://www.linkedin.com/feed/update/urn:li:share:7543941477333200896/"
-},
-{
-"t": "30 Dec 13:00",
-"who": "bot",
-"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data kisi bhi post me nahi hai, isliye abhi sirf reactions aur comments se andaza laga sakte hain, aur numbers bahut chhote hain (zyada posts pe 1-2 reactions). NextToppers ki real kahaniyan sabse zyada likes laati hain (12, 6, 5), aur jahan aap kisi common belief ko seedha galat bolte ho ('That's wrong', 'patching could leave you worse off'), wahan comments aate hain (7, 3). Shell scripting series, short quote posts aur ek din me 8 posts ek saath daalna kaam nahi kar raha.\n\nAb se zyada: Log impressions for every post 48h after publishing (LinkedIn analytics), because right now we can't rank anything by views, which is your #1 goal. Re-run this analysis once you have 15+ posts with views.; Open with a contrarian claim that names a common belief and rejects it: #61 ('...That's wrong') got 7 comments, #68 ('Patching vCenter... could leave you worse off') and #4 ('ask Who did this?') got 3 each. End these with a direct question about the reader's own setup.; Write 2 NextToppers / real-team posts a week grounded in your own numbers or moments: #7 teachers (12 reactions), #53 Copilot review (6), #64 2.1M views (5). Use a first-person, 'I tried both' angle like #27 Wi-Fi mesh vs wired (3 comments) or #17 Helm vs Kustomize (4 reactions).; Post one post a day, around 09:00 IST, and test that slot against 18:00. The 09:00 posts (#53, #64, #61, #59) did better than the 18:00 ones, which mostly got 1-2 reactions. Keep the 230-3"
-},
-{
-"t": "30 Dec 16:22",
-"who": "bot",
-"text": "📊 #32 \"Patchstream one-cluster doubt\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 32 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
-},
-{
-"t": "30 Dec 17:06",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-98-344673.jpg] 📝 Draft #98 · Quietlaunch Abhay homework"
-},
-{
-"t": "30 Dec 17:06",
-"who": "bot",
-"text": "🗓️ It Leadership · approve karo to Thu 31 Dec 11:00 ko jayega.\n\nDraft #98 · Quietlaunch Abhay homework\n\nNobody claps for the groundsman when the pitch plays true all day.\nNext Toppers' Abhay 2027 launch stream for Class 10 passed 1.7 million views. Almost nobody knows who kept 'play' working.\n\nI'm not going to make up a hero story. What I can describe is the kind of work that sits behind almost every quiet launch and rarely gets mentioned:\n\n1️⃣ Someone watches each video and opens its notes before the class reminder goes out. It's like reading an exam paper once more before it goes to print.\n2️⃣ Someone load tests the app before the evening rush. In plain terms, you send thousands of practice visitors at it ahead of time and see where it slows down. It's a fire drill before the real crowd shows up.\n3️⃣ Someone keeps a second copy of the class PDFs somewhere else, so one broken link doesn't leave a student with nothing.\n4️⃣ Someone stays reachable during the evening live class, even if nothing happens.\n\nMy view is that after a quiet week, you should name that preparation out loud, in the same meeting where a breakage would normally eat the whole agenda. \"Thanks, team\" doesn't do it. \"Thanks for Tuesday's rush drill, the login page never slowed down\" does.\n\nThe usual pushback is that quiet work should be its own reward, and that praising routine tasks makes praise mean less. I don't buy it. People repeat what gets noticed, and if the only thank-you goes to the late-night rescue"
-},
-{
-"t": "30 Dec 17:07",
-"who": "sagar",
-"text": "[tapped button] approve:98"
-},
-{
 "t": "30 Dec 17:07",
 "who": "bot",
 "text": "✅ Scheduled:\n#98 Quietlaunch Abhay homework → Thu 31 Dec 11:00"
@@ -598,5 +568,35 @@
 "t": "31 Dec 18:01",
 "who": "bot",
 "text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data kisi bhi post me nahi hai, isliye impressions par kuch pakka nahi keh sakte. Ye analysis sirf reactions aur comments par hai, aur numbers bahut chhote hain. Sabse zyada reactions NextToppers ki real stories ko mile (teachers wala post 12, Copilot review wala 6, 2.1M views wala 5), aur sabse zyada comments ek seedhe contrarian opinion post ko mile ('Agent access... That's wrong.', 7 comments). Shell scripting series aur news ke number-heavy hooks lagbhag flat rahe. Agle 2-3 hafte har post ke views zaroor note karo, tabhi impressions ke liye sahi rule ban paayega.\n\nAb se zyada: Write 2 posts a week from real NextToppers moments: teachers, live-class traffic, student numbers. Tie each to one tech or leadership lesson. Your top 3 posts by reactions (12, 6 and 5) were all this kind.; Open some posts with a clear contrarian claim, then take a side, for example \"X is plumbing the vendor will sort out. That's wrong.\" or \"The fastest way to make an outage worse is...\". Use the 'changed my mind' or blame-culture angle. These got the most comments (7 and 3).; End every post with one specific question that people can answer from their own experience, for example \"Mesh or wired backhaul, what did you pick and why?\" Networking, on-prem vCenter and devops_culture posts that invited experience got 3 comments each.; Post at 9:00 IST, one post per day, and log impressions within 48 hours. The 9:00 slot gave your best non-launch r"
+},
+{
+"t": "31 Dec 18:12",
+"who": "sagar",
+"text": "[tapped button] approve:104"
+},
+{
+"t": "31 Dec 18:12",
+"who": "bot",
+"text": "✅ Scheduled:\n#104 World IT 2026 in 8 numbers → Thu 31 Dec 20:00"
+},
+{
+"t": "31 Dec 18:13",
+"who": "sagar",
+"text": "[tapped button] approve:105"
+},
+{
+"t": "31 Dec 18:13",
+"who": "bot",
+"text": "✅ Scheduled:\n#105 Undoplan AI on-call rollback → Fri 01 Jan 11:00"
+},
+{
+"t": "31 Dec 18:13",
+"who": "sagar",
+"text": "[tapped button] approve:106"
+},
+{
+"t": "31 Dec 18:13",
+"who": "bot",
+"text": "✅ Scheduled:\n#106 Cleanupgap Citrix vendor breach → Fri 01 Jan 18:00"
 }
 ]

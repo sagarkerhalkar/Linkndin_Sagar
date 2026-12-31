@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569737,
+  "telegram_offset": 83569740,
   "next_id": 107,
   "topic_index": 41,
   "drafts": [
@@ -8285,14 +8285,10 @@
     {
       "id": 104,
       "renews": 89,
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-31T16:08+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-31",
       "feedback": [],
-      "reserved_slot": [
-        "2026-12-31",
-        "20:00"
-      ],
       "image_style": "leader",
       "topic": "special_day",
       "tag": "2026 IN IT: THE BIG MOMENTS",
@@ -8331,15 +8327,16 @@
         1139
       ],
       "tg_buttons": 1139,
-      "tg_shown": "pending"
+      "tg_shown": "✅ Approved · Thu 31 Dec 20:00",
+      "scheduled_time": "20:00"
     },
     {
       "id": 105,
       "topic": "it_leadership_ai",
       "tag": "AI LEADERSHIP",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-31T17:05+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2027-01-01",
       "feedback": [],
       "subject": "Undoplan AI on-call rollback",
       "headline": "At 2 AM, who presses undo?",
@@ -8415,10 +8412,6 @@
         "length": "short"
       },
       "lane": "it_leadership",
-      "reserved_slot": [
-        "2027-01-01",
-        "11:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 680459,
       "theme": "dark",
@@ -8428,15 +8421,16 @@
         1141
       ],
       "tg_buttons": 1141,
-      "tg_shown": "pending"
+      "tg_shown": "✅ Approved · Fri 01 Jan 11:00",
+      "scheduled_time": "11:00"
     },
     {
       "id": 106,
       "topic": "security_infra",
       "tag": "IT SECURITY",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-31T17:19+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2027-01-01",
       "feedback": [],
       "subject": "Cleanupgap Citrix vendor breach",
       "headline": "Their breach. Your cleanup.",
@@ -8537,10 +8531,6 @@
         "length": "medium"
       },
       "lane": "it_news",
-      "reserved_slot": [
-        "2027-01-01",
-        "18:00"
-      ],
       "visual": {
         "type": "look",
         "design": "cover",
@@ -8559,7 +8549,8 @@
         1143
       ],
       "tg_buttons": 1143,
-      "tg_shown": "pending"
+      "tg_shown": "✅ Approved · Fri 01 Jan 18:00",
+      "scheduled_time": "18:00"
     }
   ],
   "last_reminder_date": null,
@@ -8592,7 +8583,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 84,
+      "approved": 87,
       "rejected": 30
     }
   },
@@ -9019,7 +9010,10 @@
     "deleted": 52
   },
   "summary_date": "2026-12-30",
-  "to_learn": [],
+  "to_learn": [
+    "He approved this post (good example of what he likes): Undoplan AI on-call rollback",
+    "He approved this post (good example of what he likes): Cleanupgap Citrix vendor breach"
+  ],
   "renew_plan": [
     {
       "id": 97,

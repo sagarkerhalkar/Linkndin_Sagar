@@ -148,8 +148,9 @@ trend_areas:   # worldwide first; only the nexttoppers area is about India
 special_days_ahead: 1   # drafted the day before, like the series, so Telegram never fills up with future posts
 
 # ---- 3 posts a day: learning series (series_time) + these two lanes, each with its own draft and time ----
-# Test he chose on 31 Dec 2026: one strong post a day for 7 days, then compare the views. Outside these dates it is 3 a day.
-one_post_a_day: {from: "2027-01-02", to: "2027-01-08"}
+# Test he chose on 31 Dec 2026, to compare the views: for 7 days the learning post plus ONE more, in turn: IT news and what to do about it,
+# leadership, Next Toppers (the it_leadership lane takes turns between the last two). Outside these dates it is 3 a day.
+two_posts_a_day: {from: "2027-01-02", to: "2027-01-08", second: [it_news, it_leadership, it_leadership]}
 daily_lanes:
   - key: it_leadership
     time: "09:00"
@@ -157,7 +158,7 @@ daily_lanes:
     topics: [nexttoppers, it_leadership_team, nexttoppers, it_leadership_ai, nexttoppers, it_leadership_ops, nexttoppers, it_leadership_security]   # Next Toppers every other day
   - key: it_news
     time: "18:00"
-    brief: "IT NEWS post. One real piece of IT news from the last few days (with sources) explained simply: first what it means for ordinary teams and customers, then his view. No finance."
+    brief: "IT NEWS post. One real piece of IT news from the last few days (with sources) explained simply: first what is going on and what it means for ordinary teams and customers, then the one thing to do about it now, then his view. No finance."
     topics: [global_it, devops_news, cloud, ai_agents, security_infra, ai_infra, networking, onprem_infra, software_dev, it_hardware]
     trending: true        # picks the day's strongest trending story from these topics; the order above is only the fallback
   - key: sunday_fun

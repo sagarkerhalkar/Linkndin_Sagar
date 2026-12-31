@@ -1,10 +1,5 @@
 [
 {
-"t": "30 Dec 17:10",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-99-939118.jpg] 📝 Draft #99 · Appealgap Gemini encryption refusals"
-},
-{
 "t": "30 Dec 17:11",
 "who": "bot",
 "text": "🔥 Trending: Google DeepMind started adding safeguards to its newest Gemini models, Carbon and Neon, so they cannot be used to break widely used encryption or weaken the maths behind it. Defensive work such as moving to post-quantum cryptography is still allowed, and Google admits the safeguards may sometimes refuse requests they shouldn't.\n\n🗓️ It News · approve karo to Thu 31 Dec 16:00 ko jayega.\n\nDraft #99 · Appealgap Gemini encryption refusals\n\nOn 27 December, Google began rolling out safeguards that make its new Gemini models refuse some encryption requests.\nThe newest models already refuse some encryption requests, with no stated way to appeal.\n\nThe models are Gemini Carbon and Neon. Google DeepMind says they will no longer help break the encryption the whole internet relies on, the kind that protects your banking app. Security reviews, textbook study of how codes get broken, and the move to post-quantum cryptography (new locks built to survive future quantum computers) are all still allowed. Google concedes the guard \"can occasionally result in unnecessary refusals\" but publishes no refusal numbers.\n\nA few thoughts after reading it:\n\n1️⃣ Blocking attacks on encryption everyone shares is fair. I'd make the same call.\n2️⃣ A refusal tells you how the model read your words. It can't tell whether your work is honest, because a student revising for a security exam and an attacker can type the same sentence.\n3️⃣ What bothers me is who decides. One company now draws the line for"
@@ -598,5 +593,10 @@
 "t": "31 Dec 18:28",
 "who": "bot",
 "text": "📊 #76 \"Firsthear Prashant marathon glitch\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 76 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "31 Dec 18:29",
+"who": "bot",
+"text": "📊 #75 \"Gitbasics before after\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 75 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
 }
 ]

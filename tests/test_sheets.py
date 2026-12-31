@@ -21,13 +21,14 @@ class Sheets(unittest.TestCase):
             p.start()
             self.addCleanup(p.stop)
 
-    def test_first_sheet_is_git_and_the_next_is_another_tool(self):
+    def test_first_sheet_is_linux_then_shell_then_python(self):
         with mock.patch.object(writer, "_call", side_effect=RuntimeError("must not write")), mock.patch.object(main, "fresh_content", lambda *a, **k: None):
             d = main.make_lane_draft(self.cfg, self.state, self.lane, "2027-01-02", "09:00")
-        self.assertEqual((d["sheet"], d["lane"], d["reserved_slot"]), ("Git", "cheat_sheet", ["2027-01-02", "09:00"]))
+        self.assertEqual((d["sheet"], d["lane"], d["reserved_slot"]), ("Linux", "cheat_sheet", ["2027-01-02", "09:00"]))
+        self.assertEqual([t.split()[0] for t in self.lane["tools"][:4]], ["Linux", "Shell", "Python", "Git"])
         self.assertIn("#NextToppers", d["text"])
         pages, _ = bespoke.pages_of((ROOT / d["visual"]["file"]).read_text(encoding="utf-8"))
-        self.assertEqual((len(pages), len(re.findall("Mono;letter-spacing", pages[0]))), (1, 20))
+        self.assertEqual((len(pages), len(re.findall("font:700 28px/36px Mono", pages[0]))), (1, 20))
         with mock.patch.object(writer, "_call", side_effect=[json.dumps(SHEET), '{"passes": true}']), mock.patch.object(main, "fresh_content", lambda *a, **k: None):
             d = main.make_lane_draft(self.cfg, self.state, self.lane, "2027-01-06", "09:00")
         self.assertEqual((d["sheet"], d["lesson"], d["lesson_note"]), (self.lane["tools"][1], SHEET["pages"], ""))

@@ -223,6 +223,7 @@ def design(d, kind, recent, today, name, wish="", tries=4):
                 raise
             except Exception as e:
                 note = f"\n\nYour last answer could not be used: {str(e)[:300]}. Correct exactly that."
+                print(f"Design try {n + 1} (#{d['id']}, {kind}): not usable, {str(e)[:300]}")
                 continue
             main = t / "main.png"
             shots[0].save(main)
@@ -242,6 +243,7 @@ def design(d, kind, recent, today, name, wish="", tries=4):
             if near < TOO_CLOSE or same:
                 note = (f"\n\nYour last picture looks too much like an earlier one ({(same or twin)['object']}, {(same or twin)['colours']}). "
                         "Start again with another object, layout and colours.")
+                print(f"Design try {n + 1} (#{d['id']}, {kind}): too close to an earlier picture, {(same or twin)['object']}")
                 continue
             try:
                 check = _ask(f"Look at {', '.join(p.name for p in sorted(t.glob('page-*.png')))} at full size" + (", then at recent.png with his latest pictures" if recent else "") +
@@ -256,6 +258,7 @@ def design(d, kind, recent, today, name, wish="", tries=4):
                 print("Design check:", str(e)[:300])
                 verdict = {"score": 7, "fix": ""}
             score = int(verdict.get("score") or 0)
+            print(f"Design try {n + 1} (#{d['id']}, {kind}): score {score}, {str(verdict.get('fix') or 'nothing to fix')[:300]}")
             if not best or score > best[0]:
                 keep = t / "best"
                 shutil.rmtree(keep, ignore_errors=True)

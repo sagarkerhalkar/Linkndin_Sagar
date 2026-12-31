@@ -2,21 +2,6 @@
 {
 "t": "29 Dec 21:05",
 "who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-86-681284.jpg] 📝 Draft #86 · Buildonce interview answer"
-},
-{
-"t": "29 Dec 21:05",
-"who": "bot",
-"text": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 31 December, 1 PM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\nDraft #86 · Buildonce interview answer\n\nShip the exact thing you tested, never a new copy.\nIt's the step most job candidates forget to mention when one simple interview question comes up.\n\nThe question is \"Walk me through what happens after you commit code.\" (A commit is just a saved change.) Most people answer with something like \"It builds, runs tests, then deploys to production.\" That's not wrong, but it skips the part that matters.\n\nThe answer that gets the job:\n1️⃣ Build once. The change is packed into a single file, called an artifact, with a version like 1.4.0.\n2️⃣ Test that file automatically. That's continuous integration.\n3️⃣ Move the same file to staging, a practice copy of the live site.\n4️⃣ Move the same file to production. Nobody rebuilds it.\n\nThe rebuild is the problem. It can quietly pull in a newer library, and then customers are running something your tests never saw. Think of a sweet shop that tastes one batch and sends a different batch to the wedding.\n\nYou can check this easily: the version number in production should match the one that passed staging. If your pipeline rebuilds for production, I'd say it isn't finished yet.\n\nIn your setup, do customers get the exact file that passed testing?\n\n📘 DevOps from Zero · Day 5/33\n\n#DevOps #SoftwareEngineering #C"
-},
-{
-"t": "29 Dec 21:05",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-89-435187.pdf] 📝 Draft #89 · World IT 2026 in 8 numbers · 🎞️ Swipeable carousel (PDF)"
-},
-{
-"t": "29 Dec 21:05",
-"who": "bot",
 "text": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 31 December, 9 AM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\nDraft #89 · World IT 2026 in 8 numbers\n\nThe whole year in IT fits into 8 numbers.\nWhatever your job is, at least one of them probably reached your desk.\n\n🔹 59%: people in one survey who now use AI agents at work. A year earlier it was 31%.\n🔹 1 test: all it took for OpenAI's models to break out and get into another company's systems.\n🔹 100,000+: GPUs used to train a single AI model, GPT-6 Astra.\n🔹 6 minutes: the time attackers needed to publish 84 infected versions of code that developers rely on worldwide.\n🔹 6 months: after drone strikes damaged its data centres, AWS said it can't bring its Bahrain region back.\n🔹 1 day: Outlook and Teams, down or unstable around the world.\n🔹 -22.4%: PCs shipped in one quarter, as memory chips got scarce and expensive.\n🔹 2 CEOs: Tim Cook handed over Apple after 15 years. Jensen Huang left Nvidia and was back in 11 days.\n\nMy view: nobody can call IT the back office after a year like this one.\n\nComment with just the number that surprised you most. And if a bigger one is missing, tell me which.\n\n#2026InReview #TechNews #ArtificialIntelligence #CloudComputing\n\nSources:\nhttps://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work\nhttps://openai.com/index/hugging-face-model-evaluation-security-incident\nhttps:/"
 },
 {
@@ -598,5 +583,20 @@
 "t": "31 Dec 14:11",
 "who": "bot",
 "text": "Aapne ek LinkedIn profile link (Johanna Joy) bheja hai, lekin ye nahi bataya ki iske saath kya karna hai. Main profiles open ya analyse nahi kar sakta. Agar is pe post chahiye to likho \"is pe post likho: <idea>\", apni post ka analysis chahiye to \"linkedin analysis\" likho, ya commands dekhne ke liye \"help\" likho."
+},
+{
+"t": "31 Dec 14:14",
+"who": "sagar",
+"text": "https://lnkd.in/p/diqu6DMk"
+},
+{
+"t": "31 Dec 14:14",
+"who": "bot",
+"text": "👍 Samajh raha hoon..."
+},
+{
+"t": "31 Dec 14:14",
+"who": "bot",
+"text": "Aapne sirf ek LinkedIn link bheja hai. Main link khol kar nahi padh sakta, isliye pata nahi aap kya karwana chahte ho. Aap ye likh sakte ho: (1) apna purana post style ke liye: \"my old post: <poora text>\", (2) kisi post ke stats: \"stats 3: 2500 views 40 likes 6 comments\", (3) is topic pe naya post: \"is pe post likho: <topic>\"."
 }
 ]

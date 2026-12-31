@@ -722,7 +722,8 @@ def drop_invented_life(data, told=""):
               "ALSO check the facts with web search: open these sources and confirm every name, date, number, cause and "
               "quote in the post and its image: " + (", ".join(data.get("sources") or []) or "(none given: search for each claim)") +
               ". For anything wrong or that no reliable page supports, add a fix with the correct fact, or with a sentence "
-              "that no longer claims it. A claim someone made must be called a claim. Don't touch wording that is correct. "
+              "that no longer claims it. Every number and name in the image must match the text and mean the same thing: fix "
+              "the image too when you fix the text. A claim someone made must be called a claim. Don't touch wording that is correct. "
               "Return an empty list if there is nothing to fix.")
     try:
         fixes = parse_json_obj(_call("You protect a real person from false statements in their name.",
@@ -884,7 +885,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
     ]
     if occasion:
         parts.append(f"IT IS POSTED ON {occasion['name']} ({occasion['date']}), and that matters most today. "
-                     f"{occasion['how']} The words \"{occasion['wish']}\" must be in the first 2 lines, and the image shows the "
+                     f"{occasion['how']} The words \"{occasion['wish']}\" must be in the first 2 lines and nowhere else in the text, and the image shows the "
                      "occasion too. This wins over the first-line rule above.")
     if stories:
         parts.append("Trending worldwide right now. Use one ONLY if it truly fits this topic, otherwise search for a better "

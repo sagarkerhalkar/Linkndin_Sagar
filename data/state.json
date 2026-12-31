@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569741,
+  "telegram_offset": 83569743,
   "next_id": 107,
   "topic_index": 41,
   "drafts": [
@@ -8087,9 +8087,9 @@
       "id": 103,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 6",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-31T10:28+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2027-01-01",
       "feedback": [],
       "subject": "GitHub Actions kitchen film",
       "headline": "Push once. The kitchen cooks.",
@@ -8174,29 +8174,9 @@
         1162
       ],
       "tg_buttons": 1162,
-      "tg_shown": "pending",
+      "tg_shown": "✅ Approved · Fri 01 Jan 13:00",
       "scheduled_time": "13:00",
-      "media": "data/images/post-103-284567.mp4",
-      "reserved_slot": [
-        "2027-01-01",
-        "13:00"
-      ],
-      "approved_version": {
-        "text": "Happy New Year 2027! 🎉\n\nMake this the year a tired person never has to test by hand again.\n\nOne small file can do it. You push your code, and GitHub Actions builds it, tests it and ships it only when the test passes.\n\nThink of a restaurant. Your push is the order. The file is the recipe. A clean kitchen opens, cooks, and closes again.\n\n📌 Inside: a real 22-line file you can run today for free, job or step explained, where to lock your keys, 4 usual mistakes with the fix, and 3 questions to test yourself.\n\nStart tonight with the 10 minutes on page 4. If the wrong word turns your test red, you have understood it.\n\nWhat would you hand to the kitchen first: build, test or release?\n\n📘 DevOps from Zero · Day 6/33\n\n#DevOps #GitHubActions #CICD #NextToppers",
-        "visual": {
-          "type": "bespoke",
-          "kind": "swipe",
-          "family": "swipe",
-          "file": "assets/bespoke/day-06.html",
-          "title": "GitHub Actions in 8 pages",
-          "object": "restaurant kitchen"
-        },
-        "image_style": "leader",
-        "scheduled_date": "2027-01-01",
-        "scheduled_time": "13:00",
-        "image": "data/images/approved-post-103-284567.jpg",
-        "media": "data/images/approved-post-103-284567.pdf"
-      }
+      "media": "data/images/post-103-284567.mp4"
     },
     {
       "id": 104,
@@ -8339,9 +8319,9 @@
       "id": 106,
       "topic": "security_infra",
       "tag": "IT SECURITY",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-31T17:19+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2027-01-01",
       "feedback": [],
       "subject": "Cleanupgap Citrix vendor breach",
       "headline": "Their break-in. Your locks.",
@@ -8419,29 +8399,8 @@
         1164
       ],
       "tg_buttons": 1164,
-      "tg_shown": "pending",
-      "scheduled_time": "18:00",
-      "reserved_slot": [
-        "2027-01-01",
-        "18:00"
-      ],
-      "approved_version": {
-        "text": "Citrix says it is treating every stored password and key for affected customers of its phone-management cloud as exposed, and those customers have to change them themselves.\nAttackers got into customer databases and backups, and Citrix advises all customers of that cloud to do the cleanup, not just the ones it notified.\n\nThe break-in was on 24 December, through a flaw that was already being exploited in November. Citrix disclosed it on 28 December. On its side, it removed the vulnerable component, rebuilt on new servers and changed its own keys. The customers' list is longer:\n\n1️⃣ The passwords the service used to read their staff directory\n2️⃣ The Apple certificate that lets them manage company iPhones (renew it with the same Apple ID, or phones may have to be set up again)\n3️⃣ Wi-Fi and VPN passwords pushed to every phone\n4️⃣ Access tokens for app purchases and device setup\n\n\"Managed\" means the vendor patches its own software. Your secrets are still your job. If I were running this, every vendor that holds our logins would sit on one page, showing what it holds, who changes it and how long that takes. I'd start with the phone-management vendor, since Citrix's cloud customers are now building exactly that list under pressure.\n\n📌 A one-page register of the secrets a phone-management vendor holds, who must replace each one and how long that takes, plus a practice certificate check.\n\n#CyberSecurity #Citrix #DataBreach #NextToppers",
-        "visual": {
-          "type": "look",
-          "design": "cover",
-          "label": "Data Breach",
-          "date": "28 Dec 2026",
-          "headline": "Your secrets\nare still\nyour job",
-          "line": "Citrix treats every stored password and key as exposed; customers must change them.",
-          "family": "cover"
-        },
-        "image_style": "leader",
-        "scheduled_date": "2027-01-01",
-        "scheduled_time": "18:00",
-        "image": "data/images/approved-post-106-309473.jpg",
-        "media": null
-      }
+      "tg_shown": "✅ Approved · Fri 01 Jan 18:00",
+      "scheduled_time": "18:00"
     }
   ],
   "last_reminder_date": null,
@@ -8474,8 +8433,12 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 88,
+      "approved": 89,
       "rejected": 30
+    },
+    "assets/photos/photo-048.jpg": {
+      "approved": 1,
+      "rejected": 0
     }
   },
   "next_photo": 56,
@@ -8901,7 +8864,9 @@
     "deleted": 52
   },
   "summary_date": "2026-12-31",
-  "to_learn": [],
+  "to_learn": [
+    "He approved this post (good example of what he likes): Cleanupgap Citrix vendor breach"
+  ],
   "renew_plan": [
     {
       "id": 97,

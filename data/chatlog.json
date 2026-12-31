@@ -1,25 +1,5 @@
 [
 {
-"t": "31 Dec 09:05",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-101-591884.pdf] 📝 Draft #101 · Titleleak AI reviewer key · 🎞️ Swipeable carousel (PDF)"
-},
-{
-"t": "31 Dec 09:05",
-"who": "bot",
-"text": "🎓 Learning series: DevOps from Zero, Day 6/33 · approve karo to Fri 01 Jan 13:00 ko jayega\n\nDraft #101 · Titleleak AI reviewer key\n\nHappy New Year 2027! 🎉\nPasting a password into the wrong window is an easy mistake to make.\nLast April, an AI code reviewer did it in public, just because a stranger's one-line note told it to.\n\nHappy New Year, by the way. It was only a researcher's test, but it's the first thing I'd fix in the first week of 2027.\n\nAonan Guan and a team from Johns Hopkins named the trick \"Comment and Control\", Techzine reported on 16 April. Google's Gemini helper and GitHub's Copilot fell for it too.\n\nThe reviewer ran inside GitHub Actions, which checks code automatically. It kicked off whenever anyone opened a pull request (a proposed change), strangers included. The job's secrets, its saved passwords, sat right there with it.\n\nThe AI is the new part. A traditional pipeline step runs fixed commands. An AI step reads text and acts on it, so a PR title can turn into an instruction. Picture a cashier who does whatever a customer's note says.\n\nThe old part hasn't moved: a job can leak anything it can see. Copilot's leak even slipped past GitHub's secret scanner, because the keys were scrambled before they went out.\n\nMy week-one suggestion: keep the AI key out of any job that a stranger's pull request or comment can start. If a model reads text from people you don't know, it shouldn't hold a key it could be talked into posting.\n\nOpen your workflow files today. Can a "
-},
-{
-"t": "31 Dec 09:06",
-"who": "bot",
-"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data kisi bhi post pe nahi hai, isliye impressions pe abhi kuch pakka nahi keh sakte; sirf reactions aur comments se pattern dikh raha hai, aur numbers kaafi chhote hain. Sabse zyada reactions NextToppers ki real kahaniyon ko mile (teachers wala 12, Copilot wala 6, 2.1M views wala 5). Comments un posts pe aaye jahan aapne kisi common belief ko seedha galat bola, jaise agent access (7), blameless outage (3), mesh vs wired Wi-Fi (3) aur vCenter patching (3); news recaps aur Linux series pe almost kuch nahi aaya.\n\nAb se zyada: Start logging impressions for every post 24h and 7 days after publishing; without views you cannot optimise for your #1 goal, so make this non-negotiable for the next 10 posts.; Write more first-person NextToppers stories with one human moment or one hard number (teacher lesson, 2.1M views in 21 days, Copilot changing 10 to 5). These are your only posts above 4 reactions. Test 1 per week, around 09:00 IST.; Open with a contrarian line that challenges a belief your audience holds, like \"Agent access is plumbing the vendor will sort out. That's wrong.\" or \"Patching vCenter before the freeze could leave you worse off.\" End with a direct either/or question. This pattern produced every post with 3+ comments.; Run a clean A/B test over the next 4 weeks. Post one per day at 09:00 vs 18:00 IST, and use 3-5 specific hashtags vs your current 8-12 mixed set. Compare views and comments.\nKam: Stop batch-postin"
-},
-{
-"t": "31 Dec 09:29",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-101-496655.jpg] 📝 Draft #101 · Keycheck AI reads orders"
-},
-{
 "t": "31 Dec 09:29",
 "who": "bot",
 "text": "✏️ Day 6 ka behtar version (ek technical galti theek ki, naya design). Purana wala ab nahi hai. Pasand aaye to Approve dabao, 1 January 1 PM ko jayega.\n\nDraft #101 · Keycheck AI reads orders\n\nHappy New Year 2027! 🎉\nIn 2026, plain text was enough to make three AI helpers hand over their passwords.\n\nIt was a researcher's test, not a real attack. But the setup is common, so it's worth checking in the first week of the year.\n\nMany teams let an AI read the code changes people propose on GitHub. (A proposed change is called a pull request.) Security researcher Aonan Guan and a team from Johns Hopkins hid orders inside ordinary text, such as a title or a comment. The AI took the text as an instruction and sent out its own keys, in a comment or a commit.\n\nIt worked on AI tools from Anthropic, Google and GitHub.\n\nThink of a cashier who does whatever is written on the customer's note.\n\nNormal automation runs fixed commands. An AI step reads first, then acts. So my rule for 2027 is short:\n\n🔑 If an AI reads text from people you don't know, don't let it hold a key you can't afford to lose.\n\nA good first job for the year: open your automation, find every AI step, and look at which keys it can see. Remove each one it doesn't need.\n\nDo you know which keys your AI tools can see today? Yes, no, or \"now I'm worried\"?\n\n📘 DevOps from Zero · Day 6/33\n\n#CyberSecurity #DevOps #PromptInjection #GitHubActions #AIAgents\n\nSources:\nhttps://www.techzine.com/news/security/140524/ai-agents-on-github-leak-ap"
@@ -598,5 +578,25 @@
 "t": "31 Dec 21:48",
 "who": "bot",
 "text": "🔁 #106 ka sahi version: naya design, chhota text, facts dobara check kiye. Pehle wala card ignore karo. Approve karo to 1 Jan, 6 PM ko jayega. Jawab nahi diya to jo version aapne pehle approve kiya tha, wahi jayega. Reject karo to naya draft aayega.\n\nDraft #106 · Cleanupgap Citrix vendor breach\n\nCitrix was broken into. Its customers have to change the locks.\n\nOn 24 December an attacker copied customer data from Citrix Endpoint Management, the cloud service companies use to manage staff phones.\n\nCitrix has rebuilt the service and changed its own keys. The keys customers stored there are theirs to replace. Citrix asks every customer of that cloud to do it, even those it hasn't contacted:\n\n1️⃣ Directory and Entra ID logins\n2️⃣ API keys and Apple tokens\n3️⃣ The Apple push certificate (renew it with the same Apple ID, or phones must be enrolled again)\n4️⃣ Wi-Fi and VPN passwords sent to phones\n\n\"Managed\" means they run the software. It doesn't mean they change your keys.\n\nWorth an hour this week, whatever you use: list every vendor that holds a key of yours, and who would change it.\n\nHow many vendors would be on your list?\n\n#CyberSecurity #Citrix #DataBreach #NextToppers\n\nSources:\nhttps://support.citrix.com/external/article/CTX697472\nhttps://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html\nhttps://labs.cloudsecurityalliance.org/research/csa-research-note-citrix-cem-cloud-breach-mdm-credential-rot/\n\n🚀 Viral tip: Pehle comment me The Hacker News wala source link"
+},
+{
+"t": "31 Dec 23:04",
+"who": "sagar",
+"text": "[tapped button] approve:103"
+},
+{
+"t": "31 Dec 23:04",
+"who": "bot",
+"text": "✅ Scheduled:\n#103 DevOps Day 6 → Fri 01 Jan 13:00"
+},
+{
+"t": "31 Dec 23:05",
+"who": "sagar",
+"text": "[tapped button] approve:106"
+},
+{
+"t": "31 Dec 23:05",
+"who": "bot",
+"text": "✅ Scheduled:\n#106 Cleanupgap Citrix vendor breach → Fri 01 Jan 18:00"
 }
 ]

@@ -8075,12 +8075,6 @@
       "photo": "assets/photos/photo-002.jpg",
       "theme": "light",
       "image": "data/images/post-101-496655.jpg",
-      "tg_cards": [
-        1028,
-        1029
-      ],
-      "tg_buttons": 1029,
-      "tg_shown": "rejected",
       "old_texts": [
         "Happy New Year 2027! 🎉\nPasting a password into the wrong window is an easy mistake to make.\nLast April, an AI code reviewer did it in public, just because a stranger's one-line note told it to.\n\nHappy New Year, by the way. It was only a researcher's test, but it's the first thing I'd fix in the first week of 2027.\n\nAonan Guan and a team from Johns Hopkins named the trick \"Comment and Control\", Techzine reported on 16 April. Google's Gemini helper and GitHub's Copilot fell for it too.\n\nThe reviewer ran inside GitHub Actions, which checks code automatically. It kicked off whenever anyone opened a pull request (a proposed change), strangers included. The job's secrets, its saved passwords, sat right there with it.\n\nThe AI is the new part. A traditional pipeline step runs fixed commands. An AI step reads text and acts on it, so a PR title can turn into an instruction. Picture a cashier who does whatever a customer's note says.\n\nThe old part hasn't moved: a job can leak anything it can see. Copilot's leak even slipped past GitHub's secret scanner, because the keys were scrambled before they went out.\n\nMy week-one suggestion: keep the AI key out of any job that a stranger's pull request or comment can start. If a model reads text from people you don't know, it shouldn't hold a key it could be talked into posting.\n\nOpen your workflow files today. Can a stranger's pull request trigger an AI step in any of them?\n\n📘 DevOps from Zero · Day 6/33\n\n#CyberSecurity #DevOps #PromptInjection #GitHubActions #GitHubCopilot"
       ],

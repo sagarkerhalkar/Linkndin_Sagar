@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569695,
+  "telegram_offset": 83569696,
   "next_id": 102,
   "topic_index": 41,
   "drafts": [
@@ -7939,9 +7939,9 @@
       "id": 100,
       "topic": "special_day",
       "tag": "NEW YEAR 2027",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-31T09:00+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2027-01-01",
       "feedback": [],
       "subject": "Promises IT people break",
       "headline": "Which IT promise breaks first?",
@@ -7977,10 +7977,6 @@
       },
       "lane": "special_day",
       "special": "2027-01-01:16:00",
-      "reserved_slot": [
-        "2027-01-01",
-        "16:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 6679,
       "theme": "light",
@@ -7990,7 +7986,8 @@
         1024
       ],
       "tg_buttons": 1024,
-      "tg_shown": "pending"
+      "tg_shown": "✅ Approved · Fri 01 Jan 16:00",
+      "scheduled_time": "16:00"
     },
     {
       "id": 101,
@@ -8120,7 +8117,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 78,
+      "approved": 79,
       "rejected": 28
     }
   },

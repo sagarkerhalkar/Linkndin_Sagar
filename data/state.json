@@ -6660,7 +6660,7 @@
       "id": 89,
       "topic": "special_day",
       "tag": "2026 IN IT: THE BIG MOMENTS",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-29T18:58+05:30",
       "scheduled_date": "2026-12-31",
       "feedback": [],
@@ -6846,7 +6846,9 @@
       "tg_buttons": 993,
       "tg_shown": "✅ Approved · Thu 31 Dec 09:00",
       "scheduled_time": "09:00",
-      "media": "data/images/post-89-435187.pdf"
+      "media": "data/images/post-89-435187.pdf",
+      "posted_urn": "urn:li:ugcPost:7544243482241081344",
+      "posted_at": "2026-12-31T09:00+05:30"
     },
     {
       "id": 90,

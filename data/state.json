@@ -8533,35 +8533,35 @@
   },
   "visual_index_post": 32,
   "strategy": {
-    "summary": "Views ka data kisi bhi post pe nahi hai, isliye impressions pe abhi kuch pakka nahi keh sakte; sirf reactions aur comments se pattern dikh raha hai, aur numbers kaafi chhote hain. Sabse zyada reactions NextToppers ki real kahaniyon ko mile (teachers wala 12, Copilot wala 6, 2.1M views wala 5). Comments un posts pe aaye jahan aapne kisi common belief ko seedha galat bola, jaise agent access (7), blameless outage (3), mesh vs wired Wi-Fi (3) aur vCenter patching (3); news recaps aur Linux series pe almost kuch nahi aaya.",
+    "summary": "Views ka data kisi bhi post pe nahi hai, isliye yeh analysis sirf reactions aur comments pe hai, aur numbers kaafi chhote hain (zyada posts pe 1-3 reactions). Sabse strong signal NextToppers ki real kahaaniyaan hain (12, 6 aur 5 reactions) aur bold 'yeh galat hai' wale contrarian posts (7 comments). Generic news, Linux series aur 8 generic hashtags se kuch khaas fayda nahi dikh raha. Ab se har post ke impressions note karo, warna sabse important metric pe kuch decide nahi ho payega.",
     "do_more": [
-      "Start logging impressions for every post 24h and 7 days after publishing; without views you cannot optimise for your #1 goal, so make this non-negotiable for the next 10 posts.",
-      "Write more first-person NextToppers stories with one human moment or one hard number (teacher lesson, 2.1M views in 21 days, Copilot changing 10 to 5). These are your only posts above 4 reactions. Test 1 per week, around 09:00 IST.",
-      "Open with a contrarian line that challenges a belief your audience holds, like \"Agent access is plumbing the vendor will sort out. That's wrong.\" or \"Patching vCenter before the freeze could leave you worse off.\" End with a direct either/or question. This pattern produced every post with 3+ comments.",
-      "Run a clean A/B test over the next 4 weeks. Post one per day at 09:00 vs 18:00 IST, and use 3-5 specific hashtags vs your current 8-12 mixed set. Compare views and comments."
+      "Make roughly 1 in 3 posts a NextToppers story with real numbers or real people (teachers, live classes, traffic spikes). Examples: #7 teachers got 12 reactions, #53 Copilot got 6, #64 '2.1M views in 21 days' got 5. Their average is about 4.5 reactions against about 1.5 for everything else.",
+      "Open with a contrarian line that says a common belief is wrong, then end with a direct question. #61 ('That's wrong.', 7 comments), #68 ('could leave you worse off', 3 comments) and #4 ('Who did this?', 3 comments) drew almost all of the comments.",
+      "Post one piece at about 9:00 AM IST and leave at least 24 hours before the next. The 9 AM slot carried #53, #64, #59 and #61. Test it for 3 weeks against an 18:00 slot using the same kind of content, and record impressions for every post.",
+      "Use first-hand 'I tried both' comparisons from your own setup. #27 (mesh vs wired, 3 comments) and #17 (Helm vs Kustomize, 4 reactions) beat posts that only reported news."
     ],
     "do_less": [
-      "Stop batch-posting. On 12 Dec, 8 posts went out within about 1 hour, and they compete with each other and with your network's feed. Keep at least 20 hours between posts.",
-      "Cut generic filler hashtags (#Technology #Innovation #Leadership #AI) and broken ones like \"#!/usr/bin/env\" and \"#!/bin/bash\". Your best post (#7) used 5 relevant tags.",
-      "Reduce third-party news recaps that open with someone else's stat (Sygnia, Hive Pro, Azure latency, K8s 1.38 changelog). They mostly got 1-2 reactions and 0 comments. If you cover news, lead with your own decision or opinion.",
-      "Pause or rework the daily Linux/DevOps tutorial series. Most days got 1-2 reactions and 0 comments. If you continue, post it 2x/week max and end each day with a question or challenge."
+      "Don't publish many posts in the same hour. On 12 Dec, 7 posts went out between 18:07 and 18:08 and most got 1-3 reactions, so they probably competed with each other for reach.",
+      "Cut back on rewritten news and vendor updates with no personal angle. K8s 1.38, the E2E B200 cluster, Azure latency and the Sygnia/Reuters post all got 1-2 reactions and 0 comments.",
+      "Don't post a long daily series as standalone posts. Linux Day 1-10 averaged about 1.5 reactions, and only Day 9 got comments. Fold the series into one carousel, or end each part with a question for readers.",
+      "Drop generic hashtags (#Technology #Innovation #Leadership #AI) and fix the broken ones (#!/bin/bash, #!/usr/bin/env). Use 3-5 niche tags. Posts with 3-5 tags did no worse than those with 8-12."
     ],
     "best_topics": [
       "nexttoppers",
       "it_leadership_ai",
-      "networking",
-      "onprem_infra"
+      "onprem_infra",
+      "networking"
     ],
     "best_formats": [
       "changed my mind",
       "new thing + how I'd use it",
-      "this vs that",
-      "prediction"
+      "prediction",
+      "this vs that"
     ]
   },
   "strategy_sig": [
     44,
-    1413
+    1417
   ],
   "trends": {
     "date": "2026-12-31",

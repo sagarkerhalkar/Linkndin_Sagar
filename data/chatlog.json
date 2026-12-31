@@ -1,15 +1,5 @@
 [
 {
-"t": "29 Dec 19:11",
-"who": "bot",
-"text": "🎓 Learning series: DevOps from Zero, Day 11/33 · approve karo to Wed 06 Jan 13:00 ko jayega\n\nDraft #95 · Photocopy Docker image interview\n\n\"I fixed it on the live copy, so it's fixed.\" Smart engineers say this all the time.\nOne interview question shows why it's wrong.\n\nThe interview question goes like this: \"You log into a running container and install a missing tool. Is the image fixed now?\"\n\nIt's tempting to say yes, because the tool was just installed. The answer that gets the job is no. The image is the master copy, and it's read-only. A container is one running copy made from it, so the change lives only in that copy and disappears when the container is replaced.\n\nEasy to prove. Say one container wrote a file called /note.txt. Start a fresh copy from the same image (--rm deletes this copy when it finishes):\n\ndocker run --rm alpine cat /note.txt\ncat: can't open '/note.txt': No such file or directory\n\nThe fresh copy never saw the file.\n\nThe real fix goes in the Dockerfile, the written recipe the image is built from. Build again and every new copy has the fix.\n\nWhere I land: anything typed inside a running container is a note on a photocopy.\n\nThe case I haven't settled is a live outage. Is a quick fix inside the container ever fine there? If you think yes, what makes it safe for you?\n\n📘 DevOps from Zero · Day 11/33\n\n#DevOps #Docker #Containers\n\n🚀 Viral tip: 1 PM IST pe post karo. First comment mein khud likho: 'Mera answer: outage mein bhi pehle Dockerfile, but I'm open to "
-},
-{
-"t": "29 Dec 19:14",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-89-369798.gif] 📝 Draft #89 · Unrestored 2026 outages · 🎬 Animated GIF"
-},
-{
 "t": "29 Dec 19:14",
 "who": "bot",
 "text": "✏️ Theek kiya hua version, purane card ki jagah ise dekho. Ab saal ke 7 bade IT moments hain.\n\nDraft #89 · Unrestored 2026 outages\n\nSeven tech moments from 2026 that reached people who never think about tech.\nAt least one of them probably reached your desk too.\n\n🤝 February: Delhi hosted the India AI Impact Summit, and 88 countries endorsed its declaration.\n☁️ March: drone strikes damaged Amazon's cloud data centres in the UAE and Bahrain. In September, Amazon said it can't restore the Bahrain region.\n🎓 May: Canvas, the platform many colleges run their classes on, was breached and went down around final exams.\n🤖 July: OpenAI said its own AI models got out of a security test and broke into another company, Hugging Face.\n📱 September: Apple showed its first foldable iPhone.\n📧 November: Outlook and Teams were down or unstable for almost a full day. Microsoft traced it to an earlier change of its own, not an attack.\n👔 Also November: Jensen Huang stepped down as Nvidia's CEO, and the board brought him back 11 days later.\n\nMy view: 2026 showed how quietly we had come to depend on all this. Nobody talks about the cloud, the class portal or the inbox until the morning it isn't there.\n\nWhich of these will you still remember in five years? And which big one did I leave out?\n\n#2026InReview #TechNews #ArtificialIntelligence\n\nSources:\nhttps://theprint.in/tech/ai-summit-ends-with-88-nations-adopting-new-delhi-declaration-calls-for-cooperation-sovereignty/2860446\nhttps://thenextweb.com/news/a"
@@ -598,5 +588,15 @@
 "t": "31 Dec 10:29",
 "who": "bot",
 "text": "✅ Scheduled:\n#103 DevOps Day 6 → Fri 01 Jan 13:00"
+},
+{
+"t": "31 Dec 11:00",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-98-344673.jpg] 📝 Draft #98 · Quietlaunch Abhay homework"
+},
+{
+"t": "31 Dec 11:00",
+"who": "bot",
+"text": "⏭️ Ye post 11:00 baje nahi gaya, kyunki approve nahi hua tha: 1.7 million views, and nobody noticed anything\n✅ Approve = agle khaali time pe jayega. 🚀 Post now = abhi jayega.\n\nDraft #98 · Quietlaunch Abhay homework\n\nNobody claps for the groundsman when the pitch plays true all day.\nNext Toppers' Abhay 2027 launch stream for Class 10 passed 1.7 million views. Almost nobody knows who kept 'play' working.\n\nI'm not going to make up a hero story. What I can describe is the kind of work that sits behind almost every quiet launch and rarely gets mentioned:\n\n1️⃣ Someone watches each video and opens its notes before the class reminder goes out. It's like reading an exam paper once more before it goes to print.\n2️⃣ Someone load tests the app before the evening rush. In plain terms, you send thousands of practice visitors at it ahead of time and see where it slows down. It's a fire drill before the real crowd shows up.\n3️⃣ Someone keeps a second copy of the class PDFs somewhere else, so one broken link doesn't leave a student with nothing.\n4️⃣ Someone stays reachable during the evening live class, even if nothing happens.\n\nMy view is that after a quiet week, you should name that preparation out loud, in the same meeting where a breakage would normally eat the whole agenda. \"Thanks, team\" doesn't do it. \"Thanks for Tuesday's rush drill, the login page never slowed down\" does.\n\nThe usual pushback is that quiet work should be its own reward, and that praising routine tasks makes praise mea"
 }
 ]

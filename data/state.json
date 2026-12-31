@@ -7833,17 +7833,18 @@
       "theme": "light",
       "image": "data/images/post-98-344673.jpg",
       "tg_cards": [
-        1032,
-        1033
+        1042,
+        1043
       ],
-      "tg_buttons": 1033,
+      "tg_buttons": 1043,
       "tg_shown": "pending",
       "scheduled_time": "11:00",
       "reserved_slot": [
         "2026-12-31",
         "11:00"
       ],
-      "warned": "2026-12-31T11:00"
+      "warned": "2026-12-31T11:00",
+      "skip_told": "2026-12-31T11:00"
     },
     {
       "id": 99,

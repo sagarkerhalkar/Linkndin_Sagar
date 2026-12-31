@@ -334,23 +334,13 @@
 "thumb": "xLrcsafJ49n80sbnzIR31YJx1YJxyZedwK7Lr6HAua/QwrTT0IFX42Uy3Fwsxnlr4rC635WP5dPxybva+Wcq/Wgp/Wgp1X9r2M7x08nr2c/xxrjXzY9u2Gs921wsy3tr0cfpyL7hzMLlxbfW+mgq/Wgp/Wgp1X9rx73gurDSv7XXxLbVx3VR4W492lws1X5r1MfbzKmc3s/dybva/Wkq/Wgp/Wgp1X9r48GEpGxO4rxyybva1XFF4Gc13FwszXtrv7PCYUxKsqayybva8XU9+W0x/2or1n9rSD9cTENgPzVUNyxKRiUwTy0wTy0wRCw6"
 },
 {
-"id": "sheet-git",
-"object": "command sheet with four places in a row",
-"layout": "title and small photo on top, four dark boxes with arrows, two columns of white cards",
-"photo": "photo-026: small rounded square top right",
-"type": "Tall + Sans + Mono",
-"colours": "mint, dark green, white, pink",
-"inspired_by": "",
-"thumb": "g7KZhrWce6iQaZV/ZZB7aZR+raePt7ibm82xkcGnlcarlMSqk8Opmcqvk5B6kZN8hrCaf5+PhqGTgJ2OepiJiKOVfp6Oi7Oex9/T6Ovq9vf38PXyx9fQ4ebk9fb24PLoxt7R0NrW2eLe2OTd09zY3+Ti9fb24PHnwt3P3ubi8fPy9Pj1zsHF19HT5dzf1uHZzuLX5ejn7vDv8/f01sjN3MnQ4s7W4eDdvdrL3ubi5u3p4uzm18nO4MzU5tHa3t3bzuHX3OHf6u3s6/HuzsfI2cvQ2s3R1dvVtt3HuNnHx+jVy+3aqNu+n9K2ptm8sebI"
-},
-{
 "id": "sheet-linux",
-"object": "folder tree over five command bands",
-"layout": "tree drawing and small photo on top, five full-width white bands with a coloured vertical label",
+"object": "big number 60 over a folder tree",
+"layout": "huge title, framed photo at the right, tree drawing across, five coloured labels; command pages by task",
 "photo": "photo-029: small frame at the right of the tree",
 "type": "Poster + Sans + Mono",
 "colours": "dark violet, yellow, white, five label colours",
 "inspired_by": "",
-"thumb": "YU6DcF+OZFKFbVyMcWCPcF+OeGmVYE2BWz5DQyhNRitLRytLRClMMxlTgmmEim+DmImdu7PJx8DSt6/Gta3FxL3Qoo+ValNjpoxb4d/n8vD0////7evw7Ovv8vH0wLjNco6X29fi4+Do7uzx5eHp39rk7uzys6rDiIen2NPf5uPr7+3z59ji5dPe7ebss6rDnXim19Pe2NTf6+nv4d7n3Njj6OXss6rDgoi45ePq6Obs+vn77Orv7+3x8/L0wLjNnoKN39zl5eLq6eft4+Do4Nzm6ujus6rDe1t2lIeqmYulppmqmIqjjoGln5SzgXKb"
+"thumb": "c2ORdWWSYE6CZVOFYU6CPCVlKhFXKhFXZlSGa1qKaliJdmaTf3CaRzFuPyloKhFXf3CasajBmIytrKO+rKK9rqW/s6rDMBhcSS1KVDdGVjlFTDBJLxVVsJydwKalm4aRTTFJRSlMQyhNQidNMxlTuKKgkXJrlH+IPidnQStpRC5rPCVlMxxegnJwb1REXEpRZkg/OyFQOB5ROyFQOyFQRyxPSS5KNRtTnZCuxr/PqqC8u7LGtazBoZa1x8DPmo6vRVuBhV6Sjl2Ta2WfaG2nhV5sgG9rY2BlMxxeNR1gKhFXLhZaNh5gLhZaKhFXMhpe"
 }
 ]

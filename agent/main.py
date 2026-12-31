@@ -274,6 +274,18 @@ def fresh_design(cfg, d, state, wish="", again=False):
                   key=slot_key, reverse=True)[:8]
     from . import designer
     d.pop("design_note", None)
+    if d.get("sheet_pages"):  # a command sheet: Claude draws the cover, the command pages are set by code
+        from . import sheets
+        try:
+            drawn = designer.design(d, "image", [ROOT / x["image"] for x in near], now_local(cfg).date().isoformat(), cfg["name"], wish)
+        except Exception:
+            traceback.print_exc()
+            if again:
+                raise
+            drawn = None
+            d["design_note"] = "⚠️ Naya cover nahi ban paya, commands ke pages poore hain. Naya cover chahiye to Change photo dabao.\n\n"
+        d["visual"] = sheets.finish(d, drawn, cfg["name"])
+        return
     for form in dict.fromkeys((kind, "image")):  # no 8 pages? then one new picture, before any of the older designs
         try:
             d["visual"] = designer.design(d, form, [ROOT / x["image"] for x in near], now_local(cfg).date().isoformat(), cfg["name"], wish)
@@ -1236,7 +1248,7 @@ def sheet_data(cfg, state, tool, change_request=None, previous=None):
         return json.loads(ready.read_text(encoding="utf-8"))
     if not change_request and mine and mine[-1]["status"] == "rejected":
         change_request, previous = mine[-1].get("reject_reason") or "he does not like it: another idea, another order, another text", mine[-1]["text"]
-    before = [x["text"] + "\n" + json.dumps(x.get("lesson") or "", ensure_ascii=False) for x in mine if x["status"] in ("posted", "approved")]
+    before = [x["text"] + "\n" + json.dumps(x.get("sheet_pages") or "", ensure_ascii=False) for x in mine if x["status"] in ("posted", "approved")]
     return writer.checked_sheet(tool, now_local(cfg).date().isoformat(), before[-3:], change_request, previous)
 
 
@@ -1357,7 +1369,7 @@ def change_draft(cfg, state, d, instructions, new_format=False, quiet=False):
     openings = [x["text"].splitlines()[0][:140] for x in state["drafts"][-15:] if x.get("text") and x is not d]
     if d.get("sheet"):  # still a sheet on the same tool
         fmt, vis, new_format = None, "fresh:image", False
-        data = sheet_data(cfg, state, d["sheet"], instructions, d["text"] + "\n" + json.dumps(d.get("lesson") or "", ensure_ascii=False))
+        data = sheet_data(cfg, state, d["sheet"], instructions, d["text"] + "\n" + json.dumps(d.get("sheet_pages") or "", ensure_ascii=False))
     else:
         data = writer.write_post(topic, recent, [], now_local(cfg).date().isoformat(),
                                  change_request=instructions, previous=d["text"], fmt=fmt,

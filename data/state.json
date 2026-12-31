@@ -8087,11 +8087,11 @@
       "id": 103,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 6",
-      "status": "approved",
+      "status": "pending",
       "created": "2026-12-31T10:28+05:30",
-      "scheduled_date": "2027-01-01",
+      "scheduled_date": null,
       "feedback": [],
-      "subject": "GitHub Actions kitchen lesson",
+      "subject": "GitHub Actions kitchen film",
       "headline": "Push once. The kitchen cooks.",
       "subline": "Make a person click Approve before any automated job can use your real keys",
       "statement": "The robot did nothing wrong. It ran the code it was handed, and that code could read every key in the job.",
@@ -8134,15 +8134,15 @@
       ],
       "visual": {
         "type": "bespoke",
-        "kind": "swipe",
-        "family": "swipe",
-        "file": "assets/bespoke/day-06.html",
-        "title": "GitHub Actions in 8 pages",
-        "object": "restaurant kitchen"
+        "kind": "moving",
+        "family": "moving",
+        "title": "GitHub Actions: push once, the kitchen cooks",
+        "film": "assets/films/day-06.mp4",
+        "object": "restaurant kitchen film"
       },
-      "viral_tip": "1 Jan ko 1 PM IST pe post karo. First comment mein Semgrep wala detail daalo: deleted run ka sirf ek missing run number (#1963 ke baad seedha #1965) bacha tha, wahi akela nishaan tha. Engineers usi pe reply karte hain.",
+      "viral_tip": "Pehle comment me likho: file ka naam .github/workflows/first.yml hona chahiye.",
       "scene": "Sagar at a home desk on New Year morning, a small marigold garland and a cup of chai beside the laptop, casual sweater, about to click an approve button, warm natural window light, a relaxed smile.",
-      "text": "Happy New Year 2027! 🎉\n\nMake this the year a tired person never has to test by hand again.\n\nOne small file can do it. You push your code, and GitHub Actions builds it, tests it and ships it only when the test passes.\n\nThink of a restaurant. Your push is the order. The file is the recipe. A clean kitchen opens, cooks, and closes again.\n\n📌 Inside: a real 22-line file you can run today for free, job or step explained, where to lock your keys, 4 usual mistakes with the fix, and 3 questions to test yourself.\n\nStart tonight with the 10 minutes on page 4. If the wrong word turns your test red, you have understood it.\n\nWhat would you hand to the kitchen first: build, test or release?\n\n📘 DevOps from Zero · Day 6/33\n\n#DevOps #GitHubActions #CICD #NextToppers",
+      "text": "Happy New Year 2027! 🎉\n\nMake this the year a tired person never has to test by hand again.\n\nOne small file can do it. You push your code, and GitHub Actions builds it, tests it and ships it only when the test passes.\n\nThink of a restaurant. Your push is the order. The file is the recipe. A clean kitchen opens, cooks, tastes, and only then the dish goes out.\n\nWatch what happens to the dish that says Bye.\n\n📌 The last picture has the complete file and the 4 steps to run it yourself in 10 minutes, for free. Pause there and save it.\n\nWhat would you hand to the kitchen first: build, test or release?\n\n📘 DevOps from Zero · Day 6/33\n\n#DevOps #GitHubActions #CICD #NextToppers",
       "sources": [
         "https://docs.github.com/en/actions/get-started/understand-github-actions",
         "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
@@ -8165,18 +8165,38 @@
         "total": 33,
         "pos": 15
       },
-      "photo": "assets/photos/photo-002.jpg",
+      "photo": "assets/photos/photo-048.jpg",
       "photo_seed": 284567,
       "theme": "dark",
       "image": "data/images/post-103-284567.jpg",
       "tg_cards": [
-        1154,
-        1155
+        1161,
+        1162
       ],
-      "tg_buttons": 1155,
-      "tg_shown": "✅ Approved · Fri 01 Jan 13:00",
+      "tg_buttons": 1162,
+      "tg_shown": "pending",
       "scheduled_time": "13:00",
-      "media": "data/images/post-103-284567.pdf"
+      "media": "data/images/post-103-284567.mp4",
+      "reserved_slot": [
+        "2027-01-01",
+        "13:00"
+      ],
+      "approved_version": {
+        "text": "Happy New Year 2027! 🎉\n\nMake this the year a tired person never has to test by hand again.\n\nOne small file can do it. You push your code, and GitHub Actions builds it, tests it and ships it only when the test passes.\n\nThink of a restaurant. Your push is the order. The file is the recipe. A clean kitchen opens, cooks, and closes again.\n\n📌 Inside: a real 22-line file you can run today for free, job or step explained, where to lock your keys, 4 usual mistakes with the fix, and 3 questions to test yourself.\n\nStart tonight with the 10 minutes on page 4. If the wrong word turns your test red, you have understood it.\n\nWhat would you hand to the kitchen first: build, test or release?\n\n📘 DevOps from Zero · Day 6/33\n\n#DevOps #GitHubActions #CICD #NextToppers",
+        "visual": {
+          "type": "bespoke",
+          "kind": "swipe",
+          "family": "swipe",
+          "file": "assets/bespoke/day-06.html",
+          "title": "GitHub Actions in 8 pages",
+          "object": "restaurant kitchen"
+        },
+        "image_style": "leader",
+        "scheduled_date": "2027-01-01",
+        "scheduled_time": "13:00",
+        "image": "data/images/approved-post-103-284567.jpg",
+        "media": "data/images/approved-post-103-284567.pdf"
+      }
     },
     {
       "id": 104,
@@ -8319,12 +8339,12 @@
       "id": 106,
       "topic": "security_infra",
       "tag": "IT SECURITY",
-      "status": "approved",
+      "status": "pending",
       "created": "2026-12-31T17:19+05:30",
-      "scheduled_date": "2027-01-01",
+      "scheduled_date": null,
       "feedback": [],
       "subject": "Cleanupgap Citrix vendor breach",
-      "headline": "Their breach. Your cleanup.",
+      "headline": "Their break-in. Your locks.",
       "subline": "Citrix says customers must change every stored password, key and certificate themselves",
       "statement": "The vendor fixes its own servers. Your passwords and keys were never its job to change.",
       "big_number": "4 days",
@@ -8364,53 +8384,13 @@
         "Managed doesn't mean secrets managed",
         "Keep a per-vendor credential list"
       ],
-      "viral_tip": "Aaj 6 PM IST slot hai (31 Dec, New Year's Eve), so reach kam ho sakti hai. 1 Jan ke baad bhi ye topic chalega. First comment mein Field Effect ka source link daal do aur pehle 1-2 replies ka jawab apni list se do (kitne vendors aapke credentials rakhte hain).",
+      "viral_tip": "Pehle comment me The Hacker News wala source link daalo.",
       "scene": "Sagar seated at a small meeting table late in the evening with a laptop and a printed checklist, white shirt with sleeves rolled up, pen in hand, focused and calm expression, warm desk lamp light",
-      "text": "Citrix says it is treating every stored password and key for affected customers of its phone-management cloud as exposed, and those customers have to change them themselves.\nAttackers got into customer databases and backups, and Citrix advises all customers of that cloud to do the cleanup, not just the ones it notified.\n\nThe break-in was on 24 December, through a flaw that was already being exploited in November. Citrix disclosed it on 28 December. On its side, it removed the vulnerable component, rebuilt on new servers and changed its own keys. The customers' list is longer:\n\n1️⃣ The passwords the service used to read their staff directory\n2️⃣ The Apple certificate that lets them manage company iPhones (renew it with the same Apple ID, or phones may have to be set up again)\n3️⃣ Wi-Fi and VPN passwords pushed to every phone\n4️⃣ Access tokens for app purchases and device setup\n\n\"Managed\" means the vendor patches its own software. Your secrets are still your job. If I were running this, every vendor that holds our logins would sit on one page, showing what it holds, who changes it and how long that takes. I'd start with the phone-management vendor, since Citrix's cloud customers are now building exactly that list under pressure.\n\n📌 A one-page register of the secrets a phone-management vendor holds, who must replace each one and how long that takes, plus a practice certificate check.\n\n#CyberSecurity #Citrix #DataBreach #NextToppers",
+      "text": "Citrix was broken into. Its customers have to change the locks.\n\nOn 24 December an attacker copied customer data from Citrix Endpoint Management, the cloud service companies use to manage staff phones.\n\nCitrix has rebuilt the service and changed its own keys. The keys customers stored there are theirs to replace. Citrix asks every customer of that cloud to do it, even those it hasn't contacted:\n\n1️⃣ Directory and Entra ID logins\n2️⃣ API keys and Apple tokens\n3️⃣ The Apple push certificate (renew it with the same Apple ID, or phones must be enrolled again)\n4️⃣ Wi-Fi and VPN passwords sent to phones\n\n\"Managed\" means they run the software. It doesn't mean they change your keys.\n\nWorth an hour this week, whatever you use: list every vendor that holds a key of yours, and who would change it.\n\nHow many vendors would be on your list?\n\n#CyberSecurity #Citrix #DataBreach #NextToppers",
       "sources": [
-        "https://fieldeffect.com/blog/citrix-cloud-breach-exposes-customer-credentials",
         "https://support.citrix.com/external/article/CTX697472",
-        "https://docs.openssl.org/3.0/man1/openssl-x509/",
-        "https://docs.openssl.org/3.0/man1/openssl-req/",
-        "https://learn.microsoft.com/en-us/intune/device-enrollment/apple/create-mdm-push-certificate",
-        "https://documentation.meraki.com/Mobility_Management/Device_Enrollment/Other_Topics/Renewing_an_Apple_MDM_Push_Certificate/",
-        "https://identity.apple.com/pushcert/"
-      ],
-      "repeat_note": "",
-      "lesson_note": "⚠️ Lesson check me ye point khula hai, approve se pehle dekh lo: The incident facts all check out against the CSA note on Citrix advisory CTX697472: 24 Dec intrusion, 28 Dec disclosure, CVE-2026-90436 in Apache Axis 1.x, in KEV since 18 Nov, cloud customers don't patch but must rotate, renew APNs with the same Apple ID. The commands run as described. One real pro\n\n",
-      "lesson": [
-        {
-          "title": "1. Their break-in. Your locks to change.",
-          "content": "WORDS ON PAGE:\nTheir break-in. Your locks to change.\n\nSmall line under it: Someone robbed the caretaker who kept your spare keys. In 8 pages you learn which locks are yours and how to change them.\n\nDRAW: A house door. Beside it is a caretaker's key cabinet. Its door has been forced open and four key tags are missing. The house owner holds a new key."
-        },
-        {
-          "title": "2. Why this matters, and the whole map",
-          "content": "WORDS ON PAGE:\nAn MDM (Mobile Device Management, a cloud service that controls company phones) keeps copies of your keys, like a caretaker does.\nOn 24 Dec 2026, attackers got into the databases and backups of Citrix's MDM cloud.\nCitrix fixed its own cabinet. Rotation means making a new secret and stopping the old one from working. Only you can rotate your secrets.\n\nDRAW (one map, arrows from left to right):\nHOUSE = your company → CARETAKER = MDM vendor → CABINET = vendor database + backups → 4 KEY TAGS: directory password | Apple push certificate | Wi-Fi/VPN passwords | app and setup tokens.\nThe broken lock on the cabinet has the label 'flaw CVE-2026-90436 in Apache Axis 1.x'.\nA list on the fridge has the label 'your one-page register'."
-        },
-        {
-          "title": "3. The real file: a one-page key register",
-          "content": "WORDS ON PAGE:\nA register (a list of every key a vendor holds) is a CSV, a text file with columns separated by commas.\nsecret = which key.\nheld_by = who keeps a copy.\nchanged_by = who must replace it.\nwhere_to_change = which screen you use to change it.\ntime_to_change = your own estimate of how long the change takes. Short times go first.\n\nCODE (register.csv):\nsecret,held_by,changed_by,where_to_change,time_to_change\ndirectory password,MDM vendor,us,Active Directory or Entra ID,1 day\nApple push certificate,MDM vendor,us,Apple Push Certificates Portal,1 day\nWi-Fi and VPN passwords,MDM vendor,us,Wi-Fi controller and VPN server,1 week\napp and setup tokens,MDM vendor,us,Apple Business Manager,1 day\nvendor server keys,MDM vendor,vendor,vendor,already done\n\nDRAW: Each column header is a coloured key-tag label. The time_to_change column has a small clock icon. The last row is greyed out, with the label 'the caretaker's own lock'."
-        },
-        {
-          "title": "4. Worked example (free: OpenSSL in a Linux or macOS terminal, or Git Bash)",
-          "content": "WORDS ON PAGE:\nYou make a practice certificate (a signed file that proves identity and has an expiry date). Then you read its label, test its expiry and build the register.\nGit Bash users: Git Bash changes \"/CN=...\" into a Windows path, so Step 1 fails. Write -subj \"//CN=practice-push-cert\" or put MSYS_NO_PATHCONV=1 before openssl.\n\nCODE:\n# Step 1: make a practice 'push certificate' (30 days)\nopenssl req -x509 -newkey rsa:2048 -nodes \\\n  -keyout practice.key -out practice.crt \\\n  -days 30 -subj \"/CN=practice-push-cert\"\n# Step 2: read its label\nopenssl x509 -in practice.crt -noout -subject -enddate\n# Step 3: expires within 60 days? (60*24*3600 seconds)\nopenssl x509 -in practice.crt -noout -checkend 5184000; echo \"exit=$?\"\n# Step 4: write the register, then list what WE must change\nprintf '%s\\n' \\\n  \"secret,held_by,changed_by,where_to_change,time_to_change\" \\\n  \"directory password,MDM vendor,us,Active Directory or Entra ID,1 day\" \\\n  \"Apple push certificate,MDM vendor,us,Apple Push Certificates Portal,1 day\" \\\n  \"Wi-Fi and VPN passwords,MDM vendor,us,Wi-Fi controller and VPN server,1 week\" \\\n  \"app and setup tokens,MDM vendor,us,Apple Business Manager,1 day\" \\\n  \"vendor server keys,MDM vendor,vendor,vendor,already done\" > register.csv\ngrep ',us,' register.csv | cut -d, -f1,4\n\nDRAW: Four numbered key tags, one for each step. A small sticky note on Step 1 reads 'Git Bash: //CN='."
-        },
-        {
-          "title": "5. What you see after each step",
-          "content": "WORDS ON PAGE:\nStep 1: maybe some progress dots, then two new files: practice.key and practice.crt.\nStep 2: subject=CN = practice-push-cert (the spacing may differ), then notAfter= followed by a date 30 days from today.\nStep 3: Certificate will expire, then exit=1. Any exit number other than 0 means 'expires within 60 days'.\nStep 4: four lines. These are your locks:\n\nCODE (expected output of Step 4):\ndirectory password,Active Directory or Entra ID\nApple push certificate,Apple Push Certificates Portal\nWi-Fi and VPN passwords,Wi-Fi controller and VPN server\napp and setup tokens,Apple Business Manager\n\nDRAW: A tick next to each output, beside the matching step tag. The vendor row is crossed out with the note 'not yours'."
-        },
-        {
-          "title": "6. Two things people mix up",
-          "content": "WORDS ON PAGE:\n1. Patch vs rotate. A patch (a fix to software) repairs the caretaker's cabinet. Rotation replaces your stolen keys. Citrix says its cloud customers do not need to patch, but they must still rotate.\n2. Renew vs new. Renewing an Apple push certificate keeps the same lock. Making a new one, or using a different Apple ID, can mean every iPhone has to be set up again.\n\nDRAW: Two split panels. Left panel: 'cabinet lock fixed ≠ house locks changed'. Right panel: a green 'Renew' button and a red 'Create new' button."
-        },
-        {
-          "title": "7. Usual problems, and how to stay safe",
-          "content": "WORDS ON PAGE:\nPhones stop taking commands → cause: someone made a new push certificate → fix: Renew with the original Apple ID.\nDirectory sync fails → cause: the password was changed in one place only → fix: enter it in the MDM console straight away.\nWi-Fi drops → cause: the old password was switched off too early → fix: send the new profile to the phones first.\nNever go back to a stolen key.\nKeep register.csv. You need it on page 8.\n\nDRAW: Three broken-key icons, each with an arrow to a fixed key. In the corner, a stolen key in a bin with a 'do not reuse' sign."
-        },
-        {
-          "title": "8. Save this, then test yourself",
-          "content": "WORDS ON PAGE:\nSummary: The vendor fixes its cabinet. You change your locks. Keep one register: secret, holder, changer, screen, time to change. Change the fastest ones first.\nQ1: The vendor patched. Are you safe? A: No. Rotate your secrets.\nQ2: Which Apple ID renews the push certificate? A: The original one.\nExercise: add a mail vendor key, then list your locks again. Answer: five lines. If you lost the file, run Step 4 first.\n\nCODE:\necho 'email API key,mail vendor,us,mail console,1 day' >> register.csv\ngrep ',us,' register.csv | cut -d, -f1,4\n# Expected answer (five lines):\n# directory password,Active Directory or Entra ID\n# Apple push certificate,Apple Push Certificates Portal\n# Wi-Fi and VPN passwords,Wi-Fi controller and VPN server\n# app and setup tokens,Apple Business Manager\n# email API key,mail console\n# Finished? Delete the practice files:\nrm practice.key practice.crt register.csv\n\nDRAW: A list on the fridge with five ticked keys, a small clock beside each one, and a 'Save' bookmark icon."
-        }
+        "https://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html",
+        "https://labs.cloudsecurityalliance.org/research/csa-research-note-citrix-cem-cloud-breach-mdm-credential-rot/"
       ],
       "format": "this vs that",
       "image_style": "leader",
@@ -8423,25 +8403,45 @@
       },
       "lane": "it_news",
       "visual": {
-        "type": "look",
-        "design": "cover",
-        "label": "Data Breach",
-        "date": "28 Dec 2026",
-        "headline": "Your secrets\nare still\nyour job",
-        "line": "Citrix treats every stored password and key as exposed; customers must change them.",
-        "family": "cover"
+        "type": "bespoke",
+        "kind": "image",
+        "family": "image",
+        "file": "assets/bespoke/106.html",
+        "title": "Their break-in, your locks",
+        "object": "orange house door with four locks"
       },
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 309473,
       "theme": "light",
       "image": "data/images/post-106-309473.jpg",
       "tg_cards": [
-        1142,
-        1143
+        1163,
+        1164
       ],
-      "tg_buttons": 1143,
-      "tg_shown": "✅ Approved · Fri 01 Jan 18:00",
-      "scheduled_time": "18:00"
+      "tg_buttons": 1164,
+      "tg_shown": "pending",
+      "scheduled_time": "18:00",
+      "reserved_slot": [
+        "2027-01-01",
+        "18:00"
+      ],
+      "approved_version": {
+        "text": "Citrix says it is treating every stored password and key for affected customers of its phone-management cloud as exposed, and those customers have to change them themselves.\nAttackers got into customer databases and backups, and Citrix advises all customers of that cloud to do the cleanup, not just the ones it notified.\n\nThe break-in was on 24 December, through a flaw that was already being exploited in November. Citrix disclosed it on 28 December. On its side, it removed the vulnerable component, rebuilt on new servers and changed its own keys. The customers' list is longer:\n\n1️⃣ The passwords the service used to read their staff directory\n2️⃣ The Apple certificate that lets them manage company iPhones (renew it with the same Apple ID, or phones may have to be set up again)\n3️⃣ Wi-Fi and VPN passwords pushed to every phone\n4️⃣ Access tokens for app purchases and device setup\n\n\"Managed\" means the vendor patches its own software. Your secrets are still your job. If I were running this, every vendor that holds our logins would sit on one page, showing what it holds, who changes it and how long that takes. I'd start with the phone-management vendor, since Citrix's cloud customers are now building exactly that list under pressure.\n\n📌 A one-page register of the secrets a phone-management vendor holds, who must replace each one and how long that takes, plus a practice certificate check.\n\n#CyberSecurity #Citrix #DataBreach #NextToppers",
+        "visual": {
+          "type": "look",
+          "design": "cover",
+          "label": "Data Breach",
+          "date": "28 Dec 2026",
+          "headline": "Your secrets\nare still\nyour job",
+          "line": "Citrix treats every stored password and key as exposed; customers must change them.",
+          "family": "cover"
+        },
+        "image_style": "leader",
+        "scheduled_date": "2027-01-01",
+        "scheduled_time": "18:00",
+        "image": "data/images/approved-post-106-309473.jpg",
+        "media": null
+      }
     }
   ],
   "last_reminder_date": null,

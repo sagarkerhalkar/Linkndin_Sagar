@@ -1,25 +1,5 @@
 [
 {
-"t": "31 Dec 09:00",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #89 World IT 2026 in 8 numbers\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7544243482241081344/"
-},
-{
-"t": "31 Dec 09:00",
-"who": "bot",
-"text": "🔍 Post analysis #78 Morningoff after night fix\n\n**Hinglish summary:** Strong idea hai, hook sharp hai, par policy ko thoda aur concrete banao aur question ko sabke liye open rakho.\n\n*No numbers yet. LinkedIn doesn't share analytics with this app, and his other posts have none either, so there's no comparison.*\n\n## Score\n- **Hook: 8/10.** \"2 things happen after a 3 AM fix\" creates instant curiosity and feels real.\n- **Value: 8/10.** It gives one clear, copy-paste policy change that managers can act on.\n- **Originality: 7/10.** On-call fatigue is a familiar topic, but \"rest shouldn't need a request\" is a fresh angle.\n- **Reach potential: 6/10.** It was posted on Dec 30, a holiday lull, and the closing question only fits people who already have the policy.\n\n## What worked\n- The post moves cleanly through problem, false fix, and real fix.\n- It puts the blame on managers, not engineers. That builds trust.\n- The callback \"that's where the next mistake starts\" ties the post together.\n\n## What to improve\n- **Define the trigger.** Does any page count, or only calls after midnight lasting over 30 minutes? Vague rules invite debate instead of adoption.\n- **Add proof.** One line from your own team, like \"we tried this, and Monday incidents dropped,\" would make it far more credible.\n- **Widen the question.** Try: \"Would your team use an automatic morning off, or would people still log in?\"\n\n## Hashtags\n#WorkLifeBalance is too broad and noisy, and #OnCall has low volume. Use these instead:"
-},
-{
-"t": "31 Dec 09:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-100-6679.jpg] 📝 Draft #100 · Promises IT people break"
-},
-{
-"t": "31 Dec 09:01",
-"who": "bot",
-"text": "🎉 Special post: New Year 2027\n\n🗓️ Special Day · approve karo to Fri 01 Jan 16:00 ko jayega.\n\nDraft #100 · Promises IT people break\n\nEvery IT person makes the same promises on 1 January.\nBy the second week, most of them are a ticket nobody opens.\n\n📝 \"This year I'll document everything.\"\nUntil the first urgent call. Then it lives in one person's head again.\n\n🚫 \"No big changes on a Friday.\"\nUntil somebody says the five dangerous words: \"It's just a small change.\"\n\n📧 \"I'll keep my inbox at zero.\"\nUntil the first Monday.\n\n🔄 \"I'll install updates on time.\"\nUntil the laptop asks in the middle of a meeting, and \"Remind me tomorrow\" wins again.\n\nMy view: one small promise kept is worth more than ten big ones. Pick the one that helps the next person, not only you.\n\nWhich promise breaks first? Vote honestly, and tell me the one you're making for 2027.\n\n#NewYear2027 #ITLife #SysAdmin #WorkCulture"
-},
-{
 "t": "31 Dec 09:05",
 "who": "bot",
 "text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-101-591884.pdf] 📝 Draft #101 · Titleleak AI reviewer key · 🎞️ Swipeable carousel (PDF)"
@@ -598,5 +578,25 @@
 "t": "31 Dec 21:30",
 "who": "bot",
 "text": "📋 Aaj ka hisaab, Thu 31 Dec\n\n🚀 Aaj post ho gaya:\n• 09:00 The year in IT, in 8 numbers\n• 13:00 🎓 DevOps Day 5: Ship exactly what you tested\n• 15:00 1.7 million views, and nobody noticed anything\n• 16:00 One company decides. No appeal.\n• 18:00 Which moment should history remember?\n\n📅 Aage ye aayega:\nFri 01 Jan: 5 post, 5 approved\n• 09:00 To everyone who keeps the world online ✅ approved\n• 11:00 At 2 AM, who presses undo? ✅ approved\n• 13:00 🎓 DevOps Day 6: Push once. The kitchen cooks. ✅ approved\n• 16:00 Which IT promise breaks first? ✅ approved\n• 18:00 Their breach. Your cleanup. ✅ approved\nSat 02 Jan: 2 post, 0 approved, 2 draft aana baaki\n• 09:00 cheat sheet 📝 draft ek din pehle aayega\n• 13:00 🎓 Learning series 📝 draft ek din pehle aayega"
+},
+{
+"t": "31 Dec 21:48",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-103-284567.mp4] 📝 Draft #103 · GitHub Actions kitchen film · 🎬 Video"
+},
+{
+"t": "31 Dec 21:48",
+"who": "bot",
+"text": "🎬 Day 6 ab ek video hai, PDF nahi. Purana PDF wala card ignore karo. Approve karo to ye 1 January 1 PM ko jayega. Jawab nahi diya to jo version aapne pehle approve kiya tha, wahi jayega. Reject karo to naya draft aayega.\n\nDraft #103 · GitHub Actions kitchen film\n\nHappy New Year 2027! 🎉\n\nMake this the year a tired person never has to test by hand again.\n\nOne small file can do it. You push your code, and GitHub Actions builds it, tests it and ships it only when the test passes.\n\nThink of a restaurant. Your push is the order. The file is the recipe. A clean kitchen opens, cooks, tastes, and only then the dish goes out.\n\nWatch what happens to the dish that says Bye.\n\n📌 The last picture has the complete file and the 4 steps to run it yourself in 10 minutes, for free. Pause there and save it.\n\nWhat would you hand to the kitchen first: build, test or release?\n\n📘 DevOps from Zero · Day 6/33\n\n#DevOps #GitHubActions #CICD #NextToppers\n\nSources:\nhttps://docs.github.com/en/actions/get-started/understand-github-actions\nhttps://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax\nhttps://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments\nhttps://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets\n\n🚀 Viral tip: Pehle comment me likho: file ka naam .github/workflows/first.yml hona chahiye."
+},
+{
+"t": "31 Dec 21:48",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-106-309473.jpg] 📝 Draft #106 · Cleanupgap Citrix vendor breach"
+},
+{
+"t": "31 Dec 21:48",
+"who": "bot",
+"text": "🔁 #106 ka sahi version: naya design, chhota text, facts dobara check kiye. Pehle wala card ignore karo. Approve karo to 1 Jan, 6 PM ko jayega. Jawab nahi diya to jo version aapne pehle approve kiya tha, wahi jayega. Reject karo to naya draft aayega.\n\nDraft #106 · Cleanupgap Citrix vendor breach\n\nCitrix was broken into. Its customers have to change the locks.\n\nOn 24 December an attacker copied customer data from Citrix Endpoint Management, the cloud service companies use to manage staff phones.\n\nCitrix has rebuilt the service and changed its own keys. The keys customers stored there are theirs to replace. Citrix asks every customer of that cloud to do it, even those it hasn't contacted:\n\n1️⃣ Directory and Entra ID logins\n2️⃣ API keys and Apple tokens\n3️⃣ The Apple push certificate (renew it with the same Apple ID, or phones must be enrolled again)\n4️⃣ Wi-Fi and VPN passwords sent to phones\n\n\"Managed\" means they run the software. It doesn't mean they change your keys.\n\nWorth an hour this week, whatever you use: list every vendor that holds a key of yours, and who would change it.\n\nHow many vendors would be on your list?\n\n#CyberSecurity #Citrix #DataBreach #NextToppers\n\nSources:\nhttps://support.citrix.com/external/article/CTX697472\nhttps://thehackernews.com/2026/12/citrix-says-hacker-stole-customer-data.html\nhttps://labs.cloudsecurityalliance.org/research/csa-research-note-citrix-cem-cloud-breach-mdm-credential-rot/\n\n🚀 Viral tip: Pehle comment me The Hacker News wala source link"
 }
 ]

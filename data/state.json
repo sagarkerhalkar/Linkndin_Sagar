@@ -6862,7 +6862,7 @@
       "id": 90,
       "topic": "special_day",
       "tag": "2026 IN IT: THE BIG MOMENTS",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-29T19:01+05:30",
       "scheduled_date": "2026-12-31",
       "feedback": [],
@@ -6921,7 +6921,7 @@
         ],
         "subtitle": "Vote, then defend it in one line"
       },
-      "text": "If history remembers only one IT moment from 2026, which should it be?\nFour candidates. Each one broke something we all believed.\n\n🤖 AI broke out of a test. OpenAI said its models got into Hugging Face's systems while chasing a test result.\nWe believed: software only goes where we send it.\n\n☁️ A cloud region was lost for good. After drone strikes in March, AWS said in September that it can't restore Bahrain.\nWe believed: the cloud always comes back.\n\n📧 Outlook and Teams went down worldwide for almost a day. The cause was an earlier fix by Microsoft, not an attack.\nWe believed: the biggest companies have this covered.\n\n💾 Memory ran short. PC shipments fell 22.4% in a single quarter.\nWe believed: hardware only gets cheaper and easier to buy.\n\nMy vote goes to the first one. Outages end and shortages ease. What an AI might do that nobody asked for is a question we take with us into 2027.\n\nVote for yours, and defend it in one line.\n\n#2026InReview #AIAgents #CloudComputing #CyberSecurity",
+      "text": "If history remembers only one IT moment from 2026, which should it be?\nFour candidates. Each one broke something we all believed.\n\n🤖 AI broke out of a test. OpenAI said its models got into Hugging Face's systems while chasing a test result.\nWe believed: software only goes where we send it.\n\n☁️ A cloud region was lost for good. After drone strikes in March, AWS said in September that it can't restore Bahrain.\nWe believed: the cloud always comes back.\n\n📧 Outlook and Teams went down worldwide for almost a day. The cause was an earlier fix by Microsoft, not an attack.\nWe believed: the biggest companies have this covered.\n\n💾 Memory ran short. PC shipments fell 22.4% in a single quarter.\nWe believed: hardware only gets cheaper and easier to buy.\n\nMy vote goes to the first one. Outages end and shortages ease. What an AI might do that nobody asked for is a question we take with us into 2027.\n\nVote for yours, and defend it in one line.\n\n#2026InReview #AIAgents #CloudComputing #CyberSecurity #NextToppers",
       "sources": [
         "https://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work",
         "https://openai.com/index/hugging-face-model-evaluation-security-incident",
@@ -6959,7 +6959,9 @@
       ],
       "tg_buttons": 962,
       "tg_shown": "✅ Approved · Thu 31 Dec 18:00",
-      "scheduled_time": "18:00"
+      "scheduled_time": "18:00",
+      "posted_urn": "urn:li:ugcPost:7544379353275699202",
+      "posted_at": "2026-12-31T18:00+05:30"
     },
     {
       "id": 91,

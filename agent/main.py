@@ -934,7 +934,7 @@ def make_lane_draft(cfg, state, lane, iso, t, note=""):
     if lane.get("tools"):  # command sheets: one tool after the other; after the last one the next level of each
         topic["sheet"] = lane["tools"][i % len(lane["tools"])]
     try:
-        d = new_draft(cfg, state, topic=topic, slot=(iso, t), lane=lane["key"], note=note, visual="fresh:image" if topic.get("sheet") else None)
+        d = new_draft(cfg, state, topic=topic, slot=(iso, t), lane=lane["key"], note=note, **({"visual": "fresh:image"} if topic.get("sheet") else {}))
         if trend and d:
             trend["used"] = d["id"]
             save_state(state)

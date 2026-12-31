@@ -89,7 +89,7 @@ def send_draft(d, note="", force=False):
     if d.get("viral_tip"):
         src += f"\n\n🚀 Viral tip: {d['viral_tip']}"
     shown, rows = card_buttons(d)
-    mid = telegram.send_buttons(f"{note}{d.get('repeat_note', '')}Draft #{d['id']} · {d['subject']}\n\n{d['text']}{src}", rows)
+    mid = telegram.send_buttons(f"{note}{d.get('repeat_note', '')}{d.get('lesson_note', '')}Draft #{d['id']} · {d['subject']}\n\n{d['text']}{src}", rows)
     if mid:
         d["tg_cards"], d["tg_buttons"], d["tg_shown"] = [x for x in ids if x] + [mid], mid, shown
         for x in old:
@@ -475,8 +475,8 @@ def too_similar(data, state):
 
 # His rule since 31 Dec 2026: a new design in every post. 'fresh:<form>' = drawn for that one post by agent/designer.py and never used
 # again; only the form (still, moving, swipe) comes back. LinkedIn shows no picture on a poll.
-# most days are a complete lesson to swipe or one sheet to save; next_visual keeps two of the same kind apart
-SERIES_VISUALS = ["fresh:swipe", "fresh:image", "fresh:swipe", "fresh:moving", "fresh:swipe", "fresh:image", "poll"]
+# a learning day is a complete lesson to swipe or one full sheet to save, in turn; a poll or a moving picture can't teach a whole subject
+SERIES_VISUALS = ["fresh:swipe", "fresh:image"]
 POST_VISUALS = ["fresh:moving", "fresh:image", "poll", "fresh:image", "fresh:swipe", "fresh:image"]
 INVOLVING = {"poll", "quiz", "gif", "animated_flow", "animated_timeline", "animated_tree", "story_slides", "numbers",
              "lockscreen", "receipt", "flood", "moving", "swipe"}  # people vote, answer, watch or swipe
@@ -2329,14 +2329,16 @@ def rewrite_requested(cfg, state):
                 slot = d.get("reserved_slot")
                 send_draft(d, note="✅ Aapka chuna hua version. " + (f"Approve dabao, {nice_date(slot[0])} {slot[1]} ko "
                                                                       "jayega.\n\n" if slot else "\n\n"))
-        for it in items.get("new_look", []):  # new picture and hashtags, not a word changed; he approves it again
+        for it in items.get("new_look", []):  # new picture and hashtags, or with "text" a better version; he approves it again
             d = find_draft(state, it["id"])
             if not d or d["status"] not in ("pending", "approved"):
                 continue
-            before = {k: d.get(k) for k in ("text", "visual", "image", "media", "image_style")}
+            before = {k: d.get(k) for k in ("text", "visual", "image", "media", "image_style", "subject", "headline", "sources")}
             # no_fallback: the approved version has a wrong fact, so it must not go out by itself
             keep = keep_approved_version(d) if d["status"] == "approved" and d.get("scheduled_date") and not it.get("no_fallback") else None
             try:
+                for k in ("text", "subject", "headline", "sources"):
+                    d[k] = it.get(k) or d.get(k)
                 if it.get("hashtags"):
                     lines = d["text"].rstrip().split("\n")
                     if all(w.startswith("#") for w in lines[-1].split()):

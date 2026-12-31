@@ -13,14 +13,28 @@ TEXT = "Hook line\n\nBody.\n\nWhich one?\n\n📘 DevOps from Zero · Day 8/33\n\
 
 class Lesson(unittest.TestCase):
     def test_lesson_line_stands_before_the_question(self):
-        with mock.patch.object(writer, "_call", return_value=json.dumps(LESSON)):
+        with mock.patch.object(writer, "_call", side_effect=[json.dumps(LESSON), '{"passes": true, "fix": ""}']):
             d = writer.add_lesson({"text": TEXT, "sources": []}, "Jenkins", "fresh:swipe", "2027-01-02")
         self.assertEqual(d["text"], TEXT.replace("Which one?", "📌 The whole path on one page.\n\nWhich one?"))
-        self.assertEqual((d["lesson"], d["sources"]), (LESSON["pages"], ["https://docs.x/y"]))
+        self.assertEqual((d["lesson"], d["sources"], d["lesson_note"]), (LESSON["pages"], ["https://docs.x/y"], ""))
+
+    def test_a_lesson_that_fails_the_learner_test_is_corrected_or_marked(self):
+        bad, good = '{"passes": false, "fix": "Step 2 has no result"}', '{"passes": true, "fix": ""}'
+        better = json.dumps({**LESSON, "pages": [{"title": "Map", "content": "better"}]})
+        with mock.patch.object(writer, "_call", side_effect=[json.dumps(LESSON), bad, better, good]) as c:
+            d = writer.add_lesson({"text": TEXT}, "Jenkins", "fresh:image", "2027-01-02")
+        self.assertIn("Step 2 has no result", c.call_args_list[2][0][1][0]["content"])
+        self.assertEqual((d["lesson"][0]["content"], d["lesson_note"]), ("better", ""))
+        with mock.patch.object(writer, "_call", side_effect=[json.dumps(LESSON), bad] + [better, bad] * 2):
+            d = writer.add_lesson({"text": TEXT}, "Jenkins", "fresh:swipe", "2027-01-02")
+        self.assertIn("Step 2 has no result", d["lesson_note"])
+
+    def test_every_learning_day_can_hold_a_whole_lesson(self):
+        self.assertTrue(all(v.partition(":")[2] in ("swipe", "image") for v in main.SERIES_VISUALS))
 
     def test_no_lesson_never_costs_the_draft_and_polls_need_none(self):
         with mock.patch.object(writer, "_call", side_effect=RuntimeError("no")) as c:
-            self.assertEqual(writer.add_lesson({"text": TEXT}, "x", "fresh:image", "2027-01-02"), {"text": TEXT})
+            self.assertEqual(writer.add_lesson({"text": TEXT}, "x", "fresh:image", "2027-01-02")["text"], TEXT)
             writer.add_lesson({"text": TEXT}, "x", "poll", "2027-01-02")
         self.assertEqual(c.call_count, 1)
 
@@ -40,4 +54,4 @@ class Lesson(unittest.TestCase):
             with self.assertRaises(RuntimeError):  # rejected: a different one is written
                 main.write_episode(cfg, {"drafts": [{"id": 1, "status": "rejected", "text": d["text"], "series": {"pos": pos, "ep": 7}}]}, pos)
         pages, _ = bespoke.pages_of((ROOT / d["visual"]["file"]).read_text(encoding="utf-8"))
-        self.assertEqual(len(pages), 7)
+        self.assertEqual(len(pages), 8)

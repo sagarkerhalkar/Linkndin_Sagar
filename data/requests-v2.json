@@ -1,0 +1,40 @@
+{
+ "new_look": [
+  {
+   "id": 98,
+   "visual": {
+    "type": "bespoke",
+    "file": "assets/bespoke/98.html",
+    "family": "bespoke-98"
+   },
+   "note": "🎨 Bilkul naya design, sirf isi post ke liye. Text same hai. Approve dabao to aaj 3 PM ko jayega. Kuch na dabao to pehle wala approved version jayega.\n\n"
+  },
+  {
+   "id": 99,
+   "visual": {
+    "type": "bespoke",
+    "file": "assets/bespoke/99.html",
+    "family": "bespoke-99"
+   },
+   "note": "🎨 Bilkul naya design, sirf isi post ke liye. Text same hai. Approve dabao to aaj 4 PM ko jayega. Kuch na dabao to pehle wala approved version jayega.\n\n"
+  },
+  {
+   "id": 91,
+   "visual": {
+    "type": "bespoke",
+    "file": "assets/bespoke/91.html",
+    "family": "bespoke-91"
+   },
+   "note": "🎨 Bilkul naya design, sirf isi post ke liye. Text same hai. Approve dabao to 1 January 9 AM ko jayega. Kuch na dabao to pehle wala approved version jayega.\n\n"
+  },
+  {
+   "id": 103,
+   "visual": {
+    "type": "bespoke",
+    "file": "assets/bespoke/103.html",
+    "family": "bespoke-103"
+   },
+   "note": "🎨 Bilkul naya design, sirf isi post ke liye. Text same hai. Approve dabao to 1 January 1 PM ko jayega. Kuch na dabao to pehle wala approved version jayega.\n\n"
+  }
+ ]
+}

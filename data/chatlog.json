@@ -1,35 +1,5 @@
 [
 {
-"t": "29 Dec 18:49",
-"who": "bot",
-"text": "🗑️ Rejected: #85. Naya draft bana raha hoon..."
-},
-{
-"t": "29 Dec 18:50",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-86-681284.jpg] 📝 Draft #86 · Buildonce interview answer"
-},
-{
-"t": "29 Dec 18:51",
-"who": "bot",
-"text": "🎓 Learning series: DevOps from Zero, Day 5/33 · approve karo to Thu 31 Dec 13:00 ko jayega\n\nDraft #86 · Buildonce interview answer\n\nShip the exact thing you tested, never a new copy.\nIt's the step most job candidates forget to mention when one simple interview question comes up.\n\nThe question is \"Walk me through what happens after you commit code.\" (A commit is just a saved change.) Most people answer with something like \"It builds, runs tests, then deploys to production.\" That's not wrong, but it skips the part that matters.\n\nThe answer that gets the job:\n1️⃣ Build once. The change is packed into a single file, called an artifact, with a version like 1.4.0.\n2️⃣ Test that file automatically. That's continuous integration.\n3️⃣ Move the same file to staging, a practice copy of the live site.\n4️⃣ Move the same file to production. Nobody rebuilds it.\n\nThe rebuild is the problem. It can quietly pull in a newer library, and then customers are running something your tests never saw. Think of a sweet shop that tastes one batch and sends a different batch to the wedding.\n\nYou can check this easily: the version number in production should match the one that passed staging. If your pipeline rebuilds for production, I'd say it isn't finished yet.\n\nIn your setup, do customers get the exact file that passed testing?\n\n📘 DevOps from Zero · Day 5/33\n\n#DevOps #CICD #ContinuousDelivery\n\n🚀 Viral tip: 1 PM IST pe post karo. First comment mein khud likho: 'Interview mein aapse yeh question pucha g"
-},
-{
-"t": "29 Dec 18:51",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-87-481183.jpg] 📝 Draft #87 · Splitjobs one or many"
-},
-{
-"t": "29 Dec 18:51",
-"who": "bot",
-"text": "🎓 Learning series: DevOps from Zero, Day 6/33 · approve karo to Fri 01 Jan 13:00 ko jayega\n\nDraft #87 · Splitjobs one or many\n\nThree cooks in three kitchens should finish faster than one cook at one stove.\nOn plenty of software teams I've watched, they didn't. The cooking wasn't the problem.\n\nEvery time someone changes code, an automatic checklist called a pipeline builds the app, tests it and ships it. Teams argue about how to split that checklist.\n\n1️⃣ One job, many steps\nPicture one cook at one stove working through the recipe in order, with everything on the same counter. This wins when the project is small and each step needs the output of the one before.\n\n2️⃣ Separate jobs\nEach job starts on a fresh, empty machine called a runner, so now it's three cooks in three clean kitchens working at the same time. This wins when your tests are slow and can run side by side.\n\nThe catch is that kitchen two can't see what kitchen one made. You have to pack it and pass it over as an artifact, and you set the order with one line in the test job:\nneeds: build\nThe test job then waits until the build job finishes, and skips if the build fails.\n\nI'd start with one job and split only when the waiting starts to hurt. What I haven't worked out is where that tipping point sits for a 5-person team compared with a 50-person one.\n\nWhich would you start with? Vote, and tell me in the comments how big your team is and why you'd pick it.\n\n📘 DevOps from Zero · Day 6/33\n\n#DevOps #GitHubActions #CICD\n\n"
-},
-{
-"t": "29 Dec 18:52",
-"who": "sagar",
-"text": "[tapped button] approve:86"
-},
-{
 "t": "29 Dec 18:52",
 "who": "bot",
 "text": "✅ Scheduled:\n#86 DevOps Day 5 → Thu 31 Dec 13:00"
@@ -598,5 +568,35 @@
 "t": "30 Dec 21:30",
 "who": "bot",
 "text": "📋 Aaj ka hisaab, Wed 30 Dec\n\n🚀 Aaj post ho gaya:\n• 09:00 Fixed it at 3 AM. Now what?\n• 13:00 🎓 DevOps Day 4: Why everyone mutes the alerts chat\n• 18:00 3 days from 'misconfiguration' to 'insider'\n\n📅 Aage ye aayega:\nThu 31 Dec: 5 post, 5 approved\n• 09:00 The year in IT, in 8 numbers ✅ approved\n• 11:00 1.7 million views, and nobody noticed anything ✅ approved\n• 13:00 🎓 DevOps Day 5: Ship exactly what you tested ✅ approved\n• 16:00 One company decides. No appeal. ✅ approved\n• 18:00 Which moment should history remember? ✅ approved\nFri 01 Jan: 5 post, 1 approved, 4 draft aana baaki\n• 09:00 To everyone who keeps the world online ✅ approved\n• 11:00 IT leadership 📝 draft ek din pehle aayega\n• 13:00 🎓 Learning series 📝 draft ek din pehle aayega\n• 16:00 🎉 New Year 2027 📝 draft ek din pehle aayega\n• 18:00 IT news 📝 draft ek din pehle aayega"
+},
+{
+"t": "31 Dec 09:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #89 World IT 2026 in 8 numbers\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7544243482241081344/"
+},
+{
+"t": "31 Dec 09:00",
+"who": "bot",
+"text": "🔍 Post analysis #78 Morningoff after night fix\n\n**Hinglish summary:** Strong idea hai, hook sharp hai, par policy ko thoda aur concrete banao aur question ko sabke liye open rakho.\n\n*No numbers yet. LinkedIn doesn't share analytics with this app, and his other posts have none either, so there's no comparison.*\n\n## Score\n- **Hook: 8/10.** \"2 things happen after a 3 AM fix\" creates instant curiosity and feels real.\n- **Value: 8/10.** It gives one clear, copy-paste policy change that managers can act on.\n- **Originality: 7/10.** On-call fatigue is a familiar topic, but \"rest shouldn't need a request\" is a fresh angle.\n- **Reach potential: 6/10.** It was posted on Dec 30, a holiday lull, and the closing question only fits people who already have the policy.\n\n## What worked\n- The post moves cleanly through problem, false fix, and real fix.\n- It puts the blame on managers, not engineers. That builds trust.\n- The callback \"that's where the next mistake starts\" ties the post together.\n\n## What to improve\n- **Define the trigger.** Does any page count, or only calls after midnight lasting over 30 minutes? Vague rules invite debate instead of adoption.\n- **Add proof.** One line from your own team, like \"we tried this, and Monday incidents dropped,\" would make it far more credible.\n- **Widen the question.** Try: \"Would your team use an automatic morning off, or would people still log in?\"\n\n## Hashtags\n#WorkLifeBalance is too broad and noisy, and #OnCall has low volume. Use these instead:"
+},
+{
+"t": "31 Dec 09:00",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-100-6679.jpg] 📝 Draft #100 · Promises IT people break"
+},
+{
+"t": "31 Dec 09:01",
+"who": "bot",
+"text": "🎉 Special post: New Year 2027\n\n🗓️ Special Day · approve karo to Fri 01 Jan 16:00 ko jayega.\n\nDraft #100 · Promises IT people break\n\nEvery IT person makes the same promises on 1 January.\nBy the second week, most of them are a ticket nobody opens.\n\n📝 \"This year I'll document everything.\"\nUntil the first urgent call. Then it lives in one person's head again.\n\n🚫 \"No big changes on a Friday.\"\nUntil somebody says the five dangerous words: \"It's just a small change.\"\n\n📧 \"I'll keep my inbox at zero.\"\nUntil the first Monday.\n\n🔄 \"I'll install updates on time.\"\nUntil the laptop asks in the middle of a meeting, and \"Remind me tomorrow\" wins again.\n\nMy view: one small promise kept is worth more than ten big ones. Pick the one that helps the next person, not only you.\n\nWhich promise breaks first? Vote honestly, and tell me the one you're making for 2027.\n\n#NewYear2027 #ITLife #SysAdmin #WorkCulture"
+},
+{
+"t": "31 Dec 09:05",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-101-591884.pdf] 📝 Draft #101 · Titleleak AI reviewer key · 🎞️ Swipeable carousel (PDF)"
+},
+{
+"t": "31 Dec 09:05",
+"who": "bot",
+"text": "🎓 Learning series: DevOps from Zero, Day 6/33 · approve karo to Fri 01 Jan 13:00 ko jayega\n\nDraft #101 · Titleleak AI reviewer key\n\nHappy New Year 2027! 🎉\nPasting a password into the wrong window is an easy mistake to make.\nLast April, an AI code reviewer did it in public, just because a stranger's one-line note told it to.\n\nHappy New Year, by the way. It was only a researcher's test, but it's the first thing I'd fix in the first week of 2027.\n\nAonan Guan and a team from Johns Hopkins named the trick \"Comment and Control\", Techzine reported on 16 April. Google's Gemini helper and GitHub's Copilot fell for it too.\n\nThe reviewer ran inside GitHub Actions, which checks code automatically. It kicked off whenever anyone opened a pull request (a proposed change), strangers included. The job's secrets, its saved passwords, sat right there with it.\n\nThe AI is the new part. A traditional pipeline step runs fixed commands. An AI step reads text and acts on it, so a PR title can turn into an instruction. Picture a cashier who does whatever a customer's note says.\n\nThe old part hasn't moved: a job can leak anything it can see. Copilot's leak even slipped past GitHub's secret scanner, because the keys were scrambled before they went out.\n\nMy week-one suggestion: keep the AI key out of any job that a stranger's pull request or comment can start. If a model reads text from people you don't know, it shouldn't hold a key it could be talked into posting.\n\nOpen your workflow files today. Can a "
 }
 ]

@@ -69,6 +69,11 @@ class PremiumTest(unittest.TestCase):
         self.assertEqual((d["status"], d["text"]), ("approved", "Hook\n\nBody\n\n#Old #Tags"))
         self.assertNotIn("approved_version", d)
         send.assert_not_called()
+        better = {**item, "text": "Better words", "hashtags": "", "subject": "New"}
+        d, send = self.run_request(better, mock.Mock())
+        self.assertEqual((d["text"], d["subject"], d["approved_version"]["text"]), ("Better words", "New", "Hook\n\nBody\n\n#Old #Tags"))
+        d, send = self.run_request(better, mock.Mock(side_effect=RuntimeError("no Chrome")))
+        self.assertEqual((d["status"], d["text"], d["subject"]), ("approved", "Hook\n\nBody\n\n#Old #Tags", "s"))
         d, send = self.run_request({**item, "no_fallback": True}, mock.Mock())
         self.assertEqual((d["status"], "approved_version" in d), ("pending", False))
         d, send = self.run_request({"id": 5}, mock.Mock())

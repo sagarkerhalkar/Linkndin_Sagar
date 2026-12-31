@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569698,
+  "telegram_offset": 83569699,
   "next_id": 104,
   "topic_index": 41,
   "drafts": [
@@ -8177,9 +8177,9 @@
       "id": 103,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 6",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-31T10:28+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2027-01-01",
       "feedback": [],
       "subject": "Keygate New Year pipeline",
       "headline": "New Year rule: keys need a yes",
@@ -8282,10 +8282,6 @@
         "total": 33,
         "pos": 15
       },
-      "reserved_slot": [
-        "2027-01-01",
-        "13:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 284567,
       "theme": "dark",
@@ -8296,7 +8292,8 @@
         1040
       ],
       "tg_buttons": 1040,
-      "tg_shown": "pending"
+      "tg_shown": "✅ Approved · Fri 01 Jan 13:00",
+      "scheduled_time": "13:00"
     }
   ],
   "last_reminder_date": null,
@@ -8329,7 +8326,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 79,
+      "approved": 80,
       "rejected": 30
     }
   },

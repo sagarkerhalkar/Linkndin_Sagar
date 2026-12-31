@@ -1,25 +1,5 @@
 [
 {
-"t": "29 Dec 19:01",
-"who": "bot",
-"text": "🎉 Special post: 2026 in IT: the big moments\n\n🗓️ Special Day · approve karo to Thu 31 Dec 18:00 ko jayega.\n\nDraft #90 · Checkhabit 2026 workday shift\n\nIn 2025 I did the typing myself.\nIn 2026 a machine does it, and I picked up a dull new job instead.\n\nEarlier today I posted the year's big infrastructure moments. This one is about how 2026 felt from a desk, and only two changes made the cut.\n\nFirst, AI agents. This spring Stack Overflow surveyed 1,100 developers and working professionals, and 59% said they use AI agents at work, up from 31% in 2025. Yet 63% of the same group said they rarely or never let an agent run entirely on its own. So the tool arrived, and a person is still sitting right next to it. That matches what I see. An agent saves me the typing, but I'm still the one doing the reading.\n\nSecond, laptops. Gartner says worldwide PC shipments fell 22.4% in July to September compared with the same quarter of 2025, down to 55.4 million units, and its analysts put that on scarce memory and storage parts. In an office, you notice it when a new joiner waits longer for a machine, or when an old laptop gets kept alive for one more year.\n\nMy honest doubt is about which of these lasts. The laptop squeeze is a supply problem, and supply problems usually ease. I don't think the checking habit will. My guess is that reading a machine's output becomes as routine as rereading an email before you hit send.\n\nSo which one actually changed your workday more this year: reviewing a machi"
-},
-{
-"t": "29 Dec 19:03",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-91-877474.jpg] 📝 Draft #91 · Readinghour New Year habit"
-},
-{
-"t": "29 Dec 19:03",
-"who": "bot",
-"text": "🎉 Special post: New Year\n\n🗓️ Special Day · approve karo to Fri 01 Jan 09:00 ko jayega.\n\nDraft #91 · Readinghour New Year habit\n\nAnswering every message within minutes can make you worse at your job.\nIn 2027 I'm dropping the habit I was most quietly proud of.\n\nA year ago I thought a fast reply proved I was a good IT manager. If a message sat unanswered for five minutes, I felt I was letting someone down.\n\nWhat changed my mind was a line I wrote last year: the agent saves the typing, but I'm still the one doing the reading. Most of my job now is reading something carefully before I say yes to it, whether that's a change someone wrote, the log from a bad night, or a plan an AI tool put together. Speed still matters, but it isn't the same thing as care, and I can't read like that while chat lights up every few minutes. Each ping pulls me out, the next paragraph gets half my attention, and that's exactly how a wrong line gets approved.\n\nWhere I've landed:\n✅ 9 to 10 AM, chat and mail closed, and I only read.\n✅ The tradeoff is real. A question sent at 9:15 waits until 10.\n✅ I'm telling my team this week, along with one rule: if it's urgent, phone me.\n\nIf you think instant replies are the job, tell me why in one line. And if you're blocking off an hour of your own in 2027, I'd like to know what it's for.\n\n#NewYear2027 #WorkCulture #ITManagement\n\n🚀 Viral tip: 1 Jan ko 9-10 AM IST ke beech post karo (holiday hai, isliye reach thodi kam ho sakti hai). Pehle comment mein apna jawab likho"
-},
-{
-"t": "29 Dec 19:04",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-92-563922.gif] 📝 Draft #92 · Ownorrent Jenkins choice · 🎬 Animated GIF"
-},
-{
 "t": "29 Dec 19:04",
 "who": "bot",
 "text": "🎓 Learning series: DevOps from Zero, Day 8/33 · approve karo to Sun 03 Jan 13:00 ko jayega\n\nDraft #92 · Ownorrent Jenkins choice\n\n2,000+ plugins, and the tool itself is free. Keeping them all updated is not.\nSome teams call that freedom. For a small team, I'd skip it.\n\nIf you haven't used it, Jenkins is a free automation server that builds, tests and ships your code every time someone pushes a change. You host it yourself.\n\nThe steps live in a Jenkinsfile, a plain text file that sits in the repo with your code, a bit like a recipe card stuck on the fridge. A line like this:\nagent { label 'linux' }\ntells Jenkins to run the job on a helper machine tagged linux. Those helpers are called agents.\n\nSo the decision comes down to two options:\n\n1️⃣ Run your own. This wins when code has to stay inside your network, or when you need special hardware like a GPU box or an old Windows build server.\n2️⃣ Use the CI built into your code platform, such as GitHub Actions or GitLab CI. This wins when nobody wants to spend a Saturday patching a build server.\n\nFor a small team I'd go hosted. Every plugin is one more thing to update, and a stale one can break your builds or leave a security hole open.\n\nI still haven't worked out the team size at which owning it starts to feel worth the effort.\n\nOwn it or rent it? Tell me which you picked and the one reason that decided it.\n\n📘 DevOps from Zero · Day 8/33\n\n#DevOps #Jenkins #CICD\n\nSources:\nhttps://plugins.jenkins.io/\nhttps://www.jenkins.io/doc/book/pi"
@@ -598,5 +578,25 @@
 "t": "31 Dec 10:17",
 "who": "bot",
 "text": "✅ Scheduled:\n#100 Promises IT people break → Fri 01 Jan 16:00"
+},
+{
+"t": "31 Dec 10:17",
+"who": "sagar",
+"text": "[tapped button] reject:101"
+},
+{
+"t": "31 Dec 10:17",
+"who": "bot",
+"text": "🗑️ Rejected: #101. Naya draft bana raha hoon..."
+},
+{
+"t": "31 Dec 10:21",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-102-754036.gif] 📝 Draft #102 · Maskmyth secrets in logs · 🎬 Animated GIF"
+},
+{
+"t": "31 Dec 10:21",
+"who": "bot",
+"text": "🎓 Learning series: DevOps from Zero, Day 6/33 · approve karo to Fri 01 Jan 13:00 ko jayega\n\nDraft #102 · Maskmyth secrets in logs\n\nHappy New Year 2027! 🎉\nIn March 2025, one hijacked add-on used by 23,000+ software projects leaked secret keys into build logs.\nThe filter built to hide those keys was switched on the whole time.\n\nMost of us assume secrets are safe in GitHub Actions because the log swaps them for ***. That assumption only holds halfway.\n\nAttackers hijacked tj-actions/changed-files, a small add-on for GitHub Actions (the robot that builds, tests and ships code after every change). Unit 42 counted over 23,000 repositories using it. On every run, the compromised add-on pulled keys out of the build machine's memory, encoded them in base64 (the same text written in different letters), and printed them to the log.\n\nThe *** filter only matches the exact secret, so the encoded version slipped past it. Picture a guard who checks faces and waves through the same person wearing a mask. On public projects, anyone could read those logs.\n\nSo it's safer to assume a job can leak every secret it holds, and to treat *** as a courtesy to whoever reads the log, nothing more.\n\nA good first-week job for 2027 is making sure each key lives in exactly one job. The deploy job gets this line and no other job does:\nDEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}\nEvery job runs on a fresh machine, so build and test, where the outside add-ons run, never hold that key.\n\nIt isn't airtight. Each job still "
 }
 ]

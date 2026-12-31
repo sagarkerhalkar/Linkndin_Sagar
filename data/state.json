@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 83569696,
-  "next_id": 102,
+  "telegram_offset": 83569697,
+  "next_id": 103,
   "topic_index": 41,
   "drafts": [
     {
@@ -7993,7 +7993,7 @@
       "id": 101,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 6",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-31T09:05+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -8080,11 +8080,107 @@
         1029
       ],
       "tg_buttons": 1029,
-      "tg_shown": "pending",
+      "tg_shown": "rejected",
       "old_texts": [
         "Happy New Year 2027! 🎉\nPasting a password into the wrong window is an easy mistake to make.\nLast April, an AI code reviewer did it in public, just because a stranger's one-line note told it to.\n\nHappy New Year, by the way. It was only a researcher's test, but it's the first thing I'd fix in the first week of 2027.\n\nAonan Guan and a team from Johns Hopkins named the trick \"Comment and Control\", Techzine reported on 16 April. Google's Gemini helper and GitHub's Copilot fell for it too.\n\nThe reviewer ran inside GitHub Actions, which checks code automatically. It kicked off whenever anyone opened a pull request (a proposed change), strangers included. The job's secrets, its saved passwords, sat right there with it.\n\nThe AI is the new part. A traditional pipeline step runs fixed commands. An AI step reads text and acts on it, so a PR title can turn into an instruction. Picture a cashier who does whatever a customer's note says.\n\nThe old part hasn't moved: a job can leak anything it can see. Copilot's leak even slipped past GitHub's secret scanner, because the keys were scrambled before they went out.\n\nMy week-one suggestion: keep the AI key out of any job that a stranger's pull request or comment can start. If a model reads text from people you don't know, it shouldn't hold a key it could be talked into posting.\n\nOpen your workflow files today. Can a stranger's pull request trigger an AI step in any of them?\n\n📘 DevOps from Zero · Day 6/33\n\n#CyberSecurity #DevOps #PromptInjection #GitHubActions #GitHubCopilot"
       ],
-      "photo_seed": 496655
+      "photo_seed": 496655,
+      "reject_reason": "",
+      "replace_tries": 1,
+      "replaced_by": 102
+    },
+    {
+      "id": 102,
+      "topic": "devops_tools",
+      "tag": "DEVOPS FROM ZERO · DAY 6",
+      "status": "pending",
+      "created": "2026-12-31T10:21+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Maskmyth secrets in logs",
+      "headline": "Happy New Year: your passwords weren't hidden",
+      "subline": "The *** in your logs hides exact text. Give each secret to one job only.",
+      "statement": "A job can leak every secret it holds. The *** in your logs is a courtesy, not a lock.",
+      "big_number": "23,000+",
+      "big_number_label": "repositories that used the hijacked add-on",
+      "cards": [
+        {
+          "title": "The belief",
+          "body": "\"Secrets show up as *** in the logs, so they are safe.\""
+        },
+        {
+          "title": "March 2025",
+          "body": "Attackers hijacked tj-actions/changed-files, an add-on that over 23,000 repos used."
+        },
+        {
+          "title": "What it did",
+          "body": "It took keys from the build machine's memory and printed them in the log, scrambled into base64."
+        },
+        {
+          "title": "Why *** failed",
+          "body": "Masking hides only the exact secret text. Scrambled text gets past it."
+        },
+        {
+          "title": "One job = one fresh runner",
+          "body": "Each job runs on a new machine and holds only the secrets that job uses."
+        },
+        {
+          "title": "${{ secrets.DEPLOY_KEY }}",
+          "body": "Use it only in the deploy job, never in build or test jobs that run outside add-ons."
+        }
+      ],
+      "points": [
+        "*** hides exact text only",
+        "Jobs leak what they hold",
+        "Deploy key: deploy job only"
+      ],
+      "viral_tip": "1 Jan ko 1 PM IST pe post karo, New Year ki subah koi aur series post mat daalo. First comment mein Unit 42 ki timeline ka ek line ka summary daalo aur DevSecOps logon se puchho ki unka deploy key kis job mein hai.",
+      "scene": "Sagar at a wooden desk at home on New Year's morning, warm marigold-and-fairy-light décor behind him, casual navy kurta, laptop open showing a YAML file, smiling and pointing at the screen",
+      "visual": {
+        "type": "look",
+        "design": "flood",
+        "noise": "Tests passed ✓",
+        "signal": "Your key, in code",
+        "line": "*** hides the word, not the code",
+        "family": "flood",
+        "label": "Happy New Year 2027 · Day 6/33"
+      },
+      "text": "Happy New Year 2027! 🎉\nIn March 2025, one hijacked add-on used by 23,000+ software projects leaked secret keys into build logs.\nThe filter built to hide those keys was switched on the whole time.\n\nMost of us assume secrets are safe in GitHub Actions because the log swaps them for ***. That assumption only holds halfway.\n\nAttackers hijacked tj-actions/changed-files, a small add-on for GitHub Actions (the robot that builds, tests and ships code after every change). Unit 42 counted over 23,000 repositories using it. On every run, the compromised add-on pulled keys out of the build machine's memory, encoded them in base64 (the same text written in different letters), and printed them to the log.\n\nThe *** filter only matches the exact secret, so the encoded version slipped past it. Picture a guard who checks faces and waves through the same person wearing a mask. On public projects, anyone could read those logs.\n\nSo it's safer to assume a job can leak every secret it holds, and to treat *** as a courtesy to whoever reads the log, nothing more.\n\nA good first-week job for 2027 is making sure each key lives in exactly one job. The deploy job gets this line and no other job does:\nDEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}\nEvery job runs on a fresh machine, so build and test, where the outside add-ons run, never hold that key.\n\nIt isn't airtight. Each job still gets its own short-lived GitHub token, so the damage shrinks without disappearing.\n\nWhich job holds your deploy key today? If you think *** is enough protection, I'd like to hear the argument.\n\n📘 DevOps from Zero · Day 6/33\n\n#CyberSecurity #DevOps #GitHubActions #SupplyChainSecurity #SecretsManagement",
+      "sources": [
+        "https://unit42.paloaltonetworks.com/github-actions-supply-chain-attack/",
+        "https://www.cisa.gov/news-events/alerts/2025/03/18/supply-chain-compromise-third-party-github-action-cve-2025-30066"
+      ],
+      "series_style": "myth it broke",
+      "blueprint": {
+        "hook": "number",
+        "body": "story_analogy",
+        "closing": "disagree",
+        "voice": "punchy",
+        "length": "medium"
+      },
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "DevOps from Zero",
+        "ep": 6,
+        "total": 33,
+        "pos": 15
+      },
+      "reserved_slot": [
+        "2027-01-01",
+        "13:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 754036,
+      "theme": "light",
+      "image": "data/images/post-102-754036.jpg",
+      "media": "data/images/post-102-754036.gif",
+      "tg_cards": [
+        1036,
+        1037
+      ],
+      "tg_buttons": 1037,
+      "tg_shown": "pending"
     }
   ],
   "last_reminder_date": null,
@@ -8118,7 +8214,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 79,
-      "rejected": 28
+      "rejected": 29
     }
   },
   "next_photo": 24,
@@ -8291,7 +8387,7 @@
     "12": 0,
     "13": 3,
     "14": 6,
-    "15": 4,
+    "15": 5,
     "16": 2,
     "17": 3,
     "18": 4,
@@ -8305,7 +8401,7 @@
     ]
   },
   "today_draft": 34,
-  "visual_index_series": 30,
+  "visual_index_series": 34,
   "hold_sends": false,
   "lane_done": {
     "2026-12-29:it_leadership": true,

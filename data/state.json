@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 83569697,
-  "next_id": 103,
+  "telegram_offset": 83569698,
+  "next_id": 104,
   "topic_index": 41,
   "drafts": [
     {
@@ -8087,7 +8087,7 @@
       "id": 102,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 6",
-      "status": "pending",
+      "status": "rejected",
       "created": "2026-12-31T10:21+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -8174,6 +8174,134 @@
         1037
       ],
       "tg_buttons": 1037,
+      "tg_shown": "rejected",
+      "reject_reason": "",
+      "replace_tries": 1,
+      "replaced_by": 103
+    },
+    {
+      "id": 103,
+      "topic": "devops_tools",
+      "tag": "DEVOPS FROM ZERO · DAY 6",
+      "status": "pending",
+      "created": "2026-12-31T10:28+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Keygate New Year pipeline",
+      "headline": "New Year rule: keys need a yes",
+      "subline": "Make a person click Approve before any automated job can use your real keys",
+      "statement": "The robot did nothing wrong. It ran the code it was handed, and that code could read every key in the job.",
+      "big_number": "12 sec",
+      "big_number_label": "How fast a password stealer vanished from one project",
+      "cards": [
+        {
+          "title": "Happy New Year, then a theft",
+          "body": "A password stealer ran in at least 1,806 software projects from 10 November 2026."
+        },
+        {
+          "title": "Gone in 12 seconds",
+          "body": "In one project it was removed 12 seconds after landing. Then its log was deleted."
+        },
+        {
+          "title": "A green tick, keys gone",
+          "body": "At Nextcloud the job passed. A developer undid it 27 minutes later. Too late."
+        },
+        {
+          "title": "Pipeline = the robot",
+          "body": "It builds, tests and ships code after every change, and runs whatever code it's handed."
+        },
+        {
+          "title": "environment: production",
+          "body": "One line in the deploy job. The keys stay locked until a named person approves."
+        },
+        {
+          "title": "Review deployments",
+          "body": "The run pauses on this button. Until someone clicks it, the job gets no keys."
+        },
+        {
+          "title": "Prevent self-review",
+          "body": "Tick it so one stolen account can't approve its own run."
+        }
+      ],
+      "points": [
+        "Stealer hit 1,800+ projects",
+        "No keys without a yes",
+        "Tick Prevent self-review"
+      ],
+      "visual": {
+        "type": "quiz_gif",
+        "title": "Happy New Year 2027: who gets the keys?",
+        "questions": [
+          {
+            "q": "A stealer gets into your pipeline. Which keys can it read?",
+            "options": [
+              "Only the ones it's sent by email",
+              "Every key the job holds",
+              "None, because logs hide them"
+            ],
+            "answer": 1,
+            "short_why": "Code running in the job can read everything that job holds."
+          },
+          {
+            "q": "The job shows a green tick. Are your keys safe?",
+            "options": [
+              "Yes, it passed",
+              "Not necessarily"
+            ],
+            "answer": 1,
+            "short_why": "At Nextcloud the job passed, and the stolen data had already left."
+          },
+          {
+            "q": "Which line makes a deploy job wait for a human yes?",
+            "options": [
+              "needs: build",
+              "environment: production",
+              "runs-on: ubuntu-latest"
+            ],
+            "answer": 1,
+            "short_why": "If the environment requires a reviewer, the job waits and gets no keys until someone approves."
+          }
+        ],
+        "label": "Happy New Year 2027 · Day 6/33"
+      },
+      "viral_tip": "1 Jan ko 1 PM IST pe post karo. First comment mein Semgrep wala detail daalo: deleted run ka sirf ek missing run number (#1963 ke baad seedha #1965) bacha tha, wahi akela nishaan tha. Engineers usi pe reply karte hain.",
+      "scene": "Sagar at a home desk on New Year morning, a small marigold garland and a cup of chai beside the laptop, casual sweater, about to click an approve button, warm natural window light, a relaxed smile.",
+      "text": "Happy New Year 2027! 🎉\nA green tick only means the job finished.\nIn November a secret stealer ran in at least 1,800 software projects. At one, the job still ended with a green tick.\n\nThat's why I think the rule for the new year should be no keys without a human yes.\n\nAikido Security reported that from 10 November, attackers used 4,837 compromised GitHub accounts to probe repositories and slip extra code into pipelines. (A pipeline is the robot that builds, tests and ships code after every change.) According to Semgrep, the job at Nextcloud even finished with a green tick. A developer undid the change 27 minutes later, but by then the stolen data was already gone.\n\nThe robot did nothing wrong. It ran the code it was handed, and that code could read every key in the job.\n\nWhat I'd do in the first week: move every real key into a protected \"environment\" that needs a named person's approval, then add one line to the deploy job:\nenvironment: production\n\nAfter that, each run stops at a \"Review deployments\" button and the job gets no keys until someone clicks it. Tick \"Prevent self-review\" as well, so a single stolen account can't approve its own run.\n\nHow many of your pipelines can reach a key today without a human yes? Put your number in the comments.\n\n📘 DevOps from Zero · Day 6/33\n\n#CyberSecurity #DevOps #GitHubActions #SupplyChainSecurity #SecretsManagement",
+      "sources": [
+        "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories",
+        "https://semgrep.dev/blog/2026/seconds-from-disaster-wfx-phantom-and-the-ci-pipeline-nobody-was-watching/",
+        "https://www.helpnetsecurity.com/2026/11/12/wfx-loot-github-actions-secret-stealer/"
+      ],
+      "series_style": "the story",
+      "blueprint": {
+        "hook": "one_line_rule",
+        "body": "table_text",
+        "closing": "score",
+        "voice": "mentor",
+        "length": "medium"
+      },
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "DevOps from Zero",
+        "ep": 6,
+        "total": 33,
+        "pos": 15
+      },
+      "reserved_slot": [
+        "2027-01-01",
+        "13:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 284567,
+      "theme": "dark",
+      "image": "data/images/post-103-284567.jpg",
+      "media": "data/images/post-103-284567.gif",
+      "tg_cards": [
+        1039,
+        1040
+      ],
+      "tg_buttons": 1040,
       "tg_shown": "pending"
     }
   ],
@@ -8208,7 +8336,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 79,
-      "rejected": 29
+      "rejected": 30
     }
   },
   "next_photo": 24,
@@ -8381,7 +8509,7 @@
     "12": 0,
     "13": 3,
     "14": 6,
-    "15": 5,
+    "15": 7,
     "16": 2,
     "17": 3,
     "18": 4,
@@ -8395,7 +8523,7 @@
     ]
   },
   "today_draft": 34,
-  "visual_index_series": 34,
+  "visual_index_series": 36,
   "hold_sends": false,
   "lane_done": {
     "2026-12-29:it_leadership": true,

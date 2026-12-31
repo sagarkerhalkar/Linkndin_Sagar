@@ -1,10 +1,5 @@
 [
 {
-"t": "29 Dec 21:05",
-"who": "bot",
-"text": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 1 January, 9 AM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\nDraft #91 · Global New Year 2027\n\nHappy New Year to the people who keep the world online.\nSomewhere right now, one of you is on call so that everyone else can celebrate. Thank you.\n\nFour shifts in IT I'd watch in 2027, wherever you work:\n\n🪪 AI agents get ID cards. Companies will need to know which agent did what, and who allowed it. Gartner lists agent identity among its top trends for the year.\n🌍 \"Can we leave?\" becomes a normal question. More countries and companies want a real way out of any single provider.\n💾 Hardware stays hard to get. Micron said in October that about 75% of the memory it can make in 2027 was already sold.\n🛡️ Security fixes itself faster. Tools that find a weak spot and close it without waiting for a person are moving into daily use.\n\nMy view: the tools will get smarter with or without us. What 2027 needs from people is judgment: what to hand over, what to check twice, and when to say no.\n\nFrom Mumbai to Lagos, São Paulo, Berlin and Manila: I wish you quiet nights on call and a year you're proud of.\n\nOne word: what should IT get right in 2027?\n\n#HappyNewYear #NewYear2027 #TechTrends #ITCommunity\n\nSources:\nhttps://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027\nhttps://www.itpro.com/har"
-},
-{
 "t": "29 Dec 21:07",
 "who": "sagar",
 "text": "[tapped button] approve:78"
@@ -598,5 +593,10 @@
 "t": "31 Dec 15:00",
 "who": "bot",
 "text": "⏰ Aaj Thu 31 Dec: 3 post, 2 approved, 1 approval pending\n16:00 baje jana hai aur abhi approve nahi hua: One company decides. No appeal.\nNaya design approve nahi kiya to pehle wala approved version jayega.\n\nDraft #99 · Appealgap Gemini encryption refusals\n\nOn 27 December, Google began rolling out safeguards that make its new Gemini models refuse some encryption requests.\nThe newest models already refuse some encryption requests, with no stated way to appeal.\n\nThe models are Gemini Carbon and Neon. Google DeepMind says they will no longer help break the encryption the whole internet relies on, the kind that protects your banking app. Security reviews, textbook study of how codes get broken, and the move to post-quantum cryptography (new locks built to survive future quantum computers) are all still allowed. Google concedes the guard \"can occasionally result in unnecessary refusals\" but publishes no refusal numbers.\n\nA few thoughts after reading it:\n\n1️⃣ Blocking attacks on encryption everyone shares is fair. I'd make the same call.\n2️⃣ A refusal tells you how the model read your words. It can't tell whether your work is honest, because a student revising for a security exam and an attacker can type the same sentence.\n3️⃣ What bothers me is who decides. One company now draws the line for every team using its model, in every country.\n4️⃣ With no published numbers and no appeal, you're left guessing where that line actually sits.\n5️⃣ If I led a security team, I'd log every refusal"
+},
+{
+"t": "31 Dec 15:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #98 Quietlaunch Abhay homework\nhttps://www.linkedin.com/feed/update/urn:li:share:7544334077055725568/"
 }
 ]

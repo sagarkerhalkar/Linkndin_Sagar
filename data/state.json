@@ -6958,7 +6958,7 @@
         962
       ],
       "tg_buttons": 962,
-      "tg_shown": "✅ Approved · Thu 31 Dec 18:00",
+      "tg_shown": "posted",
       "scheduled_time": "18:00",
       "posted_urn": "urn:li:ugcPost:7544379353275699202",
       "posted_at": "2026-12-31T18:00+05:30"
@@ -7746,7 +7746,10 @@
       "tg_shown": "posted",
       "scheduled_time": "18:00",
       "posted_urn": "urn:li:share:7544017001414049793",
-      "posted_at": "2026-12-30T18:00+05:30"
+      "posted_at": "2026-12-30T18:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 98,

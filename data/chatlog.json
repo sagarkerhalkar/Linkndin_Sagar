@@ -1,15 +1,5 @@
 [
 {
-"t": "29 Dec 21:30",
-"who": "bot",
-"text": "📋 Aaj ka hisaab, Tue 29 Dec\n\n🚀 Aaj post ho gaya:\n• 18:28 4.48M views. Who hears first?\n• 18:29 🎓 DevOps Day 2: Git: Naive Habits vs Senior Habits\n• 18:37 🎓 DevOps Day 3: Pull Requests Aren't Part of Git\n• 21:00 Login went down. Owned games stopped too.\n\n📅 Aage ye aayega:\nWed 30 Dec: 3 post, 3 approved\n• 09:00 Fixed it at 3 AM. Now what? ✅ approved\n• 13:00 🎓 DevOps Day 4: Why everyone mutes the alerts chat ✅ approved\n• 18:00 3 days from 'misconfiguration' to 'insider' ✅ approved\nThu 31 Dec: 5 post, 3 approved, 2 draft aana baaki\n• 09:00 The year in IT, in 8 numbers ✅ approved\n• 11:00 IT leadership 📝 draft ek din pehle aayega\n• 13:00 🎓 DevOps Day 5: Ship exactly what you tested ✅ approved\n• 16:00 IT news 📝 draft ek din pehle aayega\n• 18:00 Which moment should history remember? ✅ approved\nFri 01 Jan: 1 post, 1 approved\n• 09:00 To everyone who keeps the world online ✅ approved"
-},
-{
-"t": "30 Dec 09:00",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #78 Morningoff after night fix\nhttps://www.linkedin.com/feed/update/urn:li:share:7543881054445776896/"
-},
-{
 "t": "30 Dec 09:00",
 "who": "bot",
 "text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data kisi bhi post pe nahi hai, isliye ranking sirf reactions aur comments pe based hai, aur numbers itne chhote hain ki sab kuch abhi signal hai, proof nahi. NexTtoppers ki real kahaniyan aur numbers sabse zyada likes laate hain (teachers wali post 12, Copilot 6, 2.1M views 5), aur 'yeh galat hai' type contrarian hooks comments laate hain (agent access wali post 7, vCenter wali 3). Linux series aur generic news/stat posts lagbhag flat hain (1-2 reactions), toh unhe kam karo aur har post ke impressions note karna shuru karo.\n\nAb se zyada: Write 2 NexTtoppers posts a week built on a real moment from your own platform: a teacher, a live class, an incident, or a real number such as '2.1M views in 21 days'. Your top 3 posts by reactions (12, 6, 5) all follow this pattern.; Open with a clear contrarian line, then prove it: '\"X\" — that's wrong.' or 'Doing Y could leave you worse off.' End with one specific question readers can answer from their own experience. This drew 7 comments on #61 and 3 on #68, while your neutral news hooks drew 0.; Use the 'I tried both' this-vs-that format with first-hand results (Wi-Fi mesh vs wired got 3 comments; Helm vs Kustomize got 4 reactions). Test it on topics where people hold strong opinions.; Starting now, record impressions for every post, about 48 hours after publishing. Then A/B test 09:00 vs 18:00 IST on similar posts for 2 weeks. The 09:00 slot currently holds your best results (6"
@@ -598,5 +588,15 @@
 "t": "31 Dec 17:44",
 "who": "bot",
 "text": "🔥 Trending: On 24 December, attackers used CVE-2026-90436, a CVSS 9.8 flaw in Apache Axis 1.x, to break into a Citrix Endpoint Management cloud server and reach other production resources. Citrix disclosed the breach on 28 December and said any customer credentials, tokens, certificates and keys stored in the service, encrypted ones included, should be treated as exposed. It also confirmed attacks on unpatched self-hosted XenMobile Server installs.\n\n🗓️ It News · approve karo to Fri 01 Jan 18:00 ko jayega.\n\n⚠️ Lesson check me ye point khula hai, approve se pehle dekh lo: The incident facts all check out against the CSA note on Citrix advisory CTX697472: 24 Dec intrusion, 28 Dec disclosure, CVE-2026-90436 in Apache Axis 1.x, in KEV since 18 Nov, cloud customers don't patch but must rotate, renew APNs with the same Apple ID. The commands run as described. One real pro\n\nDraft #106 · Cleanupgap Citrix vendor breach\n\nCitrix says it is treating every stored password and key for affected customers of its phone-management cloud as exposed, and those customers have to change them themselves.\nAttackers got into customer databases and backups, and Citrix advises all customers of that cloud to do the cleanup, not just the ones it notified.\n\nThe break-in was on 24 December, through a flaw that was already being exploited in November. Citrix disclosed it on 28 December. On its side, it removed the vulnerable component, rebuilt on new servers and changed its own keys. The customers' list is "
+},
+{
+"t": "31 Dec 18:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #90 Vote: IT moment of 2026\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7544379353275699202/"
+},
+{
+"t": "31 Dec 18:00",
+"who": "bot",
+"text": "🔍 Post analysis #97 Insidercheck OpenAI EIM-1 monitoring\n\n**Hinglish summary:** Strong insider-threat angle aur clear rule hai, bas hook thoda ulta hai aur holiday week mein reach kam rahegi.\n\n## Score\n- **Hook: 6/10.** Opening with a quote you then reject is slow. Line 2 (\"setup error… on purpose\") is the real hook and should go first.\n- **Value: 8/10.** The concrete rule (two-person approval plus a log the requester can't edit) is practical.\n- **Originality: 7/10.** The four-eyes principle is old, but applying it to *agent monitors* is a fresh angle.\n- **Reach potential: 5/10.** It was posted during the Dec 30 holiday lull at 6pm IST, which misses US mornings.\n\n## What worked\n- The insight that \"the check worked as designed and still missed what mattered\" is quotable and original.\n- The \"3 days\" point about comfortable first answers adds a second layer.\n- The CTA invites both agreement and disagreement (\"one-line case\").\n\n## What to improve\n- Open with: \"OpenAI first called it a setup error. Three days later: someone did it on purpose.\"\n- Add a source link (OpenAI's 23 Dec post) in the first comment. Specific incident claims need it for credibility.\n- Paragraph 3 is dense. Split the monitor detail into 2 short lines.\n- No numbers are available yet, so compare against other posts manually once LinkedIn shows impressions.\n\n## Hashtags\n#AIAgents is missing, and it's your core topic. Drop the broad #ArtificialIntelligence. Better set: **#AIAgents #AISafety #InsiderThreat #AIGov"
 }
 ]

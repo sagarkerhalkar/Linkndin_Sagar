@@ -19,7 +19,7 @@ class Lesson(unittest.TestCase):
         self.assertEqual((d["lesson"], d["sources"], d["lesson_note"]), (LESSON["pages"], ["https://docs.x/y"], ""))
 
     def test_a_lesson_that_fails_the_learner_test_is_corrected_or_marked(self):
-        bad, good = '{"passes": false, "fix": "Step 2 has no result"}', '{"passes": true, "fix": ""}'
+        bad, good = '{"passes": false, "fix": "Step 2 has no result", "open": "Step 2 ka result nahi likha."}', '{"passes": true, "fix": ""}'
         better = json.dumps({**LESSON, "pages": [{"title": "Map", "content": "better"}]})
         with mock.patch.object(writer, "_call", side_effect=[json.dumps(LESSON), bad, better, good]) as c:
             d = writer.add_lesson({"text": TEXT}, "Jenkins", "fresh:image", "2027-01-02")
@@ -27,7 +27,16 @@ class Lesson(unittest.TestCase):
         self.assertEqual((d["lesson"][0]["content"], d["lesson_note"]), ("better", ""))
         with mock.patch.object(writer, "_call", side_effect=[json.dumps(LESSON), bad] + [better, bad] * 2):
             d = writer.add_lesson({"text": TEXT}, "Jenkins", "fresh:swipe", "2027-01-02")
-        self.assertIn("Step 2 has no result", d["lesson_note"])
+        self.assertEqual(d["lesson_note"], "⚠️ Approve se pehle dekh lo: Step 2 ka result nahi likha.\n\n")
+
+    def test_a_failed_drawing_takes_its_promise_along(self):
+        d = {"id": 1, "text": TEXT.replace("Which", "📌 Eight pages.\n\nWhich"), "subject": "s", "topic": "cloud", "headline": "h", "lesson": LESSON["pages"],
+             "lesson_note": "x", "series": {"ep": 8, "total": 33}, "visual": {"type": "bespoke", "kind": "swipe"}}
+        with mock.patch.object(designer, "design", side_effect=[RuntimeError("late"), {"type": "bespoke", "html": "x"}]) as draw:
+            main.fresh_design(load_config(), d, {"drafts": []})
+        self.assertEqual([c[0][1] for c in draw.call_args_list], ["swipe", "image"])
+        self.assertEqual((d["text"], "lesson" in d, "lesson_note" in d), (TEXT, False, False))
+        self.assertIn("sirf ek picture", d["design_note"])
 
     def test_every_learning_day_can_hold_a_whole_lesson(self):
         self.assertTrue(all(v.partition(":")[2] in ("swipe", "image") for v in main.SERIES_VISUALS))

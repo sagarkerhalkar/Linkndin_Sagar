@@ -89,7 +89,7 @@ def send_draft(d, note="", force=False):
     if d.get("viral_tip"):
         src += f"\n\n🚀 Viral tip: {d['viral_tip']}"
     shown, rows = card_buttons(d)
-    mid = telegram.send_buttons(f"{note}{d.get('repeat_note', '')}{d.get('lesson_note', '')}Draft #{d['id']} · {d['subject']}\n\n{d['text']}{src}", rows)
+    mid = telegram.send_buttons(f"{note}{d.get('repeat_note', '')}{d.get('lesson_note', '')}{d.get('design_note', '')}Draft #{d['id']} · {d['subject']}\n\n{d['text']}{src}", rows)
     if mid:
         d["tg_cards"], d["tg_buttons"], d["tg_shown"] = [x for x in ids if x] + [mid], mid, shown
         for x in old:
@@ -273,17 +273,25 @@ def fresh_design(cfg, d, state, wish="", again=False):
     near = sorted((x for x in (state or {}).get("drafts", []) if x is not d and x.get("image") and x["status"] in ("posted", "approved", "pending")),
                   key=slot_key, reverse=True)[:8]
     from . import designer
-    try:
-        d["visual"] = designer.design(d, kind, [ROOT / x["image"] for x in near], now_local(cfg).date().isoformat(), cfg["name"], wish)
-    except Exception:
-        traceback.print_exc()
-        if again:
-            raise
-        from . import premium
-        used = recent_visuals(state or {"drafts": []}, 8)
-        design = next((k for k in premium.DESIGNS if k not in used), "cover")
-        d.pop("visual")
-        writer.ensure_visual(d, "look:" + design)
+    d.pop("design_note", None)
+    for form in dict.fromkeys((kind, "image")):  # no 8 pages? then one new picture, before any of the older designs
+        try:
+            d["visual"] = designer.design(d, form, [ROOT / x["image"] for x in near], now_local(cfg).date().isoformat(), cfg["name"], wish)
+            if form != kind and d.get("series"):
+                d["design_note"] = "⚠️ Poora lesson draw nahi ho paya, isme sirf ek picture hai. Reject karo to naya lesson banega.\n\n"
+            return
+        except Exception:
+            traceback.print_exc()
+            if again:
+                raise
+            if d.get("lesson"):
+                writer.drop_lesson(d)
+    d["design_note"] = "⚠️ Nayi drawing nahi ban payi, ye purana design hai. Naya chahiye to Change photo dabao.\n\n"
+    from . import premium
+    used = recent_visuals(state or {"drafts": []}, 8)
+    design = next((k for k in premium.DESIGNS if k not in used), "cover")
+    d.pop("visual")
+    writer.ensure_visual(d, "look:" + design)
 
 
 def render(cfg, d, extra="", state=None, new_photo=False):
@@ -1269,8 +1277,6 @@ def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note=
         data = not_told_before(state, data, lambda wish: writer.write_post(
             topic, recent, approved, now_local(cfg).date().isoformat(), recent_openings=openings, own_idea=topic_hint, visual=vis,
             fmt=fmt, change_request=wish, previous=data["text"]))
-        if vis == "fresh:swipe":  # a document people save needs real content too
-            data = writer.add_lesson(data, data["subject"], vis, now_local(cfg).date().isoformat())
     if not ready:
         data["text"] = writer.choose_hashtags(data["text"], recent_tags(state))
     d = {"id": state["next_id"], "topic": topic["key"], "tag": topic["tag"], "status": "pending",
@@ -2333,12 +2339,15 @@ def rewrite_requested(cfg, state):
             d = find_draft(state, it["id"])
             if not d or d["status"] not in ("pending", "approved"):
                 continue
-            before = {k: d.get(k) for k in ("text", "visual", "image", "media", "image_style", "subject", "headline", "sources")}
+            before = {k: d.get(k) for k in ("text", "visual", "image", "media", "image_style", "subject", "headline", "sources", "viral_tip")}
             # no_fallback: the approved version has a wrong fact, so it must not go out by itself
             keep = keep_approved_version(d) if d["status"] == "approved" and d.get("scheduled_date") and not it.get("no_fallback") else None
             try:
-                for k in ("text", "subject", "headline", "sources"):
+                for k in ("text", "subject", "headline", "sources", "viral_tip"):
                     d[k] = it.get(k) or d.get(k)
+                if it.get("text"):  # what was said about the old version no longer holds
+                    for k in ("lesson", "lesson_note", "repeat_note", "design_note"):
+                        d.pop(k, None)
                 if it.get("hashtags"):
                     lines = d["text"].rstrip().split("\n")
                     if all(w.startswith("#") for w in lines[-1].split()):

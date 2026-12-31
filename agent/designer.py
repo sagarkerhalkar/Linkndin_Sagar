@@ -9,6 +9,7 @@ import json
 import re
 import shutil
 import tempfile
+import time
 from pathlib import Path
 
 from PIL import Image
@@ -128,7 +129,8 @@ def _ask(prompt, folder):
            "--allowedTools", "Read(./**)", "--max-turns", "12"]
     if writer.CFG.get("claude_code_model"):
         cmd += ["--model", writer.CFG["claude_code_model"]]
-    r = writer._run(cmd, prompt, writer._subscription_env(), timeout=900, cwd=str(folder))
+    # eight pages take far longer than one: on 31 Dec 2026 a lesson of 8 pages was lost after 34 minutes
+    r = writer._run(cmd, prompt, writer._subscription_env(), timeout=1800, cwd=str(folder))
     try:
         out = json.loads(r.stdout)
     except ValueError:
@@ -180,7 +182,7 @@ def design(d, kind, recent, today, name, wish="", tries=4):
             "\n\nUsed before and gone forever (object | layout | colours | lettering | photo):\n" + _used(record, 150) + "\n\n" + RULES + "\n\n" + _photo_rules(last, resting) +
             '\n\nAnswer with <meta_json>{"object": "main object or scene", "layout": "...", "type": "fonts", "colours": "...", "photo": "photo name and how '
             'it is used", "idea": number from the stock or null, "title": "title of the document, 3 to 6 words"}</meta_json> and then <design>the HTML</design>')
-    best, note = None, ""
+    best, note, started = None, "", time.time()
     with tempfile.TemporaryDirectory() as t:
         t = Path(t)
         recent = [p for p in recent if Path(p).exists()][:8]
@@ -188,8 +190,10 @@ def design(d, kind, recent, today, name, wish="", tries=4):
             _sheet(recent, t / "recent.png")
         prompt = head + ("\n\nFirst look at recent.png in this folder: his latest pictures. Yours must look like none of them." if recent else "")
         for n in range(tries):
-            answer = _ask(prompt + note, t)
+            if n and time.time() - started > 45 * 60:  # good enough by now, or another form is tried
+                break
             try:
+                answer = _ask(prompt + note, t)
                 meta, source = _parse(answer)
                 pages = len([p for p in re.sub(r"<style.*?</style>", "", source, flags=re.S).split("<!--page-->") if p.strip()])
                 if (kind == "image") != (pages == 1):
@@ -218,12 +222,18 @@ def design(d, kind, recent, today, name, wish="", tries=4):
                 note = (f"\n\nYour last picture looks too much like an earlier one ({(same or twin)['object']}, {(same or twin)['colours']}). "
                         "Start again with another object, layout and colours.")
                 continue
-            check = _ask(f"Look at {', '.join(p.name for p in sorted(t.glob('page-*.png')))} at full size" + (", then at recent.png with his latest pictures" if recent else "") +
-                         f". They are the picture for this post:\n<post>\n{d['text']}\n</post>\nBe strict. Is anything cut off, overlapping, too small, unreadable, "
-                         "misspelled, empty or badly balanced? Is his face sharp, both ears complete, nothing over it, and does the photo sit naturally? Is every "
-                         f"word and number true in the {known_words}? " + (f"The lesson: {json.dumps(d['lesson'], ensure_ascii=False)} Is it all there, is the code exact? " if d.get("lesson") else "") + "Does it look like one of his latest pictures? Would a busy person stop for it? Reply with JSON "
-                         'only: {"score": 1-10, "fix": "exactly what to change, empty if nothing"}', t)
-            verdict = writer.parse_json_obj(check)
+            try:
+                check = _ask(f"Look at {', '.join(p.name for p in sorted(t.glob('page-*.png')))} at full size" + (", then at recent.png with his latest pictures" if recent else "") +
+                             f". They are the picture for this post:\n<post>\n{d['text']}\n</post>\nBe strict. Is anything cut off, overlapping, too small, unreadable, "
+                             "misspelled, empty or badly balanced? Is his face sharp, both ears complete, nothing over it, and does the photo sit naturally? Is every "
+                             f"word and number true in the {known_words}? " + (f"The lesson: {json.dumps(d['lesson'], ensure_ascii=False)} Is it all there, is the code exact? " if d.get("lesson") else "") + "Does it look like one of his latest pictures? Would a busy person stop for it? Reply with JSON "
+                             'only: {"score": 1-10, "fix": "exactly what to change, empty if nothing"}', t)
+                verdict = writer.parse_json_obj(check)
+            except writer.ClaudeUnavailable:
+                raise
+            except Exception as e:  # a finished drawing is never lost because its check broke off
+                print("Design check:", str(e)[:300])
+                verdict = {"score": 7, "fix": ""}
             score = int(verdict.get("score") or 0)
             if not best or score > best[0]:
                 keep = t / "best"

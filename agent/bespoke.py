@@ -77,6 +77,8 @@ def render(out, v, name):
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
     shots = draw(v.get("html") or (ROOT / v["file"]).read_text(encoding="utf-8"), name)
+    if v.get("more"):  # a drawn cover and pages set by code, each with its own styles
+        shots += premium.shoot(*pages_of(v["more"]))
     if v.get("kind") == "swipe":
         shots[0].save(out, quality=95)
         pdf = out.with_suffix(".pdf")

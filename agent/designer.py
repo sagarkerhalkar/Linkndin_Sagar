@@ -174,11 +174,13 @@ def design(d, kind, recent, today, name, wish="", tries=4):
                    "Its words and code count like the post's own. One comparison, one drawing style and one colour code run through all of it, the drawing "
                    "changes on every page, code stays exactly as written in Mono from 24 px. Clear and calm, made to be saved, never a wall of text.")
     if d.get("sheet"):
-        series += (f"\nThis is a COMMAND CHEAT SHEET ({d['sheet']}) people save and study from. Here 'few words' does not hold: every command and meaning of the "
-                   "lesson is on the page, grouped as given, commands in Mono from 26 px, meanings from 25 px, commands that delete in a warning colour. The groups "
-                   "are easy to find at one look, the drawing of the idea is at the top, his photo is small but sharp (from 170 px). Another layout and "
-                   "colour world than the sheets before.")
-    known_words = "post or the lesson" if d.get("lesson") else "post"
+        g = d["sheet_pages"]["groups"]
+        series += (f"\nThis is the COVER of a command cheat sheet to swipe ({d['sheet']}). The {sum(len(x['commands']) for x in g)} commands follow on their own pages, set by "
+                   f"code: do not list them. Groups: {', '.join(x['title'] for x in g)}. Then a real problem step by step ({d['sheet_pages']['problem']['title']}), tricks, a test. "
+                   f"The cover shows the number of commands very large, the tool, and one drawing that explains the idea behind it: {d['sheet_pages'].get('idea', '')} "
+                   "Another layout and colour world than the sheets before. Add to meta_json: \"page_colours\": [\"#rrggbb very dark ground\", \"#rrggbb bright accent\"] "
+                   "from your cover, for the pages that follow.")
+    known_words = "post or the lesson" if d.get("lesson") else "post or the sheet" if d.get("sheet") else "post"
     head = (f"Draw the picture for this one LinkedIn post. It is made for this post only and will never be used again.\n\n<post>\n{d['text']}\n</post>\n{series}\n"
             f"Form: {KINDS[kind]}\n\nHis standing wish: every post has a NEW design, sharp, smart, like the posts that are trending, never one that "
             "feels repeated.\n" + (f"What he said about this picture: {wish}\n" if wish else "") +
@@ -231,7 +233,7 @@ def design(d, kind, recent, today, name, wish="", tries=4):
                 check = _ask(f"Look at {', '.join(p.name for p in sorted(t.glob('page-*.png')))} at full size" + (", then at recent.png with his latest pictures" if recent else "") +
                              f". They are the picture for this post:\n<post>\n{d['text']}\n</post>\nBe strict. Is anything cut off, overlapping, too small, unreadable, "
                              "misspelled, empty or badly balanced? Is his face sharp, both ears complete, nothing over it, and does the photo sit naturally? Is every "
-                             f"word and number true in the {known_words}? " + (f"The lesson: {json.dumps(d['lesson'], ensure_ascii=False)} Is it all there, is the code exact? " if d.get("lesson") else "") + "Does it look like one of his latest pictures? Would a busy person stop for it? Reply with JSON "
+                             f"word and number true in the {known_words}? " + (f"The lesson: {json.dumps(d['lesson'], ensure_ascii=False)} Is it all there, is the code exact? " if d.get("lesson") else "") + (f"The sheet behind this cover: {json.dumps(d['sheet_pages'], ensure_ascii=False)[:9000]} " if d.get("sheet") else "") + "Does it look like one of his latest pictures? Would a busy person stop for it? Reply with JSON "
                              'only: {"score": 1-10, "fix": "exactly what to change, empty if nothing"}', t)
                 verdict = writer.parse_json_obj(check)
             except writer.ClaudeUnavailable:
@@ -260,4 +262,4 @@ def design(d, kind, recent, today, name, wish="", tries=4):
             _save(STOCK, stock)
         remember(d, t / "best" / "main.png", meta)
     return {"type": "bespoke", "kind": kind, "family": kind, "title": meta.get("title") or d.get("headline") or d["subject"], "html": source,
-            **{k: meta.get(k, "") for k in ("object", "layout", "photo", "inspired_by")}}
+            **{k: meta.get(k, "") for k in ("object", "layout", "photo", "inspired_by")}, **({"page_colours": meta.get("page_colours")} if d.get("sheet") else {})}

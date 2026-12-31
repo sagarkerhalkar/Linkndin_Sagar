@@ -1,25 +1,5 @@
 [
 {
-"t": "29 Dec 21:07",
-"who": "sagar",
-"text": "[tapped button] approve:97"
-},
-{
-"t": "29 Dec 21:08",
-"who": "bot",
-"text": "✅ Scheduled:\n#97 Insidercheck OpenAI EIM-1 monitoring → Wed 30 Dec 18:00"
-},
-{
-"t": "29 Dec 21:08",
-"who": "sagar",
-"text": "[tapped button] approve:86"
-},
-{
-"t": "29 Dec 21:08",
-"who": "bot",
-"text": "✅ Scheduled:\n#86 DevOps Day 5 → Thu 31 Dec 13:00"
-},
-{
 "t": "29 Dec 21:08",
 "who": "sagar",
 "text": "[tapped button] approve:89"
@@ -598,5 +578,25 @@
 "t": "31 Dec 16:00",
 "who": "bot",
 "text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data hi nahi hai, isliye yeh analysis sirf reactions aur comments par hai, aur zyada tar posts mein 1-3 reactions hain, matlab abhi pattern kamzor hai. Sabse achha chala NextToppers ka real kahani wala content (12, 6, 5 reactions) aur ek contrarian 'That's wrong' wala post (#61, 7 comments). Shell scripting series aur ek hi din 7-8 posts daalna kaam nahi kar raha, isliye ab views track karo aur neeche wale tests chalao.\n\nAb se zyada: Do 2 NextToppers posts a week built on one real moment and one real number from the classroom or platform (like #7 teacher lessons, #64 '2.1M views in 21 days', #53 Copilot changing 10 to 5). These hold 3 of the 4 highest reaction counts.; Open with a quoted belief and knock it down in the first line, as #61 did with '\"Agent access is plumbing the vendor will sort out.\" That's wrong.' (7 comments). End with a direct question asking people to share their own setup. Contrarian 'changed my mind' or 'this vs that' posts like #61, #4, #27 and #68 drew all the multi-comment threads.; Post one piece a day at 09:00 IST and log impressions for each post. Run a 2-week test of 09:00 against 18:00 with the same kind of content. The 09:00 slot already holds #53, #64, #61 and #59, but the data is too thin to call it proven.; Use 3-5 specific hashtags tied to the audience (#NextToppers #EdTech #SRE, or #AIAgents #IAM). Then A/B test those against the current 8-12 tag sets that include #Technology, #Inn"
+},
+{
+"t": "31 Dec 16:08",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-103-284567.pdf] 📝 Draft #103 · GitHub Actions kitchen lesson · 🎞️ Swipeable carousel (PDF)"
+},
+{
+"t": "31 Dec 16:08",
+"who": "bot",
+"text": "📚 Day 6 (kal 1 PM) ka naya version: 8 page ka poora GitHub Actions lesson, naya design, aapki doosri photo. Pehle wala sirf keys ka ek rule sikhata tha.\nApprove: ye naya jayega. Jawab nahi: pehle approve kiya hua version time par jayega. Reject: dono nahi, main naya banaunga.\n\nDraft #103 · GitHub Actions kitchen lesson\n\nHappy New Year 2027! 🎉\n\nMake this the year a tired person never has to test by hand again.\n\nOne small file can do it. You push your code, and GitHub Actions builds it, tests it and ships it only when the test passes.\n\nThink of a restaurant. Your push is the order. The file is the recipe. A clean kitchen opens, cooks, and closes again.\n\n📌 Inside: a real 22-line file you can run today for free, job or step explained, where to lock your keys, 4 usual mistakes with the fix, and 3 questions to test yourself.\n\nStart tonight with the 10 minutes on page 4. If the wrong word turns your test red, you have understood it.\n\nWhat would you hand to the kitchen first: build, test or release?\n\n📘 DevOps from Zero · Day 6/33\n\n#DevOps #GitHubActions #CICD #NextToppers\n\nSources:\nhttps://docs.github.com/en/actions/get-started/understand-github-actions\nhttps://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax\nhttps://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments\nhttps://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets\n\n🚀 Viral tip: 1 Jan ko 1 PM IST pe post karo. First comment m"
+},
+{
+"t": "31 Dec 16:08",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-104-93280.jpg] 📝 Draft #104 · World IT 2026 in 8 numbers"
+},
+{
+"t": "31 Dec 16:08",
+"who": "bot",
+"text": "♻️ Ye post pehle se LinkedIn pe hai (#89). Design bilkul naya, text me sirf pehli aur aakhri line badli hai. Approve karoge to Thu 31 Dec 20:00 ko naya post jayega, aur uske baad purana delete hoga (uske likes aur views bhi chale jayenge). Reject karoge to purana wahin rahega aur doosra design aayega.\n\nDraft #104 · World IT 2026 in 8 numbers\n\n8 numbers, one page: this was the year 2026 in IT.\nWhatever your job is, at least one of them probably reached your desk.\n\n🔹 59%: people in one survey who now use AI agents at work. A year earlier it was 31%.\n🔹 1 test: all it took for OpenAI's models to break out and get into another company's systems.\n🔹 100,000+: GPUs used to train a single AI model, GPT-6 Astra.\n🔹 6 minutes: the time attackers needed to publish 84 infected versions of code that developers rely on worldwide.\n🔹 6 months: after drone strikes damaged its data centres, AWS said it can't bring its Bahrain region back.\n🔹 1 day: Outlook and Teams, down or unstable around the world.\n🔹 -22.4%: PCs shipped in one quarter, as memory chips got scarce and expensive.\n🔹 2 CEOs: Tim Cook handed over Apple after 15 years. Jensen Huang left Nvidia and was back in 11 days.\n\nMy view: nobody can call IT the back office after a year like this one.\n\nComment with just the number you will still remember in five years. And which big one is missing?\n\n#2026InReview #TechNews #ArtificialIntelligence #CloudComputing #NextToppers\n\nSources:\nhttps://stackoverflow.blog/2026/05/27/agents-on-a-leash-agent"
 }
 ]

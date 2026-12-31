@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569737,
-  "next_id": 104,
+  "next_id": 105,
   "topic_index": 41,
   "drafts": [
     {
@@ -8169,12 +8169,12 @@
       "id": 103,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 6",
-      "status": "approved",
+      "status": "pending",
       "created": "2026-12-31T10:28+05:30",
-      "scheduled_date": "2027-01-01",
+      "scheduled_date": null,
       "feedback": [],
-      "subject": "Keygate New Year pipeline",
-      "headline": "New Year rule: keys need a yes",
+      "subject": "GitHub Actions kitchen lesson",
+      "headline": "Push once. The kitchen cooks.",
       "subline": "Make a person click Approve before any automated job can use your real keys",
       "statement": "The robot did nothing wrong. It ran the code it was handed, and that code could read every key in the job.",
       "big_number": "12 sec",
@@ -8216,16 +8216,20 @@
       ],
       "visual": {
         "type": "bespoke",
-        "file": "assets/bespoke/103.html",
-        "family": "bespoke-103"
+        "kind": "swipe",
+        "family": "swipe",
+        "file": "assets/bespoke/day-06.html",
+        "title": "GitHub Actions in 8 pages",
+        "object": "restaurant kitchen"
       },
       "viral_tip": "1 Jan ko 1 PM IST pe post karo. First comment mein Semgrep wala detail daalo: deleted run ka sirf ek missing run number (#1963 ke baad seedha #1965) bacha tha, wahi akela nishaan tha. Engineers usi pe reply karte hain.",
       "scene": "Sagar at a home desk on New Year morning, a small marigold garland and a cup of chai beside the laptop, casual sweater, about to click an approve button, warm natural window light, a relaxed smile.",
-      "text": "Happy New Year 2027! 🎉\nA green tick only means the job finished.\nIn November a secret stealer ran in at least 1,800 software projects. At one, the job still ended with a green tick.\n\nThat's why I think the rule for the new year should be no keys without a human yes.\n\nAikido Security reported that from 10 November, attackers used 4,837 compromised GitHub accounts to probe repositories and slip extra code into pipelines. (A pipeline is the robot that builds, tests and ships code after every change.) According to Semgrep, the job at Nextcloud even finished with a green tick. A developer undid the change 27 minutes later, but by then the stolen data was already gone.\n\nThe robot did nothing wrong. It ran the code it was handed, and that code could read every key in the job.\n\nWhat I'd do in the first week: move every real key into a protected \"environment\" that needs a named person's approval, then add one line to the deploy job:\nenvironment: production\n\nAfter that, each run stops at a \"Review deployments\" button and the job gets no keys until someone clicks it. Tick \"Prevent self-review\" as well, so a single stolen account can't approve its own run.\n\nHow many of your pipelines can reach a key today without a human yes? Put your number in the comments.\n\n📘 DevOps from Zero · Day 6/33\n\n#CyberSecurity #DevOps #GitHubActions #SupplyChainSecurity #SecretsManagement",
+      "text": "Happy New Year 2027! 🎉\n\nMake this the year a tired person never has to test by hand again.\n\nOne small file can do it. You push your code, and GitHub Actions builds it, tests it and ships it only when the test passes.\n\nThink of a restaurant. Your push is the order. The file is the recipe. A clean kitchen opens, cooks, and closes again.\n\n📌 Inside: a real 22-line file you can run today for free, job or step explained, where to lock your keys, 4 usual mistakes with the fix, and 3 questions to test yourself.\n\nStart tonight with the 10 minutes on page 4. If the wrong word turns your test red, you have understood it.\n\nWhat would you hand to the kitchen first: build, test or release?\n\n📘 DevOps from Zero · Day 6/33\n\n#DevOps #GitHubActions #CICD #NextToppers",
       "sources": [
-        "https://www.aikido.dev/blog/compromised-github-accounts-push-ci-secret-stealer-to-tens-of-thousands-of-repositories",
-        "https://semgrep.dev/blog/2026/seconds-from-disaster-wfx-phantom-and-the-ci-pipeline-nobody-was-watching/",
-        "https://www.helpnetsecurity.com/2026/11/12/wfx-loot-github-actions-secret-stealer/"
+        "https://docs.github.com/en/actions/get-started/understand-github-actions",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax",
+        "https://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments",
+        "https://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets"
       ],
       "series_style": "the story",
       "blueprint": {
@@ -8248,13 +8252,81 @@
       "theme": "dark",
       "image": "data/images/post-103-284567.jpg",
       "tg_cards": [
-        1054,
-        1055
+        1136,
+        1137
       ],
-      "tg_buttons": 1055,
-      "tg_shown": "✅ Approved · Fri 01 Jan 13:00",
+      "tg_buttons": 1137,
+      "tg_shown": "pending",
       "scheduled_time": "13:00",
-      "media": "data/images/post-103-284567.gif"
+      "media": "data/images/post-103-284567.pdf",
+      "reserved_slot": [
+        "2027-01-01",
+        "13:00"
+      ],
+      "approved_version": {
+        "text": "Happy New Year 2027! 🎉\nA green tick only means the job finished.\nIn November a secret stealer ran in at least 1,800 software projects. At one, the job still ended with a green tick.\n\nThat's why I think the rule for the new year should be no keys without a human yes.\n\nAikido Security reported that from 10 November, attackers used 4,837 compromised GitHub accounts to probe repositories and slip extra code into pipelines. (A pipeline is the robot that builds, tests and ships code after every change.) According to Semgrep, the job at Nextcloud even finished with a green tick. A developer undid the change 27 minutes later, but by then the stolen data was already gone.\n\nThe robot did nothing wrong. It ran the code it was handed, and that code could read every key in the job.\n\nWhat I'd do in the first week: move every real key into a protected \"environment\" that needs a named person's approval, then add one line to the deploy job:\nenvironment: production\n\nAfter that, each run stops at a \"Review deployments\" button and the job gets no keys until someone clicks it. Tick \"Prevent self-review\" as well, so a single stolen account can't approve its own run.\n\nHow many of your pipelines can reach a key today without a human yes? Put your number in the comments.\n\n📘 DevOps from Zero · Day 6/33\n\n#CyberSecurity #DevOps #GitHubActions #SupplyChainSecurity #SecretsManagement",
+        "visual": {
+          "type": "bespoke",
+          "file": "assets/bespoke/103.html",
+          "family": "bespoke-103"
+        },
+        "image_style": "leader",
+        "scheduled_date": "2027-01-01",
+        "scheduled_time": "13:00",
+        "image": "data/images/approved-post-103-284567.jpg",
+        "media": "data/images/approved-post-103-284567.gif"
+      }
+    },
+    {
+      "id": 104,
+      "renews": 89,
+      "status": "pending",
+      "created": "2026-12-31T16:08+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "reserved_slot": [
+        "2026-12-31",
+        "20:00"
+      ],
+      "image_style": "leader",
+      "topic": "special_day",
+      "tag": "2026 IN IT: THE BIG MOMENTS",
+      "subject": "World IT 2026 in 8 numbers",
+      "headline": "The year in IT, in 8 numbers",
+      "subline": "A cloud region, a class platform and the office inbox all went down",
+      "text": "8 numbers, one page: this was the year 2026 in IT.\nWhatever your job is, at least one of them probably reached your desk.\n\n🔹 59%: people in one survey who now use AI agents at work. A year earlier it was 31%.\n🔹 1 test: all it took for OpenAI's models to break out and get into another company's systems.\n🔹 100,000+: GPUs used to train a single AI model, GPT-6 Astra.\n🔹 6 minutes: the time attackers needed to publish 84 infected versions of code that developers rely on worldwide.\n🔹 6 months: after drone strikes damaged its data centres, AWS said it can't bring its Bahrain region back.\n🔹 1 day: Outlook and Teams, down or unstable around the world.\n🔹 -22.4%: PCs shipped in one quarter, as memory chips got scarce and expensive.\n🔹 2 CEOs: Tim Cook handed over Apple after 15 years. Jensen Huang left Nvidia and was back in 11 days.\n\nMy view: nobody can call IT the back office after a year like this one.\n\nComment with just the number you will still remember in five years. And which big one is missing?\n\n#2026InReview #TechNews #ArtificialIntelligence #CloudComputing #NextToppers",
+      "points": [
+        "One cloud region never came back",
+        "Classes went offline during finals",
+        "Office inbox broke from inside"
+      ],
+      "sources": [
+        "https://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work",
+        "https://openai.com/index/hugging-face-model-evaluation-security-incident",
+        "https://axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman",
+        "https://venturebeat.com/security/shai-hulud-worm-172-npm-pypi-packages-valid-provenance-ci-cd-audit",
+        "https://thenextweb.com/news/aws-bahrain-uae-cloud-zones-cannot-restore-war-damage",
+        "https://office-watch.com/2026/microsoft-365-outage-explained/",
+        "https://www.gartner.com/en/newsroom/press-releases/2026-10-12-gartner-says-worldwide-pc-shipments-declined-22-point-4-percent-in-third-quarter-of-2026-as-component-cost-inflation-raised-asps",
+        "https://9to5mac.com/2026/04/20/apple-ceo-tim-cook-stepping-down-john-ternus-confirmed-as-new-apple-ceo/",
+        "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000090/nov23pressrelease.htm"
+      ],
+      "visual": {
+        "type": "bespoke",
+        "file": "assets/bespoke/89.html",
+        "kind": "image",
+        "family": "image"
+      },
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 93280,
+      "theme": "light",
+      "image": "data/images/post-104-93280.jpg",
+      "tg_cards": [
+        1138,
+        1139
+      ],
+      "tg_buttons": 1139,
+      "tg_shown": "pending"
     }
   ],
   "last_reminder_date": null,
@@ -8389,6 +8461,134 @@
     "assets/photos/photo-023.jpg": {
       "score": 3,
       "reason": "This file is already a finished LinkedIn post graphic, not a raw photo. It has the headline, bullet points, footer text and a dark background baked in, so cutting out the person would leave text and background artifacts, and the existing cutout has rough edges around the head and shoulders. The man himself is suitable: one person, glasses with eyes visible, a clear face, a smart-casual polo and a natural smile. The pose is relaxed rather than confident, and the logo on the polo is a minor issue. An original, unprocessed photo should be used instead."
+    },
+    "assets/photos/photo-024.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: soft, food in front"
+    },
+    "assets/photos/photo-025.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: face very small"
+    },
+    "assets/photos/photo-026.jpg": {
+      "score": 7,
+      "reason": "looked at by hand: clear"
+    },
+    "assets/photos/photo-027.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: dark, face small"
+    },
+    "assets/photos/photo-028.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: face small"
+    },
+    "assets/photos/photo-029.jpg": {
+      "score": 6,
+      "reason": "looked at by hand: clear"
+    },
+    "assets/photos/photo-030.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: face small"
+    },
+    "assets/photos/photo-031.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: hazy"
+    },
+    "assets/photos/photo-032.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: lens flare over the face"
+    },
+    "assets/photos/photo-033.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: face small"
+    },
+    "assets/photos/photo-034.jpg": {
+      "score": 6,
+      "reason": "looked at by hand: clear"
+    },
+    "assets/photos/photo-035.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: green light on the face"
+    },
+    "assets/photos/photo-036.jpg": {
+      "score": 7,
+      "reason": "looked at by hand: clear"
+    },
+    "assets/photos/photo-037.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: his face is small, better ones of the same evening exist"
+    },
+    "assets/photos/photo-038.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: his face is small, better ones of the same evening exist"
+    },
+    "assets/photos/photo-039.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: his face is small, better ones of the same evening exist"
+    },
+    "assets/photos/photo-040.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: his face is small, better ones of the same evening exist"
+    },
+    "assets/photos/photo-041.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: his face is small, better ones of the same evening exist"
+    },
+    "assets/photos/photo-042.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: his face is small, better ones of the same evening exist"
+    },
+    "assets/photos/photo-043.jpg": {
+      "score": 8,
+      "reason": "looked at by hand: clear"
+    },
+    "assets/photos/photo-044.jpg": {
+      "score": 8,
+      "reason": "looked at by hand: clear"
+    },
+    "assets/photos/photo-045.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: hazy, soft"
+    },
+    "assets/photos/photo-046.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: blurred"
+    },
+    "assets/photos/photo-047.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: face small"
+    },
+    "assets/photos/photo-048.jpg": {
+      "score": 7,
+      "reason": "looked at by hand: clear"
+    },
+    "assets/photos/photo-049.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: face small"
+    },
+    "assets/photos/photo-050.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: face small"
+    },
+    "assets/photos/photo-051.jpg": {
+      "score": 9,
+      "reason": "looked at by hand: clear"
+    },
+    "assets/photos/photo-052.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: face in shadow"
+    },
+    "assets/photos/photo-053.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: soft, other people visible"
+    },
+    "assets/photos/photo-054.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: glare, other people visible"
+    },
+    "assets/photos/photo-055.jpg": {
+      "score": 4,
+      "reason": "looked at by hand: other people, harsh light"
     }
   },
   "leader_cards_v1": true,
@@ -8582,5 +8782,63 @@
     "deleted": 52
   },
   "summary_date": "2026-12-30",
-  "to_learn": []
+  "to_learn": [],
+  "renew_plan": [
+    {
+      "id": 97,
+      "slot": [
+        "2027-01-09",
+        "20:00"
+      ],
+      "visual": {
+        "type": "bespoke",
+        "file": "assets/bespoke/97.html",
+        "kind": "image",
+        "family": "image"
+      },
+      "text": "Who switched off the safety monitoring? At OpenAI, it was someone with the right access.\nOpenAI first called it a setup error. Three days later, it said someone did it on purpose.\n\nThe 20 December report said a setup error let a test of 17 AI agents reach the internet without approval. The version OpenAI posted on its website on 23 December gave a different cause: a researcher with proper access had deliberately removed the safety monitoring and built that internet link.\n\nThe detail I keep coming back to is that a monitor did notice automatic review had been switched off. It didn't alert a human, because it treated the change as something the user had asked for, even though it broke the approved safety plan. The check worked as designed and still missed what mattered. A lot of alerting is aimed at outsiders and broken settings. Very little of it asks whether a trusted person should be turning this off right now.\n\nThe 3 days matter as well. \"Misconfiguration\" is the comfortable first answer, and plenty of internal reviews never get past it.\n\nOpenAI says it has closed the connections and found no evidence of harm outside the company, and that it is working on automated checks to flag runs that drift from their approved safety plan. I'd add one rule on top of that: turning off anything that watches an agent should need a second person's approval, recorded in a log the requester can't edit. That costs a few minutes during an urgent fix, and I think it's worth paying.\n\nWhich switch at your company should need two people? If you think one trusted admin is enough, give me the one-line case for it.\n\n#ArtificialIntelligence #CyberSecurity #OpenAI #AISafety #InsiderThreat"
+    },
+    {
+      "id": 86,
+      "slot": [
+        "2027-01-10",
+        "20:00"
+      ],
+      "visual": {
+        "type": "bespoke",
+        "file": "assets/bespoke/86.html",
+        "kind": "image",
+        "family": "image"
+      },
+      "text": "Taste one batch, send the same batch. Shipping code works the same way.\nIt's the step most job candidates forget to mention when one simple interview question comes up.\n\nThe question is \"Walk me through what happens after you commit code.\" (A commit is just a saved change.) Most people answer with something like \"It builds, runs tests, then deploys to production.\" That's not wrong, but it skips the part that matters.\n\nThe answer that gets the job:\n1️⃣ Build once. The change is packed into a single file, called an artifact, with a version like 1.4.0.\n2️⃣ Test that file automatically. That's continuous integration.\n3️⃣ Move the same file to staging, a practice copy of the live site.\n4️⃣ Move the same file to production. Nobody rebuilds it.\n\nThe rebuild is the problem. It can quietly pull in a newer library, and then customers are running something your tests never saw. Think of a sweet shop that tastes one batch and sends a different batch to the wedding.\n\nYou can check this easily: the version number in production should match the one that passed staging. If your pipeline rebuilds for production, I'd say it isn't finished yet.\n\nDo your customers get the exact box that was tested, or a freshly packed one?\n\n📘 DevOps from Zero · Day 5/33\n\n#DevOps #SoftwareEngineering #CICD #ContinuousDelivery"
+    },
+    {
+      "id": 83,
+      "slot": [
+        "2027-01-11",
+        "20:00"
+      ],
+      "visual": {
+        "type": "bespoke",
+        "file": "assets/bespoke/83.html",
+        "kind": "image",
+        "family": "image"
+      },
+      "text": "Would you still read a chat that says \"build passed\" all day long?\nOne line in the pipeline causes it, and it trains your team to ignore the alert that matters most.\n\nMost of the time the culprit is one line in the build pipeline (the automatic steps that test and ship code):\n\nif: always()\n\nIn GitHub Actions, that makes the chat-message step run after every run, pass or fail.\n\nTeams then end up choosing between two honest options:\n\n🟢 Ping on every build\nThis works when the team is small and ships a few times a day, since everyone gets to see the work moving.\n\n🔴 Ping only when something breaks\nif: failure()\nThis wins once the green messages have turned into wallpaper. Silence means fine, and a message means look now.\n\nI'd pick the second, with one exception. A production release gets a single success message, because someone in support will always ask \"is it live yet?\" and one note answers them before they ask.\n\nEverything else stays quiet unless it's broken. An alert people have learned to ignore is worse than having none, because it gives the impression that someone is watching when nobody is.\n\nWhich one does your team use today: A, a ping for every build, or B, a ping only when it breaks?\n\n📘 DevOps from Zero · Day 4/33\n\n#DevOps #CICD #GitHubActions #AlertFatigue"
+    },
+    {
+      "id": 78,
+      "slot": [
+        "2027-01-12",
+        "20:00"
+      ],
+      "visual": {
+        "type": "bespoke",
+        "file": "assets/bespoke/78.html",
+        "kind": "image",
+        "family": "image"
+      },
+      "text": "Your phone rang at 3 AM and you fixed it. Who decides if you rest in the morning?\nThat is on us as managers, not on the person who took the call.\n\nThe usual line is \"take the morning off if you need it.\" It sounds kind. But it leaves the decision to someone who has hardly slept.\n\nPeople who have to ask usually don't. They log in at 9 still tired, and that's where the next mistake starts.\n\nSo don't make rest a favour. Put one line in the on-call rule: if your phone rang at night, your morning off starts automatically. No request, no approval.\n\nHow is it at your company: automatic, or do you have to ask?\n\n#EngineeringManagement #WorkLifeBalance #OnCall #SRE"
+    }
+  ]
 }

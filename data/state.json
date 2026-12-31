@@ -8192,62 +8192,52 @@
     1409
   ],
   "trends": {
-    "date": "2026-12-30",
+    "date": "2026-12-31",
     "items": [
       {
-        "area": "global_it",
-        "story": "Google DeepMind started adding safeguards to its newest Gemini models, Carbon and Neon, so they cannot be used to break widely used encryption or weaken the maths behind it. Defensive work such as moving to post-quantum cryptography is still allowed, and Google admits the safeguards may sometimes refuse requests they shouldn't.",
-        "why": "Google published it on its own DeepMind blog, and SiliconANGLE, Gizmodo, 9to5Google, Neowin and others covered it the same day. It follows a December 2 NSA/CISA/ONCD advisory urging a faster move to post-quantum encryption. Critics, such as StartupHub, point out that Google gives no measured refusal rate.",
-        "angle": "Should the AI vendor decide what security work your team may do with its model? An owner sees less risk, a manager worries about legitimate pentest or migration work being refused, and a fresher wonders whether learning cryptanalysis with AI is now off-limits.",
-        "date": "2026-12-27",
-        "source": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
-        "score": 7,
-        "used": 99
-      },
-      {
         "area": "security_infra",
-        "story": "TechCrunch reported that Asia-Pacific closed 2026 with a run of breaches over Christmas week: AI-assisted attacks on more than 50 Chinese payment firms, about 860,000 travellers' data possibly exposed at South Korean customs, about 1.1 million people affected at Singapore's NHG/Synapxe, a Japanese Digital Agency breach covering up to 300,000 people, and Japan Post Bank's remittance site taken offline.",
-        "why": "Organisations in China, Japan, South Korea, Singapore and Australia disclosed incidents within the same few days. Several, including South Korean customs and, by the health minister's account, Singapore, were tied to suspected AI help, though none of that is confirmed.",
-        "angle": "Is 'AI-assisted attack' a real change, or a new label that helps explain away old weaknesses? Owners ask whether their defences are enough, managers ask whether holiday on-call teams are, and freshers ask which skills actually catch these attacks.",
-        "date": "2026-12-27",
-        "source": "https://techcrunch.com/2026/12/27/asia-pacific-ends-2026-on-high-cyber-alert",
+        "story": "On 24 December, attackers used CVE-2026-90436, a CVSS 9.8 flaw in Apache Axis 1.x, to break into a Citrix Endpoint Management cloud server and reach other production resources. Citrix disclosed the breach on 28 December and said any customer credentials, tokens, certificates and keys stored in the service, encrypted ones included, should be treated as exposed. It also confirmed attacks on unpatched self-hosted XenMobile Server installs.",
+        "why": "Citrix published its own Critical advisory (CTX697472, 28 Dec), and Field Effect wrote it up on 29 Dec. My searches also turned up coverage from SecurityWeek and a Cloud Security Alliance CISO briefing, but I couldn't open those two. CISA had already added the flaw to its Known Exploited Vulnerabilities list on 18 Nov, and it was used against N-able N-central servers in November. Any company that manages phones through the service has to rotate its credentials, even if Citrix didn't notify it.",
+        "angle": "If the vendor's cloud gets breached, who has to rotate every key and certificate over the holidays: the vendor or you? Should managed SaaS count as 'patched for you' at all when a known, months-old flaw still got in?",
+        "date": "2026-12-28",
+        "source": "https://fieldeffect.com/blog/citrix-cloud-breach-exposes-customer-credentials",
         "score": 7
       },
       {
-        "area": "global_it",
-        "story": "PointClickCare, the cloud software many US and Canadian nursing homes use for health records and medication tracking, went down early on December 25. About nine hours later it said it had found suspicious activity, took the system offline and told care homes to switch to emergency procedures. Restoration started in phases the next day.",
-        "why": "TNW, IBTimes and others covered it, and Downdetector reports started at 5:41 AM EST. Health records, medication records, pharmacy links and sign-in were all affected. Per TNW, the main records platform still showed as fully down nearly 35 hours after the outage began. PointClickCare's wider network serves about 27,000 senior-care facilities.",
-        "angle": "When you see suspicious activity on a holiday, do you pull the plug on a system people depend on or keep it running while you investigate? The owner weighs liability, the manager owns the offline fallback plan, and the fresher asks who even makes that call at 3 AM on Christmas.",
-        "date": "2026-12-25",
-        "source": "https://thenextweb.com/news/pointclickcare-security-incident-nursing-homes-records",
-        "score": 6
-      },
-      {
-        "area": "security_infra",
-        "story": "Blackboard took its learning platform offline worldwide on December 26 after it detected unauthorised access. The outage lasted about 35 hours before restoration began, and Blackboard says only a small subset of customers was affected.",
-        "why": "Blackboard's own status page lists affected regions in Africa, the Americas, Europe and the Middle East, and Asia Pacific. A Hacker News thread on it reached 108 points and 45 comments. As of December 28 some customers still had to change their SSO/SAML settings before getting access back.",
-        "angle": "Should a vendor shut the service down for everyone when only some customers were affected? Universities, the IT managers handling SSO fixes, and students who couldn't log in during exam prep all have a view.",
-        "date": "2026-12-26",
-        "source": "https://status.blackboard.com/incidents/c35ypdd8l8zq",
+        "area": "cloud",
+        "story": "Computerworld reported that the EU has named AWS and Microsoft Azure the first cloud 'gatekeepers' under the Digital Markets Act, giving them six months to comply. Google Cloud was left out for now, Amazon plans to appeal, and from early 2027 a separate Data Act rule makes providers drop fees for switching to a rival.",
+        "why": "Computerworld's analysis came out on 28 Dec, and Tech-Insider also covered the designation (I didn't open that one). It touches all three hyperscalers: AWS and Azure are designated, and GCP is explicitly named as possibly next. Any company running workloads in Europe is affected.",
+        "angle": "Is lock-in now a problem the regulator solves, or does moving between clouds stay too hard to be a real threat? An owner sees a bargaining chip, a manager sees risky parallel migrations, and a fresher wonders whether to learn skills that work on any cloud or go deep on one.",
+        "date": "2026-12-28",
+        "source": "https://computerworld.com/article/4264504/eu-gatekeeper-ruling-for-azure-and-aws-could-give-it-negotiating-power-in-2027.html",
         "score": 6
       },
       {
         "area": "ai_agents",
-        "story": "A 'Tell HN' post argued that, with AI tools, everyone is building software and almost no one is installing or using what others build. It became the most discussed Hacker News thread of the week.",
-        "why": "The thread had 1,901 points and 1,373 comments when I opened it, and it was #1 in the December 27 Hacker News daily top 30. Commenters split over whether the novelty phase is over, whether distribution matters more than code, and whether personal one-off tools can be trusted without evidence. I found it in one place only, so the score is capped at 5.",
-        "angle": "If AI makes building almost free, what is the scarce skill now: shipping, distribution or maintenance? An owner thinks about adoption, a manager about the tools nobody maintains, and a fresher about whether side projects still help them stand out.",
-        "date": "2026-12-27",
-        "source": "https://news.ycombinator.com/item?id=51061881",
+        "story": "AWS launched a preview of Amazon Bedrock Managed Agents for OpenAI. It runs the agent loop on OpenAI's Codex harness, keeps inference and session state on Bedrock, runs tools on compute the customer controls, and applies the customer's existing identity and permissions.",
+        "why": "AWS announced it in a blog post on Monday 28 December, and PYMNTS covered it. An agent search found it on a cloud changelog digest for the same day. It builds on the AWS and OpenAI deal from April. I confirmed it in only one outlet I opened, so the score is capped.",
+        "angle": "Should teams build their own agent loop or rent one from the cloud they already pay for? An owner thinks about vendor dependence, a manager thinks about who checks every step the agent logs, and a fresher wonders whether 'agent engineering' is still a skill if the loop comes managed.",
+        "date": "2026-12-28",
+        "source": "https://pymnts.com/news/artificial-intelligence/2026/aws-and-openai-launch-managed-agents-service",
         "score": 5
       },
       {
-        "area": "devops_news",
-        "story": "Proxmox fixed a flaw in spiceterm, the console tool that runs as root on the host. Because of an integer overflow, a user with console access to one container could run commands as root on the host. It is fixed in spiceterm 3.4.3 for Proxmox VE 9, and StepSecurity found no fixed package for VE 7 or 8.",
-        "why": "StepSecurity's write-up made the Hacker News top 30 on December 27 (171 points, 80 comments). VulnCheck scores it CVSS 9.9 and Proxmox gives no score. No exploitation in the wild has been reported.",
-        "angle": "If a container console can reach host root, how much should you trust containers as a boundary between tenants or teams? An owner thinks about shared hosting risk, a manager about patching older VE 7/8 hosts, and a fresher about why giving out 'just console access' isn't harmless.",
-        "date": "2026-12-22",
-        "source": "https://www.stepsecurity.io/blog/proxmox-cve-2026-157312-spiceterm-console-root",
+        "area": "global_it",
+        "story": "LeadingAge reported that three US care-sector EHR vendors, WellSky, MatrixCare and PointClickCare, each spotted 'suspicious or unusual activity' and took their systems offline within nine days in December. The MatrixCare and PointClickCare outages hit around Christmas.",
+        "why": "LeadingAge's 28 Dec post warns that nursing homes and hospice providers may lose medication records, admissions and pharmacy links. A search summary of an outage tracker also mentioned these incidents. It's mostly one source and US-focused, so the score is low.",
+        "angle": "When a vendor pulls the plug for safety, is the care home ready to run on paper? Is going offline quickly the right call or an overreaction, and who decides?",
+        "date": "2026-12-28",
+        "source": "https://leadingage.org/serialpost/ehr-outages-december-2026/",
         "score": 4
+      },
+      {
+        "area": "nexttoppers",
+        "story": "For regular CBSE schools, Class 10 and 12 practical exams open on 1 January 2027 and run to 13 February. Attendance is counted up to 1 January for the 75% rule, and theory exams for both classes start on 16 February 2027.",
+        "why": "The practicals start and the attendance cutoff both fall tomorrow, which matters to every CBSE board student, including Next Toppers' Class 10 'Abhay' batch. I found no official Next Toppers announcement this week, and an unconfirmed report that the Class 10 Science paper is moving from 22 Feb is going round. I confirmed this in only one page I opened (Career Launcher), and it matters in India only.",
+        "angle": "With practicals and the attendance cutoff landing on the same day, should students split their effort between practicals and theory revision, or treat the practicals as a formality? Parents, teachers and students all answer this differently.",
+        "date": "2026-12-09",
+        "source": "https://www.careerlauncher.com/blogs/cbse-ncert/cbse-board-exam-2027/",
+        "score": 3
       }
     ]
   },

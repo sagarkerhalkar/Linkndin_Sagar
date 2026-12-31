@@ -1,10 +1,5 @@
 [
 {
-"t": "29 Dec 19:21",
-"who": "bot",
-"text": "✅ #91 pehle se scheduled hai: Fri 01 Jan 09:00"
-},
-{
 "t": "29 Dec 19:28",
 "who": "bot",
 "text": "🧹 Purane drafts chat se hata raha hoon, 2-3 minute..."
@@ -598,5 +593,10 @@
 "t": "31 Dec 13:57",
 "who": "bot",
 "text": "✅ Photo saved (28 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
+},
+{
+"t": "31 Dec 13:58",
+"who": "bot",
+"text": "✅ Photo saved (29 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
 }
 ]

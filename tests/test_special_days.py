@@ -84,7 +84,8 @@ class SpecialDaysTest(unittest.TestCase):
             day = date(2026, 12, 30) + timedelta(days=n)
             plan = main.day_plan(self.cfg, day)
             times = [t for t, _, _ in plan]
-            self.assertEqual(len(plan), 3 + len(main.special_posts(day)), day)
+            usual = 1 if date(2027, 1, 2) <= day <= date(2027, 1, 8) else 3  # his test week: only the learning post
+            self.assertEqual(len(plan), usual + len(main.special_posts(day)), day)
             self.assertEqual(len(times), len(set(times)), day)
         self.assertEqual([x[:2] for x in main.day_plan(self.cfg, date(2027, 1, 1))],
                          [("09:00", "special"), ("11:00", "lane"), ("13:00", "series"), ("16:00", "special"), ("18:00", "lane")])

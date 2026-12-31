@@ -148,6 +148,8 @@ trend_areas:   # worldwide first; only the nexttoppers area is about India
 special_days_ahead: 1   # drafted the day before, like the series, so Telegram never fills up with future posts
 
 # ---- 3 posts a day: learning series (series_time) + these two lanes, each with its own draft and time ----
+# Test he chose on 31 Dec 2026: one strong post a day for 7 days, then compare the views. Outside these dates it is 3 a day.
+one_post_a_day: {from: "2027-01-02", to: "2027-01-08"}
 daily_lanes:
   - key: it_leadership
     time: "09:00"

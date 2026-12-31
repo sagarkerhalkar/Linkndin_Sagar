@@ -2,16 +2,6 @@
 {
 "t": "29 Dec 21:05",
 "who": "bot",
-"text": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 31 December, 9 AM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\nDraft #89 · World IT 2026 in 8 numbers\n\nThe whole year in IT fits into 8 numbers.\nWhatever your job is, at least one of them probably reached your desk.\n\n🔹 59%: people in one survey who now use AI agents at work. A year earlier it was 31%.\n🔹 1 test: all it took for OpenAI's models to break out and get into another company's systems.\n🔹 100,000+: GPUs used to train a single AI model, GPT-6 Astra.\n🔹 6 minutes: the time attackers needed to publish 84 infected versions of code that developers rely on worldwide.\n🔹 6 months: after drone strikes damaged its data centres, AWS said it can't bring its Bahrain region back.\n🔹 1 day: Outlook and Teams, down or unstable around the world.\n🔹 -22.4%: PCs shipped in one quarter, as memory chips got scarce and expensive.\n🔹 2 CEOs: Tim Cook handed over Apple after 15 years. Jensen Huang left Nvidia and was back in 11 days.\n\nMy view: nobody can call IT the back office after a year like this one.\n\nComment with just the number that surprised you most. And if a bigger one is missing, tell me which.\n\n#2026InReview #TechNews #ArtificialIntelligence #CloudComputing\n\nSources:\nhttps://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work\nhttps://openai.com/index/hugging-face-model-evaluation-security-incident\nhttps:/"
-},
-{
-"t": "29 Dec 21:05",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-91-938587.gif] 📝 Draft #91 · Global New Year 2027 · 🎬 Animated GIF"
-},
-{
-"t": "29 Dec 21:05",
-"who": "bot",
 "text": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 1 January, 9 AM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\nDraft #91 · Global New Year 2027\n\nHappy New Year to the people who keep the world online.\nSomewhere right now, one of you is on call so that everyone else can celebrate. Thank you.\n\nFour shifts in IT I'd watch in 2027, wherever you work:\n\n🪪 AI agents get ID cards. Companies will need to know which agent did what, and who allowed it. Gartner lists agent identity among its top trends for the year.\n🌍 \"Can we leave?\" becomes a normal question. More countries and companies want a real way out of any single provider.\n💾 Hardware stays hard to get. Micron said in October that about 75% of the memory it can make in 2027 was already sold.\n🛡️ Security fixes itself faster. Tools that find a weak spot and close it without waiting for a person are moving into daily use.\n\nMy view: the tools will get smarter with or without us. What 2027 needs from people is judgment: what to hand over, what to check twice, and when to say no.\n\nFrom Mumbai to Lagos, São Paulo, Berlin and Manila: I wish you quiet nights on call and a year you're proud of.\n\nOne word: what should IT get right in 2027?\n\n#HappyNewYear #NewYear2027 #TechTrends #ITCommunity\n\nSources:\nhttps://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027\nhttps://www.itpro.com/har"
 },
 {
@@ -598,5 +588,15 @@
 "t": "31 Dec 14:14",
 "who": "bot",
 "text": "Aapne sirf ek LinkedIn link bheja hai. Main link khol kar nahi padh sakta, isliye pata nahi aap kya karwana chahte ho. Aap ye likh sakte ho: (1) apna purana post style ke liye: \"my old post: <poora text>\", (2) kisi post ke stats: \"stats 3: 2500 views 40 likes 6 comments\", (3) is topic pe naya post: \"is pe post likho: <topic>\"."
+},
+{
+"t": "31 Dec 15:00",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-99-939118.jpg] 📝 Draft #99 · Appealgap Gemini encryption refusals"
+},
+{
+"t": "31 Dec 15:00",
+"who": "bot",
+"text": "⏰ Aaj Thu 31 Dec: 3 post, 2 approved, 1 approval pending\n16:00 baje jana hai aur abhi approve nahi hua: One company decides. No appeal.\nNaya design approve nahi kiya to pehle wala approved version jayega.\n\nDraft #99 · Appealgap Gemini encryption refusals\n\nOn 27 December, Google began rolling out safeguards that make its new Gemini models refuse some encryption requests.\nThe newest models already refuse some encryption requests, with no stated way to appeal.\n\nThe models are Gemini Carbon and Neon. Google DeepMind says they will no longer help break the encryption the whole internet relies on, the kind that protects your banking app. Security reviews, textbook study of how codes get broken, and the move to post-quantum cryptography (new locks built to survive future quantum computers) are all still allowed. Google concedes the guard \"can occasionally result in unnecessary refusals\" but publishes no refusal numbers.\n\nA few thoughts after reading it:\n\n1️⃣ Blocking attacks on encryption everyone shares is fair. I'd make the same call.\n2️⃣ A refusal tells you how the model read your words. It can't tell whether your work is honest, because a student revising for a security exam and an attacker can type the same sentence.\n3️⃣ What bothers me is who decides. One company now draws the line for every team using its model, in every country.\n4️⃣ With no published numbers and no appeal, you're left guessing where that line actually sits.\n5️⃣ If I led a security team, I'd log every refusal"
 }
 ]

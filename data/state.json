@@ -7750,7 +7750,7 @@
       "id": 98,
       "topic": "nexttoppers",
       "tag": "NEXT TOPPERS",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-30T17:06+05:30",
       "scheduled_date": "2026-12-31",
       "feedback": [],
@@ -7829,7 +7829,9 @@
       "tg_shown": "✅ Approved · Thu 31 Dec 15:00",
       "scheduled_time": "15:00",
       "warned": "2026-12-31T11:00",
-      "skip_told": "2026-12-31T11:00"
+      "skip_told": "2026-12-31T11:00",
+      "posted_urn": "urn:li:share:7544334077055725568",
+      "posted_at": "2026-12-31T15:00+05:30"
     },
     {
       "id": 99,
@@ -7906,10 +7908,10 @@
       "theme": "dark",
       "image": "data/images/post-99-939118.jpg",
       "tg_cards": [
-        1050,
-        1051
+        1129,
+        1130
       ],
-      "tg_buttons": 1051,
+      "tg_buttons": 1130,
       "tg_shown": "pending",
       "scheduled_time": "16:00",
       "reserved_slot": [
@@ -7936,7 +7938,8 @@
         "scheduled_time": "16:00",
         "image": "data/images/approved-post-99-939118.jpg",
         "media": null
-      }
+      },
+      "warned": "2026-12-31T16:00"
     },
     {
       "id": 100,

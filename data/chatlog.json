@@ -1,15 +1,5 @@
 [
 {
-"t": "29 Dec 18:55",
-"who": "bot",
-"text": "✅ #86 pehle se scheduled hai: Thu 31 Dec 13:00"
-},
-{
-"t": "29 Dec 18:58",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-89-824762.gif] 📝 Draft #89 · Unrestored 2026 outages · 🎬 Animated GIF"
-},
-{
 "t": "29 Dec 18:58",
 "who": "bot",
 "text": "🎉 Special post: 2026 in IT: the big moments\n\n🗓️ Special Day · approve karo to Thu 31 Dec 09:00 ko jayega.\n\nDraft #89 · Unrestored 2026 outages\n\nBy the end of 2027, smart buyers will ask every vendor one plain question before signing.\nThis year, Amazon told customers a group of its data centres is gone for good.\n\nDrones damaged those sites in March, according to Reuters as reported by The Next Web. By May, AWS was already telling customers to move their workloads to other regions. Six months after the damage, it confirmed that neither Bahrain nor one of its three UAE zones can be restored.\n\nAs 2026 closes, that's the event I'd put at the top of the list. Two others this year followed the same pattern.\n\nIn May, Canvas, the platform a lot of colleges run their classes on, was breached and went offline during finals week, EdSurge reported. The attackers claimed 275 million records. That figure is only their claim, and it counts records, not people.\n\nOn 12 Nov, Outlook and Teams went down for office workers worldwide. Microsoft traced it to a change in its own network rather than an attack.\n\nNone of these were exotic systems. They're the tools people open first thing every morning.\n\nIn a recent post I argued that \"installed\" games still stop working once the sign-in servers go dark. After this year, I'd put one plain question to every vendor before signing: if your service is gone for a week, what still works on my side? If the answer depends on a fallback nobody has ever tested, "
@@ -598,5 +588,15 @@
 "t": "31 Dec 09:29",
 "who": "bot",
 "text": "⚠️ Picture me number galat tha: 2.1M+ likha tha, text me 1.7 million hai. Ab dono same hain, text wahi hai. Sahi lage to Approve dabao, tabhi ye post jayegi.\n\nDraft #98 · Quietlaunch Abhay homework\n\nNobody claps for the groundsman when the pitch plays true all day.\nNext Toppers' Abhay 2027 launch stream for Class 10 passed 1.7 million views. Almost nobody knows who kept 'play' working.\n\nI'm not going to make up a hero story. What I can describe is the kind of work that sits behind almost every quiet launch and rarely gets mentioned:\n\n1️⃣ Someone watches each video and opens its notes before the class reminder goes out. It's like reading an exam paper once more before it goes to print.\n2️⃣ Someone load tests the app before the evening rush. In plain terms, you send thousands of practice visitors at it ahead of time and see where it slows down. It's a fire drill before the real crowd shows up.\n3️⃣ Someone keeps a second copy of the class PDFs somewhere else, so one broken link doesn't leave a student with nothing.\n4️⃣ Someone stays reachable during the evening live class, even if nothing happens.\n\nMy view is that after a quiet week, you should name that preparation out loud, in the same meeting where a breakage would normally eat the whole agenda. \"Thanks, team\" doesn't do it. \"Thanks for Tuesday's rush drill, the login page never slowed down\" does.\n\nThe usual pushback is that quiet work should be its own reward, and that praising routine tasks makes praise mean less. I don't b"
+},
+{
+"t": "31 Dec 10:00",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-98-344673.jpg] 📝 Draft #98 · Quietlaunch Abhay homework"
+},
+{
+"t": "31 Dec 10:00",
+"who": "bot",
+"text": "⏰ Aaj Thu 31 Dec: 4 post, 3 approved, 1 approval pending\n11:00 baje jana hai aur abhi approve nahi hua: 1.7 million views, and nobody noticed anything\nApprove nahi kiya to ye post nahi jayega.\n\nDraft #98 · Quietlaunch Abhay homework\n\nNobody claps for the groundsman when the pitch plays true all day.\nNext Toppers' Abhay 2027 launch stream for Class 10 passed 1.7 million views. Almost nobody knows who kept 'play' working.\n\nI'm not going to make up a hero story. What I can describe is the kind of work that sits behind almost every quiet launch and rarely gets mentioned:\n\n1️⃣ Someone watches each video and opens its notes before the class reminder goes out. It's like reading an exam paper once more before it goes to print.\n2️⃣ Someone load tests the app before the evening rush. In plain terms, you send thousands of practice visitors at it ahead of time and see where it slows down. It's a fire drill before the real crowd shows up.\n3️⃣ Someone keeps a second copy of the class PDFs somewhere else, so one broken link doesn't leave a student with nothing.\n4️⃣ Someone stays reachable during the evening live class, even if nothing happens.\n\nMy view is that after a quiet week, you should name that preparation out loud, in the same meeting where a breakage would normally eat the whole agenda. \"Thanks, team\" doesn't do it. \"Thanks for Tuesday's rush drill, the login page never slowed down\" does.\n\nThe usual pushback is that quiet work should be its own reward, and that praising routine task"
 }
 ]

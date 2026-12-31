@@ -115,7 +115,8 @@ class TrendsTest(unittest.TestCase):
             mine = [f in main.INVOLVING for s, f in seen if s == kind]
             self.assertTrue(all(a or b for a, b in zip(mine, mine[1:])), seen)
         fams = [f for _, f in seen]  # every drawing is new, so a form may come back, but not twice in a row unless it is a still
-        self.assertTrue(all(a != b or a == "image" for a, b in zip(fams, fams[1:])), fams)
+        # (a learning day is always a film since 31 Dec 2026, whatever came before it)
+        self.assertTrue(all(a != b or a == "image" or seen[i + 1][0] for i, (a, b) in enumerate(zip(fams, fams[1:]))), fams)
         self.assertTrue(all(f != "poll" or f not in fams[max(0, i - 6):i] for i, f in enumerate(fams)), fams)
 
     def test_learns_from_public_numbers_with_views_unknown(self):

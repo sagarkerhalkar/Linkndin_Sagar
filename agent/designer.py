@@ -14,7 +14,7 @@ from pathlib import Path
 
 from PIL import Image
 
-from . import bespoke, premium, writer
+from . import bespoke, film, premium, writer
 
 ROOT = Path(__file__).resolve().parent.parent
 RECORD = ROOT / "data" / "design_record.json"
@@ -24,10 +24,17 @@ LOW, FULL = 8, 24
 TOO_CLOSE, RECENT = 25, 45  # mean colour distance (0-441) between two small pictures: to any ever used, and to the last 40
 
 KINDS = {"image": "ONE still page.",
-         "moving": "4 to 6 pages separated by <!--page-->, shown one after another as an animation: the SAME scene in which one thing "
-                   "changes from page to page. The last page stays on screen, so it must hold the whole message.",
-         "swipe": "5 to 8 pages separated by <!--page-->, a document people swipe through. Page 1 makes them want page 2. Every page has its "
-                  "own composition around its own drawing and one idea; the last page is the one to save or asks the post's question."}
+         "moving": "ONE page that is a FILM of 25 to 45 seconds without sound (see the film rules)."}
+FILM = """FILM RULES. Write normal CSS @keyframes; no script. The outermost element is <div data-film="SECONDS">. Every animated element has one `animation`
+(name, duration, easing) and says when it starts with a variable, not with a delay: style="animation:pop .5s ease-out;--d:4.2s". Each animation keeps its first
+picture before it starts and its last picture afterwards. Show something only for a while with two nested elements, one fading in, one fading out. Animate
+transform, opacity, width, background, stroke-dashoffset. In SVG give transform-origin in the px of the drawing.
+example.html in this folder is a finished film he liked: read it for the technique (the camera that pans over one wide world, typed commands, things that
+fill, open, break and light up). NEVER take over its story, objects, colours or layout.
+What makes it good: the first second stops people, with a large promise and something already moving; then 6 to 8 scenes of 3.5 to 5 seconds in ONE world with one story;
+in each scene you SEE what the command or idea does, an object acts, it is never just text that appears on cards; under it the exact command or line (from 48 px, typed) and
+one sentence that explains it (from 44 px); colours change when the problem is solved; near the end his photo, large, with a short closing line, about 3 seconds.
+"""
 
 
 def _load(path):
@@ -114,7 +121,7 @@ nothing as a fact that the post does not say. No company logos. Colours with str
 
 def _photo_rules(last, resting=()):
     names = "\n".join(f"- {{{{{k}}}}}: max width {w} px: {t}" for k, (_, w, t) in bespoke.photos().items() if k not in resting)
-    return ("His real photo is in every picture (on a swipe document: on at least one page), always sharp and never changed: no filter that alters his "
+    return ("His real photo is in every picture (in a film: in the closing scene), always sharp and never changed: no filter that alters his "
             "face, head and both ears complete, nothing over the face, never placed as if he were at a real place or doing something. Write "
             "<img src='{{name}}' style='width:NNNpx;...'>; every img needs its width in px, no larger than the maximum. Photos:\n" + names +
             f"\nThe post before used: {last or 'nothing'}. Use another photo if a fitting one exists, otherwise give this one a clearly different "
@@ -170,19 +177,19 @@ def design(d, kind, recent, today, name, wish="", tries=4):
     series = f"\nPut this small label in the picture: DevOps from Zero, Day {d['series']['ep']}/{d['series']['total']}" if d.get("series") else ""
     if d.get("lesson"):
         series += ("\n<lesson>\n" + "\n\n".join(f"{n}. {p.get('title', '')}\n{p['content']}" for n, p in enumerate(d["lesson"], 1)) + "\n</lesson>\n"
-                   "The picture teaches this lesson completely, " + ("one part per page in this order. " if kind == "swipe" else "") +
+                   "The picture teaches this lesson completely, " + ("one scene per part in this order; the last part is the page to save and stays still for the last 9 seconds of the film. " if kind == "moving" else "") +
                    "Its words and code count like the post's own. One comparison, one drawing style and one colour code run through all of it, the drawing "
-                   "changes on every page, code stays exactly as written in Mono from 24 px. Clear and calm, made to be saved, never a wall of text.")
+                   "changes with every part, code stays exactly as written in Mono from 24 px. Clear and calm, made to be saved, never a wall of text.")
     if d.get("sheet"):
         g = d["sheet_pages"]["groups"]
-        series += (f"\nThis is the COVER of a command cheat sheet to swipe ({d['sheet']}). The {sum(len(x['commands']) for x in g)} commands follow on their own pages, set by "
-                   f"code: do not list them. Groups: {', '.join(x['title'] for x in g)}. Then a real problem step by step ({d['sheet_pages']['problem']['title']}), tricks, a test. "
-                   f"The cover shows the number of commands very large, the tool, and one drawing that explains the idea behind it: {d['sheet_pages'].get('idea', '')} "
-                   "Another layout and colour world than the sheets before. Add to meta_json: \"page_colours\": [\"#rrggbb very dark ground\", \"#rrggbb bright accent\"] "
-                   "from your cover, for the pages that follow.")
+        p = d["sheet_pages"]["problem"]
+        series += (f"\nThis is the film of a command sheet ({d['sheet']}). Its story is this real problem, one scene per step, the command typed exactly: {json.dumps(p, ensure_ascii=False)}\n"
+                   f"The page with all {sum(len(x['commands']) for x in d['sheet_pages']['groups'])} commands follows by itself, set by code: do not draw it, do not list them. {d['sheet_pages'].get('idea', '')} "
+                   "Another world and other colours than the sheets before. Add to meta_json: \"page_colours\": [\"#rrggbb very dark ground\", \"#rrggbb bright accent\"] "
+                   "from your film, for that page.")
     known_words = "post or the lesson" if d.get("lesson") else "post or the sheet" if d.get("sheet") else "post"
     head = (f"Draw the picture for this one LinkedIn post. It is made for this post only and will never be used again.\n\n<post>\n{d['text']}\n</post>\n{series}\n"
-            f"Form: {KINDS[kind]}\n\nHis standing wish: every post has a NEW design, sharp, smart, like the posts that are trending, never one that "
+            f"Form: {KINDS[kind]}\n\n" + (FILM + "\n" if kind == "moving" else "") + "His standing wish: every post has a NEW design, sharp, smart, like the posts that are trending, never one that "
             "feels repeated.\n" + (f"What he said about this picture: {wish}\n" if wish else "") +
             "\nIdeas in stock (take the ONE that tells this story best and adapt it, or a better one of your own):\n" +
             "\n".join(f"{n}. {i['object']} | {i.get('layout')} | {i.get('type')} | {i.get('colours')} | fits: {i.get('fits')}" for n, i in enumerate(stock)) +
@@ -195,6 +202,8 @@ def design(d, kind, recent, today, name, wish="", tries=4):
         recent = [p for p in recent if Path(p).exists()][:8]
         if recent:
             _sheet(recent, t / "recent.png")
+        if kind == "moving":
+            shutil.copy(ROOT / "assets" / "films" / "linux.html", t / "example.html")
         prompt = head + ("\n\nFirst look at recent.png in this folder: his latest pictures. Yours must look like none of them." if recent else "")
         for n in range(tries):
             if n and time.time() - started > 45 * 60:  # good enough by now, or another form is tried
@@ -203,7 +212,7 @@ def design(d, kind, recent, today, name, wish="", tries=4):
                 answer = _ask(prompt + note, t)
                 meta, source = _parse(answer)
                 pages = len([p for p in re.sub(r"<style.*?</style>", "", source, flags=re.S).split("<!--page-->") if p.strip()])
-                if (kind == "image") != (pages == 1):
+                if pages != 1 or (kind == "moving") != bool(film.seconds(source)):
                     raise ValueError(f"{pages} pages do not fit the form: {KINDS[kind]}")
                 mine = set(re.findall(r"\{\{([\w-]+)\}\}", source))
                 if mine & resting:
@@ -215,11 +224,16 @@ def design(d, kind, recent, today, name, wish="", tries=4):
             except Exception as e:
                 note = f"\n\nYour last answer could not be used: {str(e)[:300]}. Correct exactly that."
                 continue
-            for old in t.glob("page-*.png"):
-                old.unlink()
-            for k, s in enumerate(shots):
-                s.save(t / f"page-{k + 1}.png")
-            main = t / ("page-1.png" if kind == "swipe" else f"page-{len(shots)}.png")
+            main = t / "main.png"
+            shots[0].save(main)
+            if kind == "moving":  # 12 moments of the film on two sheets
+                for k in (0, 6):
+                    wall = Image.new("RGB", (3 * 720, 2 * 900))
+                    for m, s in enumerate(shots[k:k + 6]):
+                        wall.paste(s.resize((720, 900), Image.LANCZOS), (m % 3 * 720, m // 3 * 900))
+                    wall.save(t / f"page-{k // 6 + 1}.png")
+            else:
+                shots[0].save(t / "page-1.png")
             near, twin = closest(main, record, skip=d["id"])
             near_now, twin_now = closest(main, record[-40:], skip=d["id"])
             if near_now < RECENT:
@@ -231,9 +245,9 @@ def design(d, kind, recent, today, name, wish="", tries=4):
                 continue
             try:
                 check = _ask(f"Look at {', '.join(p.name for p in sorted(t.glob('page-*.png')))} at full size" + (", then at recent.png with his latest pictures" if recent else "") +
-                             f". They are the picture for this post:\n<post>\n{d['text']}\n</post>\nBe strict. Is anything cut off, overlapping, too small, unreadable, "
+                             (". They show 12 moments of a film, in order, that is the picture" if kind == "moving" else ". It is the picture") + f" for this post:\n<post>\n{d['text']}\n</post>\nBe strict. Is anything cut off, overlapping, too small, unreadable, "
                              "misspelled, empty or badly balanced? Is his face sharp, both ears complete, nothing over it, and does the photo sit naturally? Is every "
-                             f"word and number true in the {known_words}? " + (f"The lesson: {json.dumps(d['lesson'], ensure_ascii=False)} Is it all there, is the code exact? " if d.get("lesson") else "") + (f"The sheet behind this cover: {json.dumps(d['sheet_pages'], ensure_ascii=False)[:9000]} " if d.get("sheet") else "") + "Does it look like one of his latest pictures? Would a busy person stop for it? Reply with JSON "
+                             f"word and number true in the {known_words}? " + (f"The lesson: {json.dumps(d['lesson'], ensure_ascii=False)} Is it all there, is the code exact? " if d.get("lesson") else "") + (f"The sheet behind this film: {json.dumps(d['sheet_pages'], ensure_ascii=False)[:9000]} " if d.get("sheet") else "") + "Does it look like one of his latest pictures? " + ("Does something really move and act in every scene, or do only texts and cards appear? Then it scores 5 at most. Does every element that appears belong there at that moment? " if kind == "moving" else "") + "Would a busy person stop for it? Reply with JSON "
                              'only: {"score": 1-10, "fix": "exactly what to change, empty if nothing"}', t)
                 verdict = writer.parse_json_obj(check)
             except writer.ClaudeUnavailable:

@@ -1,5 +1,7 @@
 """Posts text + image to your LinkedIn profile with the official API (scope: w_member_social)."""
 import os
+import time
+from pathlib import Path
 
 import requests
 
@@ -54,6 +56,34 @@ def upload_document(owner, path):
     return value["document"]
 
 
+def upload_video(owner, path, wait=240):
+    """MP4 through the Videos API: parts of 4 MB, then LinkedIn needs a moment to prepare it."""
+    from urllib.parse import quote
+    data = open(path, "rb").read()
+    r = requests.post(f"{BASE}/videos?action=initializeUpload", headers=_headers(), timeout=30,
+                      json={"initializeUploadRequest": {"owner": owner, "fileSizeBytes": len(data), "uploadCaptions": False, "uploadThumbnail": False}})
+    r.raise_for_status()
+    value, parts = r.json()["value"], []
+    for part in value["uploadInstructions"]:
+        up = requests.put(part["uploadUrl"], data=data[part["firstByte"]:part["lastByte"] + 1],
+                          headers={"Content-Type": "application/octet-stream"}, timeout=180)
+        up.raise_for_status()
+        parts.append(up.headers["etag"].strip('"'))
+    r = requests.post(f"{BASE}/videos?action=finalizeUpload", headers=_headers(), timeout=60,
+                      json={"finalizeUploadRequest": {"video": value["video"], "uploadToken": value.get("uploadToken", ""), "uploadedPartIds": parts}})
+    r.raise_for_status()
+    end = time.time() + wait
+    while time.time() < end:
+        r = requests.get(f"{BASE}/videos/{quote(value['video'], safe='')}", headers=_headers(json_body=False), timeout=30)
+        status = r.json().get("status") if r.status_code < 400 else None
+        if status == "AVAILABLE":
+            return value["video"]
+        if status == "PROCESSING_FAILED":
+            raise RuntimeError("LinkedIn could not process the video: " + str(r.json().get("processingFailureReason"))[:200])
+        time.sleep(5)
+    raise RuntimeError("LinkedIn did not finish the video in time")
+
+
 def _commentary(text):
     """Escape LinkedIn 'little text' markup characters, but keep #hashtags clickable."""
     out = []
@@ -77,12 +107,22 @@ class Duplicate(RuntimeError):
 
 
 def create_post(text, image_path, alt_text, doc_title=None, poll=None):
-    """image_path may be a .jpg/.png, an animated .gif (Images API) or a .pdf carousel (Documents API)."""
+    """image_path may be a .jpg/.png, an animated .gif (Images API), an .mp4 (Videos API) or a .pdf carousel (Documents API)."""
     author = person_urn()
     if poll:  # native poll: no media allowed with it
         image_path = None
     is_doc = bool(image_path) and str(image_path).lower().endswith(".pdf")
-    if is_doc:
+    is_video = bool(image_path) and str(image_path).lower().endswith(".mp4")
+    if is_video:
+        try:
+            image_urn = upload_video(author, image_path)
+        except Exception as e:  # nothing is posted yet: the still with the whole lesson goes out instead, on time
+            print("Video upload failed, posting the still picture:", type(e).__name__, str(getattr(getattr(e, "response", None), "text", "") or e)[:300])
+            is_video, image_path = False, Path(image_path).with_suffix(".jpg")
+            if not image_path.exists():
+                raise
+            image_urn = upload_image(author, image_path)
+    elif is_doc:
         image_urn = upload_document(author, image_path)
     else:
         image_urn = upload_image(author, image_path) if image_path else None
@@ -94,7 +134,7 @@ def create_post(text, image_path, alt_text, doc_title=None, poll=None):
         "lifecycleState": "PUBLISHED",
         "isReshareDisabledByAuthor": False,
     }
-    if image_urn and is_doc:
+    if image_urn and (is_doc or is_video):
         body["content"] = {"media": {"title": (doc_title or alt_text)[:400], "id": image_urn}}
     elif image_urn:
         body["content"] = {"media": {"altText": alt_text[:4000], "id": image_urn}}

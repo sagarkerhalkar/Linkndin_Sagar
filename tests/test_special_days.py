@@ -138,7 +138,7 @@ class SpecialDaysTest(unittest.TestCase):
         from agent import visuals
         slide = {"tag": "Cloud", "big": "6 months", "title": "a title", "text": "a text", "source": "a source"}
         with tempfile.TemporaryDirectory() as t:
-            for v, ext in (({"type": "numbers", "title": "2026", "subtitle": "s", "slides": [slide] * 3, "question": "q"}, ".pdf"),
+            for v, ext in (({"type": "numbers", "title": "2026", "subtitle": "s", "slides": [slide] * 3, "question": "q"}, ".gif"),
                            ({"type": "new_year", "year": 2027, "greetings": ["Happy New Year"], "title": "t"}, ".gif")):
                 out = visuals.render_visual(Path(t) / "x.jpg", v, "n", "r", None)
                 self.assertTrue(str(out).endswith(ext))

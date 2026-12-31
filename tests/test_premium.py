@@ -110,7 +110,7 @@ class PremiumTest(unittest.TestCase):
         deck = {"type": "numbers", "title": "2026", "slides": [{"big": "1", "title": "t", "art": a} for a in arts]}
         with tempfile.TemporaryDirectory() as t:
             with mock.patch("agent.specials.numbers", side_effect=AssertionError), mock.patch("agent.specials.new_year", side_effect=AssertionError):
-                self.assertTrue(str(visuals.render_visual(Path(t) / "a.jpg", deck, "n", "", None)).endswith(".pdf"))
+                self.assertTrue(str(visuals.render_visual(Path(t) / "a.jpg", deck, "n", "", None)).endswith(".gif"))
                 self.assertTrue(str(visuals.render_visual(Path(t) / "b.jpg", {"type": "new_year", "year": 2027, "title": "t"}, "n", "", None)).endswith(".gif"))
 
 

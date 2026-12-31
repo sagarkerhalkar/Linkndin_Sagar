@@ -1,13 +1,14 @@
 """One-off pictures: every post gets a drawing made only for it, never a template used again (his rule: 'new design in every post').
 
-A design is a small piece of HTML with its own <style>; several pages separated by <!--page--> become a moving picture.
+A design is a small piece of HTML with its own <style>; one page with data-film becomes a film (see film.py).
 His photos are used through {{names}} from PHOTOS, so a design can't reach any other file or website."""
 import re
+import shutil
 from pathlib import Path
 
 from PIL import Image
 
-from . import premium
+from . import film, premium
 
 ROOT = Path(__file__).resolve().parent.parent
 PHOTOS = {  # name -> (file, largest width in px at which his face stays sharp, what it shows)
@@ -68,27 +69,45 @@ def pages_of(source):
 
 
 def draw(source, name):
+    """-> pictures: the pages, or 12 moments of a film"""
     if name not in source or "{{" not in source:
         raise ValueError("his name and his photo belong in every picture")
-    return premium.shoot(*pages_of(source))
+    pages, css = pages_of(source)
+    length = film.seconds(source)
+    if not length:
+        return premium.shoot(pages, css)
+    if len(pages) != 1 or length < 8:
+        raise ValueError("a film is ONE page and lasts at least 8 seconds")
+    return list(film.pictures(pages[0], css, [round((k + .5) * length / 12, 2) for k in range(12)]))
 
 
 def render(out, v, name):
+    """The finished file next to `out` (a still .jpg): .mp4 for a film, .gif for a few pages, else the still itself. Never a PDF: he
+    said nobody reads it (31 Dec 2026)."""
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    shots = draw(v.get("html") or (ROOT / v["file"]).read_text(encoding="utf-8"), name)
-    if v.get("more"):  # a drawn cover and pages set by code, each with its own styles
-        shots += premium.shoot(*pages_of(v["more"]))
-    if v.get("kind") == "swipe":
-        shots[0].save(out, quality=95)
-        pdf = out.with_suffix(".pdf")
-        shots[0].save(pdf, save_all=True, append_images=shots[1:], resolution=150, quality=92)
-        return pdf
+    if v.get("film"):  # filmed before and looked at; the still is its last picture, the sheet to save
+        shutil.copy(ROOT / v["film"], out.with_suffix(".mp4"))
+        shutil.copy((ROOT / v["film"]).with_suffix(".jpg"), out)
+        return out.with_suffix(".mp4")
+    source = v.get("html") or (ROOT / v["file"]).read_text(encoding="utf-8")
+    pages, css = pages_of(source)
+    tail = premium.shoot(*pages_of(v["more"])) if v.get("more") else []  # the whole sheet, set by code
+    if film.seconds(source):
+        draw(source, name)  # same checks as when it was made
+        from . import writer
+        mp4 = writer.serve_while(lambda: film.video(pages[0], css, out, tail=tail))  # takes minutes
+        (tail or list(film.pictures(pages[0], css, [film.seconds(source) - .05])))[-1].save(out, quality=95)
+        return mp4
+    shots = draw(source, name) + tail
     shots[-1].save(out, quality=95)
     if len(shots) == 1:
         return out
-    pal = shots[-1].resize((864, 1080)).quantize(colors=256, method=Image.Quantize.MEDIANCUT)
-    frames = [s.resize((864, 1080), Image.LANCZOS).quantize(palette=pal, dither=Image.Dither.NONE) for s in shots]
+    if v.get("kind") == "swipe":  # drawn as pages before that day: each page long enough to read
+        ms = [4000] * (len(shots) - 1) + [7000]
+    else:
+        ms = [1100] + [650] * (len(shots) - 2) + [5000]
+    frames = [s.resize((864, 1080), Image.LANCZOS).quantize(colors=256, kmeans=2) for s in shots]
     gif = out.with_suffix(".gif")
-    frames[0].save(gif, save_all=True, append_images=frames[1:], duration=[1100] + [650] * (len(frames) - 2) + [5000], loop=0)
+    frames[0].save(gif, save_all=True, append_images=frames[1:], duration=ms, loop=0)
     return gif

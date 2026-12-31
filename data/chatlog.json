@@ -1,11 +1,6 @@
 [
 {
 "t": "29 Dec 21:07",
-"who": "bot",
-"text": "✅ Scheduled:\n#83 DevOps Day 4 → Wed 30 Dec 13:00"
-},
-{
-"t": "29 Dec 21:07",
 "who": "sagar",
 "text": "[tapped button] approve:97"
 },
@@ -598,5 +593,10 @@
 "t": "31 Dec 16:00",
 "who": "bot",
 "text": "🚀 Posted on LinkedIn: #99 Appealgap Gemini encryption refusals\nhttps://www.linkedin.com/feed/update/urn:li:share:7544349161618472960/"
+},
+{
+"t": "31 Dec 16:00",
+"who": "bot",
+"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data hi nahi hai, isliye yeh analysis sirf reactions aur comments par hai, aur zyada tar posts mein 1-3 reactions hain, matlab abhi pattern kamzor hai. Sabse achha chala NextToppers ka real kahani wala content (12, 6, 5 reactions) aur ek contrarian 'That's wrong' wala post (#61, 7 comments). Shell scripting series aur ek hi din 7-8 posts daalna kaam nahi kar raha, isliye ab views track karo aur neeche wale tests chalao.\n\nAb se zyada: Do 2 NextToppers posts a week built on one real moment and one real number from the classroom or platform (like #7 teacher lessons, #64 '2.1M views in 21 days', #53 Copilot changing 10 to 5). These hold 3 of the 4 highest reaction counts.; Open with a quoted belief and knock it down in the first line, as #61 did with '\"Agent access is plumbing the vendor will sort out.\" That's wrong.' (7 comments). End with a direct question asking people to share their own setup. Contrarian 'changed my mind' or 'this vs that' posts like #61, #4, #27 and #68 drew all the multi-comment threads.; Post one piece a day at 09:00 IST and log impressions for each post. Run a 2-week test of 09:00 against 18:00 with the same kind of content. The 09:00 slot already holds #53, #64, #61 and #59, but the data is too thin to call it proven.; Use 3-5 specific hashtags tied to the audience (#NextToppers #EdTech #SRE, or #AIAgents #IAM). Then A/B test those against the current 8-12 tag sets that include #Technology, #Inn"
 }
 ]

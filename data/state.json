@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569737,
-  "next_id": 105,
+  "next_id": 107,
   "topic_index": 41,
   "drafts": [
     {
@@ -8327,6 +8327,234 @@
       ],
       "tg_buttons": 1139,
       "tg_shown": "pending"
+    },
+    {
+      "id": 105,
+      "topic": "it_leadership_ai",
+      "tag": "AI LEADERSHIP",
+      "status": "pending",
+      "created": "2026-12-31T17:05+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Undoplan AI on-call rollback",
+      "headline": "At 2 AM, who presses undo?",
+      "subline": "73% of developers who use AI tools use them daily. Only 20% use AI on live systems.",
+      "statement": "AI can write the undo plan. The person on call presses the button.",
+      "big_number": "20%",
+      "big_number_label": "use AI to deploy, run or fix live systems",
+      "cards": [
+        {
+          "title": "73% use AI daily",
+          "body": "Of developers who use AI coding tools, 73% use them every day (Stack Overflow 2026)."
+        },
+        {
+          "title": "20% near live systems",
+          "body": "Only 20% use AI to deploy, run or troubleshoot live systems, per the same survey."
+        },
+        {
+          "title": "Undo = go back",
+          "body": "Rolling back means putting yesterday's working version live again."
+        },
+        {
+          "title": "AI drafts the plan",
+          "body": "It reads the error and lists the steps back to the last good version."
+        },
+        {
+          "title": "A human presses it",
+          "body": "The person on call checks the plan and owns the decision to go back."
+        },
+        {
+          "title": "Mid-checkout customers",
+          "body": "Going back while people are paying can break orders the logs never show."
+        },
+        {
+          "title": "What changed today?",
+          "body": "One morning change can be the real cause, or nothing to do with it."
+        },
+        {
+          "title": "Old version, new data",
+          "body": "Yesterday's code can fail on data that today's version already changed."
+        }
+      ],
+      "points": [
+        "AI drafts the undo plan",
+        "A person presses the button",
+        "Context lives outside the logs"
+      ],
+      "viral_tip": "Kal 9 AM IST post karo (1 Jan, holiday, so reach thodi kam ho sakti hai; 2 Jan 9 AM better rahega). Editor ne ek real 2 AM incident maanga tha, lekin aapne abhi tak koi diya nahi hai, isliye maine common situation hi likhi hai, kuch invent nahi kiya. Agar aapka apna real 2 AM story hai to bhejo, us line ki jagah daal dunga. Survey check: results 6 Oct 2026 ko aaye the (July mein nahi), aur Stack Overflow ne 29 Dec ko dobara share kiye. First comment mein survey link daalo.",
+      "scene": "Sagar at a dimly lit home desk late at night, laptop glow on his face, grey hoodie over a collared T-shirt, one hand on the trackpad, calm and focused, a mug beside him",
+      "text": "Using AI every day: 73% of developers who have AI tools.\nLetting AI deploy, run or fix the live app: only 20%.\n\nThat gap matters at 2 AM, when something breaks and someone has to decide whether to roll back: the person on call, or the AI.\n\nThe figures come from Stack Overflow's 2026 Developer Survey, which had more than 30,000 respondents. It came out in October and was shared again on 29 December.\n\nIf you've carried a pager, you know that moment. The alert fires, you're half awake, and this morning's change is the obvious suspect.\n\nFor now I'm with the 80%. I'm happy to have AI draft the undo plan, meaning the steps back to yesterday's working version. Running it should be the call of whoever is on call, because the logs won't tell you:\n✅ which customers are in the middle of paying\n✅ what else changed today\n✅ whether yesterday's version still works with today's data\n\nOn your team, who actually presses undo at 2 AM? If you'd hand that to the AI, give me your case for it in one line.\n\n#DevOps #ArtificialIntelligence #StackOverflow #SiteReliabilityEngineering #NextToppers",
+      "sources": [
+        "https://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/",
+        "https://stackoverflow.blog/2026/12/29/the-results-of-the-2026-developer-survey-are-here/"
+      ],
+      "visual": {
+        "type": "bespoke",
+        "kind": "image",
+        "family": "image",
+        "title": "Who presses undo at 2 AM?",
+        "html": "<style>\n.a{position:absolute}\n.pg{width:1080px;height:1350px;background:#0E1A33;overflow:hidden;position:relative;font-family:Sans}\n.t{left:60px;top:44px;width:900px;font-family:Round;font-weight:700;font-size:88px;line-height:96px;color:#fff}\n.t span{color:#FFD166}\n.n{font-family:Round;font-weight:700;font-size:124px;line-height:124px}\n.lb{font-family:Sans;font-weight:600;font-size:30px;line-height:38px;color:#fff;width:440px;white-space:nowrap}\n.key{font-family:Sans;font-weight:600;font-size:26px;line-height:34px;color:#C9D3EA;white-space:nowrap}\n.bt{font-family:Sans;font-weight:800;font-size:50px;line-height:58px;color:#fff}\n.bt span{color:#FF6B57}\n.src{font-family:Sans;font-weight:600;font-size:26px;line-height:34px;color:#C9D3EA;white-space:nowrap}\n</style>\n<div class=\"pg\">\n  <svg class=\"a\" style=\"left:0;top:0\" width=\"1080\" height=\"1350\" viewBox=\"0 0 1080 1350\">\n    <circle cx=\"960\" cy=\"200\" r=\"34\" fill=\"#F4EBD0\"/>\n    <circle cx=\"976\" cy=\"188\" r=\"31\" fill=\"#0E1A33\"/>\n    <circle cx=\"880\" cy=\"250\" r=\"3\" fill=\"#fff\"/><circle cx=\"1010\" cy=\"70\" r=\"2.5\" fill=\"#fff\"/><circle cx=\"1020\" cy=\"300\" r=\"2\" fill=\"#fff\"/><circle cx=\"540\" cy=\"470\" r=\"2\" fill=\"#fff\"/>\n    <rect x=\"0\" y=\"870\" width=\"1080\" height=\"12\" fill=\"#2A3A63\"/>\n  </svg>\n  <div class=\"a t\">Who presses undo<br><span>at 2 AM?</span></div>\n\n  <div class=\"a n\" style=\"left:60px;top:262px;color:#FFD166\">73%</div>\n  <div class=\"a n\" style=\"left:580px;top:262px;color:#FF6B57\">20%</div>\n  <div class=\"a lb\" style=\"left:60px;top:398px\">of devs with AI tools<br>use it daily</div>\n  <div class=\"a lb\" style=\"left:580px;top:398px\">let AI deploy, run<br>or fix the live app</div>\n\n  <svg class=\"a\" style=\"left:60px;top:488px\" width=\"440\" height=\"382\" viewBox=\"0 0 440 382\">\n    <defs>\n      <pattern id=\"dkA\" patternUnits=\"userSpaceOnUse\" x=\"16\" y=\"32\" width=\"42\" height=\"34\"><rect width=\"30\" height=\"24\" fill=\"#0A1226\"/></pattern>\n      <pattern id=\"ltA\" patternUnits=\"userSpaceOnUse\" x=\"16\" y=\"32\" width=\"42\" height=\"34\"><rect width=\"30\" height=\"24\" fill=\"#FFD166\"/></pattern>\n    </defs>\n    <rect x=\"-8\" y=\"0\" width=\"456\" height=\"14\" fill=\"#6E2C22\"/>\n    <rect x=\"0\" y=\"12\" width=\"440\" height=\"370\" fill=\"#8C3B2E\"/>\n    <rect x=\"16\" y=\"32\" width=\"420\" height=\"340\" fill=\"url(#dkA)\"/>\n    <rect x=\"16\" y=\"134\" width=\"420\" height=\"238\" fill=\"url(#ltA)\"/>\n    <rect x=\"16\" y=\"100\" width=\"126\" height=\"34\" fill=\"url(#ltA)\"/>\n  </svg>\n\n  <svg class=\"a\" style=\"left:580px;top:488px\" width=\"440\" height=\"382\" viewBox=\"0 0 440 382\">\n    <defs>\n      <pattern id=\"dkB\" patternUnits=\"userSpaceOnUse\" x=\"16\" y=\"32\" width=\"42\" height=\"34\"><rect width=\"30\" height=\"24\" fill=\"#070D1C\"/></pattern>\n      <pattern id=\"crB\" patternUnits=\"userSpaceOnUse\" x=\"16\" y=\"32\" width=\"42\" height=\"34\"><rect width=\"30\" height=\"24\" fill=\"#FF6B57\"/></pattern>\n    </defs>\n    <rect x=\"-8\" y=\"0\" width=\"456\" height=\"14\" fill=\"#4A221C\"/>\n    <rect x=\"0\" y=\"12\" width=\"440\" height=\"370\" fill=\"#5E2A22\"/>\n    <rect x=\"16\" y=\"32\" width=\"420\" height=\"340\" fill=\"url(#dkB)\"/>\n    <rect x=\"16\" y=\"304\" width=\"420\" height=\"68\" fill=\"url(#crB)\"/>\n  </svg>\n\n  <svg class=\"a\" style=\"left:60px;top:899px\" width=\"22\" height=\"18\" viewBox=\"0 0 22 18\"><rect width=\"22\" height=\"18\" fill=\"#FFD166\"/></svg>\n  <div class=\"a key\" style=\"left:94px;top:892px\">each window = 1%</div>\n\n  <div class=\"a bt\" data-fit=\"36\" style=\"left:60px;top:946px;width:540px;height:232px\">AI drafts the<br>undo plan.<br><span>The on-call<br>human runs it.</span></div>\n  <div class=\"a src\" style=\"left:60px;top:1196px\">Stack Overflow Developer<br>Survey 2026 · 30,000+ respondents</div>\n  <div class=\"a src\" style=\"left:60px;top:1272px;color:#FFD166\">Sagar Kerhalkar</div>\n\n  <div class=\"a\" style=\"left:640px;top:850px;width:396px;height:500px;overflow:hidden;border-radius:198px 198px 0 0;box-shadow:0 0 0 10px #0E1A33\">\n    <img src='{{photo-048}}' style='width:800px;position:absolute;left:-198px;top:-280px'>\n  </div>\n</div>",
+        "object": "two apartment blocks at night, their lit windows forming the 73% and 20% grids",
+        "layout": "title at top, two equal buildings side by side on one ground line, the photo in an arched frame standing over the ground line at bottom right, the main lines and source at bottom left",
+        "photo": "photo-048: photo-048 in a large arched frame with no border, crossing the ground line and running off the bottom edge",
+        "inspired_by": ""
+      },
+      "repeat_note": "",
+      "format": "open question",
+      "image_style": "quote",
+      "blueprint": {
+        "hook": "before_after",
+        "body": "do_dont",
+        "closing": "their_story",
+        "voice": "direct",
+        "length": "short"
+      },
+      "lane": "it_leadership",
+      "reserved_slot": [
+        "2027-01-01",
+        "11:00"
+      ],
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 680459,
+      "theme": "dark",
+      "image": "data/images/post-105-680459.jpg",
+      "tg_cards": [
+        1140,
+        1141
+      ],
+      "tg_buttons": 1141,
+      "tg_shown": "pending"
+    },
+    {
+      "id": 106,
+      "topic": "security_infra",
+      "tag": "IT SECURITY",
+      "status": "pending",
+      "created": "2026-12-31T17:19+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Cleanupgap Citrix vendor breach",
+      "headline": "Their breach. Your cleanup.",
+      "subline": "Citrix says customers must change every stored password, key and certificate themselves",
+      "statement": "The vendor fixes its own servers. Your passwords and keys were never its job to change.",
+      "big_number": "4 days",
+      "big_number_label": "from break-in (24 Dec) to Citrix disclosure (28 Dec)",
+      "cards": [
+        {
+          "title": "24 Dec: the break-in",
+          "body": "Attackers used a months-old, already-exploited flaw to get into a Citrix cloud server"
+        },
+        {
+          "title": "28 Dec: the disclosure",
+          "body": "Citrix says to treat every stored credential and key as exposed, encrypted ones too"
+        },
+        {
+          "title": "What Citrix did",
+          "body": "Removed the weak part, rebuilt on new servers, changed its own credentials"
+        },
+        {
+          "title": "Directory logins",
+          "body": "Customers change the accounts the service used to read their staff directory"
+        },
+        {
+          "title": "Apple certificate",
+          "body": "Renew it with the SAME Apple ID, or company iPhones may need to re-enrol"
+        },
+        {
+          "title": "Wi-Fi and VPN passwords",
+          "body": "Anything pushed to phones through device policies now counts as stolen"
+        },
+        {
+          "title": "No notice? Still rotate",
+          "body": "Field Effect says customers without a breach notice are still advised to rotate"
+        }
+      ],
+      "points": [
+        "Vendor breached, customer cleans up",
+        "Managed doesn't mean secrets managed",
+        "Keep a per-vendor credential list"
+      ],
+      "viral_tip": "Aaj 6 PM IST slot hai (31 Dec, New Year's Eve), so reach kam ho sakti hai. 1 Jan ke baad bhi ye topic chalega. First comment mein Field Effect ka source link daal do aur pehle 1-2 replies ka jawab apni list se do (kitne vendors aapke credentials rakhte hain).",
+      "scene": "Sagar seated at a small meeting table late in the evening with a laptop and a printed checklist, white shirt with sleeves rolled up, pen in hand, focused and calm expression, warm desk lamp light",
+      "text": "Citrix says it is treating every stored password and key for affected customers of its phone-management cloud as exposed, and those customers have to change them themselves.\nAttackers got into customer databases and backups, and Citrix advises all customers of that cloud to do the cleanup, not just the ones it notified.\n\nThe break-in was on 24 December, through a flaw that was already being exploited in November. Citrix disclosed it on 28 December. On its side, it removed the vulnerable component, rebuilt on new servers and changed its own keys. The customers' list is longer:\n\n1️⃣ The passwords the service used to read their staff directory\n2️⃣ The Apple certificate that lets them manage company iPhones (renew it with the same Apple ID, or phones may have to be set up again)\n3️⃣ Wi-Fi and VPN passwords pushed to every phone\n4️⃣ Access tokens for app purchases and device setup\n\n\"Managed\" means the vendor patches its own software. Your secrets are still your job. If I were running this, every vendor that holds our logins would sit on one page, showing what it holds, who changes it and how long that takes. I'd start with the phone-management vendor, since Citrix's cloud customers are now building exactly that list under pressure.\n\n📌 A one-page register of the secrets a phone-management vendor holds, who must replace each one and how long that takes, plus a practice certificate check.\n\n#CyberSecurity #Citrix #DataBreach #NextToppers",
+      "sources": [
+        "https://fieldeffect.com/blog/citrix-cloud-breach-exposes-customer-credentials",
+        "https://support.citrix.com/external/article/CTX697472",
+        "https://docs.openssl.org/3.0/man1/openssl-x509/",
+        "https://docs.openssl.org/3.0/man1/openssl-req/",
+        "https://learn.microsoft.com/en-us/intune/device-enrollment/apple/create-mdm-push-certificate",
+        "https://documentation.meraki.com/Mobility_Management/Device_Enrollment/Other_Topics/Renewing_an_Apple_MDM_Push_Certificate/",
+        "https://identity.apple.com/pushcert/"
+      ],
+      "repeat_note": "",
+      "lesson_note": "⚠️ Lesson check me ye point khula hai, approve se pehle dekh lo: The incident facts all check out against the CSA note on Citrix advisory CTX697472: 24 Dec intrusion, 28 Dec disclosure, CVE-2026-90436 in Apache Axis 1.x, in KEV since 18 Nov, cloud customers don't patch but must rotate, renew APNs with the same Apple ID. The commands run as described. One real pro\n\n",
+      "lesson": [
+        {
+          "title": "1. Their break-in. Your locks to change.",
+          "content": "WORDS ON PAGE:\nTheir break-in. Your locks to change.\n\nSmall line under it: Someone robbed the caretaker who kept your spare keys. In 8 pages you learn which locks are yours and how to change them.\n\nDRAW: A house door. Beside it is a caretaker's key cabinet. Its door has been forced open and four key tags are missing. The house owner holds a new key."
+        },
+        {
+          "title": "2. Why this matters, and the whole map",
+          "content": "WORDS ON PAGE:\nAn MDM (Mobile Device Management, a cloud service that controls company phones) keeps copies of your keys, like a caretaker does.\nOn 24 Dec 2026, attackers got into the databases and backups of Citrix's MDM cloud.\nCitrix fixed its own cabinet. Rotation means making a new secret and stopping the old one from working. Only you can rotate your secrets.\n\nDRAW (one map, arrows from left to right):\nHOUSE = your company → CARETAKER = MDM vendor → CABINET = vendor database + backups → 4 KEY TAGS: directory password | Apple push certificate | Wi-Fi/VPN passwords | app and setup tokens.\nThe broken lock on the cabinet has the label 'flaw CVE-2026-90436 in Apache Axis 1.x'.\nA list on the fridge has the label 'your one-page register'."
+        },
+        {
+          "title": "3. The real file: a one-page key register",
+          "content": "WORDS ON PAGE:\nA register (a list of every key a vendor holds) is a CSV, a text file with columns separated by commas.\nsecret = which key.\nheld_by = who keeps a copy.\nchanged_by = who must replace it.\nwhere_to_change = which screen you use to change it.\ntime_to_change = your own estimate of how long the change takes. Short times go first.\n\nCODE (register.csv):\nsecret,held_by,changed_by,where_to_change,time_to_change\ndirectory password,MDM vendor,us,Active Directory or Entra ID,1 day\nApple push certificate,MDM vendor,us,Apple Push Certificates Portal,1 day\nWi-Fi and VPN passwords,MDM vendor,us,Wi-Fi controller and VPN server,1 week\napp and setup tokens,MDM vendor,us,Apple Business Manager,1 day\nvendor server keys,MDM vendor,vendor,vendor,already done\n\nDRAW: Each column header is a coloured key-tag label. The time_to_change column has a small clock icon. The last row is greyed out, with the label 'the caretaker's own lock'."
+        },
+        {
+          "title": "4. Worked example (free: OpenSSL in a Linux or macOS terminal, or Git Bash)",
+          "content": "WORDS ON PAGE:\nYou make a practice certificate (a signed file that proves identity and has an expiry date). Then you read its label, test its expiry and build the register.\nGit Bash users: Git Bash changes \"/CN=...\" into a Windows path, so Step 1 fails. Write -subj \"//CN=practice-push-cert\" or put MSYS_NO_PATHCONV=1 before openssl.\n\nCODE:\n# Step 1: make a practice 'push certificate' (30 days)\nopenssl req -x509 -newkey rsa:2048 -nodes \\\n  -keyout practice.key -out practice.crt \\\n  -days 30 -subj \"/CN=practice-push-cert\"\n# Step 2: read its label\nopenssl x509 -in practice.crt -noout -subject -enddate\n# Step 3: expires within 60 days? (60*24*3600 seconds)\nopenssl x509 -in practice.crt -noout -checkend 5184000; echo \"exit=$?\"\n# Step 4: write the register, then list what WE must change\nprintf '%s\\n' \\\n  \"secret,held_by,changed_by,where_to_change,time_to_change\" \\\n  \"directory password,MDM vendor,us,Active Directory or Entra ID,1 day\" \\\n  \"Apple push certificate,MDM vendor,us,Apple Push Certificates Portal,1 day\" \\\n  \"Wi-Fi and VPN passwords,MDM vendor,us,Wi-Fi controller and VPN server,1 week\" \\\n  \"app and setup tokens,MDM vendor,us,Apple Business Manager,1 day\" \\\n  \"vendor server keys,MDM vendor,vendor,vendor,already done\" > register.csv\ngrep ',us,' register.csv | cut -d, -f1,4\n\nDRAW: Four numbered key tags, one for each step. A small sticky note on Step 1 reads 'Git Bash: //CN='."
+        },
+        {
+          "title": "5. What you see after each step",
+          "content": "WORDS ON PAGE:\nStep 1: maybe some progress dots, then two new files: practice.key and practice.crt.\nStep 2: subject=CN = practice-push-cert (the spacing may differ), then notAfter= followed by a date 30 days from today.\nStep 3: Certificate will expire, then exit=1. Any exit number other than 0 means 'expires within 60 days'.\nStep 4: four lines. These are your locks:\n\nCODE (expected output of Step 4):\ndirectory password,Active Directory or Entra ID\nApple push certificate,Apple Push Certificates Portal\nWi-Fi and VPN passwords,Wi-Fi controller and VPN server\napp and setup tokens,Apple Business Manager\n\nDRAW: A tick next to each output, beside the matching step tag. The vendor row is crossed out with the note 'not yours'."
+        },
+        {
+          "title": "6. Two things people mix up",
+          "content": "WORDS ON PAGE:\n1. Patch vs rotate. A patch (a fix to software) repairs the caretaker's cabinet. Rotation replaces your stolen keys. Citrix says its cloud customers do not need to patch, but they must still rotate.\n2. Renew vs new. Renewing an Apple push certificate keeps the same lock. Making a new one, or using a different Apple ID, can mean every iPhone has to be set up again.\n\nDRAW: Two split panels. Left panel: 'cabinet lock fixed ≠ house locks changed'. Right panel: a green 'Renew' button and a red 'Create new' button."
+        },
+        {
+          "title": "7. Usual problems, and how to stay safe",
+          "content": "WORDS ON PAGE:\nPhones stop taking commands → cause: someone made a new push certificate → fix: Renew with the original Apple ID.\nDirectory sync fails → cause: the password was changed in one place only → fix: enter it in the MDM console straight away.\nWi-Fi drops → cause: the old password was switched off too early → fix: send the new profile to the phones first.\nNever go back to a stolen key.\nKeep register.csv. You need it on page 8.\n\nDRAW: Three broken-key icons, each with an arrow to a fixed key. In the corner, a stolen key in a bin with a 'do not reuse' sign."
+        },
+        {
+          "title": "8. Save this, then test yourself",
+          "content": "WORDS ON PAGE:\nSummary: The vendor fixes its cabinet. You change your locks. Keep one register: secret, holder, changer, screen, time to change. Change the fastest ones first.\nQ1: The vendor patched. Are you safe? A: No. Rotate your secrets.\nQ2: Which Apple ID renews the push certificate? A: The original one.\nExercise: add a mail vendor key, then list your locks again. Answer: five lines. If you lost the file, run Step 4 first.\n\nCODE:\necho 'email API key,mail vendor,us,mail console,1 day' >> register.csv\ngrep ',us,' register.csv | cut -d, -f1,4\n# Expected answer (five lines):\n# directory password,Active Directory or Entra ID\n# Apple push certificate,Apple Push Certificates Portal\n# Wi-Fi and VPN passwords,Wi-Fi controller and VPN server\n# app and setup tokens,Apple Business Manager\n# email API key,mail console\n# Finished? Delete the practice files:\nrm practice.key practice.crt register.csv\n\nDRAW: A list on the fridge with five ticked keys, a small clock beside each one, and a 'Save' bookmark icon."
+        }
+      ],
+      "format": "this vs that",
+      "image_style": "leader",
+      "blueprint": {
+        "hook": "quote",
+        "body": "qa",
+        "closing": "advice",
+        "voice": "curious",
+        "length": "medium"
+      },
+      "lane": "it_news",
+      "reserved_slot": [
+        "2027-01-01",
+        "18:00"
+      ],
+      "visual": {
+        "type": "look",
+        "design": "cover",
+        "label": "Data Breach",
+        "date": "28 Dec 2026",
+        "headline": "Your secrets\nare still\nyour job",
+        "line": "Citrix treats every stored password and key as exposed; customers must change them.",
+        "family": "cover"
+      },
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 309473,
+      "theme": "light",
+      "image": "data/images/post-106-309473.jpg",
+      "tg_cards": [
+        1142,
+        1143
+      ],
+      "tg_buttons": 1143,
+      "tg_shown": "pending"
     }
   ],
   "last_reminder_date": null,
@@ -8617,14 +8845,14 @@
     ]
   },
   "paused": false,
-  "format_index": 60,
+  "format_index": 62,
   "hashtags_v2": true,
   "stats_checked_at": "2026-12-28T19:10+05:30",
   "stats_api_blocked_at": "2026-12-28T19:10+05:30",
   "series_pos": 22,
   "nt_analysis_date": "2026-12-28",
   "nt_insights": "- The main Next Toppers YouTube channel (@nexttoppers23) has about 5.15M subscribers and 568M total views (vidIQ, 21 Dec 2026), and the brand turned 3 on 26 Nov 2026.\n- The biggest recent video is Prashant Sir's Class 10 Science Half Yearly Marathon at 4.48M views. Exam-season marathons and \"25 Most Expected Questions\" videos regularly get 2–4.5M views.\n- In the Abhay 2027 launch, the Class 10 free first classes got 2.1M–2.7M views each within about 3 weeks (1–3 Dec 2026 uploads), which shows how big launch-week traffic can get.\n- Uploads come in bursts around the school calendar (July backlogs, September half-yearlies, October sample papers, late-November batch launches), and live sessions appear to be in the evening (5 PM / 7 PM reminders).\n- Prashant Sir's ExpHub channel (12.6M subs) gets its biggest numbers from life-skills topics, like \"5 Skills to Earn Money as a Student\" at 8.16M views.",
-  "draft_counter": 34,
+  "draft_counter": 36,
   "his_messages": [
     "Next draft",
     "#38 goes on 15 dec not 14 dec",
@@ -8685,14 +8913,16 @@
     "2026-12-30:it_leadership": true,
     "2026-12-30:it_news": true,
     "2026-12-31:it_leadership": true,
-    "2026-12-31:it_news": true
+    "2026-12-31:it_news": true,
+    "2027-01-01:it_leadership": true,
+    "2027-01-01:it_news": true
   },
   "lane_index": {
-    "it_leadership": 11,
-    "it_news": 11,
+    "it_leadership": 12,
+    "it_news": 12,
     "sunday_fun": 1
   },
-  "visual_index_post": 32,
+  "visual_index_post": 35,
   "strategy": {
     "summary": "Views ka data hi nahi hai, isliye yeh analysis sirf reactions aur comments par hai, aur zyada tar posts mein 1-3 reactions hain, matlab abhi pattern kamzor hai. Sabse achha chala NextToppers ka real kahani wala content (12, 6, 5 reactions) aur ek contrarian 'That's wrong' wala post (#61, 7 comments). Shell scripting series aur ek hi din 7-8 posts daalna kaam nahi kar raha, isliye ab views track karo aur neeche wale tests chalao.",
     "do_more": [
@@ -8734,7 +8964,8 @@
         "angle": "If the vendor's cloud gets breached, who has to rotate every key and certificate over the holidays: the vendor or you? Should managed SaaS count as 'patched for you' at all when a known, months-old flaw still got in?",
         "date": "2026-12-28",
         "source": "https://fieldeffect.com/blog/citrix-cloud-breach-exposes-customer-credentials",
-        "score": 7
+        "score": 7,
+        "used": 106
       },
       {
         "area": "cloud",

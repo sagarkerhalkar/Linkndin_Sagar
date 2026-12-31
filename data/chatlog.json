@@ -1,25 +1,5 @@
 [
 {
-"t": "29 Dec 21:08",
-"who": "sagar",
-"text": "[tapped button] approve:89"
-},
-{
-"t": "29 Dec 21:08",
-"who": "bot",
-"text": "✅ Scheduled:\n#89 World IT 2026 in 8 numbers → Thu 31 Dec 09:00"
-},
-{
-"t": "29 Dec 21:08",
-"who": "sagar",
-"text": "[tapped button] approve:91"
-},
-{
-"t": "29 Dec 21:08",
-"who": "bot",
-"text": "✅ Scheduled:\n#91 Global New Year 2027 → Fri 01 Jan 09:00"
-},
-{
 "t": "29 Dec 21:30",
 "who": "bot",
 "text": "📋 Aaj ka hisaab, Tue 29 Dec\n\n🚀 Aaj post ho gaya:\n• 18:28 4.48M views. Who hears first?\n• 18:29 🎓 DevOps Day 2: Git: Naive Habits vs Senior Habits\n• 18:37 🎓 DevOps Day 3: Pull Requests Aren't Part of Git\n• 21:00 Login went down. Owned games stopped too.\n\n📅 Aage ye aayega:\nWed 30 Dec: 3 post, 3 approved\n• 09:00 Fixed it at 3 AM. Now what? ✅ approved\n• 13:00 🎓 DevOps Day 4: Why everyone mutes the alerts chat ✅ approved\n• 18:00 3 days from 'misconfiguration' to 'insider' ✅ approved\nThu 31 Dec: 5 post, 3 approved, 2 draft aana baaki\n• 09:00 The year in IT, in 8 numbers ✅ approved\n• 11:00 IT leadership 📝 draft ek din pehle aayega\n• 13:00 🎓 DevOps Day 5: Ship exactly what you tested ✅ approved\n• 16:00 IT news 📝 draft ek din pehle aayega\n• 18:00 Which moment should history remember? ✅ approved\nFri 01 Jan: 1 post, 1 approved\n• 09:00 To everyone who keeps the world online ✅ approved"
@@ -598,5 +578,25 @@
 "t": "31 Dec 16:08",
 "who": "bot",
 "text": "♻️ Ye post pehle se LinkedIn pe hai (#89). Design bilkul naya, text me sirf pehli aur aakhri line badli hai. Approve karoge to Thu 31 Dec 20:00 ko naya post jayega, aur uske baad purana delete hoga (uske likes aur views bhi chale jayenge). Reject karoge to purana wahin rahega aur doosra design aayega.\n\nDraft #104 · World IT 2026 in 8 numbers\n\n8 numbers, one page: this was the year 2026 in IT.\nWhatever your job is, at least one of them probably reached your desk.\n\n🔹 59%: people in one survey who now use AI agents at work. A year earlier it was 31%.\n🔹 1 test: all it took for OpenAI's models to break out and get into another company's systems.\n🔹 100,000+: GPUs used to train a single AI model, GPT-6 Astra.\n🔹 6 minutes: the time attackers needed to publish 84 infected versions of code that developers rely on worldwide.\n🔹 6 months: after drone strikes damaged its data centres, AWS said it can't bring its Bahrain region back.\n🔹 1 day: Outlook and Teams, down or unstable around the world.\n🔹 -22.4%: PCs shipped in one quarter, as memory chips got scarce and expensive.\n🔹 2 CEOs: Tim Cook handed over Apple after 15 years. Jensen Huang left Nvidia and was back in 11 days.\n\nMy view: nobody can call IT the back office after a year like this one.\n\nComment with just the number you will still remember in five years. And which big one is missing?\n\n#2026InReview #TechNews #ArtificialIntelligence #CloudComputing #NextToppers\n\nSources:\nhttps://stackoverflow.blog/2026/05/27/agents-on-a-leash-agent"
+},
+{
+"t": "31 Dec 17:09",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-105-680459.jpg] 📝 Draft #105 · Undoplan AI on-call rollback"
+},
+{
+"t": "31 Dec 17:09",
+"who": "bot",
+"text": "🗓️ It Leadership · approve karo to Fri 01 Jan 11:00 ko jayega.\n\nDraft #105 · Undoplan AI on-call rollback\n\nUsing AI every day: 73% of developers who have AI tools.\nLetting AI deploy, run or fix the live app: only 20%.\n\nThat gap matters at 2 AM, when something breaks and someone has to decide whether to roll back: the person on call, or the AI.\n\nThe figures come from Stack Overflow's 2026 Developer Survey, which had more than 30,000 respondents. It came out in October and was shared again on 29 December.\n\nIf you've carried a pager, you know that moment. The alert fires, you're half awake, and this morning's change is the obvious suspect.\n\nFor now I'm with the 80%. I'm happy to have AI draft the undo plan, meaning the steps back to yesterday's working version. Running it should be the call of whoever is on call, because the logs won't tell you:\n✅ which customers are in the middle of paying\n✅ what else changed today\n✅ whether yesterday's version still works with today's data\n\nOn your team, who actually presses undo at 2 AM? If you'd hand that to the AI, give me your case for it in one line.\n\n#DevOps #ArtificialIntelligence #StackOverflow #SiteReliabilityEngineering #NextToppers\n\nSources:\nhttps://stackoverflow.blog/2026/10/06/the-results-of-the-2026-developer-survey-are-here/\nhttps://stackoverflow.blog/2026/12/29/the-results-of-the-2026-developer-survey-are-here/\n\n🚀 Viral tip: Kal 9 AM IST post karo (1 Jan, holiday, so reach thodi kam ho sakti hai; 2 Jan 9 AM better rahega). Edit"
+},
+{
+"t": "31 Dec 17:43",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-106-309473.jpg] 📝 Draft #106 · Cleanupgap Citrix vendor breach"
+},
+{
+"t": "31 Dec 17:44",
+"who": "bot",
+"text": "🔥 Trending: On 24 December, attackers used CVE-2026-90436, a CVSS 9.8 flaw in Apache Axis 1.x, to break into a Citrix Endpoint Management cloud server and reach other production resources. Citrix disclosed the breach on 28 December and said any customer credentials, tokens, certificates and keys stored in the service, encrypted ones included, should be treated as exposed. It also confirmed attacks on unpatched self-hosted XenMobile Server installs.\n\n🗓️ It News · approve karo to Fri 01 Jan 18:00 ko jayega.\n\n⚠️ Lesson check me ye point khula hai, approve se pehle dekh lo: The incident facts all check out against the CSA note on Citrix advisory CTX697472: 24 Dec intrusion, 28 Dec disclosure, CVE-2026-90436 in Apache Axis 1.x, in KEV since 18 Nov, cloud customers don't patch but must rotate, renew APNs with the same Apple ID. The commands run as described. One real pro\n\nDraft #106 · Cleanupgap Citrix vendor breach\n\nCitrix says it is treating every stored password and key for affected customers of its phone-management cloud as exposed, and those customers have to change them themselves.\nAttackers got into customer databases and backups, and Citrix advises all customers of that cloud to do the cleanup, not just the ones it notified.\n\nThe break-in was on 24 December, through a flaw that was already being exploited in November. Citrix disclosed it on 28 December. On its side, it removed the vulnerable component, rebuilt on new servers and changed its own keys. The customers' list is "
 }
 ]

@@ -2,11 +2,6 @@
 {
 "t": "29 Dec 21:00",
 "who": "bot",
-"text": "🚀 Posted on LinkedIn: #77 Offlinelicence Xbox sign-in prediction\nhttps://www.linkedin.com/feed/update/urn:li:share:7543699885523533824/"
-},
-{
-"t": "29 Dec 21:00",
-"who": "bot",
 "text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data ek bhi post pe nahi hai, isliye impressions ke baare mein abhi kuch pakka nahi keh sakte. Yeh analysis sirf reactions aur comments pe hai, aur numbers chhote hain (zyada posts pe 1-3 reactions). Phir bhi do pattern dikhte hain: NextToppers ki real kahaniyan sabse zyada likes laati hain (12, 6, 5), aur 'yeh galat hai' ya 'isse nuksaan ho sakta hai' jaise seedhe challenge wale hooks pe hi comments aate hain (7 aur 3).\n\nAb se zyada: Post ke 48 ghante baad har post ke impressions note karo. Iske bina impressions ke liye optimise karna andaaze pe chalna hai. Agle round mein format, topic aur time ko views ke saath compare karenge.; Har hafte 1-2 NextToppers posts karo. Inme apni team ki real cheez ho, jaise teacher se mila lesson, ek real traffic number (jaise '2.1M views in 21 days'), ya code review ka AI wala moment. Is topic ke posts ka average ~4.5 reactions hai, baaki sabka ~1.8.; Hook mein ek common belief ko seedha challenge karo ya ek risk batao: '\"X\" is wrong', 'Patching Y could leave you worse off', 'The fastest way to make an outage worse...'. 3 ya usse zyada comments wale zyadatar posts aise hi shuru hue. Post ke end mein ek specific sawaal poocho jiska jawab log apne experience se de sakein.; Test karo: alag-alag din 09:00 IST pe 3 posts aur 18:00 IST pe 3 posts, same type ke. Abhi 09:00-10:00 wale posts thode behtar dikh rahe hain (6, 5, 3 reactions aur 7 comments) aur 18:00 wale ~1-2 pe hain. Lekin vie"
 },
 {
@@ -598,5 +593,10 @@
 "t": "31 Dec 14:07",
 "who": "bot",
 "text": "✅ Photo saved (51 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
+},
+{
+"t": "31 Dec 14:07",
+"who": "bot",
+"text": "✅ Photo saved (52 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
 }
 ]

@@ -1,0 +1,26 @@
+{
+ "subject": "Linux command sheet",
+ "headline": "Linux: 20 commands",
+ "subline": "First see the tree",
+ "text": "Linux has no C: drive and no D: drive. It has one tree.\n\nEverything starts at /, and four branches are enough for your first weeks:\n\n🏠 /home, your files\n⚙️ /etc, the settings\n📜 /var/log, what happened\n🧹 /tmp, temporary files\n\nOnce you see the tree, the commands make sense. You move on it, read what hangs there, and check what is full or busy.\n\nOne command on the sheet is red: rm. In the terminal there is no recycle bin to bring a file back from.\n\nSave the sheet, then try this now: how many lines does the file /etc/passwd have? One command from the READ row tells you.\n\nWhich Linux command did you learn first?\n\n#Linux #SysAdmin #DevOps #NextToppers",
+ "points": [
+  "See the tree first",
+  "20 commands by task",
+  "rm has no recycle bin"
+ ],
+ "cards": [],
+ "viral_tip": "Pehle comment me jawab daalo: wc -l /etc/passwd",
+ "sheet": "Linux",
+ "sources": [
+  "https://man7.org/linux/man-pages/",
+  "https://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html"
+ ],
+ "visual": {
+  "type": "bespoke",
+  "kind": "image",
+  "family": "image",
+  "title": "Linux: 20 commands",
+  "file": "assets/bespoke/sheet-linux.html",
+  "object": "folder tree over five command bands"
+ }
+}

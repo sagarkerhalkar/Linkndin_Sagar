@@ -167,7 +167,8 @@ daily_lanes:
     from: "2027-01-02"
     brief: "COMMAND CHEAT SHEET."
     topics: [devops_tools]
-    tools: [Git, "Linux files and text", "Linux processes and services", Docker, "Kubernetes (kubectl)", "Bash scripting", Terraform, Ansible, "Network troubleshooting",
+    # the order he asked for: Linux, shell scripting, then the next ones, with Python
+    tools: [Linux, "Shell scripting (bash)", "Python for DevOps", Git, Docker, "Kubernetes (kubectl)", "Linux processes and services", Terraform, Ansible, "Network troubleshooting",
             Helm, "AWS CLI", "Docker Compose", "GitHub Actions and gh", "Kubernetes troubleshooting", "Jenkins pipelines", "GitLab CI/CD", "Argo CD",
             "PromQL (Prometheus)", "Azure CLI", "Google Cloud gcloud", "HashiCorp Vault", Trivy, "SSH and scp", "OpenSSL and certificates"]
   - key: sunday_fun

@@ -1,0 +1,105 @@
+"""Every post gets a new drawing; nothing used before comes back; an old post is deleted only after the new one is out.
+Run: python -m unittest discover tests"""
+import json
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+from PIL import Image
+
+from agent import bespoke, designer, main, writer
+from agent.common import load_config
+
+
+def answer(obj, colour, pages=1):
+    page = f"<p style='background:{colour}'>Sagar Kerhalkar</p><img src='{{{{headshot}}}}' style='width:300px'>"
+    return f'<meta_json>{json.dumps({"object": obj, "photo": "headshot", "idea": 0})}</meta_json><design>{"<!--page-->".join([page] * pages)}</design>'
+
+
+class DesignerTest(unittest.TestCase):
+    def setUp(self):
+        self.t = tempfile.TemporaryDirectory()
+        t = Path(self.t.name)
+        self.p = [mock.patch.object(designer, "RECORD", t / "r.json"), mock.patch.object(designer, "STOCK", t / "s.json"),
+                  mock.patch.object(designer, "ideas", lambda *a: json.loads((t / "s.json").read_text())),
+                  mock.patch.object(bespoke, "draw", self.draw)]
+        for p in self.p:
+            p.start()
+        designer._save(t / "s.json", [{"object": "a map", "inspired_by": "https://x"}, {"object": "a jar"}])
+
+    def tearDown(self):
+        for p in self.p:
+            p.stop()
+        self.t.cleanup()
+
+    def draw(self, source, name):
+        bespoke.pages_of(source)
+        c = source.split("background:")[1].split("'")[0]
+        return [Image.new("RGB", (108, 135), c) for _ in source.split("<!--page-->")]
+
+    def run_design(self, answers, i=1, kind="image"):
+        with mock.patch.object(designer, "_ask", side_effect=answers) as ask:
+            v = designer.design({"id": i, "text": "t", "subject": "s"}, kind, [], "2027-01-01", "Sagar Kerhalkar")
+        return v, ask
+
+    def test_used_designs_never_come_back(self):
+        ok = '{"score": 9, "fix": ""}'
+        v, _ = self.run_design([answer("a map", "red"), ok])
+        self.assertEqual((v["type"], v["object"], v["inspired_by"]), ("bespoke", "a map", "https://x"))
+        self.assertEqual([i["object"] for i in designer._load(designer.STOCK)], ["a jar"])  # an idea is used once
+        # same object in other colours, then another object in the same colours: both are drawn again
+        v, ask = self.run_design([answer("A map", "blue"), answer("a boat", "red"), answer("a boat", "blue"), ok], i=2)
+        self.assertEqual((v["object"], ask.call_count), ("a boat", 4))
+        self.assertEqual([r["object"] for r in designer._load(designer.RECORD)], ["a map", "a boat"])
+
+    def test_weak_or_broken_drawings_are_corrected_or_refused(self):
+        v, ask = self.run_design(["nonsense", answer("x", "red", 2), answer("x", "red"), '{"score": 5, "fix": "bigger"}',
+                                  answer("x", "red"), '{"score": 9, "fix": ""}'])
+        self.assertEqual(ask.call_count, 6)
+        with self.assertRaises(RuntimeError):
+            self.run_design([answer("y", "blue"), '{"score": 4, "fix": "ugly"}'] * 4, i=3)
+
+    def test_post_never_waits_for_its_picture(self):
+        d = {"id": 9, "text": "t", "subject": "s", "status": "pending", "visual": {"type": "bespoke", "kind": "image"}}
+        with mock.patch.object(designer, "design", side_effect=RuntimeError("no")), \
+                mock.patch.object(writer, "_call", return_value='{"headline": "h", "line": "l"}'):
+            main.fresh_design(load_config(), d, {"drafts": [d]})
+        self.assertEqual(d["visual"]["type"], "look")
+        done = {**d, "visual": {"type": "bespoke", "html": "x"}}
+        with mock.patch.object(designer, "design") as f:
+            main.fresh_design(load_config(), done, {"drafts": [done]})
+            f.assert_not_called()  # a finished drawing is only redrawn when he asks
+
+
+class RenewTest(unittest.TestCase):
+    def test_old_post_is_deleted_only_after_the_new_one_is_out(self):
+        cfg = load_config()
+        old = {"id": 1, "status": "posted", "posted_urn": "urn:old", "posted_at": "2026-12-31T09:00+05:30", "text": "same", "subject": "s",
+               "topic": "cloud", "series": {"ep": 5, "pos": 4}}
+        state = {"drafts": [old], "next_id": 2}
+        with mock.patch.object(main, "save_state"), mock.patch.object(main, "render"), mock.patch.object(main, "send_draft"), \
+                mock.patch.object(main.telegram, "send_text"), mock.patch.object(main.linkedin, "delete_post") as delete:
+            d = main.renew_posted(cfg, state, old, ["2027-01-02", "20:00"])
+            self.assertEqual((d["status"], d["text"], d.get("series")), ("pending", "same", None))
+            main.finish_renewals(cfg, state)
+            delete.assert_not_called()
+            d["status"], d["being_replaced"] = "rejected", True  # Reject: the old post stays, another picture comes
+            main.make_replacements(cfg, state)
+            delete.assert_not_called()
+            e = state["drafts"][-1]
+            self.assertEqual((e["renews"], e["visual"]["kind"], e["status"]), (1, "moving", "pending"))
+            e["status"], e["posted_urn"] = "posted", "urn:new"
+            delete.side_effect = RuntimeError("busy")
+            main.finish_renewals(cfg, state)
+            self.assertEqual(old["posted_urn"], "urn:old")
+            delete.side_effect, e["delete_after"] = None, ""
+            main.finish_renewals(cfg, state)
+            delete.assert_called_with("urn:old")
+            self.assertEqual((old["posted_urn"], old["status"], e["status"]), ("urn:new", "posted", "renewed"))
+            main.finish_renewals(cfg, state)
+            self.assertEqual(delete.call_count, 2)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,164 @@
+[
+{
+"object": "hand-drawn map of one mistake travelling through a system",
+"layout": "white paper, black pen arrows, 6 numbered stops, one red stop",
+"type": "Hand + Sans",
+"colours": "white, black, one red, two pastel fills",
+"fits": "step by step stories, pipelines, outages",
+"why": "people save a picture that explains a whole system at a glance",
+"inspired_by": "https://www.linkedin.com/feed/update/urn:li:activity:7531199752722341889"
+},
+{
+"object": "four labelled jars on a kitchen shelf",
+"layout": "2x2 comparison, one plain sentence under each jar",
+"type": "Soft + Sans",
+"colours": "cream, terracotta, sage, mustard",
+"fits": "terms people mix up",
+"why": "settles a confusion in ten seconds",
+"inspired_by": "https://www.linkedin.com/feed/update/urn:li:activity:7543896351340666880"
+},
+{
+"object": "one key crumbling into dots",
+"layout": "single object on black, five words",
+"type": "Editorial",
+"colours": "near-black, silver, one coral",
+"fits": "breaking security news",
+"why": "one strong object stops the thumb",
+"inspired_by": "https://www.linkedin.com/feed/update/urn:li:activity:7544228858737213440"
+},
+{
+"object": "underground railway map with one closed station",
+"layout": "coloured lines, stations are the steps",
+"type": "Sans",
+"colours": "white with five metro colours",
+"fits": "processes, dependencies, single points of failure",
+"why": "everyone can read a metro map",
+"inspired_by": "https://www.linkedin.com/feed/update/urn:li:activity:7543170177014751232"
+},
+{
+"object": "emergency card from an aeroplane seat pocket",
+"layout": "four numbered panels with tiny figures",
+"type": "Wide + Sans",
+"colours": "sky blue, white, safety orange",
+"fits": "checklists, what to do first",
+"why": "familiar, funny and useful at once",
+"inspired_by": "https://www.linkedin.com/feed/update/urn:li:activity:7504728110911758336"
+},
+{
+"object": "cutaway of an apartment house at night, every flat a service",
+"layout": "vertical cross-section, one window dark",
+"type": "Round",
+"colours": "deep navy, warm window yellow, brick",
+"fits": "who is awake, on-call, architecture",
+"why": "small scenes invite people to look closer",
+"inspired_by": ""
+},
+{
+"object": "weather map with a storm over one region",
+"layout": "map with fronts and a legend",
+"type": "Poster",
+"colours": "pale blue, isobar grey, storm magenta",
+"fits": "cloud regions, outages, risk",
+"why": "turns something abstract into tomorrow's weather",
+"inspired_by": ""
+},
+{
+"object": "instruction leaflet for flat-pack furniture with one screw left over",
+"layout": "line drawing, no colour, big arrows",
+"type": "Black",
+"colours": "white, black, one yellow part",
+"fits": "missing steps, handover, documentation",
+"why": "a joke everyone knows",
+"inspired_by": ""
+},
+{
+"object": "chessboard seen from above with one pawn alone",
+"layout": "board fills the page, line on the empty squares",
+"type": "Editorial",
+"colours": "ivory, forest green, one brass piece",
+"fits": "strategy, leadership, one person dependency",
+"why": "calm and unusual in a busy feed",
+"inspired_by": ""
+},
+{
+"object": "library card with stamped dates",
+"layout": "portrait card, last stamp in red",
+"type": "Mono",
+"colours": "manila yellow, ink blue, red",
+"fits": "patching, deadlines, renewals",
+"why": "an object with a story in its dates",
+"inspired_by": ""
+},
+{
+"object": "iceberg drawn with contour lines",
+"layout": "small tip, labels only below the water line",
+"type": "Soft",
+"colours": "white, three blues, orange marker",
+"fits": "hidden cost, invisible work",
+"why": "shows at once what people don't see",
+"inspired_by": ""
+},
+{
+"object": "sticker sheet with one sticker peeled off",
+"layout": "twelve round stickers, one gap",
+"type": "Round + Sans",
+"colours": "lilac, white outlines, bright stickers",
+"fits": "tools, habits, what is missing",
+"why": "playful, people look for their own sticker",
+"inspired_by": ""
+},
+{
+"object": "old film strip where one frame is burnt",
+"layout": "three frames top to bottom",
+"type": "Tall",
+"colours": "black, sepia, burnt orange",
+"fits": "before, during, after",
+"why": "a story without reading",
+"inspired_by": ""
+},
+{
+"object": "museum label beside an empty frame",
+"layout": "large empty wall, tiny label carries the text",
+"type": "Text",
+"colours": "warm grey wall, white label",
+"fits": "lost data, retired technology",
+"why": "silence makes people read the small label",
+"inspired_by": ""
+},
+{
+"object": "seesaw with one person against ten boxes",
+"layout": "side view, wide white space",
+"type": "Wide",
+"colours": "white, cobalt, tomato",
+"fits": "workload, trade-offs, cost against speed",
+"why": "understood in one second",
+"inspired_by": ""
+},
+{
+"object": "game board with a snake from the last field back to the start",
+"layout": "10x10 board, one ladder, one snake",
+"type": "Pixel + Sans",
+"colours": "mint, plum, yellow",
+"fits": "deployment, rollback, career steps",
+"why": "everybody played it once",
+"inspired_by": ""
+},
+{
+"object": "tide chart with two crossing lines",
+"layout": "one clean chart, one crossing point marked",
+"type": "Sans",
+"colours": "sand, teal, coral",
+"fits": "a surprising number, trends",
+"why": "a chart with one clear message gets shared",
+"inspired_by": "https://www.linkedin.com/feed/update/urn:li:activity:7541566317485682688"
+},
+{
+"object": "lost and found shelf in a school",
+"layout": "rows of objects with paper tags",
+"type": "Hand + Text",
+"colours": "chalk green, wood, paper white",
+"fits": "forgotten accounts, unused servers",
+"why": "warm, human and curious",
+"inspired_by": ""
+}
+]

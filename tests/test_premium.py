@@ -69,6 +69,8 @@ class PremiumTest(unittest.TestCase):
         self.assertEqual((d["status"], d["text"]), ("approved", "Hook\n\nBody\n\n#Old #Tags"))
         self.assertNotIn("approved_version", d)
         send.assert_not_called()
+        d, send = self.run_request({**item, "no_fallback": True}, mock.Mock())
+        self.assertEqual((d["status"], "approved_version" in d), ("pending", False))
         d, send = self.run_request({"id": 5}, mock.Mock())
         self.assertEqual(d["status"], "approved")
         send.assert_not_called()

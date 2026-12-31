@@ -2180,7 +2180,8 @@ def rewrite_requested(cfg, state):
             if not d or d["status"] not in ("pending", "approved"):
                 continue
             before = {k: d.get(k) for k in ("text", "visual", "image", "media", "image_style")}
-            keep = keep_approved_version(d) if d["status"] == "approved" and d.get("scheduled_date") else None
+            # no_fallback: the approved version has a wrong fact, so it must not go out by itself
+            keep = keep_approved_version(d) if d["status"] == "approved" and d.get("scheduled_date") and not it.get("no_fallback") else None
             try:
                 if it.get("hashtags"):
                     lines = d["text"].rstrip().split("\n")

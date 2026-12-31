@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569699,
+  "telegram_offset": 83569700,
   "next_id": 104,
   "topic_index": 41,
   "drafts": [
@@ -7757,9 +7757,9 @@
       "id": 98,
       "topic": "nexttoppers",
       "tag": "NEXT TOPPERS",
-      "status": "pending",
+      "status": "approved",
       "created": "2026-12-30T17:06+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-31",
       "feedback": [],
       "subject": "Quietlaunch Abhay homework",
       "headline": "1.7 million views, and nobody noticed anything",
@@ -7837,12 +7837,8 @@
         1043
       ],
       "tg_buttons": 1043,
-      "tg_shown": "pending",
-      "scheduled_time": "11:00",
-      "reserved_slot": [
-        "2026-12-31",
-        "11:00"
-      ],
+      "tg_shown": "✅ Approved · Thu 31 Dec 15:00",
+      "scheduled_time": "15:00",
       "warned": "2026-12-31T11:00",
       "skip_told": "2026-12-31T11:00"
     },
@@ -8327,7 +8323,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 80,
+      "approved": 81,
       "rejected": 30
     }
   },

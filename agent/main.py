@@ -1015,6 +1015,9 @@ def day_plan(cfg, day):
     st = cfg.get("series_time", "13:00")
     plan = [(item["time"], "special", name) for _, name, item, _ in special_posts(day)] + [(st, "series", "")]
     lanes = [l for l in cfg.get("daily_lanes") or [] if day.weekday() in l.get("days", range(7))]
+    test = cfg.get("one_post_a_day") or {}
+    if test and str(test["from"]) <= day.isoformat() <= str(test["to"]):  # a week with only the learning post (special days stay)
+        lanes = []
     if any(l["key"] == "sunday_fun" for l in lanes):
         lanes = [l for l in lanes if l["key"] != "it_leadership"]
     for l in lanes:

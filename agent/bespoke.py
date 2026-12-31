@@ -13,13 +13,23 @@ ROOT = Path(__file__).resolve().parent.parent
 PHOTOS = {  # name -> (file, largest width in px at which his face stays sharp, what it shows)
     "headshot": (ROOT / "assets/brand/portrait.png", 1230, "cut-out head and shoulders, black polo, serious (1230x1146). The shoulders end "
                  "at the side edges, so cover the lowest quarter or let the canvas or a frame cut it there; never cut the head or an ear"),
-    "cables": (ROOT / "assets/photos/photo-012.jpg", 1100, "real photo 964x1280, use it whole: he kneels between cables, plugs and a router "
+    "cables": (ROOT / "assets/photos/photo-012.jpg", 1100, "real photo 964x1280, use it whole and at most 964 px wide: he kneels between cables, plugs and a router "
                "before an event and smiles; face at x 45%, y 41%; other people behind him in the upper left"),
-}  # his standing photos are too small: cut out and enlarged, his face was blurred and an ear was cut (his complaint, 31 Dec)
+    # his photos of 31 Dec, looked at one by one at full size. Frames only: a cut-out can take away hair or an ear.
+    **{f"photo-{n}": (ROOT / f"assets/photos/photo-{n}.jpg", w, "real photo, only in a frame (box with overflow:hidden), never cut out: " + t) for n, w, t in (
+        ("026", 960, "960x1280 selfie in a red and gold hall, black embroidered kurta, dark glasses; his head is at x 38-85%, y 36-76%, so keep the right half"),
+        ("029", 964, "964x1280, stands at a hill viewpoint at sunset, brown sweater; whole and large only, his face is small (x 45-57%, y 26-37%)"),
+        ("034", 577, "577x1280, stands in a conference hall, checked jacket, striped shirt; whole and large only, face at x 28-48%, y 27-38%"),
+        ("036", 961, "961x1280, garden at night, checked jacket, blue shirt, hands in pockets, slight smile; crop to x 15-75%, y 5-60% at most, face at x 36-50%, y 10-26%"),
+        ("043", 960, "960x1280 close portrait, checked jacket, blue shirt, serious; head at x 25-66%, y 9-52%"),
+        ("044", 960, "960x1280 close portrait, checked jacket, blue shirt, looks straight at you; head at x 28-70%, y 2-49%"),
+        ("048", 961, "961x1280, turquoise striped T-shirt, hills behind, friendly, casual; head at x 36-63%, y 32-64%"),
+        ("051", 958, "958x1280, plain light wall, pale blue shirt, warm smile, from the waist up; head at x 32-57%, y 7-36%; hide the lowest 10% (camera mark)"))},
+}  # not used: standing photos where his face is small, and dark or blurred ones. Enlarged or cut out, his face was blurred and an ear was cut (his complaint, 31 Dec)
 
 
 def photos():
-    """The photos a design may use. A photo he sends later joins when it was rated 7 or better; it is used whole, never cut out."""
+    """The photos a design may use. A photo he sends later joins when it was rated 7 or better; it is used in a frame, never cut out."""
     import json
     out = dict(PHOTOS)
     try:
@@ -28,11 +38,11 @@ def photos():
         q = {}
     for f, r in q.items():
         p, n = ROOT / f, re.search(r"photo-(\d+)", f)
-        if n and int(n.group(1)) > 23 and r.get("score", 0) >= 7 and p.exists():  # up to 23: the old small ones and two old post pictures
+        if n and int(n.group(1)) > 55 and r.get("score", 0) >= 7 and p.exists():  # up to 55: chosen by hand above
             with Image.open(p) as im:
                 w, h = im.size
-            if w >= 1000:
-                out[p.stem] = (p, w, f"real photo {w}x{h}, use it whole or in a frame, never cut out: {r.get('reason', '')[:200]}")
+            if min(w, h) >= 900:
+                out[p.stem] = (p, w, f"real photo {w}x{h}, only in a frame, never cut out: {r.get('reason', '')[:200]}")
     return out
 
 

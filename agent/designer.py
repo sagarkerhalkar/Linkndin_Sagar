@@ -111,8 +111,8 @@ No text touches another text, the edge (44 px free) or his face. Few words, plai
 nothing as a fact that the post does not say. No company logos. Colours with strong contrast; one idea; a drawing that carries the idea, not decoration."""
 
 
-def _photo_rules(last):
-    names = "\n".join(f"- {{{{{k}}}}}: max width {w} px: {t}" for k, (_, w, t) in bespoke.photos().items())
+def _photo_rules(last, resting=()):
+    names = "\n".join(f"- {{{{{k}}}}}: max width {w} px: {t}" for k, (_, w, t) in bespoke.photos().items() if k not in resting)
     return ("His real photo is in every picture (on a swipe document: on at least one page), always sharp and never changed: no filter that alters his "
             "face, head and both ears complete, nothing over the face, never placed as if he were at a real place or doing something. Write "
             "<img src='{{name}}' style='width:NNNpx;...'>; every img needs its width in px, no larger than the maximum. Photos:\n" + names +
@@ -163,13 +163,15 @@ def design(d, kind, recent, today, name, wish="", tries=4):
         print("Design ideas:", e)
         stock = _load(STOCK)
     last = record[-1]["photo"] if record else ""
+    known = bespoke.photos()
+    resting = {p for r in record[-min(5, len(known) - 2):] for p in known if p in r["photo"]}  # a photo comes back after five other posts
     series = f"\nPut this small label in the picture: DevOps from Zero, Day {d['series']['ep']}/{d['series']['total']}" if d.get("series") else ""
     head = (f"Draw the picture for this one LinkedIn post. It is made for this post only and will never be used again.\n\n<post>\n{d['text']}\n</post>\n{series}\n"
             f"Form: {KINDS[kind]}\n\nHis standing wish: every post has a NEW design, sharp, smart, like the posts that are trending, never one that "
             "feels repeated.\n" + (f"What he said about this picture: {wish}\n" if wish else "") +
             "\nIdeas in stock (take the ONE that tells this story best and adapt it, or a better one of your own):\n" +
             "\n".join(f"{n}. {i['object']} | {i.get('layout')} | {i.get('type')} | {i.get('colours')} | fits: {i.get('fits')}" for n, i in enumerate(stock)) +
-            "\n\nUsed before and gone forever (object | layout | colours | lettering | photo):\n" + _used(record, 150) + "\n\n" + RULES + "\n\n" + _photo_rules(last) +
+            "\n\nUsed before and gone forever (object | layout | colours | lettering | photo):\n" + _used(record, 150) + "\n\n" + RULES + "\n\n" + _photo_rules(last, resting) +
             '\n\nAnswer with <meta_json>{"object": "main object or scene", "layout": "...", "type": "fonts", "colours": "...", "photo": "photo name and how '
             'it is used", "idea": number from the stock or null, "title": "title of the document, 3 to 6 words"}</meta_json> and then <design>the HTML</design>')
     best, note = None, ""
@@ -186,6 +188,10 @@ def design(d, kind, recent, today, name, wish="", tries=4):
                 pages = len([p for p in re.sub(r"<style.*?</style>", "", source, flags=re.S).split("<!--page-->") if p.strip()])
                 if (kind == "image") != (pages == 1):
                     raise ValueError(f"{pages} pages do not fit the form: {KINDS[kind]}")
+                mine = set(re.findall(r"\{\{([\w-]+)\}\}", source))
+                if mine & resting:
+                    raise ValueError(f"the photo {', '.join(mine & resting)} was used in one of the last posts, take one from the list")
+                meta["photo"] = f"{' '.join(sorted(mine))}: {meta.get('photo', '')}"
                 shots = bespoke.draw(source, name)
             except writer.ClaudeUnavailable:
                 raise

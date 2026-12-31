@@ -87,7 +87,7 @@ def send_draft(d, note="", force=False):
     if d.get("viral_tip"):
         src += f"\n\n🚀 Viral tip: {d['viral_tip']}"
     shown, rows = card_buttons(d)
-    mid = telegram.send_buttons(f"{note}Draft #{d['id']} · {d['subject']}\n\n{d['text']}{src}", rows)
+    mid = telegram.send_buttons(f"{note}{d.get('repeat_note', '')}Draft #{d['id']} · {d['subject']}\n\n{d['text']}{src}", rows)
     if mid:
         d["tg_cards"], d["tg_buttons"], d["tg_shown"] = [x for x in ids if x] + [mid], mid, shown
         for x in old:
@@ -423,7 +423,8 @@ def render(cfg, d, extra="", state=None, new_photo=False):
 
 
 def build_context(state):
-    recent = [d["subject"] for d in state["drafts"][-30:]]
+    from . import published
+    recent = published.listing(state) + [d["subject"] for d in state["drafts"][-30:] if d["status"] == "rejected"]
     approved = [d["text"] for d in drafts_with(state, "approved", "posted")][-3:]
     return recent, approved
 
@@ -434,6 +435,25 @@ def fresh_content(state, kind="post", new=True, lock=None):
     bp = content.pick_blueprint(kind, lock=lock) if new else None
     writer.CONTENT.update(bp=bp, banned=content.repeated_phrases(texts))
     return bp
+
+
+def not_told_before(state, data, again, skip=()):
+    """The draft, written once more when it repeats something published or waiting. `again(change_request)` -> new data.
+    If it still repeats, the card says so and he decides."""
+    from . import published
+    ask = lambda prompt: writer.parse_json_obj(writer._call("You are a careful editor.", [{"role": "user", "content": prompt}]))
+    try:
+        hit, why = published.repeats(state, data["text"], ask, skip)
+        if hit:
+            print(f"Repeats #{hit['id']}: {why}")
+            data = again(f"This repeats his post of {published.date_of(hit)} ('{hit['subject']}'): {why} Choose another real story, another example and "
+                         "another point, so that nobody feels they have read it before.")
+            hit, why = published.repeats(state, data["text"], ask, skip)
+        data["repeat_note"] = f"⚠️ #{hit['id']} ({published.date_of(hit)}, {hit['subject']}) se milta-julta hai: {why}\n\n" if hit else ""
+    except Exception:  # the check must not cost him the draft, but he should know it wasn't made
+        traceback.print_exc()
+        data.setdefault("repeat_note", "ℹ️ Purane posts se milaan nahi ho paya, ek baar dekh lena.\n\n")
+    return data
 
 
 def too_similar(data, state):
@@ -596,8 +616,7 @@ def write_episode(cfg, state, pos, change_request=None, current_text=None, day=N
     fresh = tr.get("date", "") >= (now_local(cfg).date() - __import__("datetime").timedelta(days=2)).isoformat()
     ctx = {"stories": [f"{x['story']} (broke {x['date']}, {x['source']})" for x in tr.get("items", [])
                        if x["area"] != "nexttoppers"][:10] if fresh else [],
-           "used": [d["text"].splitlines()[0][:140] for d in state["drafts"][-20:]
-                    if d.get("text") and d["status"] in ("posted", "approved", "pending")],
+           "used": __import__("agent.published", fromlist=["x"]).listing(state),
            "occasion": occasion}
     for _ in range(2):
         state["series_style"][str(pos)] = style
@@ -620,6 +639,11 @@ def write_episode(cfg, state, pos, change_request=None, current_text=None, day=N
                 data = again
     except Exception:  # the check is a bonus: never lose a finished draft because of it
         traceback.print_exc()
+    if not current_text:  # his own change request keeps the story he has seen
+        data = not_told_before(state, data, lambda wish: writer.write_series_post(
+            name, ep, total, topic, prev, nxt, now_local(cfg).date().isoformat(), change_request=wish, previous=data["text"],
+            style_index=state["series_style"][str(pos)], avoid_texts=avoid, visual=vis, **ctx),
+            skip={d["id"] for d in state["drafts"] if d.get("series") and spos(d) == pos})
     data["text"] = writer.choose_hashtags(data["text"], recent_tags(state))
     if bp:
         content.record(bp)
@@ -847,7 +871,8 @@ def ensure_trends(cfg, state):
     n = tries.get("n", 0) if tries.get("date") == today else 0
     if n >= 3:  # the news lane falls back to its normal topic order
         return
-    recent = [f"{d['subject']} ({d['text'].splitlines()[0][:90]})" for d in state["drafts"][-25:] if d.get("text")]
+    from . import published
+    recent = published.listing(state)
     try:
         items = writer.find_trends(today, areas, recent, performance_text(state))
     except writer.ClaudeUnavailable:  # not a failed search: doesn't count as a try
@@ -1229,6 +1254,9 @@ def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note=
             fmt = next_format(state)
             data = writer.write_post(topic, recent + [data["subject"]], approved, now_local(cfg).date().isoformat(),
                                      recent_openings=openings + [data["text"].splitlines()[0][:140]], fmt=fmt, visual=vis)
+        data = not_told_before(state, data, lambda wish: writer.write_post(
+            topic, recent, approved, now_local(cfg).date().isoformat(), recent_openings=openings, own_idea=topic_hint, visual=vis,
+            fmt=fmt, change_request=wish, previous=data["text"]))
     if not ready:
         data["text"] = writer.choose_hashtags(data["text"], recent_tags(state))
     d = {"id": state["next_id"], "topic": topic["key"], "tag": topic["tag"], "status": "pending",

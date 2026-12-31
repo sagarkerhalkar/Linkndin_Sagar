@@ -161,6 +161,15 @@ daily_lanes:
     brief: "IT NEWS post. One real piece of IT news from the last few days (with sources) explained simply: first what is going on and what it means for ordinary teams and customers, then the one thing to do about it now, then his view. No finance."
     topics: [global_it, devops_news, cloud, ai_agents, security_infra, ai_infra, networking, onprem_infra, software_dev, it_hardware]
     trending: true        # picks the day's strongest trending story from these topics; the order above is only the fallback
+  - key: cheat_sheet          # his wish, 31 Dec 2026: command sheets to study from, for all DevOps tools, twice a week (Wednesday and Saturday).
+    time: "09:00"              # takes the place of the leadership post, or of the second post in the test week
+    days: [2, 5]
+    from: "2027-01-02"
+    brief: "COMMAND CHEAT SHEET."
+    topics: [devops_tools]
+    tools: [Git, "Linux files and text", "Linux processes and services", Docker, "Kubernetes (kubectl)", "Bash scripting", Terraform, Ansible, "Network troubleshooting",
+            Helm, "AWS CLI", "Docker Compose", "GitHub Actions and gh", "Kubernetes troubleshooting", "Jenkins pipelines", "GitLab CI/CD", "Argo CD",
+            "PromQL (Prometheus)", "Azure CLI", "Google Cloud gcloud", "HashiCorp Vault", Trivy, "SSH and scp", "OpenSSL and certificates"]
   - key: sunday_fun
     time: "11:00"
     days: [6]

@@ -92,7 +92,9 @@ class SpecialDaysTest(unittest.TestCase):
         self.assertEqual([t for t, _, _ in main.day_plan(self.cfg, date(2026, 12, 31))], ["09:00", "11:00", "13:00", "16:00", "18:00"])
         self.assertNotIn("it_leadership", [x[2] for x in main.day_plan(self.cfg, date(2027, 1, 10))])  # a usual Sunday
         self.assertEqual([[x[2] for x in main.day_plan(self.cfg, date(2027, 1, d)) if x[1] == "lane"] for d in (2, 3, 4, 5)],
-                         [["it_news"], ["it_leadership"], ["it_leadership"], ["it_news"]])
+                         [["cheat_sheet"], ["it_leadership"], ["it_leadership"], ["it_news"]])
+        week = [x[2] for d in range(11, 18) for x in main.day_plan(self.cfg, date(2027, 1, d)) if x[1] == "lane"]
+        self.assertEqual(week.count("cheat_sheet"), 2)
 
     def test_usual_posts_move_to_a_free_time(self):
         self.cfg = {**self.cfg, "daily_lanes": [{k: v for k, v in l.items() if k != "draft_from"} for l in self.cfg["daily_lanes"]]}

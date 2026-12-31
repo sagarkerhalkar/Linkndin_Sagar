@@ -173,6 +173,11 @@ def design(d, kind, recent, today, name, wish="", tries=4):
                    "The picture teaches this lesson completely, " + ("one part per page in this order. " if kind == "swipe" else "") +
                    "Its words and code count like the post's own. One comparison, one drawing style and one colour code run through all of it, the drawing "
                    "changes on every page, code stays exactly as written in Mono from 24 px. Clear and calm, made to be saved, never a wall of text.")
+    if d.get("sheet"):
+        series += (f"\nThis is a COMMAND CHEAT SHEET ({d['sheet']}) people save and study from. Here 'few words' does not hold: every command and meaning of the "
+                   "lesson is on the page, grouped as given, commands in Mono from 26 px, meanings from 25 px, commands that delete in a warning colour. The groups "
+                   "are easy to find at one look, the drawing of the idea is at the top, his photo is small but sharp (from 170 px). Another layout and "
+                   "colour world than the sheets before.")
     known_words = "post or the lesson" if d.get("lesson") else "post"
     head = (f"Draw the picture for this one LinkedIn post. It is made for this post only and will never be used again.\n\n<post>\n{d['text']}\n</post>\n{series}\n"
             f"Form: {KINDS[kind]}\n\nHis standing wish: every post has a NEW design, sharp, smart, like the posts that are trending, never one that "

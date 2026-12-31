@@ -931,8 +931,10 @@ def make_lane_draft(cfg, state, lane, iso, t, note=""):
         note += f"🔥 Trending: {trend['story']}\n\n"
     if lane.get("visuals"):  # e.g. Sunday Fun: puzzle / facts / meme / quiz, rotating
         state["force_visual"] = lane["visuals"][i % len(lane["visuals"])]
+    if lane.get("tools"):  # command sheets: one tool after the other; after the last one the next level of each
+        topic["sheet"] = lane["tools"][i % len(lane["tools"])]
     try:
-        d = new_draft(cfg, state, topic=topic, slot=(iso, t), lane=lane["key"], note=note)
+        d = new_draft(cfg, state, topic=topic, slot=(iso, t), lane=lane["key"], note=note, visual="fresh:image" if topic.get("sheet") else None)
         if trend and d:
             trend["used"] = d["id"]
             save_state(state)
@@ -1024,12 +1026,13 @@ def day_plan(cfg, day):
     has 4 or 5, and a usual post whose time is needed moves to a free one."""
     st = cfg.get("series_time", "13:00")
     plan = [(item["time"], "special", name) for _, name, item, _ in special_posts(day)] + [(st, "series", "")]
-    lanes = [l for l in cfg.get("daily_lanes") or [] if day.weekday() in l.get("days", range(7))]
+    lanes = [l for l in cfg.get("daily_lanes") or [] if day.weekday() in l.get("days", range(7)) and str(l.get("from", "")) <= day.isoformat()]
+    sheet = [l for l in lanes if l["key"] == "cheat_sheet"]  # twice a week, in the place of another post
     test = cfg.get("two_posts_a_day") or {}
     if test and str(test["from"]) <= day.isoformat() <= str(test["to"]):  # his test week: the learning post and one more, in turn
         turn = test["second"][(day.toordinal() - day.fromisoformat(str(test["from"])).toordinal()) % len(test["second"])]
-        lanes = [l for l in cfg.get("daily_lanes") or [] if l["key"] == turn]
-    if any(l["key"] == "sunday_fun" for l in lanes):
+        lanes = sheet or [l for l in cfg.get("daily_lanes") or [] if l["key"] == turn]
+    if any(l["key"] in ("sunday_fun", "cheat_sheet") for l in lanes):
         lanes = [l for l in lanes if l["key"] != "it_leadership"]
     for l in lanes:
         taken = {t for t, _, _ in plan} | {x["time"] for x in lanes if x is not l}
@@ -1170,8 +1173,9 @@ def make_replacements(cfg, state):
                 if d.get("series"):
                     nd = series_draft(cfg, state, pos=spos(d), slot=d.get("reserved_slot"))
                 else:
-                    nd = new_draft(cfg, state, d.get("topic") if d.get("reject_reason") or d.get("lane") else "",
-                                   slot=d.get("reserved_slot"), lane=d.get("lane"))
+                    sheet = {**next(t for t in cfg["topics"] if t["key"] == d["topic"]), "sheet": d["sheet"]} if d.get("sheet") else None
+                    nd = new_draft(cfg, state, "" if sheet else d.get("topic") if d.get("reject_reason") or d.get("lane") else "", topic=sheet,
+                                   slot=d.get("reserved_slot"), lane=d.get("lane"), visual="fresh:image" if sheet else None)
             except writer.ClaudeUnavailable as e:  # the reject stands; tell him once why no new draft came
                 d["replace_tries"] -= 1
                 if not d.get("told_no_ai"):
@@ -1224,6 +1228,18 @@ def ensure_daily_lanes(cfg, state):
         save_state(state)
 
 
+def sheet_data(cfg, state, tool, change_request=None, previous=None):
+    """Text and commands of a cheat sheet. The first one of a tool can be finished by hand (assets/sheets); after a Reject he gets another."""
+    mine = [x for x in state["drafts"] if x.get("sheet") == tool]
+    ready = ROOT / "assets" / "sheets" / (re.sub(r"[^a-z0-9]+", "-", tool.lower()).strip("-") + ".json")
+    if ready.exists() and not mine and not change_request:
+        return json.loads(ready.read_text(encoding="utf-8"))
+    if not change_request and mine and mine[-1]["status"] == "rejected":
+        change_request, previous = mine[-1].get("reject_reason") or "he does not like it: another idea, another order, another text", mine[-1]["text"]
+    before = [x["text"] + "\n" + json.dumps(x.get("lesson") or "", ensure_ascii=False) for x in mine if x["status"] in ("posted", "approved")]
+    return writer.checked_sheet(tool, now_local(cfg).date().isoformat(), before[-3:], change_request, previous)
+
+
 def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note="", visual=None, special=None, ready=None):
     every = cfg.get("series_every", 0)
     state["draft_counter"] = state.get("draft_counter", 0) + 1
@@ -1244,7 +1260,9 @@ def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note=
     fmt = next_format(state)
     vis = visual or next_visual(state)
     bp = fresh_content(state, "post", lock={"closing": "vote"} if vis == "poll" else None)
-    if ready:  # finished text and image from the repo, already checked
+    if topic.get("sheet"):
+        data = sheet_data(cfg, state, topic["sheet"])
+    elif ready:  # finished text and image from the repo, already checked
         data = json.loads((ROOT / ready).read_text(encoding="utf-8"))
     else:
         data = writer.write_post(topic, recent, approved, now_local(cfg).date().isoformat(),
@@ -1277,7 +1295,7 @@ def new_draft(cfg, state, topic_hint="", topic=None, slot=None, lane=None, note=
         data = not_told_before(state, data, lambda wish: writer.write_post(
             topic, recent, approved, now_local(cfg).date().isoformat(), recent_openings=openings, own_idea=topic_hint, visual=vis,
             fmt=fmt, change_request=wish, previous=data["text"]))
-    if not ready:
+    if not ready and not topic.get("sheet"):
         data["text"] = writer.choose_hashtags(data["text"], recent_tags(state))
     d = {"id": state["next_id"], "topic": topic["key"], "tag": topic["tag"], "status": "pending",
          "created": now_local(cfg).isoformat(timespec="minutes"), "scheduled_date": None, "feedback": [], **data,
@@ -1337,10 +1355,14 @@ def change_draft(cfg, state, d, instructions, new_format=False, quiet=False):
     if vis and fmt and fmt.get("image") == "none":
         fmt = None  # the new designs need an image
     openings = [x["text"].splitlines()[0][:140] for x in state["drafts"][-15:] if x.get("text") and x is not d]
-    data = writer.write_post(topic, recent, [], now_local(cfg).date().isoformat(),
-                             change_request=instructions, previous=d["text"], fmt=fmt,
-                             recent_openings=openings if new_format else None, visual=vis)
-    if writer.similarity(data["text"], d["text"]) > 0.6:  # came back nearly the same: force a real rewrite
+    if d.get("sheet"):  # still a sheet on the same tool
+        fmt, vis, new_format = None, "fresh:image", False
+        data = sheet_data(cfg, state, d["sheet"], instructions, d["text"] + "\n" + json.dumps(d.get("lesson") or "", ensure_ascii=False))
+    else:
+        data = writer.write_post(topic, recent, [], now_local(cfg).date().isoformat(),
+                                 change_request=instructions, previous=d["text"], fmt=fmt,
+                                 recent_openings=openings if new_format else None, visual=vis)
+    if not d.get("sheet") and writer.similarity(data["text"], d["text"]) > 0.6:  # came back nearly the same: force a real rewrite
         data = writer.write_post(topic, recent, [], now_local(cfg).date().isoformat(),
                                  change_request=instructions + " -- He says it keeps coming back the same. Write it "
                                  "fresh: new hook, new structure, new example, no reused sentences.",

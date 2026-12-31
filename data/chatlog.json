@@ -1,45 +1,5 @@
 [
 {
-"t": "29 Dec 19:14",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-87-326017.jpg] 📝 Draft #87 · Splitjobs one or many"
-},
-{
-"t": "29 Dec 19:14",
-"who": "bot",
-"text": "✏️ Theek kiya hua version, purane card ki jagah ise dekho. Ek line badli.\n\nDraft #87 · Splitjobs one or many\n\nThree cooks in three kitchens should finish faster than one cook at one stove.\nIn software, they sometimes don't. The cooking isn't the problem.\n\nEvery time someone changes code, an automatic checklist called a pipeline builds the app, tests it and ships it. Teams argue about how to split that checklist.\n\n1️⃣ One job, many steps\nPicture one cook at one stove working through the recipe in order, with everything on the same counter. This wins when the project is small and each step needs the output of the one before.\n\n2️⃣ Separate jobs\nEach job starts on a fresh, empty machine called a runner, so now it's three cooks in three clean kitchens working at the same time. This wins when your tests are slow and can run side by side.\n\nThe catch is that kitchen two can't see what kitchen one made. You have to pack it and pass it over as an artifact, and you set the order with one line in the test job:\nneeds: build\nThe test job then waits until the build job finishes, and skips if the build fails.\n\nI'd start with one job and split only when the waiting starts to hurt. What I haven't worked out is where that tipping point sits for a 5-person team compared with a 50-person one.\n\nWhich would you start with? Vote, and tell me in the comments how big your team is and why you'd pick it.\n\n📘 DevOps from Zero · Day 6/33\n\n#DevOps #GitHubActions #CICD\n\n🚀 Viral tip: 1 PM pe post karo. Pehle "
-},
-{
-"t": "29 Dec 19:14",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-88-336536.jpg] 📝 Draft #88 · Releasecheck GitLab runner outage"
-},
-{
-"t": "29 Dec 19:14",
-"who": "bot",
-"text": "✏️ Theek kiya hua version, purane card ki jagah ise dekho. Ek shabd theek kiya.\n\nDraft #88 · Releasecheck GitLab runner outage\n\n\"All the checks passed, so the release is fine.\" That belief is wrong.\nOne big software company found out from its own customers.\n\nOn 16 January 2025, GitLab released version 17.8.0 of its runner, the program that picks up pipeline jobs and runs them. Within hours, customer pipelines started failing, both on GitLab.com and on self-managed servers. Every job needs a helper image (a small ready-made package), and when the runners went to download it, there was nothing there.\n\nThe cause was a change to GitLab's own release pipeline that meant several images were never published. Their review counted 53,246 affected requests and was blunt about it: \"We have no way of testing a release.\" Fix releases 17.8.1 to 17.8.3 followed over the next week.\n\nIn a .gitlab-ci.yml file, stages run in order, and if one fails, the later ones don't run:\nstages: [build, test, publish, verify]\n\nThat last stage is the one teams tend to leave out. Skipping it is like a courier marking a parcel \"delivered\" without checking it reached the door. A verify job that pulls the image you just published will fail within seconds if the image isn't there.\n\nI don't count a release as done when it's uploaded. I count it as done once something has downloaded it and run it.\n\nAfter a release, which would you trust more: A) a green pipeline, or B) one real download? Reply with A or B.\n\n📘 DevOp"
-},
-{
-"t": "29 Dec 19:14",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-92-39715.gif] 📝 Draft #92 · Ownorrent Jenkins choice · 🎬 Animated GIF"
-},
-{
-"t": "29 Dec 19:14",
-"who": "bot",
-"text": "✏️ Theek kiya hua version, purane card ki jagah ise dekho. Quiz me ab sawaal dikhte hain.\n\nDraft #92 · Ownorrent Jenkins choice\n\n2,000+ plugins, and the tool itself is free. Keeping them all updated is not.\nSome teams call that freedom. For a small team, I'd skip it.\n\nIf you haven't used it, Jenkins is a free automation server that builds, tests and ships your code every time someone pushes a change. You host it yourself.\n\nThe steps live in a Jenkinsfile, a plain text file that sits in the repo with your code, a bit like a recipe card stuck on the fridge. A line like this:\nagent { label 'linux' }\ntells Jenkins to run the job on a helper machine tagged linux. Those helpers are called agents.\n\nSo the decision comes down to two options:\n\n1️⃣ Run your own. This wins when code has to stay inside your network, or when you need special hardware like a GPU box or an old Windows build server.\n2️⃣ Use the CI built into your code platform, such as GitHub Actions or GitLab CI. This wins when nobody wants to spend a Saturday patching a build server.\n\nFor a small team I'd go hosted. Every plugin is one more thing to update, and a stale one can break your builds or leave a security hole open.\n\nI still haven't worked out the team size at which owning it starts to feel worth the effort.\n\nOwn it or rent it? Tell me which you picked and the one reason that decided it.\n\n📘 DevOps from Zero · Day 8/33\n\n#DevOps #Jenkins #CICD\n\nSources:\nhttps://plugins.jenkins.io/\nhttps://www.jenkins.io/doc/book/pip"
-},
-{
-"t": "29 Dec 19:15",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-96-604460.gif] 📝 Draft #96 · Whiteboard notebook volumes · 🎬 Animated GIF"
-},
-{
-"t": "29 Dec 19:15",
-"who": "bot",
-"text": "🎓 Learning series: DevOps from Zero, Day 12/33 · approve karo to Thu 07 Jan 13:00 ko jayega\n\nDraft #96 · Whiteboard notebook volumes\n\nFew people get this one right on the first try.\nYou update the app and every saved entry is gone. What broke?\n\nMost people blame the update. Usually the update did nothing wrong, and the problem is where the data was saved.\n\nA container (a packed, ready-to-run copy of an app) has its own space for files. Picture a classroom whiteboard: you can write anything on it, but once the container is removed and a new one starts, the board gets wiped.\n\nA volume is the notebook you carry out of class. It lives outside the container, so the next container can open it and every page is still there.\n\nCreating one takes a single line:\ndocker volume create notes\nIt prints just the name: notes\n\nAttach that notebook when the app starts and its files land there instead of on the board.\n\nOne honest caveat. A volume keeps data through updates and restarts, but it is not a backup. If the disk fails, the notebook goes with it.\n\nMy view: you should be able to delete a container anytime without a second thought. If deleting it scares you, your data is still on the whiteboard.\n\nWhich do you run: A) the database in a container with a volume, or B) databases kept out of containers completely?\n\n📘 DevOps from Zero · Day 12/33\n\n#DevOps #Docker #Containers\n\n🚀 Viral tip: 1 PM IST pe post karo. First comment mein apna A/B answer reason ke saath daal do (jaise 'B for production,"
-},
-{
 "t": "29 Dec 19:19",
 "who": "bot",
 "text": "↩️ Ye purane learning drafts maine wapas le liye. Inka Approve button ab kaam nahi karega:\nDay 6 (#87)\nDay 7 (#88)\nDay 8 (#92)\nDay 9 (#93)\nDay 10 (#94)\nDay 11 (#95)\nDay 12 (#96)\n\nHar din ka bilkul naya draft uski date se 1 din pehle aayega, roz ek. Baaki approved posts waise hi hain."
@@ -598,5 +558,45 @@
 "t": "31 Dec 13:01",
 "who": "bot",
 "text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data kisi bhi post pe nahi hai, isliye yeh analysis sirf reactions aur comments pe hai, aur numbers kaafi chhote hain (zyada posts pe 1-3 reactions). Sabse strong signal NextToppers ki real kahaaniyaan hain (12, 6 aur 5 reactions) aur bold 'yeh galat hai' wale contrarian posts (7 comments). Generic news, Linux series aur 8 generic hashtags se kuch khaas fayda nahi dikh raha. Ab se har post ke impressions note karo, warna sabse important metric pe kuch decide nahi ho payega.\n\nAb se zyada: Make roughly 1 in 3 posts a NextToppers story with real numbers or real people (teachers, live classes, traffic spikes). Examples: #7 teachers got 12 reactions, #53 Copilot got 6, #64 '2.1M views in 21 days' got 5. Their average is about 4.5 reactions against about 1.5 for everything else.; Open with a contrarian line that says a common belief is wrong, then end with a direct question. #61 ('That's wrong.', 7 comments), #68 ('could leave you worse off', 3 comments) and #4 ('Who did this?', 3 comments) drew almost all of the comments.; Post one piece at about 9:00 AM IST and leave at least 24 hours before the next. The 9 AM slot carried #53, #64, #59 and #61. Test it for 3 weeks against an 18:00 slot using the same kind of content, and record impressions for every post.; Use first-hand 'I tried both' comparisons from your own setup. #27 (mesh vs wired, 3 comments) and #17 (Helm vs Kustomize, 4 reactions) beat posts that only reported "
+},
+{
+"t": "31 Dec 13:46",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-98-344673.jpg] 📝 Draft #98 · Quietlaunch Abhay homework"
+},
+{
+"t": "31 Dec 13:46",
+"who": "bot",
+"text": "🎨 Bilkul naya design, sirf isi post ke liye. Text same hai. Approve dabao to aaj 3 PM ko jayega. Kuch na dabao to pehle wala approved version jayega.\n\nDraft #98 · Quietlaunch Abhay homework\n\nNobody claps for the groundsman when the pitch plays true all day.\nNext Toppers' Abhay 2027 launch stream for Class 10 passed 1.7 million views. Almost nobody knows who kept 'play' working.\n\nI'm not going to make up a hero story. What I can describe is the kind of work that sits behind almost every quiet launch and rarely gets mentioned:\n\n1️⃣ Someone watches each video and opens its notes before the class reminder goes out. It's like reading an exam paper once more before it goes to print.\n2️⃣ Someone load tests the app before the evening rush. In plain terms, you send thousands of practice visitors at it ahead of time and see where it slows down. It's a fire drill before the real crowd shows up.\n3️⃣ Someone keeps a second copy of the class PDFs somewhere else, so one broken link doesn't leave a student with nothing.\n4️⃣ Someone stays reachable during the evening live class, even if nothing happens.\n\nMy view is that after a quiet week, you should name that preparation out loud, in the same meeting where a breakage would normally eat the whole agenda. \"Thanks, team\" doesn't do it. \"Thanks for Tuesday's rush drill, the login page never slowed down\" does.\n\nThe usual pushback is that quiet work should be its own reward, and that praising routine tasks makes praise mean less. I don't buy it. P"
+},
+{
+"t": "31 Dec 13:46",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-99-939118.jpg] 📝 Draft #99 · Appealgap Gemini encryption refusals"
+},
+{
+"t": "31 Dec 13:46",
+"who": "bot",
+"text": "🎨 Bilkul naya design, sirf isi post ke liye. Text same hai. Approve dabao to aaj 4 PM ko jayega. Kuch na dabao to pehle wala approved version jayega.\n\nDraft #99 · Appealgap Gemini encryption refusals\n\nOn 27 December, Google began rolling out safeguards that make its new Gemini models refuse some encryption requests.\nThe newest models already refuse some encryption requests, with no stated way to appeal.\n\nThe models are Gemini Carbon and Neon. Google DeepMind says they will no longer help break the encryption the whole internet relies on, the kind that protects your banking app. Security reviews, textbook study of how codes get broken, and the move to post-quantum cryptography (new locks built to survive future quantum computers) are all still allowed. Google concedes the guard \"can occasionally result in unnecessary refusals\" but publishes no refusal numbers.\n\nA few thoughts after reading it:\n\n1️⃣ Blocking attacks on encryption everyone shares is fair. I'd make the same call.\n2️⃣ A refusal tells you how the model read your words. It can't tell whether your work is honest, because a student revising for a security exam and an attacker can type the same sentence.\n3️⃣ What bothers me is who decides. One company now draws the line for every team using its model, in every country.\n4️⃣ With no published numbers and no appeal, you're left guessing where that line actually sits.\n5️⃣ If I led a security team, I'd log every refusal with the date, the request, and the honest job it was "
+},
+{
+"t": "31 Dec 13:46",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-91-938587.jpg] 📝 Draft #91 · Global New Year 2027"
+},
+{
+"t": "31 Dec 13:46",
+"who": "bot",
+"text": "🎨 Bilkul naya design, sirf isi post ke liye. Text same hai. Approve dabao to 1 January 9 AM ko jayega. Kuch na dabao to pehle wala approved version jayega.\n\nDraft #91 · Global New Year 2027\n\nHappy New Year to the people who keep the world online.\nSomewhere right now, one of you is on call so that everyone else can celebrate. Thank you.\n\nFour shifts in IT I'd watch in 2027, wherever you work:\n\n🪪 AI agents get ID cards. Companies will need to know which agent did what, and who allowed it. Gartner lists agent identity among its top trends for the year.\n🌍 \"Can we leave?\" becomes a normal question. More countries and companies want a real way out of any single provider.\n💾 Hardware stays hard to get. Micron said in October that about 75% of the memory it can make in 2027 was already sold.\n🛡️ Security fixes itself faster. Tools that find a weak spot and close it without waiting for a person are moving into daily use.\n\nMy view: the tools will get smarter with or without us. What 2027 needs from people is judgment: what to hand over, what to check twice, and when to say no.\n\nFrom Mumbai to Lagos, São Paulo, Berlin and Manila: I wish you quiet nights on call and a year you're proud of.\n\nOne word: what should IT get right in 2027?\n\n#HappyNewYear #NewYear2027 #TechTrends #ITCommunity\n\nSources:\nhttps://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027\nhttps://www.itpro.com/hardware/components/the-great-memory-crunch-how-e"
+},
+{
+"t": "31 Dec 13:46",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-103-284567.gif] 📝 Draft #103 · Keygate New Year pipeline · 🎬 Animated GIF"
+},
+{
+"t": "31 Dec 13:46",
+"who": "bot",
+"text": "🎨 Bilkul naya design, sirf isi post ke liye. Text same hai. Approve dabao to 1 January 1 PM ko jayega. Kuch na dabao to pehle wala approved version jayega.\n\nDraft #103 · Keygate New Year pipeline\n\nHappy New Year 2027! 🎉\nA green tick only means the job finished.\nIn November a secret stealer ran in at least 1,800 software projects. At one, the job still ended with a green tick.\n\nThat's why I think the rule for the new year should be no keys without a human yes.\n\nAikido Security reported that from 10 November, attackers used 4,837 compromised GitHub accounts to probe repositories and slip extra code into pipelines. (A pipeline is the robot that builds, tests and ships code after every change.) According to Semgrep, the job at Nextcloud even finished with a green tick. A developer undid the change 27 minutes later, but by then the stolen data was already gone.\n\nThe robot did nothing wrong. It ran the code it was handed, and that code could read every key in the job.\n\nWhat I'd do in the first week: move every real key into a protected \"environment\" that needs a named person's approval, then add one line to the deploy job:\nenvironment: production\n\nAfter that, each run stops at a \"Review deployments\" button and the job gets no keys until someone clicks it. Tick \"Prevent self-review\" as well, so a single stolen account can't approve its own run.\n\nHow many of your pipelines can reach a key today without a human yes? Put your number in the comments.\n\n📘 DevOps from Zero · Day 6/33\n\n#Cyb"
 }
 ]

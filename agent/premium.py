@@ -262,7 +262,7 @@ def spec(design):
             f'only facts from the post. {SPECS[design]}. Add "type":"look","design":"{design}" to that JSON.')
 
 
-# ---- the number deck (swipe PDF): every page gets its own picture of the number ----
+# ---- the number deck (one moving picture): every page gets its own picture of the number ----
 FIELDS = [("#ff4b1f", "#170a05", "#fff1e6"), ("#10131f", "#f5f2ea", "#7cf5c4"), ("#ffd02b", "#17120a", "#d3131f"), ("#e9e4d8", "#1c1a17", "#d3131f"),
           ("#1f3cff", "#ffffff", "#ffe14d"), ("#5b1220", "#ffe9e4", "#ff7a5c"), ("#bfe3ff", "#0a2036", "#0b56c9"), ("#0f2e23", "#f4efe2", "#ffb52e")]
 
@@ -334,10 +334,11 @@ def deck(out, v, name):
     shots = shoot(pages, "")
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    shots[0].save(out, quality=95)
-    pdf = out.with_suffix(".pdf")
-    shots[0].save(pdf, save_all=True, append_images=shots[1:], resolution=150, quality=92)
-    return pdf
+    shots[-1].save(out, quality=95)  # the last page has all numbers
+    gif = out.with_suffix(".gif")  # no PDF since 31 Dec 2026: one page that changes by itself
+    frames = [s.resize((864, 1080), Image.LANCZOS).quantize(colors=256, kmeans=2) for s in shots]
+    frames[0].save(gif, save_all=True, append_images=frames[1:], duration=[3000] * (len(frames) - 1) + [7000], loop=0)
+    return gif
 
 
 # ---- New Year: midnight travels around the world on a departure board, then the greeting ----

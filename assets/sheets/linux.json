@@ -1,12 +1,12 @@
 {
  "subject": "Linux command sheet",
- "headline": "60 Linux commands",
+ "headline": "30 Linux commands",
  "subline": "for a normal day in DevOps",
- "text": "The website is down at 3 AM. Which Linux command do you type first?\n\nA good order is: ask the site, get into the machine, check the disk, the memory, the service, its log, the ports. Look first, restart last.\n\nThat drill is on page 7. The other pages hold 60 commands for a normal day in DevOps, by task:\n\n📁 Files\n🔎 Read and search\n💽 Disk and rights\n⚙️ Programs\n🌐 Network\n\nThen come 10 tricks and a test with 5 questions.\n\nYou don't have to learn all 60 today. Take one page a day and type every command yourself, on a test machine. The red ones can do damage, so go slowly there.\n\nSave it for the day you need it.\n\nWhich command do you use most?\n\n#Linux #DevOps #SysAdmin #NextToppers",
+ "text": "The website is down at 3 AM. Which Linux command do you type first?\n\nIn this drill, 8 commands bring it back. You see what each one does: the disk that is full, the one folder that ate it, the error in the log, and the sun that comes up when the site answers 200.\n\nLook first, restart last. A restart may bring the site back for an hour, but the full disk is still there.\n\n📌 The last picture is a sheet with 30 commands for a normal day in DevOps: files, logs, disks, programs, network. Pause there and save it.\n\nTake one group a day and type every command yourself, on a test machine. The red one can't be undone, so go slowly there.\n\nWhich command do you use most?\n\n#Linux #DevOps #SysAdmin #NextToppers",
  "points": [
-  "60 commands by task",
-  "The site is down: 7 steps",
-  "10 tricks and a test"
+  "8 commands bring the site back",
+  "30 commands by task",
+  "Save the last picture"
  ],
  "cards": [],
  "viral_tip": "Pehle comment me apna sabse zyada use hone wala command likho, jaise: tail -f",
@@ -18,38 +18,25 @@
  ],
  "visual": {
   "type": "bespoke",
-  "kind": "swipe",
-  "family": "swipe",
-  "title": "60 Linux commands for DevOps",
-  "file": "assets/bespoke/sheet-linux.html",
-  "object": "folder tree on a violet cover, command pages by task"
+  "kind": "moving",
+  "family": "moving",
+  "title": "30 Linux commands for DevOps",
+  "film": "assets/films/linux.mp4",
+  "object": "a night city and a server: the site is down at 3 AM"
  },
  "sheet_pages": {
-  "idea": "One tree: / is the root, /home your files, /etc settings, /var/log what happened, /tmp temporary",
+  "idea": "A night drill: the site is down at 3 AM",
   "groups": [
    {
     "title": "Files",
-    "sub": "Move, copy, pack",
     "commands": [
      {
-      "cmd": "pwd",
-      "meaning": "Which folder am I in?"
-     },
-     {
       "cmd": "ls -lah",
-      "meaning": "List all, with sizes, hidden too"
+      "meaning": "List everything, hidden files too"
      },
      {
       "cmd": "cd -",
-      "meaning": "Back to the folder before"
-     },
-     {
-      "cmd": "mkdir -p a/b",
-      "meaning": "A folder in a folder, in one go"
-     },
-     {
-      "cmd": "touch FILE",
-      "meaning": "Make an empty file"
+      "meaning": "Go back to the folder before"
      },
      {
       "cmd": "cp -r DIR COPY",
@@ -57,91 +44,52 @@
      },
      {
       "cmd": "mv OLD NEW",
-      "meaning": "Move it, or rename it"
+      "meaning": "Move it, or give it a new name"
      },
      {
       "cmd": "rm -r DIR",
-      "meaning": "Delete. No recycle bin!",
+      "meaning": "Delete. There is no recycle bin!",
       "danger": true
-     },
-     {
-      "cmd": "ln -s TARGET LINK",
-      "meaning": "Make a shortcut"
      },
      {
       "cmd": "tar -czf a.tgz DIR",
       "meaning": "Pack a folder into one file"
-     },
-     {
-      "cmd": "tar -xzf a.tgz",
-      "meaning": "Unpack it here"
-     },
-     {
-      "cmd": "rsync -av DIR/ COPY/",
-      "meaning": "Copy only what has changed"
      }
     ],
-    "fact": "Files whose names start with a dot are hidden. ls -a shows them. Many programs keep their settings there."
+    "fact": "Names that start with a dot are hidden."
    },
    {
     "title": "Read and search",
-    "sub": "Logs tell you what happened",
     "commands": [
      {
-      "cmd": "cat FILE",
-      "meaning": "Print the whole file"
-     },
-     {
       "cmd": "less FILE",
-      "meaning": "Read by page, q to quit"
-     },
-     {
-      "cmd": "head -n 20 FILE",
-      "meaning": "The first 20 lines"
+      "meaning": "Read a file page by page, q to quit"
      },
      {
       "cmd": "tail -f LOG",
-      "meaning": "Watch live, Ctrl+C stops"
+      "meaning": "Watch a log live, Ctrl+C stops it"
      },
      {
       "cmd": "grep -i \"error\" LOG",
-      "meaning": "Lines with error, ERROR, Error"
+      "meaning": "Find error, ERROR and Error"
      },
      {
       "cmd": "grep -rn \"TEXT\" .",
       "meaning": "Search all files in this folder"
      },
      {
-      "cmd": "wc -l FILE",
-      "meaning": "Count the lines"
-     },
-     {
       "cmd": "sort FILE | uniq -c",
-      "meaning": "Count lines that are the same"
-     },
-     {
-      "cmd": "cut -d: -f1 FILE",
-      "meaning": "First column, split at each :"
-     },
-     {
-      "cmd": "awk '{print $1}' LOG",
-      "meaning": "First word of each line"
-     },
-     {
-      "cmd": "sed -i 's/old/new/g' FILE",
-      "meaning": "Replace words. Changes the file!",
-      "danger": true
+      "meaning": "Count the lines that are the same"
      },
      {
       "cmd": "diff OLD NEW",
-      "meaning": "What differs between two files?"
+      "meaning": "What changed between two files?"
      }
     ],
-    "fact": "The name grep comes from g/re/p in the old editor ed: search globally for a regular expression and print."
+    "fact": "grep is named after g/re/p in the old editor ed."
    },
    {
     "title": "Disk and rights",
-    "sub": "Full disks, “permission denied”",
     "commands": [
      {
       "cmd": "df -h",
@@ -149,58 +97,33 @@
      },
      {
       "cmd": "du -sh * | sort -h",
-      "meaning": "What is big here? Biggest last"
+      "meaning": "What is big here? The biggest is last"
      },
      {
       "cmd": "find . -size +500M",
-      "meaning": "Files over 500 MB"
-     },
-     {
-      "cmd": "find . -mtime -1",
-      "meaning": "Changed in the last 24 hours"
-     },
-     {
-      "cmd": "lsblk",
-      "meaning": "Disks and their parts"
-     },
-     {
-      "cmd": "whoami",
-      "meaning": "Which user am I?"
-     },
-     {
-      "cmd": "id USER",
-      "meaning": "User number and groups"
+      "meaning": "Find files over 500 MB"
      },
      {
       "cmd": "chmod +x FILE",
       "meaning": "Allow a file to run"
      },
      {
-      "cmd": "chmod 640 FILE",
-      "meaning": "Owner writes, group reads"
-     },
-     {
       "cmd": "sudo chown USER FILE",
       "meaning": "Give the file a new owner"
      },
      {
-      "cmd": "sudo COMMAND",
-      "meaning": "Run it as the administrator"
-     },
-     {
-      "cmd": "passwd",
-      "meaning": "Change your own password"
+      "cmd": "id USER",
+      "meaning": "Which groups is this user in?"
      }
     ],
-    "fact": "Disk full, but you can’t find the big file? A deleted log may still be open in a program: sudo lsof +L1 shows it."
+    "fact": "Disk full, no big file? sudo lsof +L1 shows deleted ones."
    },
    {
     "title": "Programs",
-    "sub": "What runs, what stopped, why",
     "commands": [
      {
       "cmd": "ps aux",
-      "meaning": "Every program, with its number"
+      "meaning": "Every program, with its number (PID)"
      },
      {
       "cmd": "top",
@@ -211,60 +134,26 @@
       "meaning": "How much memory is left?"
      },
      {
-      "cmd": "uptime",
-      "meaning": "How long on, how busy"
-     },
-     {
       "cmd": "kill PID",
-      "meaning": "Ask it to stop (number: ps aux)"
-     },
-     {
-      "cmd": "kill -9 PID",
-      "meaning": "Force it. Only as a last step!",
-      "danger": true
+      "meaning": "Ask a program to stop"
      },
      {
       "cmd": "systemctl status NAME",
       "meaning": "Is this service running?"
      },
      {
-      "cmd": "sudo systemctl restart NAME",
-      "meaning": "Stop it and start it again"
-     },
-     {
-      "cmd": "sudo systemctl enable NAME",
-      "meaning": "Start it at every boot"
-     },
-     {
       "cmd": "journalctl -u NAME -f",
-      "meaning": "Its log, live"
-     },
-     {
-      "cmd": "journalctl -p err -b",
-      "meaning": "All errors since the last boot"
-     },
-     {
-      "cmd": "crontab -e",
-      "meaning": "Run something at set times"
+      "meaning": "Watch the log of a service live"
      }
     ],
-    "fact": "kill doesn’t have to kill. It sends a signal, a short message to a program. kill -l lists all of them."
+    "fact": "kill only sends a message. kill -l lists them."
    },
    {
     "title": "Network",
-    "sub": "Can they reach each other?",
     "commands": [
      {
       "cmd": "ip a",
       "meaning": "The addresses of this machine"
-     },
-     {
-      "cmd": "ip r",
-      "meaning": "Which way does traffic leave?"
-     },
-     {
-      "cmd": "ping -c 4 HOST",
-      "meaning": "Does it answer? (Some block it)"
      },
      {
       "cmd": "dig +short NAME",
@@ -272,19 +161,11 @@
      },
      {
       "cmd": "curl -I URL",
-      "meaning": "Only the web server’s answer"
-     },
-     {
-      "cmd": "curl -o FILE URL",
-      "meaning": "Download to a file"
+      "meaning": "Does the web server answer?"
      },
      {
       "cmd": "ss -tlnp",
       "meaning": "Which ports are open here?"
-     },
-     {
-      "cmd": "nc -zv HOST 443",
-      "meaning": "Can I reach port 443 there?"
      },
      {
       "cmd": "ssh USER@HOST",
@@ -293,121 +174,48 @@
      {
       "cmd": "scp FILE USER@HOST:/tmp",
       "meaning": "Copy a file over there"
-     },
-     {
-      "cmd": "ssh-keygen -t ed25519",
-      "meaning": "Make a key to log in with"
-     },
-     {
-      "cmd": "hostname -I",
-      "meaning": "My addresses, short"
      }
     ],
-    "fact": "SSH got port 22 because its author asked for it: it was free, between FTP on 21 and Telnet on 23."
+    "fact": "SSH got port 22: free between FTP 21 and Telnet 23."
    }
   ],
   "problem": {
    "title": "3 AM: the site is down",
-   "sub": "Seven commands, in this order. nginx is the example.",
    "steps": [
     {
      "cmd": "curl -I URL",
-     "meaning": "502 or 504: the app behind it is the problem. No answer? Go on."
+     "meaning": "Ask the site. 502 means: the app behind it has a problem."
     },
     {
      "cmd": "ssh USER@HOST",
-     "meaning": "You get in? Then the machine itself is alive."
+     "meaning": "Go inside the server."
     },
     {
      "cmd": "df -h",
-     "meaning": "100% full? Programs can’t write any more. Make space first."
+     "meaning": "How full are the disks?"
     },
     {
-     "cmd": "free -h",
-     "meaning": "“available” near zero? Look in top for who eats the memory."
+     "cmd": "du -sh * | sort -h",
+     "meaning": "What is so big? The biggest comes last."
     },
     {
-     "cmd": "systemctl status nginx",
-     "meaning": "“failed” or “inactive”: the web server is not running."
+     "cmd": "grep -i \"error\" app.log",
+     "meaning": "Show only the lines with an error."
     },
     {
-     "cmd": "journalctl -u nginx -n 50",
-     "meaning": "Its last 50 lines. The first error matters more than the last."
+     "cmd": "rm app.log.1",
+     "meaning": "Delete the old log. There is no recycle bin!"
     },
     {
-     "cmd": "ss -tlnp",
-     "meaning": "No :443 in the list? Nobody is listening for visitors."
+     "cmd": "sudo systemctl restart app",
+     "meaning": "Start the app again."
+    },
+    {
+     "cmd": "curl -I URL",
+     "meaning": "Ask the site again. 200 means: all good."
     }
    ],
-   "rule": "look first, restart last. A restart may bring the site back, but the cause is then harder to find."
-  },
-  "tricks": {
-   "rows": [
-    {
-     "cmd": "sudo !!",
-     "meaning": "Last command again, as admin"
-    },
-    {
-     "cmd": "Ctrl+R",
-     "meaning": "Search the commands you typed"
-    },
-    {
-     "cmd": "Ctrl+A, Ctrl+E",
-     "meaning": "Jump to the start or the end"
-    },
-    {
-     "cmd": "cd",
-     "meaning": "Alone: straight to your home"
-    },
-    {
-     "cmd": "ls !$",
-     "meaning": "!$ = last word you typed before"
-    },
-    {
-     "cmd": "history | tail",
-     "meaning": "Your last 10 commands"
-    },
-    {
-     "cmd": "watch -n 2 df -h",
-     "meaning": "Repeat it every 2 seconds"
-    },
-    {
-     "cmd": "COMMAND > out.txt 2>&1",
-     "meaning": "Save the output and the errors"
-    },
-    {
-     "cmd": "echo $?",
-     "meaning": "0 = it worked. Else: an error"
-    },
-    {
-     "cmd": "man COMMAND",
-     "meaning": "The manual, q to quit"
-    }
-   ],
-   "fact": "in Linux nearly everything looks like a file, even the processor. Type cat /proc/cpuinfo and read it like a text. The file isn’t on any disk: the system writes it at the moment you ask."
-  },
-  "quiz": [
-   {
-    "question": "A log grows and grows. How do you watch it live?",
-    "answer": "tail -f LOG"
-   },
-   {
-    "question": "Which folder here is the biggest?",
-    "answer": "du -sh * | sort -h"
-   },
-   {
-    "question": "A script says “permission denied”. First try?",
-    "answer": "chmod +x FILE"
-   },
-   {
-    "question": "Is the web server running?",
-    "answer": "systemctl status nginx"
-   },
-   {
-    "question": "How often does each line come up in a file?",
-    "answer": "sort FILE | uniq -c"
-   }
-  ],
-  "exercise": "open a terminal, make a folder with three files in it, pack it, delete the folder, and unpack it again. Page 2 has all you need."
+   "rule": "look first, restart last."
+  }
  }
 }

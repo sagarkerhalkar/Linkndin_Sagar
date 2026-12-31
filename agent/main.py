@@ -74,7 +74,7 @@ def send_draft(d, note="", force=False):
     d["text"] = writer.with_company_tag(d["text"])  # he approves exactly what will be posted
     old, ids = d.get("tg_cards") or [], []
     if d.get("media") and (ROOT / d["media"]).exists():
-        kind = "🎞️ Swipeable carousel (PDF)" if d["media"].endswith(".pdf") else "🎬 Animated GIF"
+        kind = {".pdf": "🎞️ Swipeable carousel (PDF)", ".mp4": "🎬 Video"}.get(Path(d["media"]).suffix, "🎬 Animated GIF")
         try:
             ids.append(telegram.send_file(ROOT / d["media"], f"{draft_caption(d)} · {kind}"))
         except Exception:
@@ -267,30 +267,30 @@ def fresh_design(cfg, d, state, wish="", again=False):
     """Every post gets its own drawing. Changes d['visual'] only when the drawing is finished; without Claude, or when no drawing is
     good enough, one of the older premium designs steps in, so a post never waits for its picture."""
     v = d.get("visual") if isinstance(d.get("visual"), dict) else None
-    if not v or v.get("type") == "poll" or not (again or (v.get("type") == "bespoke" and not v.get("html") and not v.get("file"))):
+    if not v or v.get("type") == "poll" or not (again or (v.get("type") == "bespoke" and not any(v.get(k) for k in ("html", "file", "film")))):
         return
-    kind = v.get("kind") if v.get("kind") in ("image", "moving", "swipe") else "image"
+    kind = "moving" if v.get("kind") in ("moving", "swipe") else "image"
     near = sorted((x for x in (state or {}).get("drafts", []) if x is not d and x.get("image") and x["status"] in ("posted", "approved", "pending")),
                   key=slot_key, reverse=True)[:8]
     from . import designer
     d.pop("design_note", None)
-    if d.get("sheet_pages"):  # a command sheet: Claude draws the cover, the command pages are set by code
+    if d.get("sheet_pages"):  # a command sheet: Claude draws the film, the page with all commands is set by code
         from . import sheets
         try:
-            drawn = designer.design(d, "image", [ROOT / x["image"] for x in near], now_local(cfg).date().isoformat(), cfg["name"], wish)
+            drawn = designer.design(d, "moving", [ROOT / x["image"] for x in near], now_local(cfg).date().isoformat(), cfg["name"], wish)
         except Exception:
             traceback.print_exc()
             if again:
                 raise
             drawn = None
-            d["design_note"] = "⚠️ Naya cover nahi ban paya, commands ke pages poore hain. Naya cover chahiye to Change photo dabao.\n\n"
+            d["design_note"] = "⚠️ Video nahi ban paya, saare commands ek picture me hain. Video chahiye to Change photo dabao.\n\n"
         d["visual"] = sheets.finish(d, drawn, cfg["name"])
         return
-    for form in dict.fromkeys((kind, "image")):  # no 8 pages? then one new picture, before any of the older designs
+    for form in dict.fromkeys((kind, "image")):  # no film? then one new picture, before any of the older designs
         try:
             d["visual"] = designer.design(d, form, [ROOT / x["image"] for x in near], now_local(cfg).date().isoformat(), cfg["name"], wish)
             if form != kind and d.get("series"):
-                d["design_note"] = "⚠️ Poora lesson draw nahi ho paya, isme sirf ek picture hai. Reject karo to naya lesson banega.\n\n"
+                d["design_note"] = "⚠️ Video nahi ban paya, isme sirf ek picture hai. Reject karo to naya lesson banega.\n\n"
             return
         except Exception:
             traceback.print_exc()
@@ -347,7 +347,7 @@ def render(cfg, d, extra="", state=None, new_photo=False):
                 av = ROOT / cfg["avatar_photo"] if cfg.get("avatar_photo") else ph  # clear face for the small name card
                 out = visuals.render_visual(path, d["visual"], cfg["name"], NO_TITLE, av if av and av.exists() else ph)
                 d["image"] = str(path.relative_to(ROOT))
-                if out and str(out).endswith((".pdf", ".gif")):
+                if out and str(out).endswith((".pdf", ".gif", ".mp4")):
                     d["media"] = str(Path(out).relative_to(ROOT))
                 return
             except Exception:
@@ -494,10 +494,10 @@ def too_similar(data, state):
 
 
 # His rule since 31 Dec 2026: a new design in every post. 'fresh:<form>' = drawn for that one post by agent/designer.py and never used
-# again; only the form (still, moving, swipe) comes back. LinkedIn shows no picture on a poll.
-# a learning day is a complete lesson to swipe or one full sheet to save, in turn; a poll or a moving picture can't teach a whole subject
-SERIES_VISUALS = ["fresh:swipe", "fresh:image"]
-POST_VISUALS = ["fresh:moving", "fresh:image", "poll", "fresh:image", "fresh:swipe", "fresh:image"]
+# again; only the form (still, film) comes back. LinkedIn shows no picture on a poll.
+# 31 Dec: no PDF ("no one read pdf"). A learning day is a film that shows the subject at work and ends with the page to save.
+SERIES_VISUALS = ["fresh:moving"]
+POST_VISUALS = ["fresh:moving", "fresh:image", "poll", "fresh:moving", "fresh:image"]
 INVOLVING = {"poll", "quiz", "gif", "animated_flow", "animated_timeline", "animated_tree", "story_slides", "numbers",
              "lockscreen", "receipt", "flood", "moving", "swipe"}  # people vote, answer, watch or swipe
 NO_REPEAT = 6  # a format can't come back within the last 6 posts (2 days)
@@ -514,12 +514,12 @@ def visual_family(t):
 def medium(t):
     """How the reader gets it: a swipe PDF, a moving picture, a poll or a still image. Two different formats in the
     same medium look the same to him (Day 4 story slides and Day 5 quiz were both swipe PDFs)."""
-    if t in ("quiz_gif", "new_year"):
+    if t in ("quiz_gif", "new_year", "numbers"):
         return "gif"
     f = visual_family(t)
     if f == "moving":
         return "gif"
-    if f in ("quiz", "carousel", "story_slides", "numbers", "swipe"):
+    if f in ("quiz", "carousel", "story_slides", "swipe"):
         return "pdf"
     return "gif" if f in ("gif", "lockscreen", "receipt", "flood") or f.startswith("animated_") else "poll" if f == "poll" else "image"
 
@@ -946,7 +946,7 @@ def make_lane_draft(cfg, state, lane, iso, t, note=""):
     if lane.get("tools"):  # command sheets: one tool after the other; after the last one the next level of each
         topic["sheet"] = lane["tools"][i % len(lane["tools"])]
     try:
-        d = new_draft(cfg, state, topic=topic, slot=(iso, t), lane=lane["key"], note=note, **({"visual": "fresh:image"} if topic.get("sheet") else {}))
+        d = new_draft(cfg, state, topic=topic, slot=(iso, t), lane=lane["key"], note=note, **({"visual": "fresh:moving"} if topic.get("sheet") else {}))
         if trend and d:
             trend["used"] = d["id"]
             save_state(state)
@@ -1166,8 +1166,7 @@ def make_replacements(cfg, state):
         if len([x for x in state["drafts"] if x.get("renews") == d["renews"]]) < 4 and old and old["status"] == "posted":
             if slot <= [now_local(cfg).date().isoformat(), now_local(cfg).strftime("%H:%M")]:
                 slot = [(now_local(cfg).date() + __import__("datetime").timedelta(days=1)).isoformat(), slot[1]]
-            kinds = ["image", "moving", "swipe"]
-            kind = kinds[(kinds.index((d.get("visual") or {}).get("kind") or "image") + 1) % 3]
+            kind = "image" if (d.get("visual") or {}).get("kind") == "moving" else "moving"
             d["replaced_by"] = renew_posted(cfg, state, old, slot, {"type": "bespoke", "kind": kind, "family": kind}, d["text"])["id"]
         d.pop("being_replaced", None)
         save_state(state)
@@ -1187,7 +1186,7 @@ def make_replacements(cfg, state):
                 else:
                     sheet = {**next(t for t in cfg["topics"] if t["key"] == d["topic"]), "sheet": d["sheet"]} if d.get("sheet") else None
                     nd = new_draft(cfg, state, "" if sheet else d.get("topic") if d.get("reject_reason") or d.get("lane") else "", topic=sheet,
-                                   slot=d.get("reserved_slot"), lane=d.get("lane"), visual="fresh:image" if sheet else None)
+                                   slot=d.get("reserved_slot"), lane=d.get("lane"), visual="fresh:moving" if sheet else None)
             except writer.ClaudeUnavailable as e:  # the reject stands; tell him once why no new draft came
                 d["replace_tries"] -= 1
                 if not d.get("told_no_ai"):
@@ -1368,7 +1367,7 @@ def change_draft(cfg, state, d, instructions, new_format=False, quiet=False):
         fmt = None  # the new designs need an image
     openings = [x["text"].splitlines()[0][:140] for x in state["drafts"][-15:] if x.get("text") and x is not d]
     if d.get("sheet"):  # still a sheet on the same tool
-        fmt, vis, new_format = None, "fresh:image", False
+        fmt, vis, new_format = None, "fresh:moving", False
         data = sheet_data(cfg, state, d["sheet"], instructions, d["text"] + "\n" + json.dumps(d.get("sheet_pages") or "", ensure_ascii=False))
     else:
         data = writer.write_post(topic, recent, [], now_local(cfg).date().isoformat(),
@@ -2389,9 +2388,9 @@ def rewrite_requested(cfg, state):
                     d["text"] = "\n".join(lines).rstrip() + "\n\n" + it["hashtags"]
                 if it.get("visual"):
                     d["visual"], d["image_style"] = it["visual"], "leader"
-                    if it["visual"].get("type") == "look" or it["visual"].get("html") or it["visual"].get("file"):  # a failed drawing must never replace his approved picture
+                    if it["visual"].get("type") == "look" or any(it["visual"].get(k) for k in ("html", "file", "film")):  # a failed drawing must never replace his approved picture
                         visuals.render_visual(ROOT / "data" / "images" / "check.jpg", it["visual"], cfg["name"], NO_TITLE, None)
-                        for f in ("check.jpg", "check.gif"):
+                        for f in ("check.jpg", "check.gif", "check.mp4"):
                             (ROOT / "data" / "images" / f).unlink(missing_ok=True)
                 render(cfg, d, state=state)
             except Exception:

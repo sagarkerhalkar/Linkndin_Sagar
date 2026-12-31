@@ -1,8 +1,7 @@
-"""Command cheat sheets: the pages with the commands. Claude writes the content and draws a new cover for every sheet; these pages are set
-by code, so 50 commands are never cut off, too small or lost. Colours come from the cover."""
+"""Command cheat sheets: Claude writes the commands and draws a film for every sheet, a real problem solved with them. The last page, all commands
+at one look, is set by code, so none is ever cut off, too small or lost. Its colours come from the film. (31 Dec 2026: no PDF, nobody reads it.)"""
 import re
 
-TOP, HIGH = 196, 912  # where the table starts on a page and how high it is
 LOOKS = [("#2a1157", "#ffd400"), ("#06283d", "#5ee0c8"), ("#3b0a1e", "#ffb3c7"), ("#0b3322", "#c7f464"), ("#1b1b1f", "#ff9d5c"), ("#10204f", "#9cc9ff")]
 TINTS = ["#5ee0c8", "#ffa7d1", "#9cc9ff", "#ffb86b", "#c7f464", "#d9c7ff"]
 
@@ -19,26 +18,18 @@ def commands(data):
 def problems(data):
     """What would not fit or is missing, as sentences for the writer."""
     try:
-        out, n = [], len(commands(data))
-        if not 30 <= n <= 60 or not 4 <= len(data["groups"]) <= 5:
-            out.append(f"{n} commands in {len(data['groups'])} groups; needed are 30 to 60 in 4 or 5 groups")
+        out = []
+        if len(data["groups"]) != 5 or any(len(g["commands"]) != 6 for g in data["groups"]):
+            out.append("needed: exactly 5 groups with exactly 6 commands each")
         for g in data["groups"]:
-            long = max(len(c["cmd"]) for c in g["commands"]) > 28
-            if not 6 <= len(g["commands"]) <= (10 if long else 12):
-                out.append(f"group '{g['title']}' has {len(g['commands'])} commands; 6 to 12, or at most 10 when one is longer than 28 characters")
-            out += [f"too long: {c['cmd']}" for c in g["commands"] if len(c["cmd"]) > 50]
-            out += [f"meaning longer than {55 if long else 32} characters: {c['meaning']}" for c in g["commands"] if len(c["meaning"]) > (55 if long else 32)]
-            if len(g["title"]) > 20 or len(g["fact"]) > 170:
-                out.append(f"group '{g['title']}': title at most 20 characters, fact at most 170")
-        for c in data["problem"]["steps"]:
-            if len(c["cmd"]) > 44 or len(c["meaning"]) > 66:
-                out.append(f"problem step too long (command 44, meaning 66 characters): {c['cmd']}")
-        if not 5 <= len(data["problem"]["steps"]) <= 7 or not 6 <= len(data["tricks"]["rows"]) <= 10 or len(data["quiz"]) != 5:
-            out.append("needed: 5 to 7 problem steps, 6 to 10 tricks, exactly 5 quiz questions")
-        out += [f"trick too long (28 and 32 characters): {c['cmd']}" for c in data["tricks"]["rows"] if len(c["cmd"]) > 28 or len(c["meaning"]) > 32]
-        out += [f"quiz too long (54 characters): {x}" for q in data["quiz"] for x in (q["question"], q["answer"]) if len(x) > 54]
-        if len(data["problem"]["title"]) > 24 or len(data["problem"]["rule"]) > 150 or len(data["tricks"]["fact"]) > 300 or len(data["exercise"]) > 210:
-            out.append("at most: problem title 24, rule 150, fact of the tricks 300, exercise 210 characters")
+            out += [f"command longer than 40 characters: {c['cmd']}" for c in g["commands"] if len(c["cmd"]) > 40]
+            out += [f"meaning longer than 40 characters: {c['meaning']}" for c in g["commands"] if len(c["meaning"]) > 40]
+            if len(g["title"]) > 20 or len(g["fact"]) > 64:
+                out.append(f"group '{g['title']}': title at most 20 characters, fact at most 64")
+        p = data["problem"]
+        if not 6 <= len(p["steps"]) <= 8 or len(p["title"]) > 26 or len(p["rule"]) > 64:
+            out.append("problem: 6 to 8 steps, title at most 26 characters, rule at most 64")
+        out += [f"problem step too long (command 34, meaning 70 characters): {c['cmd']}" for c in p["steps"] if len(c["cmd"]) > 34 or len(c["meaning"]) > 70]
         return out
     except (KeyError, TypeError, ValueError, AttributeError) as e:
         return [f"part missing or in the wrong form: {e!r}"]
@@ -63,94 +54,44 @@ def _px(text, most, width, per):
     return max(20, min(most, int(width / (max(len(text), 1) * per))))
 
 
-def _box(top, high, ground, ink, label, text):
-    size = next((s for s in (36, 34, 32, 30, 28, 26, 24) if -(-len(label + text) * s * .54 // 930) * s * 1.3 <= high - 36), 24)
-    return (f"<div class='a qbox' style='top:{top}px;height:{high}px;background:{ground};color:{ink};font-size:{size}px'><div><b>{label}</b> "
-            + re.sub(r"\S+ -\S+", lambda m: f"<span style='white-space:nowrap'>{m.group(0)}</span>", _esc(text)) + "</div></div>")
-
-
-def _table(rows, top, high, dark):
-    step, stacked = high // len(rows), max(len(r["cmd"]) for r in rows) > 28
-    out = f"<div class='a qtab' style='top:{top}px;height:{step * len(rows)}px'></div>"
-    for i, r in enumerate(rows):
-        red = "color:#d3002f;" if r.get("danger") else ""
-        cmd, mean = _esc(r["cmd"]), _esc(r["meaning"])
-        line = f"border-top:2px solid {dark}22;" if i else ""
-        if stacked:
-            a, b = _px(r["cmd"], 30, 950, .6), _px(r["meaning"], 28, 950, .54)
-            out += (f"<div class='a qrow' style='top:{top + i * step}px;height:{step}px;{line}flex-direction:column;align-items:flex-start;justify-content:center'>"
-                    f"<div class='qc' style='font-size:{a}px;{red}'>{cmd}</div><div class='qm' style='font-size:{b}px;{red}'>{mean}</div></div>")
-        else:
-            a, b = _px(r["cmd"], 29, 476, .6), _px(r["meaning"], 28, 480, .52)
-            out += (f"<div class='a qrow' style='top:{top + i * step}px;height:{step}px;{line}'><div class='qc' style='width:484px;font-size:{a}px;{red}'>{cmd}</div>"
-                    f"<div class='qm' style='font-size:{b}px;{red}'>{mean}</div></div>")
-    return out
-
-
-def pages(data, look, name, label):
-    """-> (css, [page]) for everything after the cover."""
+def whole(data, look, name, label):
+    """-> source of the last page: every command at one look, to save."""
     dark, bright = look
-    css = (f".qbg{{inset:0;background:{dark}}}.qt{{left:40px;top:30px;font:900 104px/.95 Poster;color:#fff;white-space:nowrap}}"
-           ".qs{left:40px;top:136px;font:700 32px/1.2 Sans;white-space:nowrap}.qtab{left:40px;width:1000px;border-radius:18px;background:#fff}"
-           ".qrow{left:40px;width:1000px;box-sizing:border-box;padding:0 24px;display:flex;align-items:center;white-space:nowrap}"
-           f".qc{{font-family:Mono;font-weight:700;line-height:1.25;color:{dark}}}.qm{{font-family:Sans;font-weight:600;line-height:1.25;color:{dark}cc}}"
-           ".qbox{left:40px;width:1000px;border-radius:18px;padding:0 28px;box-sizing:border-box;display:flex;align-items:center;font-family:Sans;font-weight:600;line-height:1.3}"
-           ".qbox b{font-weight:800}.qf{left:40px;width:1000px;top:1306px;display:flex;font:700 26px/1 Sans;color:#fff}.qf span{flex:1;white-space:nowrap}"
-           ".qnum{left:58px;width:68px;height:68px;border-radius:50%;text-align:center;font:900 46px/68px Poster}")
-    total = len(data["groups"]) + 4
-
-    def page(n, title, sub, tint, body, ground=None):
-        ink = f"color:{dark};" if ground else ""
-        fit = f"font-size:{_px(title, 104, 1000, .47)}px;"
-        return (f"<div class='a qbg' style='{f'background:{ground}' if ground else ''}'></div><div class='a qt' style='{fit}{ink}'>{_esc(title)}</div>"
-                f"<div class='a qs' style='color:{dark if ground else tint};font-size:{_px(sub, 32, 1000, .55)}px'>{_esc(sub)}</div>{body}"
-                f"<div class='a qf' style='{ink}'><span>{_esc(name)}</span><span style='text-align:center'>{_esc(label)}</span>"
-                f"<span style='text-align:right'>{n}/{total}</span></div>")
-    out = []
-    for i, g in enumerate(data["groups"]):
-        tint = TINTS[i % len(TINTS)]
-        out.append(page(i + 2, g["title"], g.get("sub", ""), tint, _table(g["commands"], TOP, HIGH, dark) + _box(1126, 156, tint, "#14101f", "Did you know?", g["fact"])))
-    p, body = data["problem"], ""
-    step = 931 // len(p["steps"])
-    for i, s in enumerate(p["steps"]):
-        y = TOP + i * step
-        body += (f"<div class='a qtab' style='top:{y}px;height:{step - 11}px'></div><div class='a qnum' style='top:{y + (step - 11 - 68) // 2}px;background:{bright};color:{dark}'>{i + 1}</div>"
-                 f"<div class='a qrow' style='left:124px;width:916px;top:{y}px;height:{step - 11}px;flex-direction:column;align-items:flex-start;justify-content:center;gap:6px'>"
-                 f"<div class='qc' style='font-size:{_px(s['cmd'], 31, 860, .6)}px'>{_esc(s['cmd'])}</div>"
-                 f"<div class='qm' style='font-size:{_px(s['meaning'], 28, 866, .52)}px'>{_esc(s['meaning'])}</div></div>")
-    n = len(out) + 2
-    out.append(page(n, p["title"], p.get("sub", ""), bright, body + _box(1140, 140, bright, dark, "The rule:", p["rule"])))
-    t = data["tricks"]
-    out.append(page(n + 1, f"{len(t['rows'])} tricks", "Small things that make you fast", TINTS[0], _table(t["rows"], TOP, 820, dark) + _box(1040, 242, TINTS[0], "#14101f", "Interesting:", t["fact"])))
-    body = ""
-    for i, q in enumerate(data["quiz"]):
-        y = 200 + i * 170
-        body += (f"<div class='a qtab' style='top:{y}px;height:154px'></div><div class='a qrow' style='top:{y}px;height:154px;flex-direction:column;align-items:flex-start;justify-content:center;gap:14px'>"
-                 f"<div class='qm' style='font-weight:800;color:{dark};font-size:{_px(q['question'], 33, 945, .54)}px'>{i + 1}. {_esc(q['question'])}</div>"
-                 f"<div class='qc' style='color:#0a6b59;font-size:{_px(q['answer'], 31, 945, .6)}px'>{_esc(q['answer'])}</div></div>")
-    out.append(page(n + 2, "Test yourself", "Cover the answers with your hand.", bright, body + _box(1068, 204, dark, "#fff", "Your 15 minutes today:", data["exercise"]), bright))
-    return css, out
-
-
-def cover(data, look, name, label):
-    """Only when no new cover could be drawn: number, groups, his photo."""
-    dark, bright = look
-    chips = "".join(f"<span style='background:{TINTS[i % len(TINTS)]};color:#14101f;border-radius:14px;padding:18px 24px;font:800 32px/1.1 Sans'>{_esc(g['title'])}</span>"
-                    for i, g in enumerate(data["groups"]))
-    return (f"<div class='a qbg'></div><div class='a' style='left:40px;top:40px;width:1000px;font:900 {_px(label, 150, 1000, .47)}px/.95 Poster;color:#fff'>{_esc(label)}</div>"
-            f"<div class='a' style='left:40px;top:230px;font:900 210px/.9 Poster;color:{bright}'>{len(commands(data))}</div>"
-            f"<div class='a' style='left:40px;top:450px;width:600px;font:700 46px/1.25 Sans;color:#fff'>commands by task, a real problem, tricks and a test</div>"
-            f"<div class='a' style='left:680px;top:240px;width:344px;height:480px;border-radius:28px;overflow:hidden;border:8px solid {bright}'>"
-            "<img src='{{photo-029}}' style='position:absolute;width:960px;left:-323px;top:-256px'></div>"
-            f"<div class='a' style='left:40px;top:830px;width:1000px;display:flex;flex-wrap:wrap;gap:18px'>{chips}</div>"
-            f"<div class='a qf'><span>{_esc(name)}</span><span style='text-align:right'>Swipe</span></div>")
+    groups, p = data["groups"], data["problem"]
+    css = (f".qbg{{inset:0;background:{dark}}}.qt{{left:44px;font-family:Poster;font-weight:900;line-height:1;color:#fff;white-space:nowrap}}"
+           f".qc{{font-family:Mono;font-weight:700;line-height:1.2;color:{dark}}}.qm{{font-family:Sans;font-weight:600;line-height:1.2;color:{dark}cc}}"
+           ".qf{left:44px;width:992px;top:1306px;display:flex;justify-content:space-between;font:700 28px/1 Sans;color:#fff}")
+    out = f"<div class='a qbg'></div><div class='a qf'><span>{_esc(name)}</span><span>{_esc(label)}</span></div>"
+    # the whole sheet: two columns, a heading takes one line and a bit
+    out += (f"<div><div class='a qt' style='top:28px;font-size:{_px('Save this sheet', 92, 700, .47)}px;color:{bright}'>Save this sheet</div>"
+            f"<div class='a' style='right:44px;top:62px;font:700 30px/1.2 Sans;color:#fff'>{len(commands(data))} commands</div>")
+    cells = [(g["title"], TINTS[i % len(TINTS)], g["commands"]) for i, g in enumerate(groups)]
+    cells = [cells[:3], cells[3:]] if len(cells) > 3 else [cells[:2], cells[2:]]
+    for side, col in enumerate(cells):
+        x, y = 40 + side * 506, 132
+        for title, tint, rows in col:
+            out += f"<div class='a' style='left:{x}px;top:{y}px;width:494px;height:{44 + 55 * len(rows)}px;border-radius:14px;background:#fff'></div><div class='a' style='left:{x}px;top:{y}px;width:494px;height:42px;border-radius:14px 14px 0 0;background:{tint};color:#14101f;font:800 27px/42px Sans;padding-left:18px'>{_esc(title)}</div>"
+            for k, c in enumerate(rows):
+                red = "color:#d3002f;" if c.get("danger") else ""
+                out += (f"<div class='a qc' style='left:{x + 18}px;top:{y + 46 + k * 55}px;white-space:nowrap;font-size:{_px(c['cmd'], 25, 464, .6)}px;{red}'>{_esc(c['cmd'])}</div>"
+                        f"<div class='a qm' style='left:{x + 18}px;top:{y + 74 + k * 55}px;white-space:nowrap;font-size:{_px(c['meaning'], 21, 464, .53)}px;{red}'>{_esc(c['meaning'])}</div>")
+            y += 44 + 55 * len(rows) + 8
+        if side:  # the free place: the problem as a short list
+            h = 1280 - y
+            line = min(56, (h - 56) // len(p["steps"]))
+            out += (f"<div class='a' style='left:{x}px;top:{y}px;width:494px;height:{h}px;border-radius:14px;background:{bright};color:{dark}'><div style='font:800 27px/42px Sans;padding-left:18px'>{_esc(p['title'])}</div>"
+                    + "".join(f"<div style='font:700 {_px(c['cmd'], 25, 410, .6)}px/{line}px Mono;padding-left:18px;white-space:nowrap'>{k + 1} {_esc(c['cmd'])}</div>" for k, c in enumerate(p["steps"])) + "</div>")
+    return f"<style>{css}</style>{out}</div>"
 
 
 def finish(d, drawn, name):
-    """Visual of the whole sheet: the drawn cover (or the plain one) and the command pages."""
+    """Visual of a sheet: the film Claude drew, then the whole sheet; without a film the sheet alone, with his photo."""
     data, tool = d["sheet_pages"], d["sheet"]
-    look, label = colours((drawn or {}).get("page_colours"), tool), d.get("headline") or tool
-    css, rest = pages(data, look, name, re.sub(r"\s*\(.*\)", "", tool))
-    more = f"<style>{css}</style>" + "<!--page-->".join(rest)
-    v = {**(drawn or {"type": "bespoke", "title": label, "html": f"<style>{css}</style>" + cover(data, look, name, label)})}
-    return {**v, "kind": "swipe", "family": "swipe", "more": more}
+    look = colours((drawn or {}).get("page_colours"), tool)
+    page = whole(data, look, name, re.sub(r"\s*\(.*\)", "", tool))
+    if drawn:
+        return {**drawn, "more": page}
+    face = ("<div class='a' style='right:44px;top:20px;width:100px;height:100px;border-radius:50%;overflow:hidden;background:#fff'>"
+            "<img src='{{headshot}}' style='position:absolute;width:150px;left:-25px;top:0'></div>")
+    page = page.replace("right:44px;top:62px", "right:160px;top:62px").replace("top:28px;font-size:92px", "top:38px;font-size:76px")
+    return {"type": "bespoke", "kind": "image", "family": "image", "title": d.get("headline") or tool, "html": page + face}

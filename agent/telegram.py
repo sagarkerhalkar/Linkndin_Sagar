@@ -111,8 +111,11 @@ def send_file(path, caption=""):
     log("bot", f"[file {path}] {caption}")
     """Carousel PDF as a document, GIF as an animation, so he sees exactly what will be posted."""
     method, field = ("sendAnimation", "animation") if str(path).lower().endswith(".gif") else ("sendDocument", "document")
+    more = {}
+    if str(path).lower().endswith(".mp4"):
+        method, field, more = "sendVideo", "video", {"supports_streaming": "true", "width": 1080, "height": 1350}
     with open(path, "rb") as f:
-        r = _request("post", _url(method), data={"chat_id": chat_id(), "caption": caption[:1000]},
+        r = _request("post", _url(method), data={"chat_id": chat_id(), "caption": caption[:1000], **more},
                           files={field: f}, timeout=120)
     return _sent_id(r)
 

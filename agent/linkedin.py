@@ -72,6 +72,10 @@ class MaybePosted(Exception):
     """The connection broke while publishing, so the post may or may not be live. Never retry this by itself."""
 
 
+class Duplicate(RuntimeError):
+    """LinkedIn refuses a text it already has from him. Sending the same text again can't help."""
+
+
 def create_post(text, image_path, alt_text, doc_title=None, poll=None):
     """image_path may be a .jpg/.png, an animated .gif (Images API) or a .pdf carousel (Documents API)."""
     author = person_urn()
@@ -104,6 +108,8 @@ def create_post(text, image_path, alt_text, doc_title=None, poll=None):
     except (requests.ConnectionError, requests.Timeout) as e:
         raise MaybePosted(str(e)) from e
     if r.status_code >= 400:
+        if "duplicate" in r.text.lower():
+            raise Duplicate(r.text[:300])
         raise RuntimeError(f"LinkedIn error {r.status_code}: {r.text[:500]}")
     return r.headers.get("x-restli-id", "")
 

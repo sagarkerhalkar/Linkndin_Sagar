@@ -1034,21 +1034,38 @@ def settle_new_looks(cfg, state):
         save_state(state)
 
 
-def renew_posted(cfg, state, old, slot, visual=None):
-    """A published post whose picture he doesn't like: same text, new picture, as a normal draft he approves. The old post stays on
+def renew_posted(cfg, state, old, slot, visual=None, text=None):
+    """A published post whose picture he doesn't like: new picture, as a normal draft he approves. LinkedIn refuses a text that is still
+    online, so `text` has a new first and last line; he sees it on the card. The old post stays on
     LinkedIn until the new one is really there (finish_renewals)."""
     d = {"id": state["next_id"], "renews": old["id"], "status": "pending", "created": now_local(cfg).isoformat(timespec="minutes"),
          "scheduled_date": None, "feedback": [], "reserved_slot": list(slot), "image_style": "leader",
          **{k: old[k] for k in ("topic", "tag", "subject", "headline", "subline", "text", "points", "sources") if k in old},
          "visual": visual or {"type": "bespoke", "kind": "image", "family": "image"}}
+    d["text"] = text or old["text"]
     render(cfg, d, state=state)
     state["next_id"] += 1
     state["drafts"].append(d)
     save_state(state)
-    send_draft(d, note=f"♻️ Ye post pehle se LinkedIn pe hai (#{old['id']}). Text same, design bilkul naya. Approve karoge to {nice_date(slot[0])} "
+    send_draft(d, note=f"♻️ Ye post pehle se LinkedIn pe hai (#{old['id']}). Design bilkul naya, text me sirf pehli aur aakhri line badli hai. Approve karoge to {nice_date(slot[0])} "
                        f"{slot[1]} ko naya post jayega, aur uske baad purana delete hoga (uske likes aur views bhi chale jayenge). "
                        "Reject karoge to purana wahin rahega aur doosra design aayega.\n\n", force=True)
     return d
+
+
+def send_renewals(cfg, state):
+    """Drafts reach him from 5 PM on the day before they post, never all at once."""
+    from datetime import timedelta
+    now = now_local(cfg)
+    until = (now.date() + timedelta(days=1 if now.hour >= 17 else 0)).isoformat()
+    for it in [x for x in state.get("renew_plan", []) if x["slot"][0] <= until]:
+        old, late = find_draft(state, it["id"]), it["slot"] <= [now.date().isoformat(), now.strftime("%H:%M")]
+        if late:  # its time passed before the draft was made
+            it["slot"] = [(now.date() + timedelta(days=1)).isoformat(), it["slot"][1]]
+        if old and old["status"] == "posted" and old.get("posted_urn") and not any(x.get("renews") == old["id"] for x in state["drafts"]):
+            renew_posted(cfg, state, old, it["slot"], it.get("visual"), it.get("text"))
+        state["renew_plan"].remove(it)
+        save_state(state)
 
 
 def finish_renewals(cfg, state):
@@ -1091,7 +1108,7 @@ def make_replacements(cfg, state):
                 slot = [(now_local(cfg).date() + __import__("datetime").timedelta(days=1)).isoformat(), slot[1]]
             kinds = ["image", "moving", "swipe"]
             kind = kinds[(kinds.index((d.get("visual") or {}).get("kind") or "image") + 1) % 3]
-            d["replaced_by"] = renew_posted(cfg, state, old, slot, {"type": "bespoke", "kind": kind, "family": kind})["id"]
+            d["replaced_by"] = renew_posted(cfg, state, old, slot, {"type": "bespoke", "kind": kind, "family": kind}, d["text"])["id"]
         d.pop("being_replaced", None)
         save_state(state)
     for d in [x for x in state["drafts"] if x.get("being_replaced")]:
@@ -2169,13 +2186,9 @@ def rewrite_requested(cfg, state):
                 except Exception as e:
                     traceback.print_exc()
                     telegram.send_text(f"⚠️ #{i} delete nahi ho paya: {str(e)[:200]}")
-        for it in items.get("renew_posted", []):  # new picture for a published post; replaces it only after his approval
-            d = find_draft(state, it["id"])
-            if d and d["status"] == "posted" and d.get("posted_urn") and not any(x.get("renews") == d["id"] for x in state["drafts"]):
-                try:
-                    renew_posted(cfg, state, d, it["slot"], it.get("visual"))
-                except Exception:
-                    traceback.print_exc()
+        if items.get("renew_posted"):  # new pictures for published posts; each replaces the old one only after his approval
+            state["renew_plan"] = state.get("renew_plan", []) + items["renew_posted"]
+            save_state(state)
         for i in items.get("cancel", []):  # he cancelled it: never posts
             d = find_draft(state, i)
             if d and d["status"] in ("pending", "approved"):
@@ -2407,7 +2420,7 @@ def publish_due(cfg, state, only=None):
                 urn = linkedin.create_post(d["text"], post_file(d), f"{cfg['name']} - {d['subject']}",
                                            doc_title=v.get("title") or d.get("headline"), poll=poll)
             except RuntimeError as e:
-                if not poll:
+                if not poll or isinstance(e, linkedin.Duplicate):
                     raise
                 print("Poll post refused, posting with the poll card image instead:", e)
                 urn = linkedin.create_post(d["text"], post_file(d), f"{cfg['name']} - {d['subject']}")
@@ -2419,6 +2432,12 @@ def publish_due(cfg, state, only=None):
             git_save()  # at once: a run that dies later must not forget this and post it again
             link = f"https://www.linkedin.com/feed/update/{urn}/" if urn else ""
             telegram.send_text(f"🚀 Posted on LinkedIn: #{d['id']} {d['subject']}\n{link}")
+        except linkedin.Duplicate:  # trying again can't help; an old version of this post stays online untouched
+            traceback.print_exc()
+            d["status"], d["scheduled_date"] = "pending", None
+            save_state(state)
+            telegram.send_text(f"⚠️ #{d['id']} LinkedIn ne nahi liya: ye text pehle se aapki profile pe hai. Kuch delete nahi hua. "
+                               f"'change {d['id']} pehli line badlo' likho, phir Approve karo.")
         except linkedin.MaybePosted:
             traceback.print_exc()
             d["status"], d["scheduled_date"] = "pending", None
@@ -2567,6 +2586,7 @@ def run():
     step(keep_series_in_order, cfg, state)
     step(publish_due, cfg, state)
     step(finish_renewals, cfg, state)
+    step(send_renewals, cfg, state)
     step(remind, cfg, state)
     step(ask_for_stats, cfg, state)
     step(refresh_cards_step, cfg, state)

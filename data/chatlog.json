@@ -2,11 +2,6 @@
 {
 "t": "29 Dec 21:05",
 "who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-83-877311.gif] 📝 Draft #83 · Mutedchat build alerts · 🎬 Animated GIF"
-},
-{
-"t": "29 Dec 21:05",
-"who": "bot",
 "text": "🎨 Naya design, text same hai. Pasand aaye to Approve dabao, 30 December, 1 PM ko jayega. Approve ya Reject na karo to aapka pehle wala approved version hi jayega. Reject karo to bilkul naya draft aayega.\n\nDraft #83 · Mutedchat build alerts\n\nOne line in your pipeline: if: always()\nIt trains your team to ignore the alert that matters most.\n\nMost of the time the culprit is one line in the build pipeline (the automatic steps that test and ship code):\n\nif: always()\n\nIn GitHub Actions, that makes the chat-message step run after every run, pass or fail.\n\nTeams then end up choosing between two honest options:\n\n🟢 Ping on every build\nThis works when the team is small and ships a few times a day, since everyone gets to see the work moving.\n\n🔴 Ping only when something breaks\nif: failure()\nThis wins once the green messages have turned into wallpaper. Silence means fine, and a message means look now.\n\nI'd pick the second, with one exception. A production release gets a single success message, because someone in support will always ask \"is it live yet?\" and one note answers them before they ask.\n\nEverything else stays quiet unless it's broken. An alert people have learned to ignore is worse than having none, because it gives the impression that someone is watching when nobody is.\n\nDo you make any exceptions besides the release ping, or does your channel stay silent until something fails?\n\n📘 DevOps from Zero · Day 4/33\n\n#DevOps #CICD #GitHubActions #AlertFatigue\n\n🚀 Viral tip: Post 1 PM IST. "
 },
 {
@@ -598,5 +593,10 @@
 "t": "31 Dec 14:07",
 "who": "bot",
 "text": "✅ Photo saved (55 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
+},
+{
+"t": "31 Dec 14:07",
+"who": "bot",
+"text": "✅ Photo saved (56 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
 }
 ]

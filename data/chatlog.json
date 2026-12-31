@@ -1,10 +1,5 @@
 [
 {
-"t": "30 Dec 21:30",
-"who": "bot",
-"text": "📋 Aaj ka hisaab, Wed 30 Dec\n\n🚀 Aaj post ho gaya:\n• 09:00 Fixed it at 3 AM. Now what?\n• 13:00 🎓 DevOps Day 4: Why everyone mutes the alerts chat\n• 18:00 3 days from 'misconfiguration' to 'insider'\n\n📅 Aage ye aayega:\nThu 31 Dec: 5 post, 5 approved\n• 09:00 The year in IT, in 8 numbers ✅ approved\n• 11:00 1.7 million views, and nobody noticed anything ✅ approved\n• 13:00 🎓 DevOps Day 5: Ship exactly what you tested ✅ approved\n• 16:00 One company decides. No appeal. ✅ approved\n• 18:00 Which moment should history remember? ✅ approved\nFri 01 Jan: 5 post, 1 approved, 4 draft aana baaki\n• 09:00 To everyone who keeps the world online ✅ approved\n• 11:00 IT leadership 📝 draft ek din pehle aayega\n• 13:00 🎓 Learning series 📝 draft ek din pehle aayega\n• 16:00 🎉 New Year 2027 📝 draft ek din pehle aayega\n• 18:00 IT news 📝 draft ek din pehle aayega"
-},
-{
 "t": "31 Dec 09:00",
 "who": "bot",
 "text": "🚀 Posted on LinkedIn: #89 World IT 2026 in 8 numbers\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7544243482241081344/"
@@ -598,5 +593,10 @@
 "t": "31 Dec 21:00",
 "who": "bot",
 "text": "📊 #77 \"Offlinelicence Xbox sign-in prediction\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 77 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "31 Dec 21:30",
+"who": "bot",
+"text": "📋 Aaj ka hisaab, Thu 31 Dec\n\n🚀 Aaj post ho gaya:\n• 09:00 The year in IT, in 8 numbers\n• 13:00 🎓 DevOps Day 5: Ship exactly what you tested\n• 15:00 1.7 million views, and nobody noticed anything\n• 16:00 One company decides. No appeal.\n• 18:00 Which moment should history remember?\n\n📅 Aage ye aayega:\nFri 01 Jan: 5 post, 5 approved\n• 09:00 To everyone who keeps the world online ✅ approved\n• 11:00 At 2 AM, who presses undo? ✅ approved\n• 13:00 🎓 DevOps Day 6: Push once. The kitchen cooks. ✅ approved\n• 16:00 Which IT promise breaks first? ✅ approved\n• 18:00 Their breach. Your cleanup. ✅ approved\nSat 02 Jan: 2 post, 0 approved, 2 draft aana baaki\n• 09:00 cheat sheet 📝 draft ek din pehle aayega\n• 13:00 🎓 Learning series 📝 draft ek din pehle aayega"
 }
 ]

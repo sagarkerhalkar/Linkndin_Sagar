@@ -84,13 +84,15 @@ class SpecialDaysTest(unittest.TestCase):
             day = date(2026, 12, 30) + timedelta(days=n)
             plan = main.day_plan(self.cfg, day)
             times = [t for t, _, _ in plan]
-            usual = 1 if date(2027, 1, 2) <= day <= date(2027, 1, 8) else 3  # his test week: only the learning post
+            usual = 2 if date(2027, 1, 2) <= day <= date(2027, 1, 8) else 3  # his test week: the learning post and one more
             self.assertEqual(len(plan), usual + len(main.special_posts(day)), day)
             self.assertEqual(len(times), len(set(times)), day)
         self.assertEqual([x[:2] for x in main.day_plan(self.cfg, date(2027, 1, 1))],
                          [("09:00", "special"), ("11:00", "lane"), ("13:00", "series"), ("16:00", "special"), ("18:00", "lane")])
         self.assertEqual([t for t, _, _ in main.day_plan(self.cfg, date(2026, 12, 31))], ["09:00", "11:00", "13:00", "16:00", "18:00"])
-        self.assertNotIn("it_leadership", [x[2] for x in main.day_plan(self.cfg, date(2027, 1, 3))])
+        self.assertNotIn("it_leadership", [x[2] for x in main.day_plan(self.cfg, date(2027, 1, 10))])  # a usual Sunday
+        self.assertEqual([[x[2] for x in main.day_plan(self.cfg, date(2027, 1, d)) if x[1] == "lane"] for d in (2, 3, 4, 5)],
+                         [["it_news"], ["it_leadership"], ["it_leadership"], ["it_news"]])
 
     def test_usual_posts_move_to_a_free_time(self):
         self.cfg = {**self.cfg, "daily_lanes": [{k: v for k, v in l.items() if k != "draft_from"} for l in self.cfg["daily_lanes"]]}

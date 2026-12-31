@@ -7837,9 +7837,9 @@
       "id": 99,
       "topic": "global_it",
       "tag": "WORLD IT NEWS",
-      "status": "pending",
+      "status": "posted",
       "created": "2026-12-30T17:10+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2026-12-31",
       "feedback": [],
       "subject": "Appealgap Gemini encryption refusals",
       "headline": "One company decides. No appeal.",
@@ -7889,12 +7889,20 @@
         "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
       ],
       "visual": {
-        "type": "bespoke",
-        "file": "assets/bespoke/99.html",
-        "family": "bespoke-99"
+        "type": "look",
+        "design": "versus",
+        "left": {
+          "title": "Fair line",
+          "text": "Blocking attacks on the encryption everyone shares"
+        },
+        "right": {
+          "title": "Missing piece",
+          "text": "Unnecessary refusals admitted, no way to appeal described"
+        },
+        "family": "versus"
       },
       "format": "one number",
-      "image_style": "leader",
+      "image_style": "stat",
       "blueprint": {
         "hook": "prediction",
         "body": "steps",
@@ -7906,7 +7914,7 @@
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 939118,
       "theme": "dark",
-      "image": "data/images/post-99-939118.jpg",
+      "image": "data/images/approved-post-99-939118.jpg",
       "tg_cards": [
         1129,
         1130
@@ -7914,32 +7922,10 @@
       "tg_buttons": 1130,
       "tg_shown": "pending",
       "scheduled_time": "16:00",
-      "reserved_slot": [
-        "2026-12-31",
-        "16:00"
-      ],
-      "approved_version": {
-        "text": "On 27 December, Google began rolling out safeguards that make its new Gemini models refuse some encryption requests.\nThe newest models already refuse some encryption requests, with no stated way to appeal.\n\nThe models are Gemini Carbon and Neon. Google DeepMind says they will no longer help break the encryption the whole internet relies on, the kind that protects your banking app. Security reviews, textbook study of how codes get broken, and the move to post-quantum cryptography (new locks built to survive future quantum computers) are all still allowed. Google concedes the guard \"can occasionally result in unnecessary refusals\" but publishes no refusal numbers.\n\nA few thoughts after reading it:\n\n1️⃣ Blocking attacks on encryption everyone shares is fair. I'd make the same call.\n2️⃣ A refusal tells you how the model read your words. It can't tell whether your work is honest, because a student revising for a security exam and an attacker can type the same sentence.\n3️⃣ What bothers me is who decides. One company now draws the line for every team using its model, in every country.\n4️⃣ With no published numbers and no appeal, you're left guessing where that line actually sits.\n5️⃣ If I led a security team, I'd log every refusal with the date, the request, and the honest job it was for. Five refusals on one legitimate project is something concrete to put in front of the vendor.\n\nI have no quarrel with the safety rule itself. The missing appeal is where I'd push.\n\nHas an AI tool ever refused legitimate work of yours, and what did you do next? If you think the vendor should have the final say, give me your reason in one line.\n\n#CyberSecurity #ArtificialIntelligence #GoogleGemini #GoogleDeepMind #Cryptography",
-        "visual": {
-          "type": "look",
-          "design": "versus",
-          "left": {
-            "title": "Fair line",
-            "text": "Blocking attacks on the encryption everyone shares"
-          },
-          "right": {
-            "title": "Missing piece",
-            "text": "Unnecessary refusals admitted, no way to appeal described"
-          },
-          "family": "versus"
-        },
-        "image_style": "stat",
-        "scheduled_date": "2026-12-31",
-        "scheduled_time": "16:00",
-        "image": "data/images/approved-post-99-939118.jpg",
-        "media": null
-      },
-      "warned": "2026-12-31T16:00"
+      "warned": "2026-12-31T16:00",
+      "media": null,
+      "posted_urn": "urn:li:share:7544349161618472960",
+      "posted_at": "2026-12-31T16:00+05:30"
     },
     {
       "id": 100,

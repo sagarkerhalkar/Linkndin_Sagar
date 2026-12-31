@@ -100,6 +100,35 @@ class RenewTest(unittest.TestCase):
             main.finish_renewals(cfg, state)
             self.assertEqual(delete.call_count, 2)
 
+    def test_new_versions_come_one_day_before_not_all_at_once(self):
+        from datetime import datetime
+        cfg = load_config()
+        state = {"drafts": [{"id": i, "status": "posted", "posted_urn": f"u{i}"} for i in (1, 2, 3)],
+                 "renew_plan": [{"id": 1, "slot": ["2026-12-31", "20:00"]}, {"id": 2, "slot": ["2027-01-02", "20:00"]}, {"id": 3, "slot": ["2027-01-03", "20:00"]}]}
+        sent = []
+        with mock.patch.object(main, "save_state"), mock.patch.object(main, "renew_posted", lambda c, s, old, slot, v, text: sent.append((old["id"], slot[0]))):
+            for at, want in (("2026-12-31T16:30", [(1, "2026-12-31")]), ("2027-01-01T16:59", [(1, "2026-12-31")]),
+                             ("2027-01-01T17:01", [(1, "2026-12-31"), (2, "2027-01-02")])):
+                with mock.patch.object(main, "now_local", return_value=datetime.fromisoformat(at + ":00+05:30")):
+                    main.send_renewals(cfg, state)
+                self.assertEqual(sent, want)
+        self.assertEqual([x["id"] for x in state["renew_plan"]], [3])
+
+    def test_refused_duplicate_loses_nothing(self):
+        cfg = load_config()
+        old = {"id": 1, "status": "posted", "posted_urn": "urn:old", "text": "same", "subject": "s"}
+        d = {"id": 2, "renews": 1, "status": "approved", "scheduled_date": "2020-01-01", "scheduled_time": "20:00", "text": "same", "subject": "s"}
+        state = {"drafts": [old, d]}
+        reply = mock.Mock(status_code=422, text="Content is a duplicate of urn:li:share:1")
+        with mock.patch.object(main, "save_state"), mock.patch.object(main.telegram, "send_text") as say, mock.patch.object(main.linkedin, "delete_post") as delete, \
+                mock.patch.object(main.linkedin, "person_urn", return_value="p"), mock.patch.object(main.linkedin, "_headers", return_value={}), \
+                mock.patch.object(main.linkedin.requests, "post", return_value=reply):
+            main.publish_due(cfg, state)
+            main.publish_due(cfg, state)
+            main.finish_renewals(cfg, state)
+        delete.assert_not_called()
+        self.assertEqual((d["status"], old["posted_urn"], say.call_count), ("pending", "urn:old", 1))
+
 
 if __name__ == "__main__":
     unittest.main()

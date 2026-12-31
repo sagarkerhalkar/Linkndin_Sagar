@@ -8169,12 +8169,6 @@
       "theme": "light",
       "image": "data/images/post-102-754036.jpg",
       "media": "data/images/post-102-754036.gif",
-      "tg_cards": [
-        1036,
-        1037
-      ],
-      "tg_buttons": 1037,
-      "tg_shown": "rejected",
       "reject_reason": "",
       "replace_tries": 1,
       "replaced_by": 103

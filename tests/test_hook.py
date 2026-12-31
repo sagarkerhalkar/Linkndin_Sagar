@@ -34,7 +34,7 @@ class HookTest(unittest.TestCase):
 
     def test_topic_tags_only_fill_a_gap(self):
         self.assertNotIn("#Kubernetes", writer.ensure_hashtags("Hi\n\n#DevOps #Jira #Slack", "devops_tools"))
-        self.assertEqual(writer.ensure_hashtags("Hi\n\n#Jira", "devops_tools").count("#"), 3)
+        self.assertEqual(writer.ensure_hashtags("Hi\n\n#Jira", "devops_tools").count("#"), 4)  # 3 + the company tag
 
 
 if __name__ == "__main__":

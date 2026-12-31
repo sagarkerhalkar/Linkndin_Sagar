@@ -55,7 +55,7 @@ class SeriesStyleTest(unittest.TestCase):
             with mock.patch.object(writer, "write_series_post", write), mock.patch.object(main, "fresh_content", lambda *a, **k: None), \
                     mock.patch.object(writer, "winning_check", lambda t: {"score": left.pop(0), "fix": "Stronger story"}):
                 got = main.write_episode(cfg, state, 15)
-            self.assertEqual(got["text"], want)
+            self.assertEqual(got["text"], want + "\n\n#NextToppers")
             self.assertIn("Big story", made[0]["stories"][0])
             self.assertEqual(len(made), len(scores))
 

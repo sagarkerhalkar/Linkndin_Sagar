@@ -71,6 +71,7 @@ def send_draft(d, note="", force=False):
     """Sends the draft's card. Only one card per draft stays in the chat: the older ones are deleted."""
     if HOLD["on"] and not force:
         return  # held: the setup chat checks it first, then sends it with resend_after
+    d["text"] = writer.with_company_tag(d["text"])  # he approves exactly what will be posted
     old, ids = d.get("tg_cards") or [], []
     if d.get("media") and (ROOT / d["media"]).exists():
         kind = "🎞️ Swipeable carousel (PDF)" if d["media"].endswith(".pdf") else "🎬 Animated GIF"
@@ -595,7 +596,8 @@ def series_occasion(day):
 
 
 def recent_tags(state):
-    return sorted({w for d in state["drafts"][-8:] for w in (d.get("text") or "").split() if w.startswith("#")})
+    return sorted({w for d in state["drafts"][-8:] for w in (d.get("text") or "").split()
+                   if w.startswith("#") and w != writer.COMPANY_TAG})
 
 
 def write_episode(cfg, state, pos, change_request=None, current_text=None, day=None):
@@ -2420,6 +2422,7 @@ def replace_posted(cfg, state):
             try:
                 d.pop("photo_seed", None)
                 render(cfg, d, state=state)
+                d["text"] = writer.with_company_tag(d["text"])
                 linkedin.delete_post(d["posted_urn"])
                 urn = linkedin.create_post(d["text"], post_file(d), f"{cfg['name']} - {d['subject']}",
                                            doc_title=(d.get("visual") or {}).get("title") or d.get("headline"))
@@ -2454,6 +2457,7 @@ def publish_due(cfg, state, only=None):
         key=lambda d: slot_of(cfg, d))
     for d in due[:1]:  # one post per run; the next one goes a few seconds later
         try:
+            d["text"] = writer.with_company_tag(d["text"])  # also on posts approved before this rule
             v = d.get("visual") or {}
             poll = v if v.get("type") == "poll" and v.get("question") and len(v.get("options") or []) >= 2 else None
             try:

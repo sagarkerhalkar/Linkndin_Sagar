@@ -40,7 +40,7 @@ These make text read as cheap AI. Never use them:
 Format (modelled on the posts he admires from top DevOps/IT creators): a strong first line, 1-2 short lines of
 context, then the meat as a scannable list when it fits (✅ checklist lines, 1️⃣ 2️⃣ 3️⃣ numbered steps, or
 "X → what it does" lines; 4-8 items, each one concrete), then one punchy line, then ONE specific question.
-60-140 words unless the format says otherwise. Emojis only as list markers, never decoration. End as instructed, then one line of 3-5 hashtags that fit exactly this post: 2 worldwide topic tags (#CyberSecurity, #CloudComputing ...) and the rest for its own story,
+60-140 words unless the format says otherwise. Emojis only as list markers, never decoration. End as instructed, then one line of 2-4 hashtags that fit exactly this post (#NextToppers is added by itself): 1 or 2 worldwide topic tags (#CyberSecurity, #CloudComputing ...) and the rest for its own story,
 never generic ones like #Technology #Innovation #Leadership.
 No links in the body.
 
@@ -431,6 +431,21 @@ TOPIC_TAGS = {
 }
 
 
+COMPANY_TAG = "#NextToppers"  # on every post (his standing rule), spelled as on the company's own LinkedIn page
+
+
+def with_company_tag(text, most=5):
+    """The post with the company's hashtag exactly once and at most `most` tags on the last line. Nothing else changes."""
+    text = re.sub(r"#next_?toppers?\b", COMPANY_TAG, text.rstrip(), flags=re.I)
+    lines = text.split("\n")
+    tags = re.findall(r"#\w+", lines.pop()) if re.fullmatch(r"(\s*#\w+\s*)+", lines[-1]) else []
+    body = "\n".join(lines).rstrip()
+    others = [t for t in tags if t != COMPANY_TAG]
+    if COMPANY_TAG not in re.findall(r"#\w+", body):
+        others = others[:most - 1] + [COMPANY_TAG]
+    return body + ("\n\n" + " ".join(others) if others else "")
+
+
 def ensure_hashtags(text, topic_key, minimum=3, maximum=5):
     """3-5 focused hashtags (LinkedIn treats long generic tag lines as spammy). Generic ones are dropped first."""
     lines = text.rstrip().split("\n")
@@ -452,7 +467,7 @@ def ensure_hashtags(text, topic_key, minimum=3, maximum=5):
             if t.lower() not in seen and len(keep) + len(in_body) < minimum:
                 keep.append(t)
                 seen.add(t.lower())
-    return body + ("\n\n" + " ".join(keep) if keep else "")
+    return with_company_tag(body + ("\n\n" + " ".join(keep) if keep else ""))
 
 
 HASHTAG_SCHEMA = {
@@ -463,32 +478,35 @@ HASHTAG_SCHEMA = {
 
 
 def choose_hashtags(text, recent=()):
-    """Hashtags for exactly this post: 2 that IT people everywhere use + 2 or 3 for its own story, looked up live.
-    Any problem leaves the post as it was."""
+    """Hashtags for exactly this post: 1 or 2 that IT people everywhere use + 1 or 2 for its own story, looked up live,
+    + the company's. Any problem keeps the ones it had."""
     lines = text.rstrip().split("\n")
     body = "\n".join(lines[:-1] if re.fullmatch(r"(\s*#\w+\s*)+", lines[-1]) else lines).rstrip()
     try:
         got = parse_json_obj(_call(
             "You choose hashtags for LinkedIn posts read by IT people all over the world.",
             [{"role": "user", "content": "The post:\n\n" + body + "\n\nUse web search to see which hashtags people post under "
-              "right now for this story and its field. Return wide = exactly 2 well-known worldwide topic tags that truly "
+              "right now for this story and its field. Return wide = 1 or 2 well-known worldwide topic tags that truly "
               "describe this post (the field, such as #CyberSecurity, #ArtificialIntelligence, #CloudComputing, #DevOps), and "
-              "specific = 2 or 3 tags for exactly this story: the product, company, technology or event people search for. "
+              "specific = 1 or 2 tags for exactly this story: the product, company, technology or event people search for. "
+              "Few and exact: the IT posts with the most likes on LinkedIn carry 0 to 4 tags, those with 10 to 40 get "
+              "almost none. No job or career tags (#Hiring, #TechJobs), no two tags that say the same (#DevOps and "
+              "#DevOpsEngineer). #NextToppers is added by itself, leave it out. "
               "The established spelling, capitals at each word, English. Never empty ones (#Technology, #Innovation, "
               "#Leadership, #Success), never one that is only loosely related, never an invented one. The tags of his latest "
               "posts are below; repeat one only when it is clearly the best fit:\n" + " ".join(recent)}],
             max_tokens=3000, effort="low", tools=[{"type": "web_search_20260318", "name": "web_search", "max_uses": 3}],
             output_format={"type": "json_schema", "schema": HASHTAG_SCHEMA}))
-        picked = got["wide"][:2] + got["specific"][:3]
+        picked = got["wide"][:2] + got["specific"][:2]
     except Exception:  # tags are a bonus: never lose a finished draft because of them
-        return text
-    empty, seen, tags = {t.lower() for t in GLOBAL_TAGS} - {"#ai"}, {t.lower() for t in re.findall(r"#\w+", body)}, []
+        return with_company_tag(text)
+    empty, seen, tags = {t.lower() for t in GLOBAL_TAGS} - {"#ai"} | {COMPANY_TAG.lower()}, {t.lower() for t in re.findall(r"#\w+", body)}, []
     for t in picked:
         t = "#" + re.sub(r"\W", "", t)
         if 2 < len(t) <= 31 and not t[1:].isdigit() and t.lower() not in empty | seen:
             tags.append(t)
             seen.add(t.lower())
-    return body + "\n\n" + " ".join(tags) if len(tags) >= 3 else text
+    return with_company_tag(body + "\n\n" + " ".join(tags) if len(tags) >= 2 else text)
 
 
 CONTENT = {"bp": None, "banned": []}  # set by main per draft: blueprint (content.py) + phrases that already repeat
@@ -612,10 +630,10 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
                      "give his clear view on a question people in the field are arguing about. Never make up a moment "
                      "from his work. Never write generic evergreen advice.")
     if CONTENT.get("bp") and not previous:
-        parts.append(f"Use {random.choice([3, 4, 5])} hashtags: niche ones that fit THIS post, not the same set as "
+        parts.append(f"Use {random.choice([2, 3, 4])} hashtags: niche ones that fit THIS post, not the same set as "
                      "last time, never #Technology #Innovation #Leadership.")
     else:
-        parts.append(random.choice(ENDINGS) + " Use 3-5 focused hashtags.")
+        parts.append(random.choice(ENDINGS) + " Use 2-4 focused hashtags.")
     if not previous:
         parts += _content_rules()
         fmt = None  # the blueprint replaces the old fixed format list
@@ -891,7 +909,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         "happened to people, how many, how fast. A company everyone knows may be named. If a stranger in Brazil or Japan "
         "would scroll past it, write a stronger one. The last line asks one question about the reader, answerable in a few words.",
         "Do NOT write the series name or day number in the post; it is added automatically above the hashtags.",
-        "3-4 focused hashtags on the last line.",
+        "2-4 focused hashtags on the last line.",
         "For the image: headline = the hook idea in max 6 everyday words (not the tool name alone); subline = the one thing "
         "they will learn; cards = 6 short plain points from this post; points = the 3 strongest. Every command must be correct.",
     ]

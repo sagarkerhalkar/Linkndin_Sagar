@@ -179,7 +179,7 @@ class ButtonsTest(unittest.TestCase):
         with mock.patch.object(main, "send_draft") as card:
             main.quick_taps(self.cfg, self.state)
             card.assert_not_called()
-        self.assertEqual((d3["status"], self.posted), ("posted", ["approved words"]))
+        self.assertEqual((d3["status"], self.posted), ("posted", ["approved words\n\n#NextToppers"]))
 
     def message(self, text):
         self.n += 1

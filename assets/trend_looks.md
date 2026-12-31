@@ -24,3 +24,6 @@
 - Werner Vogels, Lisa Su: hundreds to 8,700 likes for real moments with real photos and thanks to named people.
 - Johanna Joy, Fazal Karim: complete cheat sheets and 20-page guides to save. Useful depth, many boxes; 0 to 11 likes each, several posts within two
   hours. Take the completeness, not the crowded look, the 40 hashtags or the many posts at once.
+- Hashtags, seen the same day: Mischa van den Burg, Nana Janashia, Werner Vogels and Lisa Su use none, Alex Xu the same 3 on some posts. In the search for
+  #devops the posts with 30 to 77 likes had 3 or 4 (#DevOps #AWS #InterviewPrep); posts with 14 to 40 tags had 0 to 3 likes. Under #ITInfrastructure the
+  best one had 5, the one with 20 tags got 3 likes. Tags don't bring the reach; a few exact ones help people find the post. Next Toppers writes #NextToppers.

@@ -2,16 +2,6 @@
 {
 "t": "29 Dec 19:14",
 "who": "bot",
-"text": "✏️ Theek kiya hua version, purane card ki jagah ise dekho. \n\nDraft #90 · Checkhabit 2026 workday shift\n\n2026 changed work, but not in the same way for everyone.\nSome people got a new helper. Others got one more year out of an old laptop.\n\nThree changes that reached ordinary desks:\n\n1️⃣ AI agents became normal. In a Stack Overflow survey of 1,100 developers and professionals, 59% said they use them at work, up from 31% in 2025. And 63% rarely or never let one run without a person watching.\n\n2️⃣ Laptops got harder to replace. Gartner counted 22.4% fewer PCs shipped in July to September than a year earlier, because memory and storage parts became so expensive.\n\n3️⃣ Email stopped. In November, Outlook and Teams were down or unstable for almost 24 hours, and offices around the world had to find another way to talk.\n\nMy guess is that the first one stays the longest. Shortages end and outages get fixed, but checking a machine's work is a new part of the job.\n\nWhich one changed your own workday the most? Vote, and tell me why in one line.\n\n#2026InReview #AIAgents #WorkCulture\n\nSources:\nhttps://stackoverflow.blog/2026/05/27/agents-on-a-leash-agentic-ai-remains-mostly-monitored-at-work\nhttps://www.gartner.com/en/newsroom/press-releases/2026-10-12-gartner-says-worldwide-pc-shipments-declined-22-point-4-percent-in-third-quarter-of-2026-as-component-cost-inflation-raised-asps\nhttps://www.techpowerup.com/354904/microsoft-explains-last-weeks-365-outage\n\n🚀 Viral tip: 31 Dec ko subah 9-10 AM "
-},
-{
-"t": "29 Dec 19:14",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-91-879034.jpg] 📝 Draft #91 · Readinghour New Year habit"
-},
-{
-"t": "29 Dec 19:14",
-"who": "bot",
 "text": "✏️ Theek kiya hua version, purane card ki jagah ise dekho. Ab sach me New Year wish hai.\n\nDraft #91 · Readinghour New Year habit\n\nHappy New Year! Before you add new goals, try dropping one old habit.\nThe list of things to start is always long. The list of things to stop is usually empty.\n\nSo here is one small idea for the first working day of 2027:\n\n👋 Leave behind: saying \"done\" before checking that it really is.\n🌱 Carry forward: saying \"I don't know yet, I'll find out.\"\n\nThe first one saves a minute and can cost someone else an hour. The second one feels uncomfortable for five seconds, and people trust you more for it. It works the same for a fresher, a teacher, an engineer and the person who runs the company.\n\nTo everyone who worked last night so that the rest of us could celebrate: thank you.\n\nI wish you and your family a healthy, calm and curious 2027.\n\nWhat is the ONE habit you're leaving behind in 2026? Two or three words are enough.\n\n#HappyNewYear #NewYear2027 #WorkCulture\n\n🚀 Viral tip: 1 Jan ko 9-10 AM IST ke beech post karo (holiday hai, isliye reach thodi kam ho sakti hai). Pehle comment mein apna jawab likho: \"I'm protecting 9-10 AM for reading.\" Is se doosre log bhi apna ek-line jawab likhenge."
 },
 {
@@ -598,5 +588,15 @@
 "t": "31 Dec 11:01",
 "who": "bot",
 "text": "✅ Scheduled:\n#98 Quietlaunch Abhay homework → Thu 31 Dec 15:00"
+},
+{
+"t": "31 Dec 13:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #86 Buildonce interview answer\nhttps://www.linkedin.com/feed/update/urn:li:share:7544303881099538432/"
+},
+{
+"t": "31 Dec 13:00",
+"who": "bot",
+"text": "🔍 Post analysis #83 Mutedchat build alerts\n\n*Hinglish summary: Hook solid hai, advice useful hai, bas body mein \"culprit\" ka problem pehle clearly batana tha.*\n\n## Score\n- **Hook: 7/10.** \"if: always()\" plus \"trains your team to ignore\" creates real tension. Repeating \"one line\" right away in the body wastes the second line.\n- **Value: 8/10.** It gives a clear rule, the exact syntax, and a smart release-ping exception.\n- **Originality: 7/10.** Alert fatigue is a familiar topic. Framing it as a single YAML line makes it feel fresh.\n- **Reach potential: 6/10.** The audience is mostly GitHub Actions users, and the closing question invites only low-effort replies.\n\n## What worked\n- The concrete code (`if: failure()`) makes the fix copy-paste ready.\n- \"Green messages have turned into wallpaper\" is a quotable line.\n- The final insight, that an ignored alert creates false confidence, is the strongest idea in the post.\n\n## What to improve\n- \"The culprit\" of what? The symptom never appears, for example \"Your team has muted the #builds channel.\" Add one line before naming the cause.\n- Lead with the \"worse than no alert\" idea. It is your best line, and it is buried at the end.\n- Make the question sharper: \"What's the one alert your team secretly ignores?\"\n- No numbers are available for this post or his recent ones, so there is nothing to compare yet.\n\n## Hashtags\n- #DevOps and #CICD are good.\n- #GitHubActions and #AlertFatigue are niche and small.\n- Swap one of them for #SRE, #PlatformE"
 }
 ]

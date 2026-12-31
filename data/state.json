@@ -6070,7 +6070,10 @@
       "tg_shown": "posted",
       "media": "data/images/post-83-877311.gif",
       "posted_urn": "urn:li:share:7543941477333200896",
-      "posted_at": "2026-12-30T13:00+05:30"
+      "posted_at": "2026-12-30T13:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 84,
@@ -6441,7 +6444,7 @@
         991
       ],
       "tg_buttons": 991,
-      "tg_shown": "✅ Approved · Thu 31 Dec 13:00",
+      "tg_shown": "posted",
       "posted_urn": "urn:li:share:7544303881099538432",
       "posted_at": "2026-12-31T13:00+05:30"
     },

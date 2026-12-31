@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569705,
+  "telegram_offset": 83569706,
   "next_id": 104,
   "topic_index": 41,
   "drafts": [
@@ -8302,7 +8302,7 @@
       "rejected": 30
     }
   },
-  "next_photo": 26,
+  "next_photo": 27,
   "creator_cards_v1": true,
   "photo_quality": {
     "assets/photos/photo-000.jpg": {

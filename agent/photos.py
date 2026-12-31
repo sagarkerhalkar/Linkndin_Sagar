@@ -36,14 +36,20 @@ def _score(state, f):
 def ensure_rated(state, files, rate, log=print):
     """Ask Claude once per photo how good it is for a professional post (cached)."""
     pq = state.setdefault("photo_quality", {})
-    for f in files:
-        if f not in pq:
-            try:
-                score, reason = rate(str(ROOT / f))
-            except Exception as e:
-                log(f"rating {f} failed: {e}")
-                score, reason = 6, "not rated"
-            pq[f] = {"score": score, "reason": reason}
+    try:  # 32 photos came at once on 31 Dec: rated by hand, so that the next draft doesn't wait for 32 ratings
+        by_hand = __import__("json").loads((ROOT / "assets" / "photo_notes.json").read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        by_hand = {}
+    for f, r in by_hand.items():
+        if f in files:
+            pq.setdefault(f, r)
+    for f in [f for f in files if f not in pq][:3]:  # a big batch is rated over several drafts
+        try:
+            score, reason = rate(str(ROOT / f))
+        except Exception as e:
+            log(f"rating {f} failed: {e}")
+            score, reason = 6, "not rated"
+        pq[f] = {"score": score, "reason": reason}
 
 
 def pick(cfg, state, avoid=()):

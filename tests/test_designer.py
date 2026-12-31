@@ -12,8 +12,8 @@ from agent import bespoke, designer, main, writer
 from agent.common import load_config
 
 
-def answer(obj, colour, pages=1):
-    page = f"<p style='background:{colour}'>Sagar Kerhalkar</p><img src='{{{{headshot}}}}' style='width:300px'>"
+def answer(obj, colour, pages=1, photo="headshot"):
+    page = f"<p style='background:{colour}'>Sagar Kerhalkar</p><img src='{{{{{photo}}}}}' style='width:300px'>"
     return f'<meta_json>{json.dumps({"object": obj, "photo": "headshot", "idea": 0})}</meta_json><design>{"<!--page-->".join([page] * pages)}</design>'
 
 
@@ -49,7 +49,8 @@ class DesignerTest(unittest.TestCase):
         self.assertEqual((v["type"], v["object"], v["inspired_by"]), ("bespoke", "a map", "https://x"))
         self.assertEqual([i["object"] for i in designer._load(designer.STOCK)], ["a jar"])  # an idea is used once
         # same object in other colours, then another object in the same colours: both are drawn again
-        v, ask = self.run_design([answer("A map", "blue"), answer("a boat", "red"), answer("a boat", "blue"), ok], i=2)
+        v, ask = self.run_design([answer("A map", "blue"), answer("a boat", "red", photo="photo-051"),
+                                    answer("a boat", "blue", photo="photo-051"), ok], i=2)
         self.assertEqual((v["object"], ask.call_count), ("a boat", 4))
         self.assertEqual([r["object"] for r in designer._load(designer.RECORD)], ["a map", "a boat"])
 

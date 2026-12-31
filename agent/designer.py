@@ -25,8 +25,8 @@ TOO_CLOSE, RECENT = 25, 45  # mean colour distance (0-441) between two small pic
 KINDS = {"image": "ONE still page.",
          "moving": "4 to 6 pages separated by <!--page-->, shown one after another as an animation: the SAME scene in which one thing "
                    "changes from page to page. The last page stays on screen, so it must hold the whole message.",
-         "swipe": "5 to 7 pages separated by <!--page-->, a document people swipe through. Page 1 makes them want page 2. Every page has its "
-                  "own composition around its own drawing and one idea; the last page asks the post's question."}
+         "swipe": "5 to 8 pages separated by <!--page-->, a document people swipe through. Page 1 makes them want page 2. Every page has its "
+                  "own composition around its own drawing and one idea; the last page is the one to save or asks the post's question."}
 
 
 def _load(path):
@@ -166,6 +166,12 @@ def design(d, kind, recent, today, name, wish="", tries=4):
     known = bespoke.photos()
     resting = {p for r in record[-min(5, len(known) - 2):] for p in known if p in r["photo"]}  # a photo comes back after five other posts
     series = f"\nPut this small label in the picture: DevOps from Zero, Day {d['series']['ep']}/{d['series']['total']}" if d.get("series") else ""
+    if d.get("lesson"):
+        series += ("\n<lesson>\n" + "\n\n".join(f"{n}. {p.get('title', '')}\n{p['content']}" for n, p in enumerate(d["lesson"], 1)) + "\n</lesson>\n"
+                   "The picture teaches this lesson completely, " + ("one part per page in this order. " if kind == "swipe" else "") +
+                   "Its words and code count like the post's own. One comparison, one drawing style and one colour code run through all of it, the drawing "
+                   "changes on every page, code stays exactly as written in Mono from 24 px. Clear and calm, made to be saved, never a wall of text.")
+    known_words = "post or the lesson" if d.get("lesson") else "post"
     head = (f"Draw the picture for this one LinkedIn post. It is made for this post only and will never be used again.\n\n<post>\n{d['text']}\n</post>\n{series}\n"
             f"Form: {KINDS[kind]}\n\nHis standing wish: every post has a NEW design, sharp, smart, like the posts that are trending, never one that "
             "feels repeated.\n" + (f"What he said about this picture: {wish}\n" if wish else "") +
@@ -215,7 +221,7 @@ def design(d, kind, recent, today, name, wish="", tries=4):
             check = _ask(f"Look at {', '.join(p.name for p in sorted(t.glob('page-*.png')))} at full size" + (", then at recent.png with his latest pictures" if recent else "") +
                          f". They are the picture for this post:\n<post>\n{d['text']}\n</post>\nBe strict. Is anything cut off, overlapping, too small, unreadable, "
                          "misspelled, empty or badly balanced? Is his face sharp, both ears complete, nothing over it, and does the photo sit naturally? Is every "
-                         "word and number true in the post? Does it look like one of his latest pictures? Would a busy person stop for it? Reply with JSON "
+                         f"word and number true in the {known_words}? " + (f"The lesson: {json.dumps(d['lesson'], ensure_ascii=False)} Is it all there, is the code exact? " if d.get("lesson") else "") + "Does it look like one of his latest pictures? Would a busy person stop for it? Reply with JSON "
                          'only: {"score": 1-10, "fix": "exactly what to change, empty if nothing"}', t)
             verdict = writer.parse_json_obj(check)
             score = int(verdict.get("score") or 0)

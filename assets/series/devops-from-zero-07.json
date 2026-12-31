@@ -1,0 +1,26 @@
+{
+ "subject": "Metromap GitLab lesson",
+ "headline": "One push. Four stops.",
+ "subline": "The whole GitLab journey on one map",
+ "text": "The build passed. The deploy still can't find a single file.\n\nNothing is broken. Nobody packed the luggage.\n\nIn GitLab, every job starts in a clean room. What the build made is gone at the next stop, unless one line in the file tells GitLab to carry it along.\n\nSo I drew the whole journey as a metro map:\n\n🔴 Build: make the package once\n🔵 Test: checks run side by side\n🟢 Gate: a person presses play\n🟢 Live: with a way back if it goes wrong\n\n📌 Inside: the full file explained, artifact or cache in one sentence, the 4 usual breakdowns with their fixes, and one page to save.\n\nMy view: the gate matters most. A release should wait for a person, however good the tests are.\n\nWhich stop breaks most often for you: build, test, gate or live?\n\n📘 DevOps from Zero · Day 7/33\n\n#DevOps #GitLab #CICD #LearnDevOps",
+ "points": [
+  "Build once, carry it as an artifact",
+  "Test side by side",
+  "A person opens the gate"
+ ],
+ "cards": [],
+ "viral_tip": "",
+ "sources": [
+  "https://docs.gitlab.com/ci/yaml/",
+  "https://docs.gitlab.com/ci/caching/",
+  "https://docs.gitlab.com/ci/environments/deployments/"
+ ],
+ "visual": {
+  "type": "bespoke",
+  "kind": "swipe",
+  "family": "swipe",
+  "title": "GitLab CI/CD in 7 pages",
+  "file": "assets/bespoke/day-07.html",
+  "object": "metro map of a release"
+ }
+}

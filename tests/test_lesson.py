@@ -1,0 +1,43 @@
+import json
+import unittest
+from unittest import mock
+
+from PIL import Image
+
+from agent import bespoke, designer, main, writer
+from agent.common import ROOT, load_config
+
+LESSON = {"inside": "The whole path on one page.", "pages": [{"title": "Map", "content": "draw the kitchen"}], "sources": ["https://docs.x/y"]}
+TEXT = "Hook line\n\nBody.\n\nWhich one?\n\n📘 DevOps from Zero · Day 8/33\n\n#DevOps #CI"
+
+
+class Lesson(unittest.TestCase):
+    def test_lesson_line_stands_before_the_question(self):
+        with mock.patch.object(writer, "_call", return_value=json.dumps(LESSON)):
+            d = writer.add_lesson({"text": TEXT, "sources": []}, "Jenkins", "fresh:swipe", "2027-01-02")
+        self.assertEqual(d["text"], TEXT.replace("Which one?", "📌 The whole path on one page.\n\nWhich one?"))
+        self.assertEqual((d["lesson"], d["sources"]), (LESSON["pages"], ["https://docs.x/y"]))
+
+    def test_no_lesson_never_costs_the_draft_and_polls_need_none(self):
+        with mock.patch.object(writer, "_call", side_effect=RuntimeError("no")) as c:
+            self.assertEqual(writer.add_lesson({"text": TEXT}, "x", "fresh:image", "2027-01-02"), {"text": TEXT})
+            writer.add_lesson({"text": TEXT}, "x", "poll", "2027-01-02")
+        self.assertEqual(c.call_count, 1)
+
+    def test_designer_gets_the_lesson(self):
+        d = {"id": 1, "text": TEXT, "subject": "s", "lesson": LESSON["pages"]}
+        with mock.patch.object(designer, "_ask", side_effect=writer.ClaudeUnavailable("x", "x")) as ask, mock.patch.object(designer, "ideas", lambda *a: []), \
+                self.assertRaises(writer.ClaudeUnavailable):
+            designer.design(d, "swipe", [], "2027-01-02", "Sagar Kerhalkar")
+        self.assertIn("draw the kitchen", ask.call_args[0][0])
+
+    def test_day_7_is_ready_once_and_renders(self):
+        cfg = load_config()
+        pos = next(i for i, e in enumerate(main.series_episodes(cfg)) if e[0] == "DevOps from Zero" and e[1] == 7)
+        with mock.patch.object(writer, "write_series_post", side_effect=RuntimeError("must not write")):
+            d = main.write_episode(cfg, {"drafts": []}, pos)
+            self.assertIn("Day 7/33", d["text"])
+            with self.assertRaises(RuntimeError):  # rejected: a different one is written
+                main.write_episode(cfg, {"drafts": [{"id": 1, "status": "rejected", "text": d["text"], "series": {"pos": pos, "ep": 7}}]}, pos)
+        pages, _ = bespoke.pages_of((ROOT / d["visual"]["file"]).read_text(encoding="utf-8"))
+        self.assertEqual(len(pages), 7)

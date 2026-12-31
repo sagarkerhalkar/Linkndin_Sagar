@@ -1,20 +1,5 @@
 [
 {
-"t": "30 Dec 17:11",
-"who": "sagar",
-"text": "[tapped button] approve:99"
-},
-{
-"t": "30 Dec 17:11",
-"who": "bot",
-"text": "✅ Scheduled:\n#99 Appealgap Gemini encryption refusals → Thu 31 Dec 16:00"
-},
-{
-"t": "30 Dec 18:00",
-"who": "bot",
-"text": "🚀 Posted on LinkedIn: #97 Insidercheck OpenAI EIM-1 monitoring\nhttps://www.linkedin.com/feed/update/urn:li:share:7544017001414049793/"
-},
-{
 "t": "30 Dec 18:00",
 "who": "bot",
 "text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data kisi bhi post ka nahi hai, isliye impressions par koi pakka conclusion nahi; abhi sirf reactions aur comments se andaza laga rahe hain, aur numbers bahut chhote hain. NextToppers ki real stories sabse aage hain (teacher lessons post 12 reactions, Copilot agent wala 6, 2.1M views wala 5). Comments tab aaye jab aapne koi galat belief seedha challenge kiya (agent access wala post, 7 comments) ya ek clear trade-off rakha (mesh vs wired, blame culture, vCenter patching, 3-3 comments).\n\nAb se zyada: Har post ke 48 ghante baad uske impressions record karo. Impressions aapka #1 goal hai par abhi zero data hai. Agle 10 posts ke baad hi pata chalega kya reach laata hai.; Hafte mein 2 NextToppers posts likho jo real incident ya number se shuru hon (jaise '2.1M views in 21 days', ya 'teachers se product lessons'). Ye bucket aapke baaki posts se lagbhag 2-3x reactions laata hai.; Comments ke liye hook mein ek common belief quote karke turant bolo 'That's wrong' (jaise #61). Ya do options rakho jo aapne khud try kiye (jaise mesh vs wired). End mein ek specific sawaal pucho jiska jawab readers apne setup se de sakein.; Ek din mein sirf ek post daalo. 12 Dec ko 9+ posts kuch minute ke gap mein gaye, jo ek dusre ki reach kha jaate hain. Test karo: 2 hafte tak 9:00 AM IST vs 6:00 PM IST, same tarah ke topics ke saath, aur dono slots ke impressions compare karo.\nKam: Linux Shell Scripting / DevOps Day-X series kam karo. 9 posts ka"
@@ -598,5 +583,20 @@
 "t": "31 Dec 18:37",
 "who": "bot",
 "text": "📊 #79 \"Mergegate branch protection\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 79 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "31 Dec 19:00",
+"who": "bot",
+"text": "⏰ Kal Fri 01 Jan: 5 post, 4 approved, 1 approval pending"
+},
+{
+"t": "31 Dec 19:00",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-103-284567.pdf] 📝 Draft #103 · GitHub Actions kitchen lesson · 🎞️ Swipeable carousel (PDF)"
+},
+{
+"t": "31 Dec 19:00",
+"who": "bot",
+"text": "⏰ Reminder: naya design approve karna baaki hai, warna pehle wala approved version jayega (Fri 01 Jan 13:00 slot). ✅ Approve = post hoga, ✏️ Change = isi ko better, ❌ Reject = naya draft.\n\nDraft #103 · GitHub Actions kitchen lesson\n\nHappy New Year 2027! 🎉\n\nMake this the year a tired person never has to test by hand again.\n\nOne small file can do it. You push your code, and GitHub Actions builds it, tests it and ships it only when the test passes.\n\nThink of a restaurant. Your push is the order. The file is the recipe. A clean kitchen opens, cooks, and closes again.\n\n📌 Inside: a real 22-line file you can run today for free, job or step explained, where to lock your keys, 4 usual mistakes with the fix, and 3 questions to test yourself.\n\nStart tonight with the 10 minutes on page 4. If the wrong word turns your test red, you have understood it.\n\nWhat would you hand to the kitchen first: build, test or release?\n\n📘 DevOps from Zero · Day 6/33\n\n#DevOps #GitHubActions #CICD #NextToppers\n\nSources:\nhttps://docs.github.com/en/actions/get-started/understand-github-actions\nhttps://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax\nhttps://docs.github.com/en/actions/reference/workflows-and-actions/deployments-and-environments\nhttps://docs.github.com/en/actions/how-tos/write-workflows/choose-what-workflows-do/use-secrets\n\n🚀 Viral tip: 1 Jan ko 1 PM IST pe post karo. First comment mein Semgrep wala detail daalo: deleted run ka sirf ek missing run number (#1963 ke baad s"
 }
 ]

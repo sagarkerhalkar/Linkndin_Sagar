@@ -8260,10 +8260,10 @@
       "theme": "dark",
       "image": "data/images/post-103-284567.jpg",
       "tg_cards": [
-        1136,
-        1137
+        1154,
+        1155
       ],
-      "tg_buttons": 1137,
+      "tg_buttons": 1155,
       "tg_shown": "pending",
       "scheduled_time": "13:00",
       "media": "data/images/post-103-284567.pdf",
@@ -8899,7 +8899,7 @@
     "21": 0
   },
   "reminders": {
-    "2026-12-30": [
+    "2026-12-31": [
       19
     ]
   },

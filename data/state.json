@@ -8370,18 +8370,18 @@
   },
   "visual_index_post": 32,
   "strategy": {
-    "summary": "Views ka data kisi bhi post ka nahi hai, isliye impressions par koi pakka conclusion nahi; abhi sirf reactions aur comments se andaza laga rahe hain, aur numbers bahut chhote hain. NextToppers ki real stories sabse aage hain (teacher lessons post 12 reactions, Copilot agent wala 6, 2.1M views wala 5). Comments tab aaye jab aapne koi galat belief seedha challenge kiya (agent access wala post, 7 comments) ya ek clear trade-off rakha (mesh vs wired, blame culture, vCenter patching, 3-3 comments).",
+    "summary": "Views ka data kisi bhi post pe nahi hai, isliye impressions pe abhi kuch pakka nahi keh sakte; sirf reactions aur comments se pattern dikh raha hai, aur numbers kaafi chhote hain. Sabse zyada reactions NextToppers ki real kahaniyon ko mile (teachers wala 12, Copilot wala 6, 2.1M views wala 5). Comments un posts pe aaye jahan aapne kisi common belief ko seedha galat bola, jaise agent access (7), blameless outage (3), mesh vs wired Wi-Fi (3) aur vCenter patching (3); news recaps aur Linux series pe almost kuch nahi aaya.",
     "do_more": [
-      "Har post ke 48 ghante baad uske impressions record karo. Impressions aapka #1 goal hai par abhi zero data hai. Agle 10 posts ke baad hi pata chalega kya reach laata hai.",
-      "Hafte mein 2 NextToppers posts likho jo real incident ya number se shuru hon (jaise '2.1M views in 21 days', ya 'teachers se product lessons'). Ye bucket aapke baaki posts se lagbhag 2-3x reactions laata hai.",
-      "Comments ke liye hook mein ek common belief quote karke turant bolo 'That's wrong' (jaise #61). Ya do options rakho jo aapne khud try kiye (jaise mesh vs wired). End mein ek specific sawaal pucho jiska jawab readers apne setup se de sakein.",
-      "Ek din mein sirf ek post daalo. 12 Dec ko 9+ posts kuch minute ke gap mein gaye, jo ek dusre ki reach kha jaate hain. Test karo: 2 hafte tak 9:00 AM IST vs 6:00 PM IST, same tarah ke topics ke saath, aur dono slots ke impressions compare karo."
+      "Start logging impressions for every post 24h and 7 days after publishing; without views you cannot optimise for your #1 goal, so make this non-negotiable for the next 10 posts.",
+      "Write more first-person NextToppers stories with one human moment or one hard number (teacher lesson, 2.1M views in 21 days, Copilot changing 10 to 5). These are your only posts above 4 reactions. Test 1 per week, around 09:00 IST.",
+      "Open with a contrarian line that challenges a belief your audience holds, like \"Agent access is plumbing the vendor will sort out. That's wrong.\" or \"Patching vCenter before the freeze could leave you worse off.\" End with a direct either/or question. This pattern produced every post with 3+ comments.",
+      "Run a clean A/B test over the next 4 weeks. Post one per day at 09:00 vs 18:00 IST, and use 3-5 specific hashtags vs your current 8-12 mixed set. Compare views and comments."
     ],
     "do_less": [
-      "Linux Shell Scripting / DevOps Day-X series kam karo. 9 posts ka average ~1.4 reactions hai. Agar rakhna hai to 'Day 3/10' ki jagah hook mein ek real problem likho (jaise 'This cron mistake deleted our logs').",
-      "Generic hashtags (#Technology #Innovation #Leadership #AI) aur 8-12 hashtag wale sets band karo. 3-5 specific tags rakho. Toote hue tags jaise '#!/usr/bin/env' aur '#!/bin/bash' kabhi mat daalo.",
-      "Sirf news ya number wale posts (CVE, Kubernetes release, Azure latency, vCenter attack) bina apni team ki kahani ke mat daalo. Ye zyada tar 1-2 reactions pe ruk gaye.",
-      "Bahut chhote 'short take' quote cards (66-76 words) par depend mat karo. Ye 2-3 reactions hi laaye. 200-280 words mein ek real story zyada kaam kar rahi hai."
+      "Stop batch-posting. On 12 Dec, 8 posts went out within about 1 hour, and they compete with each other and with your network's feed. Keep at least 20 hours between posts.",
+      "Cut generic filler hashtags (#Technology #Innovation #Leadership #AI) and broken ones like \"#!/usr/bin/env\" and \"#!/bin/bash\". Your best post (#7) used 5 relevant tags.",
+      "Reduce third-party news recaps that open with someone else's stat (Sygnia, Hive Pro, Azure latency, K8s 1.38 changelog). They mostly got 1-2 reactions and 0 comments. If you cover news, lead with your own decision or opinion.",
+      "Pause or rework the daily Linux/DevOps tutorial series. Most days got 1-2 reactions and 0 comments. If you continue, post it 2x/week max and end each day with a question or challenge."
     ],
     "best_topics": [
       "nexttoppers",
@@ -8398,7 +8398,7 @@
   },
   "strategy_sig": [
     44,
-    1409
+    1413
   ],
   "trends": {
     "date": "2026-12-31",

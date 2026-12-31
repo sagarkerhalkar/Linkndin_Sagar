@@ -114,8 +114,9 @@ class TrendsTest(unittest.TestCase):
         for kind in (True, False):
             mine = [f in main.INVOLVING for s, f in seen if s == kind]
             self.assertTrue(all(a or b for a, b in zip(mine, mine[1:])), seen)
-        fams = [f for _, f in seen]
-        self.assertTrue(all(f not in fams[max(0, i - 3):i] for i, f in enumerate(fams)), fams)
+        fams = [f for _, f in seen]  # every drawing is new, so a form may come back, but not twice in a row unless it is a still
+        self.assertTrue(all(a != b or a == "image" for a, b in zip(fams, fams[1:])), fams)
+        self.assertTrue(all(f != "poll" or f not in fams[max(0, i - 6):i] for i, f in enumerate(fams)), fams)
 
     def test_learns_from_public_numbers_with_views_unknown(self):
         d = {"id": 7, "status": "posted", "topic": "nexttoppers", "text": "hook\nbody #X", "subject": "s"}

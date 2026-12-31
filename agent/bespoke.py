@@ -18,33 +18,60 @@ PHOTOS = {  # name -> (file, largest width in px at which his face stays sharp, 
 }  # his standing photos are too small: cut out and enlarged, his face was blurred and an ear was cut (his complaint, 31 Dec)
 
 
+def photos():
+    """The photos a design may use. A photo he sends later joins when it was rated 7 or better; it is used whole, never cut out."""
+    import json
+    out = dict(PHOTOS)
+    try:
+        q = json.loads((ROOT / "data" / "state.json").read_text(encoding="utf-8")).get("photo_quality", {})
+    except (OSError, ValueError):
+        q = {}
+    for f, r in q.items():
+        p, n = ROOT / f, re.search(r"photo-(\d+)", f)
+        if n and int(n.group(1)) > 23 and r.get("score", 0) >= 7 and p.exists():  # up to 23: the old small ones and two old post pictures
+            with Image.open(p) as im:
+                w, h = im.size
+            if w >= 1000:
+                out[p.stem] = (p, w, f"real photo {w}x{h}, use it whole or in a frame, never cut out: {r.get('reason', '')[:200]}")
+    return out
+
+
 def pages_of(source):
     """html source -> ([page], css); refuses anything that could load or run something."""
     if re.search(r"<\s*(script|iframe|object|embed|link|meta|base|form)\b|\bon\w+\s*=|javascript:|@import|https?:(?!//www\.w3\.org/)|file:", source, re.I):
         raise ValueError("design may only hold plain HTML, CSS and inline SVG")
+    known = photos()
     for tag in re.findall(r"<img[^>]*>", source, re.I):  # a photo larger than its file is a blurred face
         m, w = re.search(r"\{\{([\w-]+)\}\}", tag), re.search(r"[;'\"\s]width:\s*(\d+)px", tag)
-        if not m or m.group(1) not in PHOTOS or not w or int(w.group(1)) > PHOTOS[m.group(1)][1]:
+        if not m or m.group(1) not in known or not w or int(w.group(1)) > known[m.group(1)][1]:
             raise ValueError("every photo needs a width in px, no larger than the photo itself: " + tag[:120])
     css = "".join(re.findall(r"<style[^>]*>(.*?)</style>", source, re.S | re.I))
     body = re.sub(r"<style[^>]*>.*?</style>", "", source, flags=re.S | re.I)
 
     def fill(s):
         def one(m):
-            if m.group(1) not in PHOTOS:
+            if m.group(1) not in known:
                 raise ValueError("unknown photo " + m.group(1))
-            return PHOTOS[m.group(1)][0].as_uri()
+            return known[m.group(1)][0].as_uri()
         return re.sub(r"\{\{([\w-]+)\}\}", one, s)
     return [fill(p) for p in body.split("<!--page-->") if p.strip()], fill(css)
+
+
+def draw(source, name):
+    if name not in source or "{{" not in source:
+        raise ValueError("his name and his photo belong in every picture")
+    return premium.shoot(*pages_of(source))
 
 
 def render(out, v, name):
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
-    source = v.get("html") or (ROOT / v["file"]).read_text(encoding="utf-8")
-    if name not in source or "{{" not in source:
-        raise ValueError("his name and his photo belong in every picture")
-    shots = premium.shoot(*pages_of(source))
+    shots = draw(v.get("html") or (ROOT / v["file"]).read_text(encoding="utf-8"), name)
+    if v.get("kind") == "swipe":
+        shots[0].save(out, quality=95)
+        pdf = out.with_suffix(".pdf")
+        shots[0].save(pdf, save_all=True, append_images=shots[1:], resolution=150, quality=92)
+        return pdf
     shots[-1].save(out, quality=95)
     if len(shots) == 1:
         return out

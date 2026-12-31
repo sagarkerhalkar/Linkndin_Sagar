@@ -261,8 +261,36 @@ def learn_waiting(cfg, state):
 NO_TITLE = ""  # his wish: only his name on a picture, never the job title
 
 
+def fresh_design(cfg, d, state, wish="", again=False):
+    """Every post gets its own drawing. Changes d['visual'] only when the drawing is finished; without Claude, or when no drawing is
+    good enough, one of the older premium designs steps in, so a post never waits for its picture."""
+    v = d.get("visual") if isinstance(d.get("visual"), dict) else None
+    if not v or v.get("type") == "poll" or not (again or (v.get("type") == "bespoke" and not v.get("html") and not v.get("file"))):
+        return
+    kind = v.get("kind") if v.get("kind") in ("image", "moving", "swipe") else "image"
+    near = sorted((x for x in (state or {}).get("drafts", []) if x is not d and x.get("image") and x["status"] in ("posted", "approved", "pending")),
+                  key=slot_key, reverse=True)[:8]
+    from . import designer
+    try:
+        d["visual"] = designer.design(d, kind, [ROOT / x["image"] for x in near], now_local(cfg).date().isoformat(), cfg["name"], wish)
+    except Exception:
+        traceback.print_exc()
+        if again:
+            raise
+        from . import premium
+        used = recent_visuals(state or {"drafts": []}, 8)
+        design = next((k for k in premium.DESIGNS if k not in used), "cover")
+        d.pop("visual")
+        writer.ensure_visual(d, "look:" + design)
+
+
 def render(cfg, d, extra="", state=None, new_photo=False):
     """Post picture: your real photo on a professional background (default), or AI / card modes."""
+    if new_photo and isinstance(d.get("visual"), dict) and d["visual"].get("type") in ("look", "bespoke"):
+        fresh_design(cfg, d, state, wish=extra or "He does not like this picture. Make a completely different one.", again=True)
+        new_photo = False
+    else:
+        fresh_design(cfg, d, state)
     for old in (d.get("image"), d.get("media")):
         if old and (ROOT / old).exists():
             (ROOT / old).unlink()  # keep the repo small
@@ -423,21 +451,19 @@ def too_similar(data, state):
     return False
 
 
-# His choice on 29 Dec 2026: the premium designs (agent/premium.py, 'look:<design>') replace the old boxes-and-lists pages.
-# In between come posts people take part in (native poll, quiz) and, for the series, a real terminal or a number deck.
-SERIES_VISUALS = ["look:parcel", "poll", "look:cover", "look:flood", "look:redline", "quiz_gif", "look:versus", "gif",
-                  "look:giant", "look:lockscreen", "poll", "look:receipt", "quiz", "look:cover", "numbers"]
-POST_VISUALS = ["look:lockscreen", "look:cover", "poll", "look:redline", "look:receipt", "look:giant", "quiz_gif", "look:versus",
-                "look:flood", "look:cover", "numbers", "look:parcel"]
+# His rule since 31 Dec 2026: a new design in every post. 'fresh:<form>' = drawn for that one post by agent/designer.py and never used
+# again; only the form (still, moving, swipe) comes back. LinkedIn shows no picture on a poll.
+SERIES_VISUALS = ["fresh:image", "fresh:moving", "fresh:swipe", "poll", "fresh:image", "fresh:swipe", "fresh:moving"]
+POST_VISUALS = ["fresh:moving", "fresh:image", "poll", "fresh:image", "fresh:swipe", "fresh:image"]
 INVOLVING = {"poll", "quiz", "gif", "animated_flow", "animated_timeline", "animated_tree", "story_slides", "numbers",
-             "lockscreen", "receipt", "flood"}  # people vote, answer, watch or swipe
+             "lockscreen", "receipt", "flood", "moving", "swipe"}  # people vote, answer, watch or swipe
 NO_REPEAT = 6  # a format can't come back within the last 6 posts (2 days)
 
 
 def visual_family(t):
     """quiz and quiz_gif look alike to him; treat them as one format. 'blocks:x' and 'look:x' count as family x."""
     t = t or ""
-    if t.startswith(("blocks:", "look:")):
+    if t.startswith(("blocks:", "look:", "fresh:")):
         t = t.split(":", 1)[1]
     return {"quiz_gif": "quiz"}.get(t, t)
 
@@ -448,7 +474,9 @@ def medium(t):
     if t in ("quiz_gif", "new_year"):
         return "gif"
     f = visual_family(t)
-    if f in ("quiz", "carousel", "story_slides", "numbers"):
+    if f == "moving":
+        return "gif"
+    if f in ("quiz", "carousel", "story_slides", "numbers", "swipe"):
         return "pdf"
     return "gif" if f in ("gif", "lockscreen", "receipt", "flood") or f.startswith("animated_") else "poll" if f == "poll" else "image"
 
@@ -483,15 +511,16 @@ def next_visual(state, kind="post", exclude_id=None, pos=None):
     forced = state.pop("force_visual", None)
     lst = SERIES_VISUALS if kind == "series" else POST_VISUALS
     others = [d for d in state["drafts"] if d.get("id") != exclude_id]
-    avoid = set(recent_visuals({"drafts": others}, NO_REPEAT))
+    avoid = set(recent_visuals({"drafts": others}, NO_REPEAT)) - {"image", "moving", "swipe"}  # these are new drawings every time
     if forced and visual_family(forced) not in avoid:
         return forced
     key = f"visual_index_{kind}"
     i = state.get(key, 0)
     near = neighbour_media(others, kind, pos)
+    near_all = near | {medium(f) for f in recent_visuals({"drafts": others}, 1)}  # also the newest post of the whole profile
     ring = [(k, lst[(i + k) % len(lst)]) for k in range(len(lst))]
     free = [(k, v) for k, v in ring if visual_family(v) not in avoid]
-    apart = [(k, v) for k, v in free if medium(v) not in near]
+    apart = [(k, v) for k, v in free if medium(v) not in near_all] or [(k, v) for k, v in free if medium(v) not in near]
     # at least every second post of each kind moves or lets people take part
     mine = [d for d in others if bool(d.get("series")) == (kind == "series")]
     involving = [] if set(recent_visuals({"drafts": mine}, 1)) & INVOLVING else \
@@ -1005,8 +1034,66 @@ def settle_new_looks(cfg, state):
         save_state(state)
 
 
+def renew_posted(cfg, state, old, slot, visual=None):
+    """A published post whose picture he doesn't like: same text, new picture, as a normal draft he approves. The old post stays on
+    LinkedIn until the new one is really there (finish_renewals)."""
+    d = {"id": state["next_id"], "renews": old["id"], "status": "pending", "created": now_local(cfg).isoformat(timespec="minutes"),
+         "scheduled_date": None, "feedback": [], "reserved_slot": list(slot), "image_style": "leader",
+         **{k: old[k] for k in ("topic", "tag", "subject", "headline", "subline", "text", "points", "sources") if k in old},
+         "visual": visual or {"type": "bespoke", "kind": "image", "family": "image"}}
+    render(cfg, d, state=state)
+    state["next_id"] += 1
+    state["drafts"].append(d)
+    save_state(state)
+    send_draft(d, note=f"♻️ Ye post pehle se LinkedIn pe hai (#{old['id']}). Text same, design bilkul naya. Approve karoge to {nice_date(slot[0])} "
+                       f"{slot[1]} ko naya post jayega, aur uske baad purana delete hoga (uske likes aur views bhi chale jayenge). "
+                       "Reject karoge to purana wahin rahega aur doosra design aayega.\n\n", force=True)
+    return d
+
+
+def finish_renewals(cfg, state):
+    """The new version is on LinkedIn: now, and only now, the old post is deleted."""
+    for d in [x for x in state["drafts"] if x.get("renews") and x["status"] == "posted" and x.get("posted_urn")]:
+        old = find_draft(state, d["renews"])
+        if d.get("delete_after", "") > now_local(cfg).isoformat():
+            continue
+        if old and old.get("posted_urn") and old["posted_urn"] != d["posted_urn"]:
+            try:
+                linkedin.delete_post(old["posted_urn"])
+            except Exception as e:
+                traceback.print_exc()
+                d["delete_tries"] = d.get("delete_tries", 0) + 1
+                d["delete_after"] = (now_local(cfg) + __import__("datetime").timedelta(minutes=10)).isoformat()
+                save_state(state)
+                if d["delete_tries"] < 3:
+                    continue
+                telegram.send_text(f"⚠️ Naya post lag gaya, par purana (#{old['id']}) delete nahi hua: {str(e)[:150]}\nAap khud delete kar do: "
+                                   f"https://www.linkedin.com/feed/update/{old['posted_urn']}/")
+            else:
+                telegram.send_text(f"🗑️ #{old['id']} {old['subject']}: naya post lag gaya, purana delete kar diya.")
+            for k in ("image", "media"):
+                if old.get(k):
+                    (ROOT / old[k]).unlink(missing_ok=True)
+            old["old_urns"] = old.get("old_urns", []) + [old["posted_urn"]]
+            old.update({k: d.get(k) for k in ("text", "visual", "image", "media", "posted_urn")})
+        d["status"] = "renewed"  # the old draft carries on as this post, so the series and the plan stay right
+        for k in ("image", "media"):
+            d.pop(k, None)
+        save_state(state)
+
+
 def make_replacements(cfg, state):
     """Reject = a different draft for that day. Written after the tap was answered, and never lost in a restart."""
+    for d in [x for x in state["drafts"] if x.get("being_replaced") and x.get("renews")]:  # same text, another picture
+        old, slot = find_draft(state, d["renews"]), d["reserved_slot"]
+        if len([x for x in state["drafts"] if x.get("renews") == d["renews"]]) < 4 and old and old["status"] == "posted":
+            if slot <= [now_local(cfg).date().isoformat(), now_local(cfg).strftime("%H:%M")]:
+                slot = [(now_local(cfg).date() + __import__("datetime").timedelta(days=1)).isoformat(), slot[1]]
+            kinds = ["image", "moving", "swipe"]
+            kind = kinds[(kinds.index((d.get("visual") or {}).get("kind") or "image") + 1) % 3]
+            d["replaced_by"] = renew_posted(cfg, state, old, slot, {"type": "bespoke", "kind": kind, "family": kind})["id"]
+        d.pop("being_replaced", None)
+        save_state(state)
     for d in [x for x in state["drafts"] if x.get("being_replaced")]:
         newer = lambda: next((x for x in reversed(state["drafts"]) if x["id"] > d["id"] and x["status"] in ("pending", "approved")
                               and ((d.get("special") and x.get("special") == d["special"]) or
@@ -1237,7 +1324,12 @@ def change_image(cfg, state, d, instructions):
                             f"{d.get('scene', '')}. His wish: {instructions or 'none'}")
     if cfg.get("photo_mode", "creator") == "ai":
         d.update(writer.new_image_text(d["text"], d["headline"], instructions))
-    render(cfg, d, extra=instructions, state=state, new_photo=True)
+    try:
+        render(cfg, d, extra=instructions, state=state, new_photo=True)
+    except Exception:
+        traceback.print_exc()
+        telegram.send_text(f"⚠️ #{d['id']} ka naya design abhi nahi ban paya, purana hi hai. Thodi der me 'Change photo' phir se dabao.")
+        return
     save_state(state)
     if len(photos.headshots(cfg, state)) < 2:
         telegram.send_text("ℹ️ Aapki sirf 1 photo itni clear hai ki post me sharp dikhe, isliye design/colour badla hai. "
@@ -1750,7 +1842,7 @@ def closed_note(state, i):
     d = find_draft(state, i)
     if not d:
         return f"#{i} nahi mila. 'list' bhejo to pending drafts dikhaunga."
-    if d["status"] == "posted":
+    if d["status"] in ("posted", "renewed"):
         return f"✅ #{i} pehle hi LinkedIn pe post ho chuka hai."
     if d["status"] in ("pending", "approved"):
         return ""
@@ -2077,6 +2169,13 @@ def rewrite_requested(cfg, state):
                 except Exception as e:
                     traceback.print_exc()
                     telegram.send_text(f"⚠️ #{i} delete nahi ho paya: {str(e)[:200]}")
+        for it in items.get("renew_posted", []):  # new picture for a published post; replaces it only after his approval
+            d = find_draft(state, it["id"])
+            if d and d["status"] == "posted" and d.get("posted_urn") and not any(x.get("renews") == d["id"] for x in state["drafts"]):
+                try:
+                    renew_posted(cfg, state, d, it["slot"], it.get("visual"))
+                except Exception:
+                    traceback.print_exc()
         for i in items.get("cancel", []):  # he cancelled it: never posts
             d = find_draft(state, i)
             if d and d["status"] in ("pending", "approved"):
@@ -2190,7 +2289,7 @@ def rewrite_requested(cfg, state):
                     d["text"] = "\n".join(lines).rstrip() + "\n\n" + it["hashtags"]
                 if it.get("visual"):
                     d["visual"], d["image_style"] = it["visual"], "leader"
-                    if it["visual"].get("type") in ("look", "bespoke"):  # a failed drawing must never replace his approved picture
+                    if it["visual"].get("type") == "look" or it["visual"].get("html") or it["visual"].get("file"):  # a failed drawing must never replace his approved picture
                         visuals.render_visual(ROOT / "data" / "images" / "check.jpg", it["visual"], cfg["name"], NO_TITLE, None)
                         for f in ("check.jpg", "check.gif"):
                             (ROOT / "data" / "images" / f).unlink(missing_ok=True)
@@ -2467,6 +2566,7 @@ def run():
     step(approval_notices, cfg, state)
     step(keep_series_in_order, cfg, state)
     step(publish_due, cfg, state)
+    step(finish_renewals, cfg, state)
     step(remind, cfg, state)
     step(ask_for_stats, cfg, state)
     step(refresh_cards_step, cfg, state)

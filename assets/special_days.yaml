@@ -12,7 +12,7 @@ days:
     name: "2026 in IT, worldwide"
     posts:
       - time: "09:00"
-        visual: "numbers"
+        visual: "fresh:swipe"
         brief: >
           The year in IT for readers in every country, told through 6 to 8 surprising real numbers, one each from AI, AI
           safety, cloud, security, software, hardware and the big companies. One plain line per number. Strong first line
@@ -40,7 +40,7 @@ days:
     name: "New Year 2027"
     series: &newyear   # the learning-series post of the day joins in: a wish it must contain, how, and its format
       wish: "Happy New Year"
-      visual: "quiz"
+      visual: "fresh:moving"
       how: >
         This is the New Year edition of the lesson. Open with "Happy New Year" and lead straight from the wish into the
         real story in the same breath. Tie the lesson to a fresh start: the one thing from it worth setting up in the first
@@ -48,7 +48,7 @@ days:
         and lists trends for the year: do neither here.
     posts:
       - time: "09:00"
-        visual: "new_year"
+        visual: "fresh:moving"
         brief: >
           A New Year message to the whole world's IT community. Thank the people on call tonight, then three or four plain
           shifts to watch in IT in 2027, each from a source, and his view of what they ask of people. End with a question
@@ -68,7 +68,7 @@ days:
     series: *newyear
     posts:
       - time: "09:00"
-        visual: "new_year"
+        visual: "fresh:moving"
         brief: >
           A New Year message to the whole world's IT community: thank the people on call, then three plain shifts to watch
           in IT this year, each found by web search with a source. End with a question anyone can answer in one word.
@@ -96,7 +96,7 @@ days:
   - {date: "09-15", name: "Engineers' Day (Sir M. Visvesvaraya's birthday)", posts: [{time: "09:00", brief: "One true story about Visvesvaraya, and what good engineering looks like today."}]}
   - {date: "11-11", name: "National Education Day", posts: [{time: "09:00", brief: "How technology changed who gets to learn from a great teacher in India, and what it still hasn't solved."}]}
   - {date: "11-30", name: "Computer Security Day", posts: [{time: "18:00", brief: "The one security habit he'd pick if a company could keep only one, and why. Something people can disagree with."}]}
-  - {date: "12-31", name: "The year in IT", posts: [{time: "09:00", visual: "numbers", brief: "The year's biggest moments in IT worldwide, found by web search and each with a source, one short line each, told for people outside IT. Ask which one they will remember."}, {time: "18:00", visual: "poll", brief: "What changed most in everyday work this year, as a poll. Clearly different from the morning post."}]}
+  - {date: "12-31", name: "The year in IT", posts: [{time: "09:00", visual: "fresh:swipe", brief: "The year's biggest moments in IT worldwide, found by web search and each with a source, one short line each, told for people outside IT. Ask which one they will remember."}, {time: "18:00", visual: "poll", brief: "What changed most in everyday work this year, as a poll. Clearly different from the morning post."}]}
 
   # ---- National days ----
   - {date: "01-26", name: "Republic Day", posts: [{time: "09:00", brief: "What the Constitution's promise of equality can mean at work or in access to learning. Proud and dignified, no politics."}, {time: "16:00", visual: "quiz_gif", brief: "A short quiz with 4 true, surprising facts about the Indian Constitution that people anywhere enjoy, each checked with a source. No politics."}]}

@@ -163,7 +163,7 @@ daily_lanes:
     days: [6]
     brief: "SUNDAY FUN post. Light, playful and 100% true tech fun: a riddle, a 'guess the command' puzzle, surprising tech facts or a clean office-IT meme. Short caption, ask people to answer in the comments. Never mean, no finance, no invented personal stories."
     topics: [fun_tech]
-    visuals: ["blocks:fun_puzzle", "blocks:fun_facts", "blocks:tech_meme", "quiz_gif"]
+    visuals: ["fresh:image", "fresh:moving", "fresh:swipe"]
 series:
   - {name: "Linux Shell Scripting from Zero", topics: [
       "Why every DevOps/cloud engineer needs the shell: terminal, shell, bash vs zsh, your first commands",

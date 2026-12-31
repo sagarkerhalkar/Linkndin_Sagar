@@ -236,11 +236,11 @@ def _call(system, messages, tools=None, max_tokens=16000, effort="high", output_
 WHILE_WAITING = {"fn": None}  # called every few seconds while Claude writes, so button taps don't wait for the draft
 
 
-def _run(cmd, prompt, env, timeout=600):
+def _run(cmd, prompt, env, timeout=600, cwd=None):
     """subprocess.run in a helper thread; this thread keeps serving WHILE_WAITING until Claude is done."""
     from concurrent.futures import ThreadPoolExecutor
     from concurrent.futures import TimeoutError as NotYet
-    go = lambda: subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout, env=env)
+    go = lambda: subprocess.run(cmd, input=prompt, capture_output=True, text=True, timeout=timeout, env=env, cwd=cwd)
     if not WHILE_WAITING["fn"]:
         return go()
     with ThreadPoolExecutor(1) as pool:
@@ -543,6 +543,9 @@ REACH = ("REACH IS THE GOAL: the post must involve many people, not only special
 
 def visual_spec(visual):
     """'blocks:<family>' = the design engine with a suggested family; else a fixed template."""
+    if visual and visual.startswith("fresh:"):
+        from .designer import KINDS
+        return KINDS[visual.split(":", 1)[1]]
     if visual and visual.startswith("look:"):
         from .premium import spec
         return spec(visual.split(":", 1)[1])
@@ -556,6 +559,9 @@ def visual_spec(visual):
 def ensure_visual(data, visual):
     """If Claude forgot the image JSON, ask once just for it, so the image always matches the requested format."""
     if not visual:
+        return data
+    if visual.startswith("fresh:"):  # drawn later, for the finished text (agent/designer.py)
+        data["visual"] = {"type": "bespoke", "kind": visual.split(":", 1)[1], "family": visual.split(":", 1)[1]}
         return data
     if not isinstance(data.get("visual"), dict):
         try:
@@ -639,7 +645,7 @@ def write_post(topic, recent_subjects, approved_examples, today, change_request=
         parts.append("He asked to change this draft:\n\n" + previous +
                      f"\n\nHis change request (may be Hinglish): {change_request}\nRewrite it accordingly. Keep the SAME "
                      "subject and topic and improve the content (unless he explicitly names a different topic).")
-    if visual:
+    if visual and not visual.startswith("fresh:"):
         parts.append(f"Also add a key \"visual\" for the post image. It must show the SAME story and points as this "
                      f"post (never a different topic or a generic quiz), and every fact and command must be correct: "
                      f"{visual_spec(visual)}")
@@ -906,7 +912,7 @@ def write_series_post(series_name, ep, total, topic, prev_topic, next_topic, tod
         parts.append("Earlier versions of THIS episode that he did NOT like. Yours must be clearly different: a "
                      "different hook, different structure, different examples and commands where possible, no "
                      "reused sentences:\n\n" + "\n\n=====\n\n".join(t[:1500] for t in avoid_texts[-4:]))
-    if visual:
+    if visual and not visual.startswith("fresh:"):
         parts.append(f"Also add a key \"visual\" for the post image (bold, few words, made to be understood in "
                      f"3 seconds by anyone), about the SAME one idea as this post; every command must be correct: "
                      f"{visual_spec(visual)}")

@@ -7862,7 +7862,7 @@
       "id": 100,
       "topic": "special_day",
       "tag": "NEW YEAR 2027",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-31T09:00+05:30",
       "scheduled_date": "2027-01-01",
       "feedback": [],
@@ -7876,7 +7876,7 @@
       ],
       "sources": [],
       "viral_tip": "",
-      "text": "Every IT person makes the same promises on 1 January.\nBy the second week, most of them are a ticket nobody opens.\n\n📝 \"This year I'll document everything.\"\nUntil the first urgent call. Then it lives in one person's head again.\n\n🚫 \"No big changes on a Friday.\"\nUntil somebody says the five dangerous words: \"It's just a small change.\"\n\n📧 \"I'll keep my inbox at zero.\"\nUntil the first Monday.\n\n🔄 \"I'll install updates on time.\"\nUntil the laptop asks in the middle of a meeting, and \"Remind me tomorrow\" wins again.\n\nMy view: one small promise kept is worth more than ten big ones. Pick the one that helps the next person, not only you.\n\nWhich promise breaks first? Vote honestly, and tell me the one you're making for 2027.\n\n#NewYear2027 #ITLife #SysAdmin #WorkCulture",
+      "text": "Every IT person makes the same promises on 1 January.\nBy the second week, most of them are a ticket nobody opens.\n\n📝 \"This year I'll document everything.\"\nUntil the first urgent call. Then it lives in one person's head again.\n\n🚫 \"No big changes on a Friday.\"\nUntil somebody says the five dangerous words: \"It's just a small change.\"\n\n📧 \"I'll keep my inbox at zero.\"\nUntil the first Monday.\n\n🔄 \"I'll install updates on time.\"\nUntil the laptop asks in the middle of a meeting, and \"Remind me tomorrow\" wins again.\n\nMy view: one small promise kept is worth more than ten big ones. Pick the one that helps the next person, not only you.\n\nWhich promise breaks first? Vote honestly, and tell me the one you're making for 2027.\n\n#NewYear2027 #ITLife #SysAdmin #WorkCulture #NextToppers",
       "visual": {
         "type": "poll",
         "label": "New Year in IT",
@@ -7910,7 +7910,9 @@
       ],
       "tg_buttons": 1024,
       "tg_shown": "✅ Approved · Fri 01 Jan 16:00",
-      "scheduled_time": "16:00"
+      "scheduled_time": "16:00",
+      "posted_urn": "urn:li:ugcPost:7544711557507653633",
+      "posted_at": "2027-01-01T16:00+05:30"
     },
     {
       "id": 101,

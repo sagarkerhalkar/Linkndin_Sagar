@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569745,
+  "telegram_offset": 83569746,
   "next_id": 108,
   "topic_index": 41,
   "drafts": [
@@ -8412,9 +8412,9 @@
       "id": 107,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 7",
-      "status": "pending",
+      "status": "approved",
       "created": "2027-01-01T09:09+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2027-01-02",
       "feedback": [],
       "subject": "Artifactleak GnuTLS key camps",
       "headline": "The log was clean. The file wasn't.",
@@ -8546,10 +8546,6 @@
         "total": 33,
         "pos": 16
       },
-      "reserved_slot": [
-        "2027-01-02",
-        "13:00"
-      ],
       "photo": "assets/photos/photo-051.jpg",
       "photo_seed": 634463,
       "theme": "dark",
@@ -8560,7 +8556,8 @@
         1179
       ],
       "tg_buttons": 1179,
-      "tg_shown": "pending"
+      "tg_shown": "✅ Approved · Sat 02 Jan 13:00",
+      "scheduled_time": "13:00"
     }
   ],
   "last_reminder_date": null,
@@ -8597,6 +8594,10 @@
       "rejected": 30
     },
     "assets/photos/photo-048.jpg": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "assets/photos/photo-051.jpg": {
       "approved": 1,
       "rejected": 0
     }

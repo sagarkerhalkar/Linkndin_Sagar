@@ -8231,7 +8231,7 @@
       "id": 105,
       "topic": "it_leadership_ai",
       "tag": "AI LEADERSHIP",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-31T17:05+05:30",
       "scheduled_date": "2027-01-01",
       "feedback": [],
@@ -8319,7 +8319,9 @@
       ],
       "tg_buttons": 1141,
       "tg_shown": "✅ Approved · Fri 01 Jan 11:00",
-      "scheduled_time": "11:00"
+      "scheduled_time": "11:00",
+      "posted_urn": "urn:li:share:7544636054583111681",
+      "posted_at": "2027-01-01T11:00+05:30"
     },
     {
       "id": 106,

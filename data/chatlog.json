@@ -1,25 +1,5 @@
 [
 {
-"t": "31 Dec 10:21",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-102-754036.gif] 📝 Draft #102 · Maskmyth secrets in logs · 🎬 Animated GIF"
-},
-{
-"t": "31 Dec 10:21",
-"who": "bot",
-"text": "🎓 Learning series: DevOps from Zero, Day 6/33 · approve karo to Fri 01 Jan 13:00 ko jayega\n\nDraft #102 · Maskmyth secrets in logs\n\nHappy New Year 2027! 🎉\nIn March 2025, one hijacked add-on used by 23,000+ software projects leaked secret keys into build logs.\nThe filter built to hide those keys was switched on the whole time.\n\nMost of us assume secrets are safe in GitHub Actions because the log swaps them for ***. That assumption only holds halfway.\n\nAttackers hijacked tj-actions/changed-files, a small add-on for GitHub Actions (the robot that builds, tests and ships code after every change). Unit 42 counted over 23,000 repositories using it. On every run, the compromised add-on pulled keys out of the build machine's memory, encoded them in base64 (the same text written in different letters), and printed them to the log.\n\nThe *** filter only matches the exact secret, so the encoded version slipped past it. Picture a guard who checks faces and waves through the same person wearing a mask. On public projects, anyone could read those logs.\n\nSo it's safer to assume a job can leak every secret it holds, and to treat *** as a courtesy to whoever reads the log, nothing more.\n\nA good first-week job for 2027 is making sure each key lives in exactly one job. The deploy job gets this line and no other job does:\nDEPLOY_KEY: ${{ secrets.DEPLOY_KEY }}\nEvery job runs on a fresh machine, so build and test, where the outside add-ons run, never hold that key.\n\nIt isn't airtight. Each job still "
-},
-{
-"t": "31 Dec 10:24",
-"who": "sagar",
-"text": "[tapped button] reject:102"
-},
-{
-"t": "31 Dec 10:24",
-"who": "bot",
-"text": "🗑️ Rejected: #102. Naya draft bana raha hoon..."
-},
-{
 "t": "31 Dec 10:28",
 "who": "bot",
 "text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-103-284567.gif] 📝 Draft #103 · Keygate New Year pipeline · 🎬 Animated GIF"
@@ -598,5 +578,25 @@
 "t": "01 Jan 08:11",
 "who": "bot",
 "text": "Samajh nahi aaya aap kaunsi post ki baat kar rahe ho. Aaj ki approved posts hain: #100 (IT promises), #103 (GitHub Actions kitchen film), #105 (AI on-call rollback), #106 (Citrix vendor breach). Animation wali post ka number bata do aur kya karna hai, jaise 'image change karo 103' ya 'approve 103'."
+},
+{
+"t": "01 Jan 09:00",
+"who": "bot",
+"text": "📊 #78 \"Morningoff after night fix\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 78 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "01 Jan 09:00",
+"who": "bot",
+"text": "🔍 Post analysis #89 World IT 2026 in 8 numbers\n\n*Hinglish summary: Post solid hai, lekin sources missing hain aur personal story wala angle bilkul nahi hai.*\n\n## Score\n- **Hook: 7/10.** \"8 numbers, one page\" is clear and easy to scan, but \"this was the year 2026 in IT\" reads generic.\n- **Value: 7/10.** It is a good one-page recap across AI, security, cloud, hardware and leadership, but it cites no sources.\n- **Originality: 5/10.** Year-in-review posts flood the feed on Dec 31. Your numbers are sharper than most, but the format is common.\n- **Reach potential: 7/10.** The easy comment prompt and broad appeal help. Holiday timing hurts.\n\n## What worked\n- One number per line, with emoji bullets, is easy to read on mobile.\n- The topics cover AI, security, cloud, hardware and leadership, so most readers find something relevant.\n- The CTA (\"comment just the number\") asks for very little effort.\n- \"Nobody can call IT the back office\" is a clean closing line.\n\n## What to improve\n- **Add sources.** Claims like the OpenAI breakout, AWS Bahrain and the Huang exit are big. One wrong number can kill your credibility, so put links in the first comment.\n- **It's tagged as a personal story, but there is no \"I.\"** Add one line on which number hit *your* work.\n- Vary your sources. Two stats rely on \"one survey\" or vague wording.\n- There is no analytics data, so I can't compare this post with your others.\n\n## Hashtags\n#TechNews and #ArtificialIntelligence are fine. #2026InReview is short-lived. "
+},
+{
+"t": "01 Jan 09:43",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-107-634463.mp4] 📝 Draft #107 · Artifactleak GnuTLS key camps · 🎬 Video"
+},
+{
+"t": "01 Jan 09:45",
+"who": "bot",
+"text": "🎓 Learning series: DevOps from Zero, Day 7/33 · approve karo to Sat 02 Jan 13:00 ko jayega\n\nDraft #107 · Artifactleak GnuTLS key camps\n\n3 places a secret key can leak: the screen, the log, and a forgotten test file.\nFor five months, a master key to widely used encryption code sat in the third, open to anyone.\n\nTruffle Security found it in June 2026. The key had owner rights over GnuTLS, the library that secures connections on many Linux systems, and over 54 other projects.\n\nThe cause was a single test in the ocserv project that copied every hidden setting for the job into a file, key included. Masking kept the key out of the log. But the pipeline saved that file as a public artifact (a file kept after a job finishes), and masking never reaches files.\n\nTeams tend to split into two camps on artifacts:\n🅰️ Keep everything, even from failed jobs. Debugging is fastest, and it's fine on private projects.\n🅱️ Keep only the files you name. That's the safest option when anyone can download them.\n\nI'd pick B, because a clean log tells you nothing about what's in the files.\n\nTruffle says the key was revoked within hours, and no misuse was found.\n\n📌 An exam-day story that shows how a GitLab pipeline builds, tests and deploys, and how a test file leaked a key.\n\nWhich one is your pipeline actually running today, A or B?\n\n📘 DevOps from Zero · Day 7/33\n\n#DevOps #CyberSecurity #GitLab #GnuTLS #NextToppers\n\nSources:\nhttps://trufflesecurity.com/blog/gnutls-supply-chain-compromise\nhttps://cybernew"
 }
 ]

@@ -1,10 +1,5 @@
 [
 {
-"t": "31 Dec 11:01",
-"who": "bot",
-"text": "✅ Scheduled:\n#98 Quietlaunch Abhay homework → Thu 31 Dec 15:00"
-},
-{
 "t": "31 Dec 13:00",
 "who": "bot",
 "text": "🚀 Posted on LinkedIn: #86 Buildonce interview answer\nhttps://www.linkedin.com/feed/update/urn:li:share:7544303881099538432/"
@@ -598,5 +593,10 @@
 "t": "01 Jan 13:00",
 "who": "bot",
 "text": "🔍 Post analysis #86 Buildonce interview answer\n\n*Hinglish summary: Concept solid hai aur analogy mazedaar, par New Year's Eve pe post kiya, toh reach thodi kam reh sakti hai.*\n\n## Score\n- **Hook: 7/10.** \"Ship the exact thing you tested\" is crisp. The interview angle in line 2 adds a reason to click \"see more.\"\n- **Value: 8/10.** The four steps are clear, the rebuild risk is explained well, and the version-match check is something readers can act on.\n- **Originality: 6/10.** \"Build once, promote everywhere\" is a well-known idea. The sweet shop analogy gives it a fresh, local feel.\n- **Reach potential: 5/10.** Posting at 1 PM IST on Dec 31 means it competes with year-end and New Year content, and many people are offline.\n\n## What worked\n- It turns a dry idea into a career hook, because readers want the \"answer that gets the job.\"\n- Jargon is defined in plain words (commit, artifact, staging), which suits the \"from Zero\" series.\n- The closing question points readers to their own setup, which invites real comments.\n\n## What to improve\n- Move the interview question into line 1. It is the stronger hook.\n- \"I'd say it isn't finished yet\" is soft. Say it directly: \"it's not done.\"\n- No metrics are available for this post or the others, so no comparison is possible. Track impressions and comments by hand for Days 1–5.\n\n## Hashtags\n#DevOps and #CICD are right. #SoftwareEngineering is too broad. Swap it for **#TechInterviews** or **#DevOpsEngineer** to match the career angle. Keep 3–4 "
+},
+{
+"t": "01 Jan 13:01",
+"who": "bot",
+"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nSabse badi problem: kisi bhi post ke views (impressions) recorded nahi hain, isliye reach ke baare mein koi pakka conclusion nahi nikal sakta. Reactions aur comments sab posts par kam hain (zyadatar 1-4). Jo kaam kiya woh hai personal NexToppers kahaniyan (teachers wali post pe 12 reactions) aur strong contrarian opinions (agent access wali post pe 7 comments). Linux series aur generic news recap posts lagatar 1-2 reactions par atke hue hain.\n\nAb se zyada: Start logging impressions for every post, 24h and 7 days after publishing. Without views you can't optimise for reach, which is your #1 goal. Re-run this analysis once ~20 posts have view counts.; Write personal NexToppers/people stories that a non-DevOps reader can follow. #7 (lessons from watching teachers) got 12 reactions, 3x the average. #53 (reviewer vs agent) got 6 and #64 (2.1M views in 21 days) got 5. Aim for 2 posts a week like this.; Open with a blunt claim that readers can push back on, then end with a specific question. These drew nearly all your comments: #61 (\"That's wrong\", 7 comments), #4 (\"Who did this?\", 3 comments), #68 (\"Patching before the freeze could leave you worse off\", 3 comments) and #27 (mesh vs wired, 3 comments).; Test posting at 09:00 IST on weekdays against 18:00 IST, keeping topic quality similar. The 09:00 slot produced #53 (6 reactions), #64 (5) and #61 (7 comments). The 18:00 slot mostly got 1-2 reactions. This is a small sample, so run "
 }
 ]

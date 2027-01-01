@@ -8945,36 +8945,34 @@
   },
   "visual_index_post": 35,
   "strategy": {
-    "summary": "Views ka data nahi hai, aur reactions/comments bahut kam hain (zyadatar 1-3), isliye koi bhi pattern abhi sirf hint hai, proof nahi. Sabse zyada reactions NextToppers wali real team/teacher stories ko mile (12, 6, 5). Sabse zyada comments tab aaye jab aapne koi common belief ko seedha galat bola, jaise #61 'Agent access is plumbing... That's wrong' par 7 comments.",
+    "summary": "Sabse badi problem: kisi bhi post ke views (impressions) recorded nahi hain, isliye reach ke baare mein koi pakka conclusion nahi nikal sakta. Reactions aur comments sab posts par kam hain (zyadatar 1-4). Jo kaam kiya woh hai personal NexToppers kahaniyan (teachers wali post pe 12 reactions) aur strong contrarian opinions (agent access wali post pe 7 comments). Linux series aur generic news recap posts lagatar 1-2 reactions par atke hue hain.",
     "do_more": [
-      "Post NextToppers/edtech stories from your own work with a real person or moment and a concrete number. #7 (teachers, 12 reactions), #53 (6) and #64 ('2.1M views in 21 days', 5) are your best three. Test one of these every week.",
-      "For comments, open with a contrarian line and then say 'That's wrong' or pick a side (#61: 7 comments; #4 'Who did this?': 3). End with one specific question readers can answer from their own setup. Avoid a generic 'thoughts?'.",
-      "Try first-hand 'I tried both' comparisons from your own infrastructure (#27 mesh vs wired: 3 comments; #17 Helm vs Kustomize: 4 reactions). Keep them around 200-260 words.",
-      "Track impressions for every post from now on. Then run a clean test: 3 weeks of posts at 9:00 vs 18:00 IST, one post per day, everything else the same."
+      "Start logging impressions for every post, 24h and 7 days after publishing. Without views you can't optimise for reach, which is your #1 goal. Re-run this analysis once ~20 posts have view counts.",
+      "Write personal NexToppers/people stories that a non-DevOps reader can follow. #7 (lessons from watching teachers) got 12 reactions, 3x the average. #53 (reviewer vs agent) got 6 and #64 (2.1M views in 21 days) got 5. Aim for 2 posts a week like this.",
+      "Open with a blunt claim that readers can push back on, then end with a specific question. These drew nearly all your comments: #61 (\"That's wrong\", 7 comments), #4 (\"Who did this?\", 3 comments), #68 (\"Patching before the freeze could leave you worse off\", 3 comments) and #27 (mesh vs wired, 3 comments).",
+      "Test posting at 09:00 IST on weekdays against 18:00 IST, keeping topic quality similar. The 09:00 slot produced #53 (6 reactions), #64 (5) and #61 (7 comments). The 18:00 slot mostly got 1-2 reactions. This is a small sample, so run it 4 weeks to confirm."
     ],
     "do_less": [
-      "Stop publishing several posts within minutes of each other. On 12 Dec, 7 posts went out between 18:07 and 18:08, and they compete with each other and may look spammy. Keep at least 24 hours between posts.",
-      "Cut back the long Linux/DevOps 'Day X/10' series as main posts. 11 series posts averaged about 1.5 reactions, and the hooks ('Day 4/10') give no reason to click. If you keep the series, open each one with a problem-based hook instead of the day number.",
-      "Drop the filler hashtags (#Technology #Innovation #Leadership #AI) and the broken ones ('#!/usr/bin/env', '#!/bin/bash'). Use 3-5 specific tags. Posts with 3-5 tags did no worse than posts with 8-12.",
-      "Don't rewrite news as a summary (#52 K8s 1.38, #54 Azure latency, #62 E2E B200: 1-2 reactions each) unless you add your own decision or an incident from NextToppers."
+      "Stop publishing batches of posts minutes apart. On 12 Dec, 8 posts went out between 18:07 and 21:31, and they competed with each other for reach. Keep it to 1 post per day, with a maximum of 2 at least 8 hours apart.",
+      "Cut generic hashtags (#Technology #Innovation #Leadership #AI #DigitalTransformation) and cap each post at 3-5 niche tags. Also fix the bug adding broken tags like #!/usr/bin/env and #!/bin/bash, which showed up in Days 3, 5 and 10.",
+      "Cut back the daily Linux series. Days 1-10 averaged about 1.5 reactions, and the new 'DevOps Day 1/33' series repeats the pattern. Fold it into a weekly carousel or newsletter, and give each post a problem-first hook instead of 'Day X/10'.",
+      "Avoid pure news recaps with no stance, like the K8s 1.38 changelog, the B200 cluster launch, or the Azure latency number. They got 1-2 reactions and almost no comments. Only cover news if you add 'here's what I'm changing at NexToppers because of it'."
     ],
     "best_topics": [
       "nexttoppers",
       "it_leadership_ai",
-      "networking",
       "onprem_infra",
-      "devops_practice"
+      "networking"
     ],
     "best_formats": [
       "changed my mind",
-      "this vs that",
-      "prediction",
-      "new thing + how I'd use it"
+      "new thing + how I'd use it",
+      "this vs that"
     ]
   },
   "strategy_sig": [
     44,
-    1437
+    1441
   ],
   "trends": {
     "date": "2027-01-01",

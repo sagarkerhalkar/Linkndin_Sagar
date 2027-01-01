@@ -8356,7 +8356,7 @@
       "id": 106,
       "topic": "security_infra",
       "tag": "IT SECURITY",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-31T17:19+05:30",
       "scheduled_date": "2027-01-01",
       "feedback": [],
@@ -8437,7 +8437,9 @@
       ],
       "tg_buttons": 1164,
       "tg_shown": "✅ Approved · Fri 01 Jan 18:00",
-      "scheduled_time": "18:00"
+      "scheduled_time": "18:00",
+      "posted_urn": "urn:li:share:7544741764931338241",
+      "posted_at": "2027-01-01T18:00+05:30"
     },
     {
       "id": 107,

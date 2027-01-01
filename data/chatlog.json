@@ -1,10 +1,5 @@
 [
 {
-"t": "31 Dec 10:29",
-"who": "bot",
-"text": "✅ Scheduled:\n#103 DevOps Day 6 → Fri 01 Jan 13:00"
-},
-{
 "t": "31 Dec 11:00",
 "who": "bot",
 "text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-98-344673.jpg] 📝 Draft #98 · Quietlaunch Abhay homework"
@@ -598,5 +593,10 @@
 "t": "01 Jan 11:00",
 "who": "bot",
 "text": "🚀 Posted on LinkedIn: #105 Undoplan AI on-call rollback\nhttps://www.linkedin.com/feed/update/urn:li:share:7544636054583111681/"
+},
+{
+"t": "01 Jan 11:00",
+"who": "bot",
+"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data nahi hai, aur reactions/comments bahut kam hain (zyadatar 1-3), isliye koi bhi pattern abhi sirf hint hai, proof nahi. Sabse zyada reactions NextToppers wali real team/teacher stories ko mile (12, 6, 5). Sabse zyada comments tab aaye jab aapne koi common belief ko seedha galat bola, jaise #61 'Agent access is plumbing... That's wrong' par 7 comments.\n\nAb se zyada: Post NextToppers/edtech stories from your own work with a real person or moment and a concrete number. #7 (teachers, 12 reactions), #53 (6) and #64 ('2.1M views in 21 days', 5) are your best three. Test one of these every week.; For comments, open with a contrarian line and then say 'That's wrong' or pick a side (#61: 7 comments; #4 'Who did this?': 3). End with one specific question readers can answer from their own setup. Avoid a generic 'thoughts?'.; Try first-hand 'I tried both' comparisons from your own infrastructure (#27 mesh vs wired: 3 comments; #17 Helm vs Kustomize: 4 reactions). Keep them around 200-260 words.; Track impressions for every post from now on. Then run a clean test: 3 weeks of posts at 9:00 vs 18:00 IST, one post per day, everything else the same.\nKam: Stop publishing several posts within minutes of each other. On 12 Dec, 7 posts went out between 18:07 and 18:08, and they compete with each other and may look spammy. Keep at least 24 hours between posts.; Cut back the long Linux/DevOps 'Day X/10' series as main posts. 11 series "
 }
 ]

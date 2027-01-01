@@ -8093,7 +8093,7 @@
       "id": 103,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 6",
-      "status": "approved",
+      "status": "posted",
       "created": "2026-12-31T10:28+05:30",
       "scheduled_date": "2027-01-01",
       "feedback": [],
@@ -8182,7 +8182,9 @@
       "tg_buttons": 1162,
       "tg_shown": "✅ Approved · Fri 01 Jan 13:00",
       "scheduled_time": "13:00",
-      "media": "data/images/post-103-284567.mp4"
+      "media": "data/images/post-103-284567.mp4",
+      "posted_urn": "urn:li:ugcPost:7544666260240924672",
+      "posted_at": "2027-01-01T13:00+05:30"
     },
     {
       "id": 104,

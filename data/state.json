@@ -6882,7 +6882,10 @@
       "tg_shown": "posted",
       "scheduled_time": "18:00",
       "posted_urn": "urn:li:ugcPost:7544379353275699202",
-      "posted_at": "2026-12-31T18:00+05:30"
+      "posted_at": "2026-12-31T18:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 91,
@@ -7687,7 +7690,8 @@
       "posted_at": "2026-12-30T18:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 98,
@@ -8436,7 +8440,7 @@
         1164
       ],
       "tg_buttons": 1164,
-      "tg_shown": "✅ Approved · Fri 01 Jan 18:00",
+      "tg_shown": "posted",
       "scheduled_time": "18:00",
       "posted_urn": "urn:li:share:7544741764931338241",
       "posted_at": "2027-01-01T18:00+05:30"

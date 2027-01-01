@@ -1,11 +1,6 @@
 [
 {
 "t": "31 Dec 10:17",
-"who": "sagar",
-"text": "[tapped button] approve:100"
-},
-{
-"t": "31 Dec 10:17",
 "who": "bot",
 "text": "✅ Scheduled:\n#100 Promises IT people break → Fri 01 Jan 16:00"
 },
@@ -598,5 +593,10 @@
 "t": "01 Jan 08:10",
 "who": "bot",
 "text": "🚀 Posted on LinkedIn: #91 Global New Year 2027\nhttps://www.linkedin.com/feed/update/urn:li:share:7544593417855635456/"
+},
+{
+"t": "01 Jan 08:11",
+"who": "bot",
+"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data hi nahi hai, aur numbers bahut chhote hain (0-12 reactions), isliye yeh sirf direction hai, proof nahi. Jo kaam kar raha hai: NextToppers ki real kahaniyaan (12, 6, 5 reactions) aur 'yeh galat hai' type contrarian hooks, jaise #61 jisse 7 comments mile. Generic news/stat posts aur shell scripting series lagbhag flat hain, isliye agle 2-3 hafte impressions track karke yeh patterns test karo.\n\nAb se zyada: Post 1-2 NextToppers stories a week from real moments: a teacher lesson, a traffic spike with a real number, or a team incident. These got the highest reactions (#7: 12, #53: 6, #64: 5). Open with the human scene, then give the tech lesson.; Use a contrarian first line that names a common belief and rejects it, like \"X is plumbing the vendor will sort out. That's wrong.\" or \"Patching before the freeze could leave you worse off.\" Those two posts (#61, #68) got 10 of your comments. End with a direct question that asks the reader to take a side.; Post at 9:00 IST on weekdays as the default slot. Your best 9:00 posts (#53, #59, #61, #64) beat the 13:00 series and 18:00 news slots. Test Tue to Thu at 9:00 against 18:00 for 3 weeks with similar topics.; Record impressions for every post, ideally 48h and 7 days after publishing. Without views you cannot tell if the 8-12 hashtag sets or long hooks are hurting reach. Then A/B test 3 specific hashtags against 8 with #Technology and #Innovation.\nKam: Stop posting several p"
 }
 ]

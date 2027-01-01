@@ -8777,25 +8777,24 @@
   },
   "visual_index_post": 35,
   "strategy": {
-    "summary": "Views ka data kisi bhi post me nahi hai, isliye impressions par kuch pakka nahi keh sakte. Ye analysis sirf reactions aur comments par hai, aur numbers bahut chhote hain. Sabse zyada reactions NextToppers ki real stories ko mile (teachers wala post 12, Copilot review wala 6, 2.1M views wala 5), aur sabse zyada comments ek seedhe contrarian opinion post ko mile ('Agent access... That's wrong.', 7 comments). Shell scripting series aur news ke number-heavy hooks lagbhag flat rahe. Agle 2-3 hafte har post ke views zaroor note karo, tabhi impressions ke liye sahi rule ban paayega.",
+    "summary": "Views ka data hi nahi hai, aur numbers bahut chhote hain (0-12 reactions), isliye yeh sirf direction hai, proof nahi. Jo kaam kar raha hai: NextToppers ki real kahaniyaan (12, 6, 5 reactions) aur 'yeh galat hai' type contrarian hooks, jaise #61 jisse 7 comments mile. Generic news/stat posts aur shell scripting series lagbhag flat hain, isliye agle 2-3 hafte impressions track karke yeh patterns test karo.",
     "do_more": [
-      "Write 2 posts a week from real NextToppers moments: teachers, live-class traffic, student numbers. Tie each to one tech or leadership lesson. Your top 3 posts by reactions (12, 6 and 5) were all this kind.",
-      "Open some posts with a clear contrarian claim, then take a side, for example \"X is plumbing the vendor will sort out. That's wrong.\" or \"The fastest way to make an outage worse is...\". Use the 'changed my mind' or blame-culture angle. These got the most comments (7 and 3).",
-      "End every post with one specific question that people can answer from their own experience, for example \"Mesh or wired backhaul, what did you pick and why?\" Networking, on-prem vCenter and devops_culture posts that invited experience got 3 comments each.",
-      "Post at 9:00 IST, one post per day, and log impressions within 48 hours. The 9:00 slot gave your best non-launch results (6, 5 and 3 reactions, plus 7 comments). Then A/B test 9:00 against 18:00 for 2 weeks."
+      "Post 1-2 NextToppers stories a week from real moments: a teacher lesson, a traffic spike with a real number, or a team incident. These got the highest reactions (#7: 12, #53: 6, #64: 5). Open with the human scene, then give the tech lesson.",
+      "Use a contrarian first line that names a common belief and rejects it, like \"X is plumbing the vendor will sort out. That's wrong.\" or \"Patching before the freeze could leave you worse off.\" Those two posts (#61, #68) got 10 of your comments. End with a direct question that asks the reader to take a side.",
+      "Post at 9:00 IST on weekdays as the default slot. Your best 9:00 posts (#53, #59, #61, #64) beat the 13:00 series and 18:00 news slots. Test Tue to Thu at 9:00 against 18:00 for 3 weeks with similar topics.",
+      "Record impressions for every post, ideally 48h and 7 days after publishing. Without views you cannot tell if the 8-12 hashtag sets or long hooks are hurting reach. Then A/B test 3 specific hashtags against 8 with #Technology and #Innovation."
     ],
     "do_less": [
-      "Stop publishing several posts within the same hour. On 12 Dec, 7 posts went out between 18:07 and 18:08, so they competed with each other and you can't tell which one actually worked. Keep at least 20 hours between posts.",
-      "Cut back on the daily 'Linux Shell Scripting · Day N/10' style series. They averaged about 1.5 reactions and 0 comments, apart from Day 9. If you keep the 'DevOps · Day 1/33' series, post it once a week and give it a story hook instead of 'Day N'.",
-      "Avoid news hooks that start with a source plus numbers, like 'According to Reuters, Sygnia...', '69 seconds... according to Hive Pro' or 'Azure write latency 5.4 ms'. All of these got 1 reaction and 0 comments. Lead with your own opinion or what you did, and put the data in line 3.",
-      "Drop generic filler hashtags (#Technology #Innovation #Leadership #AI) and broken ones (#!/bin/bash, #!/usr/bin/env). Use 3-5 specific tags instead. Test this: hashtag count showed no positive link to engagement in your data."
+      "Stop posting several posts within minutes of each other, like the 6 posts at 18:07-18:08 on 12 Dec. They compete with each other and look like bulk publishing. Keep at least 1 post per day with 20+ hours between posts.",
+      "Cut the daily Linux Shell Scripting / DevOps Day-N series, or make it weekly. 10 posts averaged about 1.5 reactions and almost no comments. If you keep it, lead with a real problem you solved instead of the 'Day 3/10' label.",
+      "Drop pure news or stat recaps like the K8s 1.38 release, Azure latency, Sygnia, vCenter 69 seconds and E2E B200 (1-2 reactions each) unless you add your own decision. Say what you changed at NextToppers because of it in the first 2 lines.",
+      "Remove filler hashtags (#Technology #Innovation #Leadership #AI) and broken ones like '#!/usr/bin/env' and '#!/bin/bash'. Use 3-5 niche tags that match the post."
     ],
     "best_topics": [
       "nexttoppers",
       "it_leadership_ai",
-      "networking",
       "onprem_infra",
-      "devops_practice"
+      "networking"
     ],
     "best_formats": [
       "changed my mind",
@@ -8806,7 +8805,7 @@
   },
   "strategy_sig": [
     44,
-    1429
+    1433
   ],
   "trends": {
     "date": "2027-01-01",

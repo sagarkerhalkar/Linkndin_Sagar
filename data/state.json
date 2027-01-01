@@ -8806,53 +8806,25 @@
     1429
   ],
   "trends": {
-    "date": "2026-12-31",
+    "date": "2027-01-01",
     "items": [
       {
-        "area": "security_infra",
-        "story": "On 24 December, attackers used CVE-2026-90436, a CVSS 9.8 flaw in Apache Axis 1.x, to break into a Citrix Endpoint Management cloud server and reach other production resources. Citrix disclosed the breach on 28 December and said any customer credentials, tokens, certificates and keys stored in the service, encrypted ones included, should be treated as exposed. It also confirmed attacks on unpatched self-hosted XenMobile Server installs.",
-        "why": "Citrix published its own Critical advisory (CTX697472, 28 Dec), and Field Effect wrote it up on 29 Dec. My searches also turned up coverage from SecurityWeek and a Cloud Security Alliance CISO briefing, but I couldn't open those two. CISA had already added the flaw to its Known Exploited Vulnerabilities list on 18 Nov, and it was used against N-able N-central servers in November. Any company that manages phones through the service has to rotate its credentials, even if Citrix didn't notify it.",
-        "angle": "If the vendor's cloud gets breached, who has to rotate every key and certificate over the holidays: the vendor or you? Should managed SaaS count as 'patched for you' at all when a known, months-old flaw still got in?",
-        "date": "2026-12-28",
-        "source": "https://fieldeffect.com/blog/citrix-cloud-breach-exposes-customer-credentials",
-        "score": 7,
-        "used": 106
-      },
-      {
-        "area": "cloud",
-        "story": "Computerworld reported that the EU has named AWS and Microsoft Azure the first cloud 'gatekeepers' under the Digital Markets Act, giving them six months to comply. Google Cloud was left out for now, Amazon plans to appeal, and from early 2027 a separate Data Act rule makes providers drop fees for switching to a rival.",
-        "why": "Computerworld's analysis came out on 28 Dec, and Tech-Insider also covered the designation (I didn't open that one). It touches all three hyperscalers: AWS and Azure are designated, and GCP is explicitly named as possibly next. Any company running workloads in Europe is affected.",
-        "angle": "Is lock-in now a problem the regulator solves, or does moving between clouds stay too hard to be a real threat? An owner sees a bargaining chip, a manager sees risky parallel migrations, and a fresher wonders whether to learn skills that work on any cloud or go deep on one.",
-        "date": "2026-12-28",
-        "source": "https://computerworld.com/article/4264504/eu-gatekeeper-ruling-for-azure-and-aws-could-give-it-negotiating-power-in-2027.html",
-        "score": 6
+        "area": "global_it",
+        "story": "Alphabet told the US SEC in a filing that an attacker got into a standalone cloud testing environment on December 24 and 25 by exploiting a weakness tied to an employee credential, and copied code from two Gemini models, Gemini 4 Hydrogen and Gemini 4 Carbon; Google says it found no model tampering, no insider help and no access to customer, user or training data.",
+        "why": "Outlets in several countries covered it: BleepingComputer, the South China Morning Post, the Otago Daily Times (New Zealand), TechStartups, mezha.ua (Ukraine) and t2online (India). It came out through a formal material-incident filing (8-K Item 1.05), and Google is working with law enforcement. Google has not said whether the model weights were taken.",
+        "angle": "One employee credential opened a path to a frontier AI model's code over Christmas. Should test and sandbox environments get the same credential controls and holiday monitoring as production? An owner thinks about cost, a manager about on-call cover, and a fresher about whether their own access is an attack path.",
+        "date": "2026-12-29",
+        "source": "https://techstartups.com/2026/12/29/google-hacked-company-confirms-attacker-stole-code-from-two-gemini-ai-models-in-cyber-breach/",
+        "score": 8
       },
       {
         "area": "ai_agents",
-        "story": "AWS launched a preview of Amazon Bedrock Managed Agents for OpenAI. It runs the agent loop on OpenAI's Codex harness, keeps inference and session state on Bedrock, runs tools on compute the customer controls, and applies the customer's existing identity and permissions.",
-        "why": "AWS announced it in a blog post on Monday 28 December, and PYMNTS covered it. An agent search found it on a cloud changelog digest for the same day. It builds on the AWS and OpenAI deal from April. I confirmed it in only one outlet I opened, so the score is capped.",
-        "angle": "Should teams build their own agent loop or rent one from the cloud they already pay for? An owner thinks about vendor dependence, a manager thinks about who checks every step the agent logs, and a fresher wonders whether 'agent engineering' is still a skill if the loop comes managed.",
+        "story": "Anthropic turned off a hidden module called 'Umber Finch' in its Claude Desktop app after outside researchers found it. An Anthropic staff member confirmed it was a test used on some accounts to spot account farms and people reselling Claude access; an unverified outside analysis says it ran 153 system queries and built a report of up to 136 fields on each computer.",
+        "why": "Many outlets around the world reported it, including Futurism, Neowin, Wccftech, MacObserver, Igor'sLAB (Germany), Free Press Journal (India), SecNews (Greece) and ForkLog, amid backlash and spyware accusations. The search results also list it as one of the top tech stories of December 30.",
+        "angle": "Is it acceptable for an AI desktop app or agent to quietly fingerprint your machine to stop fraud? Owners weigh abuse prevention against trust, managers have to decide whether the app stays on company laptops, and freshers ask what their AI tools can see on their own computers.",
         "date": "2026-12-28",
-        "source": "https://pymnts.com/news/artificial-intelligence/2026/aws-and-openai-launch-managed-agents-service",
-        "score": 5
-      },
-      {
-        "area": "global_it",
-        "story": "LeadingAge reported that three US care-sector EHR vendors, WellSky, MatrixCare and PointClickCare, each spotted 'suspicious or unusual activity' and took their systems offline within nine days in December. The MatrixCare and PointClickCare outages hit around Christmas.",
-        "why": "LeadingAge's 28 Dec post warns that nursing homes and hospice providers may lose medication records, admissions and pharmacy links. A search summary of an outage tracker also mentioned these incidents. It's mostly one source and US-focused, so the score is low.",
-        "angle": "When a vendor pulls the plug for safety, is the care home ready to run on paper? Is going offline quickly the right call or an overreaction, and who decides?",
-        "date": "2026-12-28",
-        "source": "https://leadingage.org/serialpost/ehr-outages-december-2026/",
-        "score": 4
-      },
-      {
-        "area": "nexttoppers",
-        "story": "For regular CBSE schools, Class 10 and 12 practical exams open on 1 January 2027 and run to 13 February. Attendance is counted up to 1 January for the 75% rule, and theory exams for both classes start on 16 February 2027.",
-        "why": "The practicals start and the attendance cutoff both fall tomorrow, which matters to every CBSE board student, including Next Toppers' Class 10 'Abhay' batch. I found no official Next Toppers announcement this week, and an unconfirmed report that the Class 10 Science paper is moving from 22 Feb is going round. I confirmed this in only one page I opened (Career Launcher), and it matters in India only.",
-        "angle": "With practicals and the attendance cutoff landing on the same day, should students split their effort between practicals and theory revision, or treat the practicals as a formality? Parents, teachers and students all answer this differently.",
-        "date": "2026-12-09",
-        "source": "https://www.careerlauncher.com/blogs/cbse-ncert/cbse-board-exam-2027/",
-        "score": 3
+        "source": "https://futurism.com/artificial-intelligence/claude-anthropic-data-privacy-gathering-information-computers",
+        "score": 7
       }
     ]
   },

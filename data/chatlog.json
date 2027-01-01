@@ -2,16 +2,6 @@
 {
 "t": "31 Dec 13:46",
 "who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-98-344673.jpg] 📝 Draft #98 · Quietlaunch Abhay homework"
-},
-{
-"t": "31 Dec 13:46",
-"who": "bot",
-"text": "🎨 Bilkul naya design, sirf isi post ke liye. Text same hai. Approve dabao to aaj 3 PM ko jayega. Kuch na dabao to pehle wala approved version jayega.\n\nDraft #98 · Quietlaunch Abhay homework\n\nNobody claps for the groundsman when the pitch plays true all day.\nNext Toppers' Abhay 2027 launch stream for Class 10 passed 1.7 million views. Almost nobody knows who kept 'play' working.\n\nI'm not going to make up a hero story. What I can describe is the kind of work that sits behind almost every quiet launch and rarely gets mentioned:\n\n1️⃣ Someone watches each video and opens its notes before the class reminder goes out. It's like reading an exam paper once more before it goes to print.\n2️⃣ Someone load tests the app before the evening rush. In plain terms, you send thousands of practice visitors at it ahead of time and see where it slows down. It's a fire drill before the real crowd shows up.\n3️⃣ Someone keeps a second copy of the class PDFs somewhere else, so one broken link doesn't leave a student with nothing.\n4️⃣ Someone stays reachable during the evening live class, even if nothing happens.\n\nMy view is that after a quiet week, you should name that preparation out loud, in the same meeting where a breakage would normally eat the whole agenda. \"Thanks, team\" doesn't do it. \"Thanks for Tuesday's rush drill, the login page never slowed down\" does.\n\nThe usual pushback is that quiet work should be its own reward, and that praising routine tasks makes praise mean less. I don't buy it. P"
-},
-{
-"t": "31 Dec 13:46",
-"who": "bot",
 "text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-99-939118.jpg] 📝 Draft #99 · Appealgap Gemini encryption refusals"
 },
 {
@@ -598,5 +588,15 @@
 "t": "01 Jan 15:00",
 "who": "bot",
 "text": "🔍 Post analysis #98 Quietlaunch Abhay homework\n\n**Hinglish summary:** Hook solid hai aur \"naam leke thank karo\" wala point strong hai. Bas 1.7M ka source do aur hashtags thode broad karo.\n\n## Score\n- **Hook: 8/10.** The groundsman line is visual and sets up the twist well.\n- **Value: 7/10.** The specific-vs-generic thank-you example is genuinely usable.\n- **Originality: 6/10.** \"Thank invisible work\" is a familiar theme. The EdTech launch angle makes it feel fresh.\n- **Reach potential: 6/10.** It has a clear CTA, but the Next Toppers framing narrows it to an Indian EdTech audience.\n\n## What worked\n- The four-item list uses plain analogies (exam paper, fire drill) that non-engineers can follow.\n- You were honest: \"I'm not going to make up a hero story.\"\n- The ending asks one easy, specific question.\n\n## What to improve\n- **Cite the 1.7M figure.** Add a source, or write \"reportedly,\" to protect your credibility.\n- **Fix the format tag.** It's labelled \"prediction,\" but this is an opinion post. Make a real prediction (\"Teams that do X will see Y\") or retag it.\n- **Clarify \"before 1 December.\"** The launch timeline isn't explained, so readers get confused.\n- No metrics are available for this post or the others, so we can't compare performance yet.\n\n## Hashtags\n#NextToppers and #LoadTesting are niche. Keep #SiteReliabilityEngineering and #EdTech. Swap in **#EngineeringCulture, #Leadership, #SRE** for a global audience.\n\n## Next post idea\n**\"The 3-line 'quiet week' thank-you templa"
+},
+{
+"t": "01 Jan 16:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #100 Promises IT people break\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7544711557507653633/"
+},
+{
+"t": "01 Jan 16:00",
+"who": "bot",
+"text": "🔍 Post analysis #99 Appealgap Gemini encryption refusals\n\n**Hinglish summary:** Topic solid hai aur stance balanced hai, par hook repeat ho raha hai, \"one number\" format missing hai, aur New Year's Eve pe post karna reach ko hurt karega.\n\n## Score\n- **Hook: 5/10.** Lines 1 and 2 say the same thing, and the \"no appeal\" angle only lands in line 2.\n- **Value: 7/10.** The refusal-log advice (point 5) is practical and easy to act on.\n- **Originality: 7/10.** \"Who decides\" is a fresher angle than \"AI safety good or bad.\"\n- **Reach potential: 5/10.** Posting at 4 PM IST on 31 Dec puts it up against holiday scrolling and your own New Year post.\n\n## What worked\n- You take a clear but fair position: you agree with the rule and push back on the missing appeal.\n- You explain post-quantum cryptography in plain words, so non-specialists can follow.\n- The two-part CTA invites people who disagree, which drives comments.\n\n## What to improve\n- The format says \"one number, image stat,\" but there is no headline number. Lead with \"0 published refusal numbers\" or \"5 refusals = evidence.\"\n- Merge lines 1 and 2 into one sharper hook, such as: \"Google's new Gemini models now refuse some encryption work. There's no appeal.\"\n- Add a source link in the comments. The Carbon/Neon details are recent, and readers in security will check them.\n- Repost the key idea on a normal weekday.\n\n## Hashtags\n#GoogleDeepMind has low follower counts, and #GoogleGemini is narrow. A better set for global reach: **#CyberSec"
 }
 ]

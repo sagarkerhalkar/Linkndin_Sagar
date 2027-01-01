@@ -7856,7 +7856,10 @@
       "warned": "2026-12-31T16:00",
       "media": null,
       "posted_urn": "urn:li:share:7544349161618472960",
-      "posted_at": "2026-12-31T16:00+05:30"
+      "posted_at": "2026-12-31T16:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 100,
@@ -7909,7 +7912,7 @@
         1024
       ],
       "tg_buttons": 1024,
-      "tg_shown": "✅ Approved · Fri 01 Jan 16:00",
+      "tg_shown": "posted",
       "scheduled_time": "16:00",
       "posted_urn": "urn:li:ugcPost:7544711557507653633",
       "posted_at": "2027-01-01T16:00+05:30"

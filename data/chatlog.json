@@ -1,20 +1,5 @@
 [
 {
-"t": "31 Dec 10:17",
-"who": "bot",
-"text": "✅ Scheduled:\n#100 Promises IT people break → Fri 01 Jan 16:00"
-},
-{
-"t": "31 Dec 10:17",
-"who": "sagar",
-"text": "[tapped button] reject:101"
-},
-{
-"t": "31 Dec 10:17",
-"who": "bot",
-"text": "🗑️ Rejected: #101. Naya draft bana raha hoon..."
-},
-{
 "t": "31 Dec 10:21",
 "who": "bot",
 "text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-102-754036.gif] 📝 Draft #102 · Maskmyth secrets in logs · 🎬 Animated GIF"
@@ -598,5 +583,20 @@
 "t": "01 Jan 08:11",
 "who": "bot",
 "text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data hi nahi hai, aur numbers bahut chhote hain (0-12 reactions), isliye yeh sirf direction hai, proof nahi. Jo kaam kar raha hai: NextToppers ki real kahaniyaan (12, 6, 5 reactions) aur 'yeh galat hai' type contrarian hooks, jaise #61 jisse 7 comments mile. Generic news/stat posts aur shell scripting series lagbhag flat hain, isliye agle 2-3 hafte impressions track karke yeh patterns test karo.\n\nAb se zyada: Post 1-2 NextToppers stories a week from real moments: a teacher lesson, a traffic spike with a real number, or a team incident. These got the highest reactions (#7: 12, #53: 6, #64: 5). Open with the human scene, then give the tech lesson.; Use a contrarian first line that names a common belief and rejects it, like \"X is plumbing the vendor will sort out. That's wrong.\" or \"Patching before the freeze could leave you worse off.\" Those two posts (#61, #68) got 10 of your comments. End with a direct question that asks the reader to take a side.; Post at 9:00 IST on weekdays as the default slot. Your best 9:00 posts (#53, #59, #61, #64) beat the 13:00 series and 18:00 news slots. Test Tue to Thu at 9:00 against 18:00 for 3 weeks with similar topics.; Record impressions for every post, ideally 48h and 7 days after publishing. Without views you cannot tell if the 8-12 hashtag sets or long hooks are hurting reach. Then A/B test 3 specific hashtags against 8 with #Technology and #Innovation.\nKam: Stop posting several p"
+},
+{
+"t": "01 Jan 08:11",
+"who": "sagar",
+"text": "Ye wali nahi isme animation tha vo vali"
+},
+{
+"t": "01 Jan 08:11",
+"who": "bot",
+"text": "👍 Samajh raha hoon..."
+},
+{
+"t": "01 Jan 08:11",
+"who": "bot",
+"text": "Samajh nahi aaya aap kaunsi post ki baat kar rahe ho. Aaj ki approved posts hain: #100 (IT promises), #103 (GitHub Actions kitchen film), #105 (AI on-call rollback), #106 (Citrix vendor breach). Animation wali post ka number bata do aur kya karna hai, jaise 'image change karo 103' ya 'approve 103'."
 }
 ]

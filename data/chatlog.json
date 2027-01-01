@@ -1,20 +1,5 @@
 [
 {
-"t": "31 Dec 11:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-98-344673.jpg] 📝 Draft #98 · Quietlaunch Abhay homework"
-},
-{
-"t": "31 Dec 11:00",
-"who": "bot",
-"text": "⏭️ Ye post 11:00 baje nahi gaya, kyunki approve nahi hua tha: 1.7 million views, and nobody noticed anything\n✅ Approve = agle khaali time pe jayega. 🚀 Post now = abhi jayega.\n\nDraft #98 · Quietlaunch Abhay homework\n\nNobody claps for the groundsman when the pitch plays true all day.\nNext Toppers' Abhay 2027 launch stream for Class 10 passed 1.7 million views. Almost nobody knows who kept 'play' working.\n\nI'm not going to make up a hero story. What I can describe is the kind of work that sits behind almost every quiet launch and rarely gets mentioned:\n\n1️⃣ Someone watches each video and opens its notes before the class reminder goes out. It's like reading an exam paper once more before it goes to print.\n2️⃣ Someone load tests the app before the evening rush. In plain terms, you send thousands of practice visitors at it ahead of time and see where it slows down. It's a fire drill before the real crowd shows up.\n3️⃣ Someone keeps a second copy of the class PDFs somewhere else, so one broken link doesn't leave a student with nothing.\n4️⃣ Someone stays reachable during the evening live class, even if nothing happens.\n\nMy view is that after a quiet week, you should name that preparation out loud, in the same meeting where a breakage would normally eat the whole agenda. \"Thanks, team\" doesn't do it. \"Thanks for Tuesday's rush drill, the login page never slowed down\" does.\n\nThe usual pushback is that quiet work should be its own reward, and that praising routine tasks makes praise mea"
-},
-{
-"t": "31 Dec 11:01",
-"who": "sagar",
-"text": "[tapped button] approve:98"
-},
-{
 "t": "31 Dec 11:01",
 "who": "bot",
 "text": "✅ Scheduled:\n#98 Quietlaunch Abhay homework → Thu 31 Dec 15:00"
@@ -598,5 +583,20 @@
 "t": "01 Jan 11:00",
 "who": "bot",
 "text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data nahi hai, aur reactions/comments bahut kam hain (zyadatar 1-3), isliye koi bhi pattern abhi sirf hint hai, proof nahi. Sabse zyada reactions NextToppers wali real team/teacher stories ko mile (12, 6, 5). Sabse zyada comments tab aaye jab aapne koi common belief ko seedha galat bola, jaise #61 'Agent access is plumbing... That's wrong' par 7 comments.\n\nAb se zyada: Post NextToppers/edtech stories from your own work with a real person or moment and a concrete number. #7 (teachers, 12 reactions), #53 (6) and #64 ('2.1M views in 21 days', 5) are your best three. Test one of these every week.; For comments, open with a contrarian line and then say 'That's wrong' or pick a side (#61: 7 comments; #4 'Who did this?': 3). End with one specific question readers can answer from their own setup. Avoid a generic 'thoughts?'.; Try first-hand 'I tried both' comparisons from your own infrastructure (#27 mesh vs wired: 3 comments; #17 Helm vs Kustomize: 4 reactions). Keep them around 200-260 words.; Track impressions for every post from now on. Then run a clean test: 3 weeks of posts at 9:00 vs 18:00 IST, one post per day, everything else the same.\nKam: Stop publishing several posts within minutes of each other. On 12 Dec, 7 posts went out between 18:07 and 18:08, and they compete with each other and may look spammy. Keep at least 24 hours between posts.; Cut back the long Linux/DevOps 'Day X/10' series as main posts. 11 series "
+},
+{
+"t": "01 Jan 13:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #103 GitHub Actions kitchen film\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7544666260240924672/"
+},
+{
+"t": "01 Jan 13:00",
+"who": "bot",
+"text": "📊 #83 \"Mutedchat build alerts\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 83 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "01 Jan 13:00",
+"who": "bot",
+"text": "🔍 Post analysis #86 Buildonce interview answer\n\n*Hinglish summary: Concept solid hai aur analogy mazedaar, par New Year's Eve pe post kiya, toh reach thodi kam reh sakti hai.*\n\n## Score\n- **Hook: 7/10.** \"Ship the exact thing you tested\" is crisp. The interview angle in line 2 adds a reason to click \"see more.\"\n- **Value: 8/10.** The four steps are clear, the rebuild risk is explained well, and the version-match check is something readers can act on.\n- **Originality: 6/10.** \"Build once, promote everywhere\" is a well-known idea. The sweet shop analogy gives it a fresh, local feel.\n- **Reach potential: 5/10.** Posting at 1 PM IST on Dec 31 means it competes with year-end and New Year content, and many people are offline.\n\n## What worked\n- It turns a dry idea into a career hook, because readers want the \"answer that gets the job.\"\n- Jargon is defined in plain words (commit, artifact, staging), which suits the \"from Zero\" series.\n- The closing question points readers to their own setup, which invites real comments.\n\n## What to improve\n- Move the interview question into line 1. It is the stronger hook.\n- \"I'd say it isn't finished yet\" is soft. Say it directly: \"it's not done.\"\n- No metrics are available for this post or the others, so no comparison is possible. Track impressions and comments by hand for Days 1–5.\n\n## Hashtags\n#DevOps and #CICD are right. #SoftwareEngineering is too broad. Swap it for **#TechInterviews** or **#DevOpsEngineer** to match the career angle. Keep 3–4 "
 }
 ]

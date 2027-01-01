@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569746,
+  "telegram_offset": 83569747,
   "next_id": 109,
   "topic_index": 41,
   "drafts": [
@@ -8578,9 +8578,9 @@
     {
       "id": 108,
       "renews": 91,
-      "status": "pending",
+      "status": "posted",
       "created": "2027-01-01T13:10+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2027-01-01",
       "feedback": [],
       "reserved_slot": [
         "2027-01-01",
@@ -8628,7 +8628,10 @@
         1188
       ],
       "tg_buttons": 1188,
-      "tg_shown": "pending"
+      "tg_shown": "pending",
+      "scheduled_time": "16:01",
+      "posted_urn": "urn:li:share:7544711852367425536",
+      "posted_at": "2027-01-01T16:01+05:30"
     }
   ],
   "last_reminder_date": null,

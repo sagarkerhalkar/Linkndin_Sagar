@@ -2,16 +2,6 @@
 {
 "t": "31 Dec 13:46",
 "who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-99-939118.jpg] 📝 Draft #99 · Appealgap Gemini encryption refusals"
-},
-{
-"t": "31 Dec 13:46",
-"who": "bot",
-"text": "🎨 Bilkul naya design, sirf isi post ke liye. Text same hai. Approve dabao to aaj 4 PM ko jayega. Kuch na dabao to pehle wala approved version jayega.\n\nDraft #99 · Appealgap Gemini encryption refusals\n\nOn 27 December, Google began rolling out safeguards that make its new Gemini models refuse some encryption requests.\nThe newest models already refuse some encryption requests, with no stated way to appeal.\n\nThe models are Gemini Carbon and Neon. Google DeepMind says they will no longer help break the encryption the whole internet relies on, the kind that protects your banking app. Security reviews, textbook study of how codes get broken, and the move to post-quantum cryptography (new locks built to survive future quantum computers) are all still allowed. Google concedes the guard \"can occasionally result in unnecessary refusals\" but publishes no refusal numbers.\n\nA few thoughts after reading it:\n\n1️⃣ Blocking attacks on encryption everyone shares is fair. I'd make the same call.\n2️⃣ A refusal tells you how the model read your words. It can't tell whether your work is honest, because a student revising for a security exam and an attacker can type the same sentence.\n3️⃣ What bothers me is who decides. One company now draws the line for every team using its model, in every country.\n4️⃣ With no published numbers and no appeal, you're left guessing where that line actually sits.\n5️⃣ If I led a security team, I'd log every refusal with the date, the request, and the honest job it was "
-},
-{
-"t": "31 Dec 13:46",
-"who": "bot",
 "text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-91-938587.jpg] 📝 Draft #91 · Global New Year 2027"
 },
 {
@@ -598,5 +588,15 @@
 "t": "01 Jan 16:00",
 "who": "bot",
 "text": "🔍 Post analysis #99 Appealgap Gemini encryption refusals\n\n**Hinglish summary:** Topic solid hai aur stance balanced hai, par hook repeat ho raha hai, \"one number\" format missing hai, aur New Year's Eve pe post karna reach ko hurt karega.\n\n## Score\n- **Hook: 5/10.** Lines 1 and 2 say the same thing, and the \"no appeal\" angle only lands in line 2.\n- **Value: 7/10.** The refusal-log advice (point 5) is practical and easy to act on.\n- **Originality: 7/10.** \"Who decides\" is a fresher angle than \"AI safety good or bad.\"\n- **Reach potential: 5/10.** Posting at 4 PM IST on 31 Dec puts it up against holiday scrolling and your own New Year post.\n\n## What worked\n- You take a clear but fair position: you agree with the rule and push back on the missing appeal.\n- You explain post-quantum cryptography in plain words, so non-specialists can follow.\n- The two-part CTA invites people who disagree, which drives comments.\n\n## What to improve\n- The format says \"one number, image stat,\" but there is no headline number. Lead with \"0 published refusal numbers\" or \"5 refusals = evidence.\"\n- Merge lines 1 and 2 into one sharper hook, such as: \"Google's new Gemini models now refuse some encryption work. There's no appeal.\"\n- Add a source link in the comments. The Carbon/Neon details are recent, and readers in security will check them.\n- Repost the key idea on a normal weekday.\n\n## Hashtags\n#GoogleDeepMind has low follower counts, and #GoogleGemini is narrow. A better set for global reach: **#CyberSec"
+},
+{
+"t": "01 Jan 16:01",
+"who": "sagar",
+"text": "[tapped button] post_now:108"
+},
+{
+"t": "01 Jan 16:01",
+"who": "bot",
+"text": "🚀 #108 abhi LinkedIn pe daal raha hoon..."
 }
 ]

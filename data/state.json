@@ -8893,10 +8893,10 @@
       "image": "data/images/post-109-15185.jpg",
       "media": "data/images/post-109-15185.mp4",
       "tg_cards": [
-        1196,
-        1197
+        1203,
+        1204
       ],
-      "tg_buttons": 1197,
+      "tg_buttons": 1204,
       "tg_shown": "pending"
     }
   ],
@@ -9257,7 +9257,7 @@
     "21": 0
   },
   "reminders": {
-    "2026-12-31": [
+    "2027-01-01": [
       19
     ]
   },

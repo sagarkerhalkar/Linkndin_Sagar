@@ -6931,15 +6931,26 @@
       ],
       "viral_tip": "1 Jan ko 9-10 AM IST ke beech post karo (holiday hai, isliye reach thodi kam ho sakti hai). Pehle comment mein apna jawab likho: \"I'm protecting 9-10 AM for reading.\" Is se doosre log bhi apna ek-line jawab likhenge.",
       "scene": "Sagar sitting at a quiet wooden desk by a window in soft early-morning light, smart-casual sweater, laptop closed beside a printed page he is reading, phone face down, calm half-smile",
-      "text": "Happy New Year to the people who keep the world online.\nSomewhere right now, one of you is on call so that everyone else can celebrate. Thank you.\n\nFour shifts in IT I'd watch in 2027, wherever you work:\n\n🪪 AI agents get ID cards. Companies will need to know which agent did what, and who allowed it. Gartner lists agent identity among its top trends for the year.\n🌍 \"Can we leave?\" becomes a normal question. More countries and companies want a real way out of any single provider.\n💾 Hardware stays hard to get. Micron said in October that about 75% of the memory it can make in 2027 was already sold.\n🛡️ Security fixes itself faster. Tools that find a weak spot and close it without waiting for a person are moving into daily use.\n\nMy view: the tools will get smarter with or without us. What 2027 needs from people is judgment: what to hand over, what to check twice, and when to say no.\n\nFrom Mumbai to Lagos, São Paulo, Berlin and Manila: I wish you quiet nights on call and a year you're proud of.\n\nOne word: what should IT get right in 2027?\n\n#HappyNewYear #NewYear2027 #TechTrends #ITCommunity #NextToppers",
+      "text": "Happy New Year 2027 to everyone who keeps the world online.\nSomewhere right now, one of you is on call so that everyone else can celebrate. Thank you.\n\nFour shifts in IT I'd watch in 2027, wherever you work:\n\n🪪 AI agents get ID cards. Companies will need to know which agent did what, and who allowed it. Gartner lists agent identity among its top trends for the year.\n🌍 \"Can we leave?\" becomes a normal question. More countries and companies want a real way out of any single provider.\n💾 Hardware stays hard to get. Micron said in October that about 75% of the memory it can make in 2027 was already sold.\n🛡️ Security fixes itself faster. Tools that find a weak spot and close it without waiting for a person are moving into daily use.\n\nMy view: the tools will get smarter with or without us. What 2027 needs from people is judgment: what to hand over, what to check twice, and when to say no.\n\nFrom Mumbai to Lagos, São Paulo, Berlin and Manila: I wish you quiet nights on call and a year you're proud of.\n\nIn one word: what should IT get right this year?\n\n#HappyNewYear #NewYear2027 #TechTrends #ITCommunity #NextToppers",
       "sources": [
         "https://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027",
         "https://www.itpro.com/hardware/components/the-great-memory-crunch-how-enterprises-can-navigate-the-dram-shortage-in-2027"
       ],
       "visual": {
-        "type": "bespoke",
-        "file": "assets/bespoke/91.html",
-        "family": "bespoke-91"
+        "type": "new_year",
+        "year": 2027,
+        "greetings": [
+          "Happy New Year",
+          "Feliz Año Nuevo",
+          "नया साल मुबारक",
+          "Bonne année",
+          "Frohes neues Jahr",
+          "Feliz Ano Novo",
+          "Selamat Tahun Baru",
+          "Buon anno"
+        ],
+        "title": "To everyone who keeps the world online",
+        "subtitle": "One word: what should IT get right in 2027?"
       },
       "format": "changed my mind",
       "image_style": "leader",
@@ -6954,7 +6965,7 @@
       "special": "2027-01-01:09:00",
       "photo": "assets/photos/photo-002.jpg",
       "theme": "dark",
-      "image": "data/images/post-91-938587.jpg",
+      "image": "data/images/post-108-150727.jpg",
       "old_texts": [
         "Answering every message within minutes can make you worse at your job.\nIn 2027 I'm dropping the habit I was most quietly proud of.\n\nA year ago I thought a fast reply proved I was a good IT manager. If a message sat unanswered for five minutes, I felt I was letting someone down.\n\nWhat changed my mind was a line I wrote last year: the agent saves the typing, but I'm still the one doing the reading. Most of my job now is reading something carefully before I say yes to it, whether that's a change someone wrote, the log from a bad night, or a plan an AI tool put together. Speed still matters, but it isn't the same thing as care, and I can't read like that while chat lights up every few minutes. Each ping pulls me out, the next paragraph gets half my attention, and that's exactly how a wrong line gets approved.\n\nWhere I've landed:\n✅ 9 to 10 AM, chat and mail closed, and I only read.\n✅ The tradeoff is real. A question sent at 9:15 waits until 10.\n✅ I'm telling my team this week, along with one rule: if it's urgent, phone me.\n\nIf you think instant replies are the job, tell me why in one line. And if you're blocking off an hour of your own in 2027, I'd like to know what it's for.\n\n#NewYear2027 #WorkCulture #ITManagement",
         "Happy New Year! Before you add new goals, try dropping one old habit.\nThe list of things to start is always long. The list of things to stop is usually empty.\n\nSo here is one small idea for the first working day of 2027:\n\n👋 Leave behind: saying \"done\" before checking that it really is.\n🌱 Carry forward: saying \"I don't know yet, I'll find out.\"\n\nThe first one saves a minute and can cost someone else an hour. The second one feels uncomfortable for five seconds, and people trust you more for it. It works the same for a fresher, a teacher, an engineer and the person who runs the company.\n\nTo everyone who worked last night so that the rest of us could celebrate: thank you.\n\nI wish you and your family a healthy, calm and curious 2027.\n\nWhat is the ONE habit you're leaving behind in 2026? Two or three words are enough.\n\n#HappyNewYear #NewYear2027 #WorkCulture"
@@ -6967,8 +6978,12 @@
       ],
       "tg_buttons": 1053,
       "tg_shown": "posted",
-      "posted_urn": "urn:li:share:7544593417855635456",
-      "posted_at": "2027-01-01T08:10+05:30"
+      "posted_urn": "urn:li:share:7544711852367425536",
+      "posted_at": "2027-01-01T08:10+05:30",
+      "old_urns": [
+        "urn:li:share:7544593417855635456"
+      ],
+      "media": "data/images/post-108-150727.gif"
     },
     {
       "id": 92,
@@ -8578,7 +8593,7 @@
     {
       "id": 108,
       "renews": 91,
-      "status": "posted",
+      "status": "renewed",
       "created": "2027-01-01T13:10+05:30",
       "scheduled_date": "2027-01-01",
       "feedback": [],
@@ -8621,14 +8636,6 @@
       "photo": "assets/photos/photo-036.jpg",
       "photo_seed": 150727,
       "theme": "light",
-      "image": "data/images/post-108-150727.jpg",
-      "media": "data/images/post-108-150727.gif",
-      "tg_cards": [
-        1187,
-        1188
-      ],
-      "tg_buttons": 1188,
-      "tg_shown": "pending",
       "scheduled_time": "16:01",
       "posted_urn": "urn:li:share:7544711852367425536",
       "posted_at": "2027-01-01T16:01+05:30"
@@ -8672,6 +8679,10 @@
       "rejected": 0
     },
     "assets/photos/photo-051.jpg": {
+      "approved": 1,
+      "rejected": 0
+    },
+    "assets/photos/photo-036.jpg": {
       "approved": 1,
       "rejected": 0
     }
@@ -9011,34 +9022,36 @@
   },
   "visual_index_post": 35,
   "strategy": {
-    "summary": "Sabse badi problem: kisi bhi post ke views (impressions) recorded nahi hain, isliye reach ke baare mein koi pakka conclusion nahi nikal sakta. Reactions aur comments sab posts par kam hain (zyadatar 1-4). Jo kaam kiya woh hai personal NexToppers kahaniyan (teachers wali post pe 12 reactions) aur strong contrarian opinions (agent access wali post pe 7 comments). Linux series aur generic news recap posts lagatar 1-2 reactions par atke hue hain.",
+    "summary": "Views ka data ek bhi post me nahi hai, isliye impressions par koi pakka conclusion nahi nikal sakte. Pehle har post ke impressions note karo. Reactions aur comments ke hisaab se NextToppers wali human/teacher stories sabse aage hain (12, 6, 5 reactions). Comments sirf un posts par aaye jinka hook seedha kisi common belief ko galat bolta hai, jaise 'That's wrong' (7 comments), 'Who did this?' aur 'worse off' (3-3). News, stat recap aur Linux series ke posts par zyada tar 1-2 reactions hi aaye.",
     "do_more": [
-      "Start logging impressions for every post, 24h and 7 days after publishing. Without views you can't optimise for reach, which is your #1 goal. Re-run this analysis once ~20 posts have view counts.",
-      "Write personal NexToppers/people stories that a non-DevOps reader can follow. #7 (lessons from watching teachers) got 12 reactions, 3x the average. #53 (reviewer vs agent) got 6 and #64 (2.1M views in 21 days) got 5. Aim for 2 posts a week like this.",
-      "Open with a blunt claim that readers can push back on, then end with a specific question. These drew nearly all your comments: #61 (\"That's wrong\", 7 comments), #4 (\"Who did this?\", 3 comments), #68 (\"Patching before the freeze could leave you worse off\", 3 comments) and #27 (mesh vs wired, 3 comments).",
-      "Test posting at 09:00 IST on weekdays against 18:00 IST, keeping topic quality similar. The 09:00 slot produced #53 (6 reactions), #64 (5) and #61 (7 comments). The 18:00 slot mostly got 1-2 reactions. This is a small sample, so run it 4 weeks to confirm."
+      "Har post ke 48 ghante baad impressions record karo. Views ke bina sabse important metric ka pata hi nahi chalta, aur agle 10 posts ka comparison isi par hoga.",
+      "Har hafte 1-2 NextToppers/EdTech posts likho jisme ek real insaan ho (teacher, editor, parent) aur usse nikla ek product ya infra lesson. Ye format sabse zyada reactions laaya hai (#7: 12, #53: 6, #64: 5).",
+      "Comments ke liye hook me ek popular belief ko seedha challenge karo, jaise #61 'That's wrong', #4 'Who did this?', #68 'could leave you worse off'. Phir end me ek specific sawal poocho jiska jawab log apne experience se de sakein.",
+      "Test karo: ek din me sirf ek post, 9:00 AM IST par. 9 AM wale posts (#53, #64, #59) ne 18:00 wale posts (zyada tar 1-2 reactions) se behtar kiya. Sample chhota hai, isliye 2 hafte tak dekho."
     ],
     "do_less": [
-      "Stop publishing batches of posts minutes apart. On 12 Dec, 8 posts went out between 18:07 and 21:31, and they competed with each other for reach. Keep it to 1 post per day, with a maximum of 2 at least 8 hours apart.",
-      "Cut generic hashtags (#Technology #Innovation #Leadership #AI #DigitalTransformation) and cap each post at 3-5 niche tags. Also fix the bug adding broken tags like #!/usr/bin/env and #!/bin/bash, which showed up in Days 3, 5 and 10.",
-      "Cut back the daily Linux series. Days 1-10 averaged about 1.5 reactions, and the new 'DevOps Day 1/33' series repeats the pattern. Fold it into a weekly carousel or newsletter, and give each post a problem-first hook instead of 'Day X/10'.",
-      "Avoid pure news recaps with no stance, like the K8s 1.38 changelog, the B200 cluster launch, or the Azure latency number. They got 1-2 reactions and almost no comments. Only cover news if you add 'here's what I'm changing at NexToppers because of it'."
+      "Ek saath kai posts mat daalo. 12 Dec ko 18:07-18:08 ke beech 6 posts gaye, jo ek dusre ki reach kha jaate hain. Kam se kam 20-24 ghante ka gap rakho.",
+      "Sirf news ya stat recap wale posts kam karo (Kubernetes 1.38, Azure latency, Sygnia, E2E B200). In par 1-2 reactions aur 0 comments aaye. News tabhi daalo jab usme 'humne apne setup me kya kiya' wala angle ho.",
+      "Generic hashtags (#Technology #Innovation #Leadership #AI) har post me mat lagao, aur '#!/bin/bash' ya '#!/usr/bin/env' jaise toote hashtags bilkul hatao. 3-5 focused hashtags kaafi hain.",
+      "Linux Shell Scripting series ko mainly reach ka zariya mat maano. 10 me se lagbhag sab par 1-2 reactions aaye. Ise carousel ya saptahik recap me badlo aur hook me 'Day X/10' ki jagah ek concrete problem likho."
     ],
     "best_topics": [
       "nexttoppers",
       "it_leadership_ai",
       "onprem_infra",
-      "networking"
+      "networking",
+      "devops_tools"
     ],
     "best_formats": [
       "changed my mind",
       "new thing + how I'd use it",
+      "prediction",
       "this vs that"
     ]
   },
   "strategy_sig": [
     44,
-    1441
+    1445
   ],
   "trends": {
     "date": "2027-01-01",

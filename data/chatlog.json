@@ -2,21 +2,6 @@
 {
 "t": "31 Dec 13:46",
 "who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-91-938587.jpg] 📝 Draft #91 · Global New Year 2027"
-},
-{
-"t": "31 Dec 13:46",
-"who": "bot",
-"text": "🎨 Bilkul naya design, sirf isi post ke liye. Text same hai. Approve dabao to 1 January 9 AM ko jayega. Kuch na dabao to pehle wala approved version jayega.\n\nDraft #91 · Global New Year 2027\n\nHappy New Year to the people who keep the world online.\nSomewhere right now, one of you is on call so that everyone else can celebrate. Thank you.\n\nFour shifts in IT I'd watch in 2027, wherever you work:\n\n🪪 AI agents get ID cards. Companies will need to know which agent did what, and who allowed it. Gartner lists agent identity among its top trends for the year.\n🌍 \"Can we leave?\" becomes a normal question. More countries and companies want a real way out of any single provider.\n💾 Hardware stays hard to get. Micron said in October that about 75% of the memory it can make in 2027 was already sold.\n🛡️ Security fixes itself faster. Tools that find a weak spot and close it without waiting for a person are moving into daily use.\n\nMy view: the tools will get smarter with or without us. What 2027 needs from people is judgment: what to hand over, what to check twice, and when to say no.\n\nFrom Mumbai to Lagos, São Paulo, Berlin and Manila: I wish you quiet nights on call and a year you're proud of.\n\nOne word: what should IT get right in 2027?\n\n#HappyNewYear #NewYear2027 #TechTrends #ITCommunity\n\nSources:\nhttps://www.gartner.com/en/newsroom/press-releases/2026-10-20-gartner-identifies-the-top-strategic-technology-trends-for-2027\nhttps://www.itpro.com/hardware/components/the-great-memory-crunch-how-e"
-},
-{
-"t": "31 Dec 13:46",
-"who": "bot",
-"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-103-284567.gif] 📝 Draft #103 · Keygate New Year pipeline · 🎬 Animated GIF"
-},
-{
-"t": "31 Dec 13:46",
-"who": "bot",
 "text": "🎨 Bilkul naya design, sirf isi post ke liye. Text same hai. Approve dabao to 1 January 1 PM ko jayega. Kuch na dabao to pehle wala approved version jayega.\n\nDraft #103 · Keygate New Year pipeline\n\nHappy New Year 2027! 🎉\nA green tick only means the job finished.\nIn November a secret stealer ran in at least 1,800 software projects. At one, the job still ended with a green tick.\n\nThat's why I think the rule for the new year should be no keys without a human yes.\n\nAikido Security reported that from 10 November, attackers used 4,837 compromised GitHub accounts to probe repositories and slip extra code into pipelines. (A pipeline is the robot that builds, tests and ships code after every change.) According to Semgrep, the job at Nextcloud even finished with a green tick. A developer undid the change 27 minutes later, but by then the stolen data was already gone.\n\nThe robot did nothing wrong. It ran the code it was handed, and that code could read every key in the job.\n\nWhat I'd do in the first week: move every real key into a protected \"environment\" that needs a named person's approval, then add one line to the deploy job:\nenvironment: production\n\nAfter that, each run stops at a \"Review deployments\" button and the job gets no keys until someone clicks it. Tick \"Prevent self-review\" as well, so a single stolen account can't approve its own run.\n\nHow many of your pipelines can reach a key today without a human yes? Put your number in the comments.\n\n📘 DevOps from Zero · Day 6/33\n\n#Cyb"
 },
 {
@@ -598,5 +583,20 @@
 "t": "01 Jan 16:01",
 "who": "bot",
 "text": "🚀 #108 abhi LinkedIn pe daal raha hoon..."
+},
+{
+"t": "01 Jan 16:01",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #108 Global New Year 2027\nhttps://www.linkedin.com/feed/update/urn:li:share:7544711852367425536/"
+},
+{
+"t": "01 Jan 16:01",
+"who": "bot",
+"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data ek bhi post me nahi hai, isliye impressions par koi pakka conclusion nahi nikal sakte. Pehle har post ke impressions note karo. Reactions aur comments ke hisaab se NextToppers wali human/teacher stories sabse aage hain (12, 6, 5 reactions). Comments sirf un posts par aaye jinka hook seedha kisi common belief ko galat bolta hai, jaise 'That's wrong' (7 comments), 'Who did this?' aur 'worse off' (3-3). News, stat recap aur Linux series ke posts par zyada tar 1-2 reactions hi aaye.\n\nAb se zyada: Har post ke 48 ghante baad impressions record karo. Views ke bina sabse important metric ka pata hi nahi chalta, aur agle 10 posts ka comparison isi par hoga.; Har hafte 1-2 NextToppers/EdTech posts likho jisme ek real insaan ho (teacher, editor, parent) aur usse nikla ek product ya infra lesson. Ye format sabse zyada reactions laaya hai (#7: 12, #53: 6, #64: 5).; Comments ke liye hook me ek popular belief ko seedha challenge karo, jaise #61 'That's wrong', #4 'Who did this?', #68 'could leave you worse off'. Phir end me ek specific sawal poocho jiska jawab log apne experience se de sakein.; Test karo: ek din me sirf ek post, 9:00 AM IST par. 9 AM wale posts (#53, #64, #59) ne 18:00 wale posts (zyada tar 1-2 reactions) se behtar kiya. Sample chhota hai, isliye 2 hafte tak dekho.\nKam: Ek saath kai posts mat daalo. 12 Dec ko 18:07-18:08 ke beech 6 posts gaye, jo ek dusre ki reach kha jaate hain. Kam se kam 20-24 ghante ka gap"
+},
+{
+"t": "01 Jan 16:01",
+"who": "bot",
+"text": "🗑️ #91 Global New Year 2027: naya post lag gaya, purana delete kar diya."
 }
 ]

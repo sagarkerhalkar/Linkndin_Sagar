@@ -1,15 +1,5 @@
 [
 {
-"t": "31 Dec 13:46",
-"who": "bot",
-"text": "🎨 Bilkul naya design, sirf isi post ke liye. Text same hai. Approve dabao to 1 January 1 PM ko jayega. Kuch na dabao to pehle wala approved version jayega.\n\nDraft #103 · Keygate New Year pipeline\n\nHappy New Year 2027! 🎉\nA green tick only means the job finished.\nIn November a secret stealer ran in at least 1,800 software projects. At one, the job still ended with a green tick.\n\nThat's why I think the rule for the new year should be no keys without a human yes.\n\nAikido Security reported that from 10 November, attackers used 4,837 compromised GitHub accounts to probe repositories and slip extra code into pipelines. (A pipeline is the robot that builds, tests and ships code after every change.) According to Semgrep, the job at Nextcloud even finished with a green tick. A developer undid the change 27 minutes later, but by then the stolen data was already gone.\n\nThe robot did nothing wrong. It ran the code it was handed, and that code could read every key in the job.\n\nWhat I'd do in the first week: move every real key into a protected \"environment\" that needs a named person's approval, then add one line to the deploy job:\nenvironment: production\n\nAfter that, each run stops at a \"Review deployments\" button and the job gets no keys until someone clicks it. Tick \"Prevent self-review\" as well, so a single stolen account can't approve its own run.\n\nHow many of your pipelines can reach a key today without a human yes? Put your number in the comments.\n\n📘 DevOps from Zero · Day 6/33\n\n#Cyb"
-},
-{
-"t": "31 Dec 13:46",
-"who": "bot",
-"text": "✅ Photo saved (25 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
 "t": "31 Dec 13:47",
 "who": "sagar",
 "text": "[tapped button] approve:98"
@@ -598,5 +588,15 @@
 "t": "01 Jan 16:01",
 "who": "bot",
 "text": "🗑️ #91 Global New Year 2027: naya post lag gaya, purana delete kar diya."
+},
+{
+"t": "01 Jan 17:00",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-109-15185.mp4] 📝 Draft #109 · Linux command sheet · 🎬 Video"
+},
+{
+"t": "01 Jan 17:00",
+"who": "bot",
+"text": "🗓️ Cheat Sheet · approve karo to Sat 02 Jan 09:00 ko jayega.\n\nDraft #109 · Linux command sheet\n\nThe website is down at 3 AM. Which Linux command do you type first?\n\nIn this drill, 8 commands bring it back. You see what each one does: the disk that is full, the one folder that ate it, the error in the log, and the sun that comes up when the site answers 200.\n\nLook first, restart last. A restart may bring the site back for an hour, but the full disk is still there.\n\n📌 The last picture is a sheet with 30 commands for a normal day in DevOps: files, logs, disks, programs, network. Pause there and save it.\n\nTake one group a day and type every command yourself, on a test machine. The red one can't be undone, so go slowly there.\n\nWhich command do you use most?\n\n#Linux #DevOps #SysAdmin #NextToppers\n\nSources:\nhttps://man7.org/linux/man-pages/\nhttps://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html\nhttps://blog.apnic.net/2024/05/03/how-ssh-got-to-be-on-port-22/\n\n🚀 Viral tip: Pehle comment me apna sabse zyada use hone wala command likho, jaise: tail -f"
 }
 ]

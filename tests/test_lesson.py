@@ -60,6 +60,8 @@ class Lesson(unittest.TestCase):
         with mock.patch.object(writer, "write_series_post", side_effect=RuntimeError("must not write")):
             d = main.write_episode(cfg, {"drafts": []}, pos)
             self.assertIn("Day 7/33", d["text"])
-            with self.assertRaises(RuntimeError):  # rejected: a different one is written
-                main.write_episode(cfg, {"drafts": [{"id": 1, "status": "rejected", "text": d["text"], "series": {"pos": pos, "ep": 7}}]}, pos)
+            old = {"id": 1, "status": "rejected", "text": "an older draft", "series": {"pos": pos, "ep": 7}}
+            self.assertEqual(main.write_episode(cfg, {"drafts": [old]}, pos)["text"], d["text"])  # rejected before this one was made
+            with self.assertRaises(RuntimeError):  # this one rejected: a different one is written
+                main.write_episode(cfg, {"drafts": [old, {**old, "id": 2, "text": d["text"], "series_style": "ready"}]}, pos)
         self.assertTrue((ROOT / d["visual"]["film"]).exists())

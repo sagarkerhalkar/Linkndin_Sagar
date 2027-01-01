@@ -40,6 +40,7 @@ jobs:
         run: npm install -g @anthropic-ai/claude-code
       - name: Run agent
         env:
+          PYTHONUNBUFFERED: "1"   # the log keeps every line, also when a run is stopped
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           HF_TOKEN: ${{ secrets.HF_TOKEN }}

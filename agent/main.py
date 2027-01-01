@@ -625,7 +625,8 @@ def write_episode(cfg, state, pos, change_request=None, current_text=None, day=N
     name, ep, total, topic, prev, nxt = series_episodes(cfg)[pos]
     avoid = episode_versions(state, pos) + ([current_text] if current_text else [])
     ready = ROOT / "assets" / "series" / f"{re.sub(r'[^a-z0-9]+', '-', name.lower())}-{ep:02d}.json"
-    if ready.exists() and not avoid:  # finished and checked by hand; after a Reject he gets a different one
+    shown = any(d.get("series") and spos(d) == pos and d.get("series_style") == "ready" for d in state["drafts"])
+    if ready.exists() and not shown and not change_request and not current_text:  # finished and checked by hand: comes once, whatever he rejected before it was made
         return {**json.loads(ready.read_text(encoding="utf-8")), "series_style": "ready"}
     n = len(writer.SERIES_STYLES)
     styles = state.setdefault("series_style", {})

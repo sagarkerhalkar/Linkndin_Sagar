@@ -1,15 +1,5 @@
 [
 {
-"t": "31 Dec 13:58",
-"who": "bot",
-"text": "✅ Photo saved (30 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
-"t": "31 Dec 13:59",
-"who": "bot",
-"text": "✅ Photo saved (31 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
 "t": "31 Dec 13:59",
 "who": "bot",
 "text": "✅ Photo saved (32 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
@@ -598,5 +588,15 @@
 "t": "02 Jan 08:00",
 "who": "bot",
 "text": "⏰ Aaj Sat 02 Jan: 2 post, 1 approved, 1 approval pending\n09:00 baje jana hai aur abhi approve nahi hua: 30 Linux commands\nApprove nahi kiya to ye post nahi jayega.\n\nDraft #109 · Linux command sheet\n\nThe website is down at 3 AM. Which Linux command do you type first?\n\nIn this drill, 8 commands bring it back. You see what each one does: the disk that is full, the one folder that ate it, the error in the log, and the sun that comes up when the site answers 200.\n\nLook first, restart last. A restart may bring the site back for an hour, but the full disk is still there.\n\n📌 The last picture is a sheet with 30 commands for a normal day in DevOps: files, logs, disks, programs, network. Pause there and save it.\n\nTake one group a day and type every command yourself, on a test machine. The red one can't be undone, so go slowly there.\n\nWhich command do you use most?\n\n#Linux #DevOps #SysAdmin #NextToppers\n\nSources:\nhttps://man7.org/linux/man-pages/\nhttps://refspecs.linuxfoundation.org/FHS_3.0/fhs/index.html\nhttps://blog.apnic.net/2024/05/03/how-ssh-got-to-be-on-port-22/\n\n🚀 Viral tip: Pehle comment me apna sabse zyada use hone wala command likho, jaise: tail -f"
+},
+{
+"t": "02 Jan 08:01",
+"who": "sagar",
+"text": "[tapped button] approve:109"
+},
+{
+"t": "02 Jan 08:01",
+"who": "bot",
+"text": "✅ Scheduled:\n#109 Linux command sheet → Sat 02 Jan 09:00"
 }
 ]

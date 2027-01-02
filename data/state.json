@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569747,
+  "telegram_offset": 83569748,
   "next_id": 110,
   "topic_index": 41,
   "drafts": [
@@ -8650,9 +8650,9 @@
       "id": 109,
       "topic": "devops_tools",
       "tag": "DEVOPS TOOLS",
-      "status": "pending",
+      "status": "approved",
       "created": "2027-01-01T17:00+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2027-01-02",
       "feedback": [],
       "subject": "Linux command sheet",
       "headline": "30 Linux commands",
@@ -8883,10 +8883,6 @@
         "length": "short"
       },
       "lane": "cheat_sheet",
-      "reserved_slot": [
-        "2027-01-02",
-        "09:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 15185,
       "theme": "dark",
@@ -8897,8 +8893,9 @@
         1207
       ],
       "tg_buttons": 1207,
-      "tg_shown": "pending",
-      "warned": "2027-01-02T09:00"
+      "tg_shown": "✅ Approved · Sat 02 Jan 09:00",
+      "warned": "2027-01-02T09:00",
+      "scheduled_time": "09:00"
     }
   ],
   "last_reminder_date": null,
@@ -8931,7 +8928,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 89,
+      "approved": 90,
       "rejected": 30
     },
     "assets/photos/photo-048.jpg": {

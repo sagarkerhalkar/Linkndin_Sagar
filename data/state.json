@@ -6455,7 +6455,8 @@
       "posted_at": "2026-12-31T13:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 87,
@@ -8219,7 +8220,10 @@
       "scheduled_time": "13:00",
       "media": "data/images/post-103-284567.mp4",
       "posted_urn": "urn:li:ugcPost:7544666260240924672",
-      "posted_at": "2027-01-01T13:00+05:30"
+      "posted_at": "2027-01-01T13:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 104,
@@ -8600,7 +8604,7 @@
         1179
       ],
       "tg_buttons": 1179,
-      "tg_shown": "✅ Approved · Sat 02 Jan 13:00",
+      "tg_shown": "posted",
       "scheduled_time": "13:00",
       "posted_urn": "urn:li:ugcPost:7545028640867110913",
       "posted_at": "2027-01-02T13:00+05:30"

@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569752,
+  "telegram_offset": 83569753,
   "next_id": 114,
   "topic_index": 41,
   "drafts": [
@@ -9030,9 +9030,9 @@
       "id": 111,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 8",
-      "status": "pending",
+      "status": "approved",
       "created": "2027-01-02T10:14+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2027-01-03",
       "feedback": [],
       "subject": "Jenkins house film, C-Edge",
       "headline": "300 banks went dark",
@@ -9122,13 +9122,9 @@
         1236
       ],
       "tg_buttons": 1236,
-      "tg_shown": "pending",
+      "tg_shown": "✅ Approved · Sun 03 Jan 13:00",
       "scheduled_time": "13:00",
-      "media": "data/images/post-111-722743.mp4",
-      "reserved_slot": [
-        "2027-01-03",
-        "13:00"
-      ]
+      "media": "data/images/post-111-722743.mp4"
     },
     {
       "id": 112,
@@ -9340,7 +9336,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 92,
+      "approved": 93,
       "rejected": 32
     },
     "assets/photos/photo-048.jpg": {

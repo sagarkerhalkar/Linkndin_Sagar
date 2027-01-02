@@ -33,7 +33,7 @@
   - occasional 120–180-word chat-comic
 
   Scannable items with emoji anchors work well.
-- **Series rules:** Tool myths need one real incident that breaks them, as in Buildkeys C-Edge Jenkins. Never write generic myth lists or Jira/Slack cheat sheets. Each "Linux Shell Scripting from Zero" episode stands alone and opens with a real production trap: the exact command, real output and a safe fix. Never revisit navigation, permissions, `rm` basics or exit codes.
+- **Series rules:** Tool myths need one real incident that breaks them, as in the C-Edge Jenkins posts (Buildkeys, Jenkins house film). Never write generic myth lists or Jira/Slack cheat sheets. Each "Linux Shell Scripting from Zero" episode stands alone and opens with a real production trap: the exact command, real output and a safe fix. Never revisit navigation, permissions, `rm` basics or exit codes.
 - **Toppers ed-tech stories score high:** Use real class-day incidents with CXO-usable detail and one real Hindi chat line. Don't recycle Abhay-style sequels without a new incident. Mention Digraj Sir, Shobhit Sir and Prashant Sir respectfully, only where it fits.
 - **Topics in play:** Sagar's active topics are:
   - tokens, keys, CVEs and breach first hours
@@ -46,5 +46,5 @@
   - on-call and ownership
   - Linux and advanced Git traps
 - **Avoid:** "Lesson", "teach", "leaders should", preaching, stacked tips, framework name-drops, hype, "repost/follow/save" lines and thank-you shout-outs. Reuse rejected angles only with a fresh take. These include Shell basics #38, Git 101, Cronpath, K8s upgrade debt, the Terraform saved plan, egress and GPU costs, runner pricing, Seqcheck, Keycheck, Maskmyth, Askfirst and Doubtslot.
-- **Strong posts to emulate:** Cleanupgap Citrix, Lookback, GitHub Actions kitchen (for its analogy and working file), Undoplan, Artifactleak, Buildkeys, Vote: IT moment of 2026, Quietlaunch, Promises IT people break, Appealgap, Insidercheck, World IT 2026 in 8 numbers and Linux command sheet.
+- **Strong posts to emulate:** Cleanupgap Citrix, Lookback, GitHub Actions kitchen (for its analogy and working file), Undoplan, Artifactleak, Buildkeys, Jenkins house film (C-Edge), Vote: IT moment of 2026, Quietlaunch, Promises IT people break, Appealgap, Insidercheck, World IT 2026 in 8 numbers and Linux command sheet.
 - **Final proofread:** Check commands, outputs, math, slots, sources, CVE IDs, Day N and poll options. Confirm that lines 1 and 2 don't repeat. Guard empty arguments before destructive commands. Use at most 3 broad, on-topic hashtags, never niche, brand or India-only tags like #NextToppers.

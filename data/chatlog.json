@@ -1,10 +1,5 @@
 [
 {
-"t": "31 Dec 13:59",
-"who": "bot",
-"text": "✅ Photo saved (32 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
 "t": "31 Dec 14:00",
 "who": "bot",
 "text": "✅ Photo saved (33 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
@@ -598,5 +593,10 @@
 "t": "02 Jan 08:01",
 "who": "bot",
 "text": "✅ Scheduled:\n#109 Linux command sheet → Sat 02 Jan 09:00"
+},
+{
+"t": "02 Jan 08:10",
+"who": "bot",
+"text": "🔍 Post analysis #91 Global New Year 2027\n\n*Hinglish summary: Warm aur timely post, par \"changed my mind\" wala twist missing hai, aur trends thode generic lagte hain.*\n\n## Score\n- **Hook: 7/10.** \"On call so everyone else can celebrate\" is warm and specific, but \"Happy New Year\" as the first line reads like every other post that day.\n- **Value: 6/10.** The four trends are clear and simple, but most readers have seen them in other 2027 lists.\n- **Originality: 5/10.** The format was \"changed my mind,\" yet no belief actually changes. \"Judgment over tools\" is a common take.\n- **Reach potential: 6/10.** New Year's Day brings high volume and heavy competition. The on-call angle and the one-word CTA help.\n\n## What worked\n- The on-call thank-you makes readers feel seen. SREs and ops people may share it.\n- The Micron 75% figure is concrete and memorable.\n- The city list signals global reach without feeling forced.\n- The one-word CTA is low-effort, which is good for comments.\n\n## What to improve\n- Deliver the format. Try this structure: \"In 2026 I thought X. Now I think Y, because Z.\"\n- Cite sources in the first comment (the Gartner list and Micron's October call), so readers can check the claims.\n- Give one trend your own example from real work.\n\n## Hashtags\n#HappyNewYear will be drowned out on New Year's Day, and #NextToppers is too niche for discovery. Better options: **#AIAgents #CyberSecurity #SRE #CloudComputing #TechTrends**.\n\n## Next post idea\n**\"Who approved this agent?\"** Walk"
 }
 ]

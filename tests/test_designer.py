@@ -61,6 +61,19 @@ class DesignerTest(unittest.TestCase):
         with self.assertRaises(RuntimeError):
             self.run_design([answer("y", "blue"), '{"score": 4, "fix": "ugly"}'] * 4, i=3)
 
+    def test_a_wrong_fact_is_corrected_in_the_text_not_in_the_picture(self):
+        fact = '{"score": 6, "fix": "bigger", "post_fact": {"wrong": "Anyone can read any file.", "right": "Anyone can read its first lines."}}'
+        for i, wish, text in ((1, "", "Hook. Anyone can read its first lines. #X"), (2, "other photo", "Hook. Anyone can read any file. #X")):
+            drawn = answer("xy"[i - 1], ("red", "blue")[i - 1], photo=("headshot", "photo-051")[i - 1])
+            d = {"id": i, "text": "Hook. Anyone can read any file. #X", "subject": "s"}
+            with mock.patch.object(designer, "_ask", side_effect=[drawn, fact, drawn, '{"score": 9, "fix": "", "post_fact": null}']) as ask:
+                designer.design(d, "image", [], "2027-01-01", "Sagar Kerhalkar", wish)
+            self.assertEqual(d["text"], text)  # a text he has seen is never changed silently
+            self.assertIn("Anyone can read any file.", designer.fact_line(d))
+            self.assertEqual("The post now says" in ask.call_args_list[2][0][0], not wish)
+            d["text"] = "He changed it."
+            self.assertEqual(designer.fact_line(d), "")
+
     def test_post_never_waits_for_its_picture(self):
         d = {"id": 9, "text": "t", "subject": "s", "status": "pending", "visual": {"type": "bespoke", "kind": "image"}}
         with mock.patch.object(designer, "design", side_effect=RuntimeError("no")), \

@@ -14,6 +14,7 @@ import sys
 import traceback
 
 from . import aiphoto, content, creator, hfphoto, image, leader, linkedin, photos, studio, telegram, templates, visuals, writer
+from .designer import fact_line
 from .common import (IMAGES_DIR, ROOT, drafts_with, find_draft, load_config, load_state, next_free_slot, plan_days, slot_of,
                      nice_date, now_local, past_time, save_state)
 
@@ -89,7 +90,7 @@ def send_draft(d, note="", force=False):
     if d.get("viral_tip"):
         src += f"\n\n🚀 Viral tip: {d['viral_tip']}"
     shown, rows = card_buttons(d)
-    mid = telegram.send_buttons(f"{note}{d.get('repeat_note', '')}{d.get('lesson_note', '')}{d.get('design_note', '')}Draft #{d['id']} · {d['subject']}\n\n{d['text']}{src}", rows)
+    mid = telegram.send_buttons(f"{note}{d.get('repeat_note', '')}{d.get('lesson_note', '')}{d.get('design_note', '')}{fact_line(d)}Draft #{d['id']} · {d['subject']}\n\n{d['text']}{src}", rows)
     if mid:
         d["tg_cards"], d["tg_buttons"], d["tg_shown"] = [x for x in ids if x] + [mid], mid, shown
         for x in old:

@@ -161,9 +161,31 @@ def _sheet(paths, out):
     s.save(out)
 
 
+def fact_note(d, found, correct):
+    """A wrong sentence in the post, seen while its picture was checked: corrected in a new draft (he reads it before he approves),
+    only reported when he has seen the text before. d['fact'] shows it on his card (fact_line)."""
+    wrong, right = (str((found or {}).get(k) or "").strip() for k in ("wrong", "right")) if isinstance(found, dict) else ("", "")
+    if not wrong or not right or wrong == right or wrong not in d["text"]:
+        return
+    print(f"Wrong fact (#{d['id']}, {'corrected' if correct else 'reported'}): {wrong[:200]} -> {right[:200]}")
+    if correct:
+        d["text"] = d["text"].replace(wrong, right)
+    d["fact"] = {"wrong": wrong, "right": right}
+
+
+def fact_line(d):
+    f = d.get("fact") or {}
+    if f and f["right"] in d["text"]:
+        return f"✏️ Ek galat line theek ki gayi.\nPehle: {f['wrong']}\nAb: {f['right']}\n\n"
+    if f and f["wrong"] in d["text"]:
+        return f"⚠️ Ye line galat ho sakti hai: {f['wrong']}\nSahi: {f['right']}\nTheek karne ke liye Change dabao.\n\n"
+    return ""
+
+
 def design(d, kind, recent, today, name, wish="", tries=4):
     """-> visual for draft d: {'type': 'bespoke', 'html', 'kind', ...}. `recent`: picture files of the posts around it."""
     record = _load(RECORD)
+    fix_text = not wish  # a wish means he knows this text already
     try:
         stock = ideas(today, record)
     except writer.ClaudeUnavailable:
@@ -249,9 +271,11 @@ def design(d, kind, recent, today, name, wish="", tries=4):
                 check = _ask(f"Look at {', '.join(p.name for p in sorted(t.glob('page-*.png')))} at full size" + (", then at recent.png with his latest pictures" if recent else "") +
                              (". They show 12 moments of a film, in order, that is the picture" if kind == "moving" else ". It is the picture") + f" for this post:\n<post>\n{d['text']}\n</post>\nBe strict. Is anything cut off, overlapping, too small, unreadable, "
                              "misspelled, empty or badly balanced? Is his face sharp, both ears complete, nothing over it, and does the photo sit naturally? Is every "
-                             f"word and number true in the {known_words}? " + (f"The lesson: {json.dumps(d['lesson'], ensure_ascii=False)} Is it all there, is the code exact? " if d.get("lesson") else "") + (f"The sheet behind this film: {json.dumps(d['sheet_pages'], ensure_ascii=False)[:9000]} " if d.get("sheet") else "") + "Does it look like one of his latest pictures? " + ("Does something really move and act in every scene, or do only texts and cards appear? Then it scores 5 at most. Does every element that appears belong there at that moment? " if kind == "moving" else "") + "Would a busy person stop for it? Reply with JSON "
-                             'only: {"score": 1-10, "fix": "exactly what to change, empty if nothing"}', t)
+                             f"word and number true in the {known_words}? " + (f"The lesson: {json.dumps(d['lesson'], ensure_ascii=False)} Is it all there, is the code exact? " if d.get("lesson") else "") + (f"The sheet behind this film: {json.dumps(d['sheet_pages'], ensure_ascii=False)[:9000]} " if d.get("sheet") else "") + "Does it look like one of his latest pictures? " + ("Does something really move and act in every scene, or do only texts and cards appear? Then it scores 5 at most. Does every element that appears belong there at that moment? " if kind == "moving" else "") + "Would a busy person stop for it? Score the picture alone. Is a sentence of the POST itself wrong? That is not the "
+                             'picture\'s fault: give it in post_fact. Reply with JSON only: {"score": 1-10, "fix": "exactly what to change in the picture, empty if nothing", '
+                             '"post_fact": null or {"wrong": "the sentence copied exactly from the post", "right": "the true sentence, same tone and length"}}', t)
                 verdict = writer.parse_json_obj(check)
+                fact_note(d, verdict.get("post_fact"), fix_text)
             except writer.ClaudeUnavailable:
                 raise
             except Exception as e:  # a finished drawing is never lost because its check broke off
@@ -267,6 +291,8 @@ def design(d, kind, recent, today, name, wish="", tries=4):
                 best = (score, meta, source)
             if score >= 9 or not verdict.get("fix"):
                 break
+            if d.get("fact") and d["fact"]["right"] in d["text"]:
+                verdict["fix"] += f" The post now says: {d['fact']['right']} Use only that, no longer: {d['fact']['wrong']}"
             note = (f"\n\nYour last version (score {score}) was this, you can see it as page-N.png:\n<design>\n{source}\n</design>\nKeep the idea and fix this: "
                     f"{verdict['fix']}")
         if not best or best[0] < 7:

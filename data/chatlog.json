@@ -1,15 +1,5 @@
 [
 {
-"t": "31 Dec 14:11",
-"who": "bot",
-"text": "👍 Samajh raha hoon..."
-},
-{
-"t": "31 Dec 14:11",
-"who": "bot",
-"text": "Aapne ek LinkedIn profile link (Johanna Joy) bheja hai, lekin ye nahi bataya ki iske saath kya karna hai. Main profiles open ya analyse nahi kar sakta. Agar is pe post chahiye to likho \"is pe post likho: <idea>\", apni post ka analysis chahiye to \"linkedin analysis\" likho, ya commands dekhne ke liye \"help\" likho."
-},
-{
 "t": "31 Dec 14:14",
 "who": "sagar",
 "text": "https://lnkd.in/p/diqu6DMk"
@@ -598,5 +588,15 @@
 "t": "02 Jan 17:45",
 "who": "bot",
 "text": "🗓️ It Leadership · approve karo to Sun 03 Jan 09:00 ko jayega.\n\nDraft #113 · Lookback recap versus launch\n\nIn 12 months, smart teams will treat revision videos like a big launch.\nThat sounds backwards until you look at how students actually use a channel.\n\nWhy I think so:\n1️⃣ The free first classes of Abhay 2027 for Class 10 started in early December 2026, when students were starting a new batch.\n2️⃣ A Class 10 Science recap before the half-yearly exams is one long video that goes back through every chapter, which is what students look for as exams get close.\n3️⃣ \"25 Most Expected Questions\" videos are revision too, made for the same student coming back to a chapter.\n\nOne caveat: view counts alone wouldn't settle this. Watch-time would tell us more.\n\nMy view is that a student coming back to a chapter matters as much as a student starting a batch. Before a recap goes live, I'd run the same checks a launch gets.\n\nWhat did your last month before a big exam look like, new material or old chapters? If you think first classes still deserve more of the team's attention, I'd like to hear the argument, especially if you've seen watch-time data that points the other way.\n\n#EdTech #ContentStrategy #BoardExams #NextToppers\n\nSources:\nhttps://www.youtube.com/@nexttoppers23\n\n🚀 Viral tip: Subah 9 AM IST, weekday pe daalo. Pehle comment mein ek asli student ka line daalo (aapke paas ho to, jisne revise karke marks badhaye). Editor ne student story maangi thi, lekin public source mein aisi koi"
+},
+{
+"t": "02 Jan 17:56",
+"who": "sagar",
+"text": "[tapped button] approve:113"
+},
+{
+"t": "02 Jan 17:56",
+"who": "bot",
+"text": "✅ Scheduled:\n#113 Lookback recap versus launch → Sun 03 Jan 09:00"
 }
 ]

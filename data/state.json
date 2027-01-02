@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569751,
+  "telegram_offset": 83569752,
   "next_id": 114,
   "topic_index": 41,
   "drafts": [
@@ -9225,9 +9225,9 @@
       "id": 113,
       "topic": "nexttoppers",
       "tag": "NEXT TOPPERS",
-      "status": "pending",
+      "status": "approved",
       "created": "2027-01-02T17:42+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2027-01-03",
       "feedback": [],
       "subject": "Lookback recap versus launch",
       "headline": "Going back can beat starting fresh",
@@ -9298,10 +9298,6 @@
         "length": "medium"
       },
       "lane": "it_leadership",
-      "reserved_slot": [
-        "2027-01-03",
-        "09:00"
-      ],
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 395398,
       "theme": "dark",
@@ -9311,7 +9307,8 @@
         1231
       ],
       "tg_buttons": 1231,
-      "tg_shown": "pending"
+      "tg_shown": "✅ Approved · Sun 03 Jan 09:00",
+      "scheduled_time": "09:00"
     }
   ],
   "last_reminder_date": null,
@@ -9344,7 +9341,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 91,
+      "approved": 92,
       "rejected": 32
     },
     "assets/photos/photo-048.jpg": {

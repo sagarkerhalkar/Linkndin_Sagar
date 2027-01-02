@@ -1,10 +1,5 @@
 [
 {
-"t": "31 Dec 15:00",
-"who": "bot",
-"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data kisi bhi post me nahi hai, isliye impressions ka koi pakka winner nahi bata sakte. Ab tak ka analysis sirf reactions aur comments par hai. NexTtoppers ki real kahaniyan sabse zyada likes laati hain (#7 ko 12, #53 ko 6, #64 ko 5). Comments tab aate hain jab hook kisi common soch ko seedha galat bolta hai, jaise #61 ka 'That's wrong.' jisko 7 comments mile. Shell scripting series, news recaps aur ek saath dher saare posts ka response sabse kam raha.\n\nAb se zyada: Har week kam se kam ek NexTtoppers post likho jisme real scale ya real incident ho, jaise live class traffic, teachers se seekhe lessons, ya 2.1M views jaisa number. Is topic ka average reaction rate baaki sab se kaafi upar hai.; Comments ke liye contrarian hook use karo: pehle ek popular belief quote karo, phir seedha 'That's wrong' bolo (#61 jaisa). Post ke end me ek specific sawal poochho jiska jawab log apne experience se de sakein, jaise 'Aapke yahan agent credentials kaun own karta hai?'.; 'Maine dono try kiya' wala this-vs-that likho, jisme apna real experiment ho (#17 Helm vs Kustomize ko 4 reactions, #27 mesh vs wired ko 3 comments). Personal test generic comparison se zyada engagement laata hai.; Din me sirf ek post karo, subah 9:00 ke aas-paas. Wahan #53, #64, #61 aur #59 ne achha kiya. Ab se har post ke views note karo, taaki agle analysis me impressions compare ho sakein. Agla test: 3 weeks tak 9am vs 6pm same format ke saath try karo.\nKam: 1"
-},
-{
 "t": "31 Dec 16:00",
 "who": "bot",
 "text": "↩️ #99 One company decides. No appeal.: naya design approve nahi hua tha, isliye aapka pehle wala approved version hi jayega (Thu 31 Dec 16:00)."
@@ -598,5 +593,10 @@
 "t": "02 Jan 18:41",
 "who": "bot",
 "text": "✅ Scheduled:\n#111 DevOps Day 8 → Sun 03 Jan 13:00"
+},
+{
+"t": "02 Jan 21:30",
+"who": "bot",
+"text": "📋 Aaj ka hisaab, Sat 02 Jan\n\n🚀 Aaj post ho gaya:\n• 09:00 30 Linux commands\n• 13:00 🎓 DevOps Day 7: The log was clean. The file wasn't.\n\n📅 Aage ye aayega:\nSun 03 Jan: 2 post, 2 approved\n• 09:00 Going back can beat starting fresh ✅ approved\n• 13:00 🎓 DevOps Day 8: 300 banks went dark ✅ approved\nMon 04 Jan: 2 post, 0 approved, 2 draft aana baaki\n• 09:00 IT leadership 📝 draft ek din pehle aayega\n• 13:00 🎓 Learning series 📝 draft ek din pehle aayega"
 }
 ]

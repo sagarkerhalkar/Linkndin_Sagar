@@ -8358,7 +8358,10 @@
       "tg_shown": "posted",
       "scheduled_time": "11:00",
       "posted_urn": "urn:li:share:7544636054583111681",
-      "posted_at": "2027-01-01T11:00+05:30"
+      "posted_at": "2027-01-01T11:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 106,

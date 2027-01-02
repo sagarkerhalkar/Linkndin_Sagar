@@ -1,6 +1,6 @@
 {
-  "telegram_offset": 83569748,
-  "next_id": 111,
+  "telegram_offset": 83569749,
+  "next_id": 112,
   "topic_index": 41,
   "drafts": [
     {
@@ -8907,7 +8907,7 @@
       "id": 110,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 8",
-      "status": "pending",
+      "status": "rejected",
       "created": "2027-01-02T09:07+05:30",
       "scheduled_date": null,
       "feedback": [],
@@ -9009,6 +9009,121 @@
         1213
       ],
       "tg_buttons": 1213,
+      "tg_shown": "rejected",
+      "reject_reason": "",
+      "replace_tries": 1,
+      "replaced_by": 111
+    },
+    {
+      "id": 111,
+      "topic": "devops_tools",
+      "tag": "DEVOPS FROM ZERO · DAY 8",
+      "status": "pending",
+      "created": "2027-01-02T10:14+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Buildkeys C-Edge Jenkins myth",
+      "headline": "Nearly 300 banks down, fix sat unused",
+      "subline": "Why a build server needs patching as fast as production",
+      "statement": "A build server holds the keys to everything it ships. Keep it off the internet and patch it like production.",
+      "big_number": "~300",
+      "big_number_label": "Indian banks lost ATM and UPI in July 2024",
+      "cards": [
+        {
+          "title": "Jenkins",
+          "body": "Free automation server you host yourself. It builds, tests and ships code."
+        },
+        {
+          "title": "Jenkinsfile",
+          "body": "Plain text file in the repo that lists the build steps, like a recipe card."
+        },
+        {
+          "title": "agent { label 'linux' }",
+          "body": "Runs the job on a helper machine tagged linux. Those helpers are called agents."
+        },
+        {
+          "title": "Plugins",
+          "body": "Add-ons that extend Jenkins. Each one is one more thing to keep updated."
+        },
+        {
+          "title": "CVE-2024-23897",
+          "body": "File-read flaw, fixed Jan 2024. Used at Brontoo about 6 months later, per CloudSEK."
+        },
+        {
+          "title": "Keep it private",
+          "body": "No public internet access. Reach it over VPN or an internal network only."
+        },
+        {
+          "title": "Patch like production",
+          "body": "The build server holds deploy keys, so patch it as fast as live servers."
+        },
+        {
+          "title": "When it still fits",
+          "body": "Code must stay in-house, or you need special build hardware."
+        }
+      ],
+      "points": [
+        "Build servers are real targets",
+        "Never expose them online",
+        "Patch them like production"
+      ],
+      "viral_tip": "Subah 9 AM IST pe daalo (weekday). Pehle comment mein apna answer de do, jaise 'Mera threshold: critical fix 7 din ke andar', taaki log apna number likhein.",
+      "scene": "Sitting at a small tea table in a bright office pantry, light blue shirt with rolled sleeves, laptop open, holding a cup of chai and explaining something with a relaxed smile.",
+      "text": "Most people guess wrong about how nearly 300 Indian banks lost ATM and UPI payments.\nThe attackers skipped the banks and went for a server few teams ever guard.\n\nA lot of teams still assume nobody bothers attacking the build server. This case proves them wrong.\n\nAccording to CloudSEK, the attackers found an internet-facing Jenkins server at Brontoo, a partner of the payment firm C-Edge. (Jenkins is free software you host yourself to build and ship code.) A flaw fixed in January 2024 let outsiders read any file on that server, which CloudSEK says could expose private keys that give SSH access deeper in.\n\nA build server holds the keys to everything it ships. It's like keeping a spare key to every shop on the street on a single hook by the door.\n\nMy view: keep it off the internet and patch it on the same schedule as production.\n\nSo how many days does it actually take your team to patch the build server?\n\n📘 DevOps from Zero · Day 8/33\n\n#CyberSecurity #DevOps #Jenkins #Ransomware #NextToppers",
+      "sources": [
+        "https://www.cloudsek.com/blog/major-payment-disruption-ransomware-strikes-indian-banking-infrastructure",
+        "https://www.csoonline.com/article/3480250/over-300-indian-banks-suffer-payment-disruption-from-ransomware-attack.html",
+        "https://therecord.media/jenkins-vulnerability-india-npci-ransomware-attack",
+        "https://www.cybersecuritydive.com/news/jenkins-critical-cve-exploits-cisa/724729/",
+        "https://www.jenkins.io/doc/book/installing/docker/",
+        "https://www.jenkins.io/security/advisory/2024-01-24/",
+        "https://www.jenkins.io/doc/book/pipeline/jenkinsfile/",
+        "https://www.jenkins.io/doc/book/managing/nodes/",
+        "https://www.jenkins.io/doc/pipeline/steps/core/",
+        "https://hub.docker.com/r/jenkins/jenkins"
+      ],
+      "visual": {
+        "type": "bespoke",
+        "kind": "image",
+        "family": "image",
+        "title": "They Skipped the Banks",
+        "html": "<style>\n.a{position:absolute}\n.pg{width:1080px;height:1350px;position:relative;overflow:hidden;background:#4A0E1E;font-family:'Sans';color:#FFF4E6}\n.soft{font-family:'Soft';font-weight:900}\n</style>\n<div class=\"pg\">\n  <div class=\"a\" style=\"left:44px;top:44px;font-size:26px;font-weight:600;color:#F5C518;letter-spacing:1px\">DevOps from Zero, Day 8/33</div>\n  <div class=\"a soft\" style=\"left:44px;top:96px;width:992px;font-size:118px;line-height:122px;color:#F5C518\">They skipped<br>the banks.</div>\n  <div class=\"a\" style=\"left:44px;top:350px;width:992px;font-size:46px;line-height:52px;font-weight:800;color:#FFF4E6\">And went for the build server.</div>\n\n  <svg class=\"a\" style=\"left:0;top:0\" width=\"1080\" height=\"960\" viewBox=\"0 0 1080 960\">\n    <g id=\"banks\">\n      <g transform=\"translate(44,0)\">\n        <rect x=\"0\" y=\"560\" width=\"150\" height=\"300\" fill=\"#7A2A3C\"/>\n        <rect x=\"-6\" y=\"548\" width=\"162\" height=\"18\" fill=\"#2A0810\"/>\n        <rect x=\"12\" y=\"584\" width=\"126\" height=\"48\" fill=\"#FFF4E6\"/>\n        <g stroke=\"#A8576A\" stroke-width=\"3\"><line x1=\"16\" y1=\"660\" x2=\"134\" y2=\"660\"/><line x1=\"16\" y1=\"690\" x2=\"134\" y2=\"690\"/><line x1=\"16\" y1=\"720\" x2=\"134\" y2=\"720\"/><line x1=\"16\" y1=\"750\" x2=\"134\" y2=\"750\"/><line x1=\"16\" y1=\"780\" x2=\"134\" y2=\"780\"/><line x1=\"16\" y1=\"810\" x2=\"134\" y2=\"810\"/><line x1=\"16\" y1=\"840\" x2=\"134\" y2=\"840\"/></g>\n      </g>\n      <g transform=\"translate(214,0)\">\n        <rect x=\"0\" y=\"560\" width=\"150\" height=\"300\" fill=\"#7A2A3C\"/>\n        <rect x=\"-6\" y=\"548\" width=\"162\" height=\"18\" fill=\"#2A0810\"/>\n        <rect x=\"12\" y=\"584\" width=\"126\" height=\"48\" fill=\"#FFF4E6\"/>\n        <g stroke=\"#A8576A\" stroke-width=\"3\"><line x1=\"16\" y1=\"660\" x2=\"134\" y2=\"660\"/><line x1=\"16\" y1=\"690\" x2=\"134\" y2=\"690\"/><line x1=\"16\" y1=\"720\" x2=\"134\" y2=\"720\"/><line x1=\"16\" y1=\"750\" x2=\"134\" y2=\"750\"/><line x1=\"16\" y1=\"780\" x2=\"134\" y2=\"780\"/><line x1=\"16\" y1=\"810\" x2=\"134\" y2=\"810\"/><line x1=\"16\" y1=\"840\" x2=\"134\" y2=\"840\"/></g>\n      </g>\n      <g transform=\"translate(384,0)\">\n        <rect x=\"0\" y=\"560\" width=\"150\" height=\"300\" fill=\"#7A2A3C\"/>\n        <rect x=\"-6\" y=\"548\" width=\"162\" height=\"18\" fill=\"#2A0810\"/>\n        <rect x=\"12\" y=\"584\" width=\"126\" height=\"48\" fill=\"#FFF4E6\"/>\n        <g stroke=\"#A8576A\" stroke-width=\"3\"><line x1=\"16\" y1=\"660\" x2=\"134\" y2=\"660\"/><line x1=\"16\" y1=\"690\" x2=\"134\" y2=\"690\"/><line x1=\"16\" y1=\"720\" x2=\"134\" y2=\"720\"/><line x1=\"16\" y1=\"750\" x2=\"134\" y2=\"750\"/><line x1=\"16\" y1=\"780\" x2=\"134\" y2=\"780\"/><line x1=\"16\" y1=\"810\" x2=\"134\" y2=\"810\"/><line x1=\"16\" y1=\"840\" x2=\"134\" y2=\"840\"/></g>\n      </g>\n      <g transform=\"translate(554,0)\">\n        <rect x=\"0\" y=\"560\" width=\"150\" height=\"300\" fill=\"#7A2A3C\"/>\n        <rect x=\"-6\" y=\"548\" width=\"162\" height=\"18\" fill=\"#2A0810\"/>\n        <rect x=\"12\" y=\"584\" width=\"126\" height=\"48\" fill=\"#FFF4E6\"/>\n        <g stroke=\"#A8576A\" stroke-width=\"3\"><line x1=\"16\" y1=\"660\" x2=\"134\" y2=\"660\"/><line x1=\"16\" y1=\"690\" x2=\"134\" y2=\"690\"/><line x1=\"16\" y1=\"720\" x2=\"134\" y2=\"720\"/><line x1=\"16\" y1=\"750\" x2=\"134\" y2=\"750\"/><line x1=\"16\" y1=\"780\" x2=\"134\" y2=\"780\"/><line x1=\"16\" y1=\"810\" x2=\"134\" y2=\"810\"/><line x1=\"16\" y1=\"840\" x2=\"134\" y2=\"840\"/></g>\n      </g>\n      <g font-family=\"Sans\" font-weight=\"800\" font-size=\"28\" fill=\"#4A0E1E\" text-anchor=\"middle\" letter-spacing=\"3\">\n        <text x=\"119\" y=\"618\">BANK</text><text x=\"289\" y=\"618\">BANK</text><text x=\"459\" y=\"618\">BANK</text><text x=\"629\" y=\"618\">BANK</text>\n      </g>\n    </g>\n    <!-- shed -->\n    <polygon points=\"752,662 898,600 1044,662\" fill=\"#F5C518\"/>\n    <rect x=\"760\" y=\"660\" width=\"276\" height=\"200\" fill=\"#FFF4E6\"/>\n    <rect x=\"780\" y=\"720\" width=\"80\" height=\"140\" fill=\"#1E0810\"/>\n    <polygon points=\"780,720 750,732 750,872 780,860\" fill=\"#F5C518\"/>\n    <!-- hook and keys -->\n    <path d=\"M820 730 v10 a7 7 0 1 0 7 7\" fill=\"none\" stroke=\"#F5C518\" stroke-width=\"4\"/>\n    <circle cx=\"820\" cy=\"768\" r=\"14\" fill=\"none\" stroke=\"#F5C518\" stroke-width=\"5\"/>\n    <g fill=\"#F5C518\">\n      <rect x=\"800\" y=\"778\" width=\"7\" height=\"42\" rx=\"2\" transform=\"rotate(14 803 778)\"/>\n      <rect x=\"810\" y=\"781\" width=\"7\" height=\"50\" rx=\"2\" transform=\"rotate(5 813 781)\"/>\n      <rect x=\"820\" y=\"781\" width=\"7\" height=\"46\" rx=\"2\"/>\n      <rect x=\"830\" y=\"780\" width=\"7\" height=\"52\" rx=\"2\" transform=\"rotate(-6 833 780)\"/>\n      <rect x=\"838\" y=\"776\" width=\"7\" height=\"40\" rx=\"2\" transform=\"rotate(-15 841 776)\"/>\n    </g>\n    <g font-family=\"Sans\" font-weight=\"800\" font-size=\"27\" fill=\"#4A0E1E\">\n      <text x=\"878\" y=\"740\">Jenkins</text><text x=\"878\" y=\"774\">build</text><text x=\"878\" y=\"808\">server</text>\n    </g>\n    <!-- pavement -->\n    <rect x=\"0\" y=\"860\" width=\"1080\" height=\"84\" fill=\"#1E0810\"/>\n    <!-- attacker path over all banks -->\n    <path d=\"M60 540 C 300 360, 820 360, 820 690\" fill=\"none\" stroke=\"#F5C518\" stroke-width=\"6\" stroke-dasharray=\"16 12\" stroke-linecap=\"round\"/>\n    <polygon points=\"805,688 835,688 820,716\" fill=\"#F5C518\"/>\n  </svg>\n  <div class=\"a\" style=\"left:350px;top:462px;font-size:28px;font-weight:800;color:#F5C518\">the attackers</div>\n  <div class=\"a\" style=\"left:44px;top:884px;font-size:28px;font-weight:600;color:#FFF4E6\">Nearly 300 banks lost ATM and UPI payments</div>\n  <div class=\"a\" style=\"left:44px;top:958px;font-size:26px;font-weight:600;color:#E8B9A6\">Source: CloudSEK</div>\n\n  <div class=\"a soft\" style=\"left:44px;top:1016px;width:630px;font-size:58px;line-height:66px;color:#F5C518\">Keep it off the internet. Patch it like production.</div>\n  <div class=\"a\" style=\"left:44px;top:1262px;font-size:26px;font-weight:600;color:#FFF4E6\">Sagar Kerhalkar</div>\n\n  <div class=\"a\" style=\"left:712px;top:1000px;width:324px;height:306px;overflow:hidden;border:6px solid #F5C518;box-sizing:border-box;background:#FFF4E6\">\n    <img src='{{photo-043}}' style='width:480px;position:absolute;left:-62px;top:-40px'>\n  </div>\n</div>",
+        "object": "a street of four banks, with the attackers' dashed path jumping over all of them and down into the open door of a small Jenkins shed where every key hangs on one hook",
+        "layout": "big headline at top, street scene across the middle on a dark pavement bar with the 300-banks line and source, large takeaway bottom left, tightly cropped portrait in a yellow-bordered frame bottom right",
+        "photo": "photo-043: photo-043 cropped tight to head and shoulders in a yellow-bordered frame at bottom right",
+        "inspired_by": ""
+      },
+      "series_style": "myth it broke",
+      "repeat_note": "",
+      "blueprint": {
+        "hook": "challenge",
+        "body": "checklist",
+        "closing": "their_story",
+        "voice": "friendly",
+        "length": "medium"
+      },
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "DevOps from Zero",
+        "ep": 8,
+        "total": 33,
+        "pos": 17
+      },
+      "reserved_slot": [
+        "2027-01-03",
+        "13:00"
+      ],
+      "design_note": "⚠️ Video nahi ban paya, isme sirf ek picture hai. Reject karo to naya lesson banega.\n\n",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 722743,
+      "theme": "dark",
+      "image": "data/images/post-111-722743.jpg",
+      "tg_cards": [
+        1216,
+        1217
+      ],
+      "tg_buttons": 1217,
       "tg_shown": "pending"
     }
   ],
@@ -9043,7 +9158,7 @@
     },
     "assets/photos/photo-002.jpg": {
       "approved": 90,
-      "rejected": 30
+      "rejected": 31
     },
     "assets/photos/photo-048.jpg": {
       "approved": 1,
@@ -9362,7 +9477,7 @@
     "14": 6,
     "15": 7,
     "16": 3,
-    "17": 4,
+    "17": 5,
     "18": 4,
     "19": 5,
     "20": 6,
@@ -9374,7 +9489,7 @@
     ]
   },
   "today_draft": 34,
-  "visual_index_series": 38,
+  "visual_index_series": 39,
   "hold_sends": false,
   "lane_done": {
     "2026-12-30:it_leadership": true,

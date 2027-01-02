@@ -2,26 +2,6 @@
 {
 "t": "31 Dec 14:06",
 "who": "bot",
-"text": "✅ Photo saved (38 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
-"t": "31 Dec 14:06",
-"who": "bot",
-"text": "✅ Photo saved (39 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
-"t": "31 Dec 14:06",
-"who": "bot",
-"text": "✅ Photo saved (40 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
-"t": "31 Dec 14:06",
-"who": "bot",
-"text": "✅ Photo saved (41 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
-"t": "31 Dec 14:06",
-"who": "bot",
 "text": "✅ Photo saved (42 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
 },
 {
@@ -598,5 +578,25 @@
 "t": "02 Jan 10:06",
 "who": "bot",
 "text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data kisi bhi post pe nahi hai, isliye yeh analysis sirf reactions aur comments pe hai, aur numbers kaafi chhote hain. Sabse zyada likes NextToppers ki real kahaniyon ko mile (#7 pe 12, #53 pe 6, #64 pe 5), aur sabse zyada comments ek bold 'changed my mind' AI-agent take (#61 pe 7) aur ops/infra ke seedhe sawaal waale posts ko mile. Linux series aur generic news/stat posts lagbhag flat rahe (1-2 reactions), aur time ke saath overall engagement gir raha hai.\n\nAb se zyada: Write 2 NextToppers/EdTech posts a week from real moments: teachers, live-class traffic, parents, students. #7 (12 reactions), #53 (6) and #64 (5) were the top 3 by reactions. Open with a specific scene or number from your own platform.; For comments, open with a contrarian line that quotes a common belief and then says it's wrong (#61: \"Agent access is plumbing the vendor will sort out.\" That's wrong. → 7 comments). #4 (blameless outages) and #68 (don't patch before the freeze) drew 3 each the same way. End with a question practitioners can answer from their own experience, e.g. 'what would you do?'.; Post at 9:00 AM IST on weekdays, one post per day. The 9 AM slot gave #53, #64, #59 and #61, all above your median. Start tracking impressions for every post: note them 48 hours after posting so the next analysis can rank by views.; Use 3-5 specific hashtags (e.g. #EdTech #SRE #NextToppers), and test this against your usual 8-10 on the same topic for 2"
+},
+{
+"t": "02 Jan 10:06",
+"who": "sagar",
+"text": "[tapped button] reject:110"
+},
+{
+"t": "02 Jan 10:06",
+"who": "bot",
+"text": "🗑️ Rejected: #110. Naya draft bana raha hoon..."
+},
+{
+"t": "02 Jan 10:57",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-111-722743.jpg] 📝 Draft #111 · Buildkeys C-Edge Jenkins myth"
+},
+{
+"t": "02 Jan 10:57",
+"who": "bot",
+"text": "🎓 Learning series: DevOps from Zero, Day 8/33 · approve karo to Sun 03 Jan 13:00 ko jayega\n\n⚠️ Video nahi ban paya, isme sirf ek picture hai. Reject karo to naya lesson banega.\n\nDraft #111 · Buildkeys C-Edge Jenkins myth\n\nMost people guess wrong about how nearly 300 Indian banks lost ATM and UPI payments.\nThe attackers skipped the banks and went for a server few teams ever guard.\n\nA lot of teams still assume nobody bothers attacking the build server. This case proves them wrong.\n\nAccording to CloudSEK, the attackers found an internet-facing Jenkins server at Brontoo, a partner of the payment firm C-Edge. (Jenkins is free software you host yourself to build and ship code.) A flaw fixed in January 2024 let outsiders read any file on that server, which CloudSEK says could expose private keys that give SSH access deeper in.\n\nA build server holds the keys to everything it ships. It's like keeping a spare key to every shop on the street on a single hook by the door.\n\nMy view: keep it off the internet and patch it on the same schedule as production.\n\nSo how many days does it actually take your team to patch the build server?\n\n📘 DevOps from Zero · Day 8/33\n\n#CyberSecurity #DevOps #Jenkins #Ransomware #NextToppers\n\nSources:\nhttps://www.cloudsek.com/blog/major-payment-disruption-ransomware-strikes-indian-banking-infrastructure\nhttps://www.csoonline.com/article/3480250/over-300-indian-banks-suffer-payment-disruption-from-ransomware-attack.html\nhttps://therecord.media/jenkins-vulnerabili"
 }
 ]

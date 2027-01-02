@@ -9312,24 +9312,24 @@
     1449
   ],
   "trends": {
-    "date": "2027-01-01",
+    "date": "2027-01-02",
     "items": [
       {
         "area": "global_it",
-        "story": "Alphabet told the US SEC in a filing that an attacker got into a standalone cloud testing environment on December 24 and 25 by exploiting a weakness tied to an employee credential, and copied code from two Gemini models, Gemini 4 Hydrogen and Gemini 4 Carbon; Google says it found no model tampering, no insider help and no access to customer, user or training data.",
-        "why": "Outlets in several countries covered it: BleepingComputer, the South China Morning Post, the Otago Daily Times (New Zealand), TechStartups, mezha.ua (Ukraine) and t2online (India). It came out through a formal material-incident filing (8-K Item 1.05), and Google is working with law enforcement. Google has not said whether the model weights were taken.",
-        "angle": "One employee credential opened a path to a frontier AI model's code over Christmas. Should test and sandbox environments get the same credential controls and holiday monitoring as production? An owner thinks about cost, a manager about on-call cover, and a fresher about whether their own access is an attack path.",
+        "story": "Google said an attacker used a vulnerability involving an employee credential to get into a standalone cloud testing environment on 24 and 25 December 2026 and took copies of code from two widely available AI models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google blocked the access and is working with law enforcement.",
+        "why": "Google disclosed it on its own blog on 29 December, and BleepingComputer, The Hacker News, Gizmodo, Futurism, The Next Web, How-To Geek and Yahoo Finance all covered it. Futurism, citing Reuters, called it the first known AI theft from a frontier lab. A Hacker News digest also listed it as the lead AI item on 30 December, but I only saw that in a digest and did not check Hacker News itself.",
+        "angle": "The way in was one employee credential on a 'standalone' test environment, the kind many teams treat as low risk over the holidays. Should test and staging systems that hold your most valuable code get the same access rules as production? Or is that too much friction for engineers? The owner, the manager and the fresher who holds that credential will each see it differently.",
         "date": "2026-12-29",
-        "source": "https://techstartups.com/2026/12/29/google-hacked-company-confirms-attacker-stole-code-from-two-gemini-ai-models-in-cyber-breach/",
+        "source": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
         "score": 8
       },
       {
         "area": "ai_agents",
-        "story": "Anthropic turned off a hidden module called 'Umber Finch' in its Claude Desktop app after outside researchers found it. An Anthropic staff member confirmed it was a test used on some accounts to spot account farms and people reselling Claude access; an unverified outside analysis says it ran 153 system queries and built a report of up to 136 fields on each computer.",
-        "why": "Many outlets around the world reported it, including Futurism, Neowin, Wccftech, MacObserver, Igor'sLAB (Germany), Free Press Journal (India), SecNews (Greece) and ForkLog, amid backlash and spyware accusations. The search results also list it as one of the top tech stories of December 30.",
-        "angle": "Is it acceptable for an AI desktop app or agent to quietly fingerprint your machine to stop fraud? Owners weigh abuse prevention against trust, managers have to decide whether the app stays on company laptops, and freshers ask what their AI tools can see on their own computers.",
-        "date": "2026-12-28",
-        "source": "https://futurism.com/artificial-intelligence/claude-anthropic-data-privacy-gathering-information-computers",
+        "story": "Reuters reported that Anthropic found and blocked hacking attempts around the same time as the Google Gemini breach, with no sign that anything was stolen, and that Mistral disclosed a security incident affecting its testing environments. Dario Amodei said Anthropic will make security its top priority in the new year and that the industry should spend much more on security even if it slows model development.",
+        "why": "The Reuters exclusive was carried by US News and the Jerusalem Post, and BleepingComputer reported it too. It follows on from the Google breach that was already widely covered. Amodei's X post and his support for laws tying AI compute to security standards add a policy fight to the story.",
+        "angle": "Amodei says 'having a lead is pointless' if models can be stolen, and that security should come first even if it slows new features. Would your company slow down releases to fix security? Who decides: the owner chasing growth, the manager who owns the deadline, or the fresher who will be asked to do the extra checks? My search also showed a Hacker News 'Where did you move to from Claude Code?' thread, but only in a digest that I could not verify.",
+        "date": "2026-12-30",
+        "source": "https://www.jpost.com/business-and-innovation/article-919888",
         "score": 7
       }
     ]

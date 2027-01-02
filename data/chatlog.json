@@ -2,11 +2,6 @@
 {
 "t": "31 Dec 14:06",
 "who": "bot",
-"text": "✅ Photo saved (37 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
-"t": "31 Dec 14:06",
-"who": "bot",
 "text": "✅ Photo saved (38 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
 },
 {
@@ -598,5 +593,10 @@
 "t": "02 Jan 10:05",
 "who": "bot",
 "text": "🎓 Learning series: DevOps from Zero, Day 8/33 · approve karo to Sun 03 Jan 13:00 ko jayega\n\n⚠️ Video nahi ban paya, isme sirf ek picture hai. Reject karo to naya lesson banega.\n\nDraft #110 · Askfirst Jenkins AI plugin\n\n\"An AI assistant can only see what you can see.\" That's wrong.\nOne could see work its user was locked out of, and nobody had to break in to make it happen.\n\nSome context: Jenkins is free build software you run yourself, extended with add-ons called plugins. Its MCP Server plugin lets AI agents talk to it. According to the Jenkins advisory of 9 December 2026, its getQueueItem tool returned a queued build by its ID without asking \"can this user read this job?\" Version 0.202 fixes it.\n\nBefore you connect an agent:\n1️⃣ Give it its own user, not an admin token.\n2️⃣ Allow only the jobs it needs.\n3️⃣ When an advisory lands, update AI plugins first.\n\nThe way I see it, an agent is one more user on the system, and the plugin sitting in the middle decides what it actually gets to see.\n\nIf you've wired an agent into Jenkins, is it running as its own user or borrowing yours?\n\n📘 DevOps from Zero · Day 8/33\n\n#CyberSecurity #DevOps #Jenkins #ModelContextProtocol #NextToppers\n\nSources:\nhttps://www.jenkins.io/security/advisory/2026-12-09/\nhttps://cvefeed.io/vuln/detail/CVE-2026-148504\nhttps://plugins.jenkins.io/mcp-server/\nhttps://plugins.jenkins.io/matrix-auth/\nhttps://www.jenkins.io/doc/book/security/managing-security/\nhttps://www.jenkins.io/doc/book/pipeline/getting-started/\n"
+},
+{
+"t": "02 Jan 10:06",
+"who": "bot",
+"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data kisi bhi post pe nahi hai, isliye yeh analysis sirf reactions aur comments pe hai, aur numbers kaafi chhote hain. Sabse zyada likes NextToppers ki real kahaniyon ko mile (#7 pe 12, #53 pe 6, #64 pe 5), aur sabse zyada comments ek bold 'changed my mind' AI-agent take (#61 pe 7) aur ops/infra ke seedhe sawaal waale posts ko mile. Linux series aur generic news/stat posts lagbhag flat rahe (1-2 reactions), aur time ke saath overall engagement gir raha hai.\n\nAb se zyada: Write 2 NextToppers/EdTech posts a week from real moments: teachers, live-class traffic, parents, students. #7 (12 reactions), #53 (6) and #64 (5) were the top 3 by reactions. Open with a specific scene or number from your own platform.; For comments, open with a contrarian line that quotes a common belief and then says it's wrong (#61: \"Agent access is plumbing the vendor will sort out.\" That's wrong. → 7 comments). #4 (blameless outages) and #68 (don't patch before the freeze) drew 3 each the same way. End with a question practitioners can answer from their own experience, e.g. 'what would you do?'.; Post at 9:00 AM IST on weekdays, one post per day. The 9 AM slot gave #53, #64, #59 and #61, all above your median. Start tracking impressions for every post: note them 48 hours after posting so the next analysis can rank by views.; Use 3-5 specific hashtags (e.g. #EdTech #SRE #NextToppers), and test this against your usual 8-10 on the same topic for 2"
 }
 ]

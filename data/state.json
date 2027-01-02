@@ -9393,35 +9393,35 @@
   },
   "visual_index_post": 35,
   "strategy": {
-    "summary": "Views ka data kisi bhi post pe nahi hai, isliye impressions pe abhi kuch pakka nahi keh sakte. Numbers bahut chhote hain (zyada tar 1-3 reactions), toh yeh patterns sirf hint hain. Sabse clear signal: NextToppers ki real kahaniyan reactions laati hain (12, 6, 5), aur 'Agent access is plumbing the vendor will sort out. That's wrong.' jaisa seedha contrarian hook comments laata hai (7 comments).",
+    "summary": "Views ka data kisi bhi post pe nahi hai, isliye yeh analysis sirf reactions aur comments pe hai, aur numbers kaafi chhote hain. Sabse zyada likes NextToppers ki real kahaniyon ko mile (#7 pe 12, #53 pe 6, #64 pe 5), aur sabse zyada comments ek bold 'changed my mind' AI-agent take (#61 pe 7) aur ops/infra ke seedhe sawaal waale posts ko mile. Linux series aur generic news/stat posts lagbhag flat rahe (1-2 reactions), aur time ke saath overall engagement gir raha hai.",
     "do_more": [
-      "Har post ke views 24 ghante aur 7 din baad note karo. Impressions aapka #1 goal hai, aur bina views ke yeh analysis sirf reactions aur comments pe tika hai.",
-      "NextToppers scale ki asli kahaniyan likho jisme koi concrete number ya insaan ho (teachers se product lessons = 12 reactions, '2.1M views in 21 days' = 5, Copilot reviewer wala = 6). Agle 3 hafte mein hafte ki kam se kam ek aisi post karo.",
-      "Comments ke liye hook mein ek common belief ko quote karke seedha galat bolo (#61: 7 comments) ya blame/culture pe tension wali line likho (#4: 3 comments). Post ke end mein ek specific sawaal poochho jo readers ke apne setup ke baare mein ho, jaise 'aap mesh use karte ho ya wired?'. #27 mein yahi hua aur 3 comments aaye.",
-      "Ek din mein ek post, aur 9-10am IST vs 6pm IST ko 2 hafte tak A/B test karo (same topic type rakho). Abhi timing ka koi clear winner nahi hai."
+      "Write 2 NextToppers/EdTech posts a week from real moments: teachers, live-class traffic, parents, students. #7 (12 reactions), #53 (6) and #64 (5) were the top 3 by reactions. Open with a specific scene or number from your own platform.",
+      "For comments, open with a contrarian line that quotes a common belief and then says it's wrong (#61: \"Agent access is plumbing the vendor will sort out.\" That's wrong. → 7 comments). #4 (blameless outages) and #68 (don't patch before the freeze) drew 3 each the same way. End with a question practitioners can answer from their own experience, e.g. 'what would you do?'.",
+      "Post at 9:00 AM IST on weekdays, one post per day. The 9 AM slot gave #53, #64, #59 and #61, all above your median. Start tracking impressions for every post: note them 48 hours after posting so the next analysis can rank by views.",
+      "Use 3-5 specific hashtags (e.g. #EdTech #SRE #NextToppers), and test this against your usual 8-10 on the same topic for 2 weeks. The #Technology #Innovation #Leadership filler hasn't lifted any post."
     ],
     "do_less": [
-      "Ek saath kai posts mat daalo. 12 Dec ko 18:07-18:08 ke beech 6 posts gayi aur 20:01-21:31 ke beech 3 aur. Yeh ek dusre ki reach khaate hain aur algorithm ko spammy lagte hain.",
-      "Linux Shell Scripting / DevOps Day-X series ko aise hi mat chalao. 10 posts mein zyada tar 1-2 reactions aaye. Agar chalani hai toh 'Day 3/10' ki jagah hook mein ek real problem likho (jaise 'yeh ek line ne hamara cron todh diya').",
-      "Generic hashtags (#Technology #Innovation #Leadership #AI) aur 8-12 hashtags hatao. 3-5 specific tags rakho, aur '#!/usr/bin/env' / '#!/bin/bash' jaise toote hashtags kabhi mat lagao (Day 3, 5, 10 mein yeh galti hui).",
-      "Sirf news summary wali posts kam karo (Kubernetes 1.38, E2E B200, Azure latency, vCenter attack stats). Inpe 1-2 reactions aaye aur comments nahi. News tabhi daalo jab saath mein 'hamare setup pe iska kya asar hua' likha ho."
+      "Don't batch-publish. On 12 Dec, 8 posts went out within about 1 hour, so they competed with each other. Keep at least 20-24 hours between posts.",
+      "Cut back the Linux/DevOps day-N series. 10+ posts averaged about 1.5 reactions, and 'Linux Shell Scripting · Day 4/10' as a hook gives no reason to stop scrolling. If you keep it, post it once a week and lead with the one-line problem it solves, not the day number.",
+      "Stop reposting news as is: K8s releases, CVE summaries, vendor stat posts such as #54, #51, #48, #71 and #73 each got 1 reaction. Only cover news if you add what you did or would change on your own stack.",
+      "Fix broken hashtags like '#!/usr/bin/env', '#!' and '#!/bin/bash' (#44, #50, #69). They look like errors, and LinkedIn treats them as junk tags."
     ],
     "best_topics": [
       "nexttoppers",
       "it_leadership_ai",
-      "networking",
-      "onprem_infra"
+      "onprem_infra",
+      "networking"
     ],
     "best_formats": [
       "changed my mind",
       "new thing + how I'd use it",
-      "this vs that",
-      "prediction"
+      "prediction",
+      "this vs that"
     ]
   },
   "strategy_sig": [
     44,
-    1449
+    1453
   ],
   "trends": {
     "date": "2027-01-02",

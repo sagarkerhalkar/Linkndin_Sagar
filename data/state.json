@@ -8653,7 +8653,7 @@
       "id": 109,
       "topic": "devops_tools",
       "tag": "DEVOPS TOOLS",
-      "status": "approved",
+      "status": "posted",
       "created": "2027-01-01T17:00+05:30",
       "scheduled_date": "2027-01-02",
       "feedback": [],
@@ -8898,7 +8898,9 @@
       "tg_buttons": 1207,
       "tg_shown": "✅ Approved · Sat 02 Jan 09:00",
       "warned": "2027-01-02T09:00",
-      "scheduled_time": "09:00"
+      "scheduled_time": "09:00",
+      "posted_urn": "urn:li:ugcPost:7544968281116450816",
+      "posted_at": "2027-01-02T09:00+05:30"
     }
   ],
   "last_reminder_date": null,

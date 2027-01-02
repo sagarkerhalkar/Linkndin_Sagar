@@ -2,16 +2,6 @@
 {
 "t": "31 Dec 14:06",
 "who": "bot",
-"text": "✅ Photo saved (42 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
-"t": "31 Dec 14:06",
-"who": "bot",
-"text": "✅ Photo saved (43 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
-"t": "31 Dec 14:06",
-"who": "bot",
 "text": "✅ Photo saved (44 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
 },
 {
@@ -598,5 +588,15 @@
 "t": "02 Jan 10:57",
 "who": "bot",
 "text": "🎓 Learning series: DevOps from Zero, Day 8/33 · approve karo to Sun 03 Jan 13:00 ko jayega\n\n⚠️ Video nahi ban paya, isme sirf ek picture hai. Reject karo to naya lesson banega.\n\nDraft #111 · Buildkeys C-Edge Jenkins myth\n\nMost people guess wrong about how nearly 300 Indian banks lost ATM and UPI payments.\nThe attackers skipped the banks and went for a server few teams ever guard.\n\nA lot of teams still assume nobody bothers attacking the build server. This case proves them wrong.\n\nAccording to CloudSEK, the attackers found an internet-facing Jenkins server at Brontoo, a partner of the payment firm C-Edge. (Jenkins is free software you host yourself to build and ship code.) A flaw fixed in January 2024 let outsiders read any file on that server, which CloudSEK says could expose private keys that give SSH access deeper in.\n\nA build server holds the keys to everything it ships. It's like keeping a spare key to every shop on the street on a single hook by the door.\n\nMy view: keep it off the internet and patch it on the same schedule as production.\n\nSo how many days does it actually take your team to patch the build server?\n\n📘 DevOps from Zero · Day 8/33\n\n#CyberSecurity #DevOps #Jenkins #Ransomware #NextToppers\n\nSources:\nhttps://www.cloudsek.com/blog/major-payment-disruption-ransomware-strikes-indian-banking-infrastructure\nhttps://www.csoonline.com/article/3480250/over-300-indian-banks-suffer-payment-disruption-from-ransomware-attack.html\nhttps://therecord.media/jenkins-vulnerabili"
+},
+{
+"t": "02 Jan 10:57",
+"who": "sagar",
+"text": "[tapped button] approve:111"
+},
+{
+"t": "02 Jan 10:57",
+"who": "bot",
+"text": "✅ Scheduled:\n#111 DevOps Day 8 → Sun 03 Jan 13:00"
 }
 ]

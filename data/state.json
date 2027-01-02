@@ -1,5 +1,5 @@
 {
-  "telegram_offset": 83569749,
+  "telegram_offset": 83569750,
   "next_id": 112,
   "topic_index": 41,
   "drafts": [
@@ -9012,9 +9012,9 @@
       "id": 111,
       "topic": "devops_tools",
       "tag": "DEVOPS FROM ZERO · DAY 8",
-      "status": "pending",
+      "status": "approved",
       "created": "2027-01-02T10:14+05:30",
-      "scheduled_date": null,
+      "scheduled_date": "2027-01-03",
       "feedback": [],
       "subject": "Buildkeys C-Edge Jenkins myth",
       "headline": "Nearly 300 banks down, fix sat unused",
@@ -9104,10 +9104,6 @@
         "total": 33,
         "pos": 17
       },
-      "reserved_slot": [
-        "2027-01-03",
-        "13:00"
-      ],
       "design_note": "⚠️ Video nahi ban paya, isme sirf ek picture hai. Reject karo to naya lesson banega.\n\n",
       "photo": "assets/photos/photo-002.jpg",
       "photo_seed": 722743,
@@ -9118,7 +9114,8 @@
         1217
       ],
       "tg_buttons": 1217,
-      "tg_shown": "pending"
+      "tg_shown": "✅ Approved · Sun 03 Jan 13:00",
+      "scheduled_time": "13:00"
     }
   ],
   "last_reminder_date": null,
@@ -9151,7 +9148,7 @@
       "rejected": 0
     },
     "assets/photos/photo-002.jpg": {
-      "approved": 90,
+      "approved": 91,
       "rejected": 31
     },
     "assets/photos/photo-048.jpg": {

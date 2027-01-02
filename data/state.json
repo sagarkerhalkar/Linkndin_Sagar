@@ -6887,7 +6887,8 @@
       "posted_at": "2026-12-31T18:00+05:30",
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 91,
@@ -8459,7 +8460,10 @@
       "tg_shown": "posted",
       "scheduled_time": "18:00",
       "posted_urn": "urn:li:share:7544741764931338241",
-      "posted_at": "2027-01-01T18:00+05:30"
+      "posted_at": "2027-01-01T18:00+05:30",
+      "analysis_done": [
+        "first"
+      ]
     },
     {
       "id": 107,

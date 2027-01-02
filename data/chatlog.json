@@ -1,16 +1,6 @@
 [
 {
 "t": "31 Dec 14:14",
-"who": "sagar",
-"text": "https://lnkd.in/p/diqu6DMk"
-},
-{
-"t": "31 Dec 14:14",
-"who": "bot",
-"text": "👍 Samajh raha hoon..."
-},
-{
-"t": "31 Dec 14:14",
 "who": "bot",
 "text": "Aapne sirf ek LinkedIn link bheja hai. Main link khol kar nahi padh sakta, isliye pata nahi aap kya karwana chahte ho. Aap ye likh sakte ho: (1) apna purana post style ke liye: \"my old post: <poora text>\", (2) kisi post ke stats: \"stats 3: 2500 views 40 likes 6 comments\", (3) is topic pe naya post: \"is pe post likho: <topic>\"."
 },
@@ -598,5 +588,15 @@
 "t": "02 Jan 17:56",
 "who": "bot",
 "text": "✅ Scheduled:\n#113 Lookback recap versus launch → Sun 03 Jan 09:00"
+},
+{
+"t": "02 Jan 18:00",
+"who": "bot",
+"text": "📊 #90 \"Vote: IT moment of 2026\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 90 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "02 Jan 18:00",
+"who": "bot",
+"text": "🔍 Post analysis #106 Cleanupgap Citrix vendor breach\n\n*Hinglish summary: Post solid hai, hook tez hai, par #NextToppers hatao aur New Year ki chutti mein reach kam ho sakti hai.*\n\n## Score\n- **Hook: 8/10.** \"Broken into… customers change the locks\" makes the point in one line.\n- **Value: 8/10.** The four-item rotation list is something an admin can act on today.\n- **Originality: 7/10.** Most breach posts stop at the news. \"Managed ≠ they change your keys\" is a fresh angle.\n- **Reach potential: 6/10.** It went out on the evening of 1 January IST, when many people are offline.\n\n## What worked\n- The \"this vs that\" frame (vendor runs it vs you rotate it) is clear and easy to repeat.\n- The Apple push certificate detail (\"same Apple ID, or re-enrol\") shows real expertise.\n- The closing question is easy to answer with a number, which invites comments.\n\n## What to improve\n- Link Citrix's advisory in the first comment. I can't verify this incident, and readers will want the source.\n- Add a deadline or a risk line (for example, \"stolen VPN passwords work until you change them\") to create urgency.\n- \"Worth an hour this week, whatever you use\" is good. Move it higher for readers who don't use Citrix.\n- There are no numbers yet, so there is no comparison with his other posts.\n\n## Hashtags\n#NextToppers means nothing to a global security audience and may confuse the algorithm. Keep #CyberSecurity and #DataBreach. Swap #Citrix and #NextToppers for **#ThirdPartyRisk**, **#MDM** and **#Identit"
 }
 ]

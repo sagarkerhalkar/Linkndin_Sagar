@@ -2,11 +2,6 @@
 {
 "t": "31 Dec 14:07",
 "who": "bot",
-"text": "✅ Photo saved (49 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
-"t": "31 Dec 14:07",
-"who": "bot",
 "text": "✅ Photo saved (50 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
 },
 {
@@ -598,5 +593,10 @@
 "t": "02 Jan 13:01",
 "who": "bot",
 "text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data hai hi nahi, isliye yeh analysis sirf reactions aur comments par based hai, aur sample bhi chhota hai. NexTToppers wale real, behind-the-scenes posts sabse zyada reactions laate hain (12, 6, 5), aur blunt 'yeh galat hai' type opinions sabse zyada comments (7). Shell scripting series aur news-stat posts lagbhag flat hain, 1-2 reactions aur zero comments.\n\nAb se zyada: Week mein 2 NexTToppers posts likho jo real numbers ya lessons se bhare ho, jaise #7 (teachers se product lessons, 12 reactions), #53 (Copilot review story, 6) aur #64 (2.1M views capacity story, 5). Aapki personal edtech-scale angle hi differentiator hai.; Comments ke liye hook mein ek common belief ko seedha galat bolo aur ek clear stand lo, jaise #61 ('Agent access is plumbing the vendor will sort out. That's wrong.', 7 comments), #4 ('Who did this?', 3) aur #68 ('Patching before freeze could leave you worse off', 3). End mein ek specific sawaal poocho jo log apne experience se answer kar sakein.; 'This vs that' aur 'changed my mind' posts mein khud aazmaya hua comparison likho, jaise #27 (mesh vs wired Wi-Fi, 3 comments) aur #17 (Helm vs Kustomize, 4 reactions).; Har post ke impressions 48 ghante baad record karo, taaki agli baar views par faisla ho sake. Test plan: 09:00 vs 18:00 slot (9 baje wale #53, #64, #61 thode better lag rahe hain) aur 3 vs 8 hashtags, har ek ke 4-4 posts.\nKam: Ek din mein ek se zyada post mat karo. 12 Dec ko ek hi minut"
+},
+{
+"t": "02 Jan 15:00",
+"who": "bot",
+"text": "📊 #98 \"Quietlaunch Abhay homework\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 98 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
 }
 ]

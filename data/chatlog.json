@@ -2,16 +2,6 @@
 {
 "t": "31 Dec 14:07",
 "who": "bot",
-"text": "✅ Photo saved (52 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
-"t": "31 Dec 14:07",
-"who": "bot",
-"text": "✅ Photo saved (53 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
-"t": "31 Dec 14:07",
-"who": "bot",
 "text": "✅ Photo saved (54 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
 },
 {
@@ -598,5 +588,15 @@
 "t": "02 Jan 16:00",
 "who": "bot",
 "text": "🔍 Post analysis #100 Promises IT people break\n\n*Hinglish summary: Relatable New Year post hai, par \"vote\" bola aur poll hai hi nahi, yeh fix karo.*\n\n## Score\n- **Hook: 7/10.** \"A ticket nobody opens\" is a sharp IT image, though the \"resolutions fail\" angle is common.\n- **Value: 5/10.** It is fun and true, but readers don't get a fix they can use.\n- **Originality: 6/10.** \"It's just a small change\" and \"Remind me tomorrow\" feel real, not generic.\n- **Reach potential: 6/10.** It is easy to comment on, but it competes with thousands of 1 Jan posts.\n\n## What worked\n- Four quick, scannable promises with emoji anchors, each with a punchy \"Until...\" twist.\n- The \"help the next person\" line gives it a point of view, not just jokes.\n- It's a nice tone break from your heavy security and AI posts.\n\n## What to improve\n- **\"Vote honestly\" with no poll is a mismatch.** Use a LinkedIn poll with these 4 options, or say \"Reply 1–4.\"\n- The terminal image doesn't match a resolutions post. A \"promises.log\" screenshot with timestamps breaking would fit.\n- Add one real story from your own work, like a doc you skipped that hurt later.\n- **No numbers yet.** Check comments after 48h against your recent posts, which also have no data.\n\n## Hashtags\n#NextToppers and #NewYear2027 add little global reach. Use **#DevOps #SRE #SysAdmin #ITOperations #TechCareers**.\n\n## Next post idea\n**\"The one promise I'm actually keeping: a 15-minute runbook rule.\"** Show a real before/after runbook template (terminal scr"
+},
+{
+"t": "02 Jan 17:08",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-112-913040.jpg] 📝 Draft #112 · Doubtslot Abhay fifth class"
+},
+{
+"t": "02 Jan 17:08",
+"who": "bot",
+"text": "🗓️ It Leadership · approve karo to Sun 03 Jan 09:00 ko jayega.\n\nDraft #112 · Doubtslot Abhay fifth class\n\n\"Ask me on chat at 11 PM\" is how most teams handle questions.\nOur Class 10 batch at Next Toppers books every fifth class for doubts instead. IT has one problem copying it.\n\nThe batch runs two 90-minute classes a day and has to finish the syllabus by mid-January. Even with that deadline, the doubt slot stays.\n\nFrom the IT side, many engineering weeks seem to run the opposite way. Teams often fill them with new work to the last hour, and questions get pushed into quick chat messages at 11 PM. If I were planning a team's week, I'd hold one slot in five for \"what confused you this week\" and keep new tickets out of it. A fresher who asks about a script on day 2 won't break it on day 30.\n\nI do have a doubt of my own. A doubt class works because the teacher is there for it. In IT, the senior who should be answering is often the one fighting that week's fire, and the slot quietly disappears.\n\nIf your team keeps hours free just for questions, who actually covers them when something is on fire?\n\n#SoftwareEngineering #KnowledgeSharing #Onboarding #NextToppers\n\nSources:\nhttps://nexttoppers.com/courses/10TH-Abhay-Batch-2027-Without-Brahmastra--264\nhttps://www.youtube.com/@nexttoppersabhay_10th\n\n🚀 Viral tip: Post Monday 4 Jan, 9 AM IST (weekday slot, better reach than a weekend). Pehla comment: 'Abhay 2027 course page pe likha hai: every fifth class is a dedicated doubt-solving session"
 }
 ]

@@ -1,15 +1,5 @@
 [
 {
-"t": "31 Dec 14:14",
-"who": "bot",
-"text": "Aapne sirf ek LinkedIn link bheja hai. Main link khol kar nahi padh sakta, isliye pata nahi aap kya karwana chahte ho. Aap ye likh sakte ho: (1) apna purana post style ke liye: \"my old post: <poora text>\", (2) kisi post ke stats: \"stats 3: 2500 views 40 likes 6 comments\", (3) is topic pe naya post: \"is pe post likho: <topic>\"."
-},
-{
-"t": "31 Dec 15:00",
-"who": "bot",
-"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-99-939118.jpg] 📝 Draft #99 · Appealgap Gemini encryption refusals"
-},
-{
 "t": "31 Dec 15:00",
 "who": "bot",
 "text": "⏰ Aaj Thu 31 Dec: 3 post, 2 approved, 1 approval pending\n16:00 baje jana hai aur abhi approve nahi hua: One company decides. No appeal.\nNaya design approve nahi kiya to pehle wala approved version jayega.\n\nDraft #99 · Appealgap Gemini encryption refusals\n\nOn 27 December, Google began rolling out safeguards that make its new Gemini models refuse some encryption requests.\nThe newest models already refuse some encryption requests, with no stated way to appeal.\n\nThe models are Gemini Carbon and Neon. Google DeepMind says they will no longer help break the encryption the whole internet relies on, the kind that protects your banking app. Security reviews, textbook study of how codes get broken, and the move to post-quantum cryptography (new locks built to survive future quantum computers) are all still allowed. Google concedes the guard \"can occasionally result in unnecessary refusals\" but publishes no refusal numbers.\n\nA few thoughts after reading it:\n\n1️⃣ Blocking attacks on encryption everyone shares is fair. I'd make the same call.\n2️⃣ A refusal tells you how the model read your words. It can't tell whether your work is honest, because a student revising for a security exam and an attacker can type the same sentence.\n3️⃣ What bothers me is who decides. One company now draws the line for every team using its model, in every country.\n4️⃣ With no published numbers and no appeal, you're left guessing where that line actually sits.\n5️⃣ If I led a security team, I'd log every refusal"
@@ -598,5 +588,15 @@
 "t": "02 Jan 18:00",
 "who": "bot",
 "text": "🔍 Post analysis #106 Cleanupgap Citrix vendor breach\n\n*Hinglish summary: Post solid hai, hook tez hai, par #NextToppers hatao aur New Year ki chutti mein reach kam ho sakti hai.*\n\n## Score\n- **Hook: 8/10.** \"Broken into… customers change the locks\" makes the point in one line.\n- **Value: 8/10.** The four-item rotation list is something an admin can act on today.\n- **Originality: 7/10.** Most breach posts stop at the news. \"Managed ≠ they change your keys\" is a fresh angle.\n- **Reach potential: 6/10.** It went out on the evening of 1 January IST, when many people are offline.\n\n## What worked\n- The \"this vs that\" frame (vendor runs it vs you rotate it) is clear and easy to repeat.\n- The Apple push certificate detail (\"same Apple ID, or re-enrol\") shows real expertise.\n- The closing question is easy to answer with a number, which invites comments.\n\n## What to improve\n- Link Citrix's advisory in the first comment. I can't verify this incident, and readers will want the source.\n- Add a deadline or a risk line (for example, \"stolen VPN passwords work until you change them\") to create urgency.\n- \"Worth an hour this week, whatever you use\" is good. Move it higher for readers who don't use Citrix.\n- There are no numbers yet, so there is no comparison with his other posts.\n\n## Hashtags\n#NextToppers means nothing to a global security audience and may confuse the algorithm. Keep #CyberSecurity and #DataBreach. Swap #Citrix and #NextToppers for **#ThirdPartyRisk**, **#MDM** and **#Identit"
+},
+{
+"t": "02 Jan 18:40",
+"who": "bot",
+"text": "[file /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-111-722743.mp4] 📝 Draft #111 · Jenkins house film, C-Edge · 🎬 Video"
+},
+{
+"t": "02 Jan 18:40",
+"who": "bot",
+"text": "🎬 Day 8 ab video hai. Jo text aapne approve kiya tha usme ek line galat thi (hacker bina login ke poori file nahi padh sakta tha), isliye theek karke dobara bheja hai. Approve karoge tabhi kal 1 PM ko jayega, purana wala nahi jayega.\n\nDraft #111 · Jenkins house film, C-Edge\n\nNearly 300 Indian banks lost ATM and UPI payments in July 2024.\nThe attackers didn't break into a single bank. They started at a build server.\n\nAccording to CloudSEK, it was a Jenkins server at Brontoo, a partner of the payment firm C-Edge. (Jenkins is free software you host yourself to build, test and ship code.)\n\nIt had a known flaw, fixed six months earlier. Without a login, outsiders could read the first lines of a file. With read access, the whole file, private keys included.\n\nA build server is like one hook that holds the spare keys of the whole street.\n\nMy view: keep it off the internet, and patch it as fast as production.\n\n📌 The last picture shows how to start your own safe Jenkins in 4 steps. Pause there and save it.\n\nHow many days does your team need to patch its build server?\n\n📘 DevOps from Zero · Day 8/33\n\n#DevOps #Jenkins #CyberSecurity #NextToppers\n\nSources:\nhttps://www.cloudsek.com/blog/major-payment-disruption-ransomware-strikes-indian-banking-infrastructure\nhttps://www.csoonline.com/article/3480250/over-300-indian-banks-suffer-payment-disruption-from-ransomware-attack.html\nhttps://www.jenkins.io/security/advisory/2024-01-24/\nhttps://www.jenkins.io/doc/book/installing/docker/\n\n🚀 Viral tip:"
 }
 ]

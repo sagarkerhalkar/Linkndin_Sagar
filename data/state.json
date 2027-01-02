@@ -1,6 +1,6 @@
 {
   "telegram_offset": 83569748,
-  "next_id": 110,
+  "next_id": 111,
   "topic_index": 41,
   "drafts": [
     {
@@ -6777,7 +6777,8 @@
       ],
       "analysis_done": [
         "first"
-      ]
+      ],
+      "stats_asked": true
     },
     {
       "id": 90,
@@ -8896,11 +8897,119 @@
         1207
       ],
       "tg_buttons": 1207,
-      "tg_shown": "✅ Approved · Sat 02 Jan 09:00",
+      "tg_shown": "posted",
       "warned": "2027-01-02T09:00",
       "scheduled_time": "09:00",
       "posted_urn": "urn:li:ugcPost:7544968281116450816",
       "posted_at": "2027-01-02T09:00+05:30"
+    },
+    {
+      "id": 110,
+      "topic": "devops_tools",
+      "tag": "DEVOPS FROM ZERO · DAY 8",
+      "status": "pending",
+      "created": "2027-01-02T09:07+05:30",
+      "scheduled_date": null,
+      "feedback": [],
+      "subject": "Askfirst Jenkins AI plugin",
+      "headline": "The AI helper never asked permission",
+      "subline": "Self-hosted build tools run on plugins, and each plugin decides who sees what",
+      "statement": "An agent is one more user, and the plugin in the middle decides what it really sees.",
+      "big_number": "0.202",
+      "big_number_label": "Plugin version that adds the missing permission check",
+      "cards": [
+        {
+          "title": "Jenkins",
+          "body": "Free automation server you host yourself. It builds, tests and ships code on every change."
+        },
+        {
+          "title": "Jenkinsfile",
+          "body": "Plain text file in the repo that lists the pipeline steps. It changes along with the code."
+        },
+        {
+          "title": "agent { label 'linux' }",
+          "body": "Runs the job on a helper machine tagged 'linux'. These helper machines are called agents."
+        },
+        {
+          "title": "Plugins",
+          "body": "Most Jenkins features come from add-ons. Each one has to be updated and trusted."
+        },
+        {
+          "title": "MCP Server plugin",
+          "body": "Connects AI agents to Jenkins. In 0.196 and earlier, getQueueItem skipped the Item/Read check."
+        },
+        {
+          "title": "Update to 0.202",
+          "body": "Fixed version, per the Jenkins advisory of 9 Dec 2026 (SECURITY-3906, rated Medium)."
+        },
+        {
+          "title": "Agent = its own user",
+          "body": "Give the AI its own login with access to only the jobs it needs. Never use an admin token."
+        },
+        {
+          "title": "When Jenkins fits",
+          "body": "When code must stay inside your network or builds need special machines like GPU or old Windows."
+        }
+      ],
+      "points": [
+        "Agents need their own user",
+        "Allow only the jobs needed",
+        "Update AI plugins first"
+      ],
+      "viral_tip": "1 PM IST slot hi rakho. First comment mein Jenkins advisory ka link daalo (body mein nahi) aur likho: 'Maine check kiya, hamara MCP plugin version kya hai: Manage Jenkins → Plugins.' Isse engineers apna version batane ko comment karenge.",
+      "scene": "Sitting at a wooden desk in a bright home-office corner with a laptop showing a build pipeline, light grey kurta-style shirt, leaning forward and pointing at the screen, curious and focused mood.",
+      "text": "\"An AI assistant can only see what you can see.\" That's wrong.\nOne could see work its user was locked out of, and nobody had to break in to make it happen.\n\nSome context: Jenkins is free build software you run yourself, extended with add-ons called plugins. Its MCP Server plugin lets AI agents talk to it. According to the Jenkins advisory of 9 December 2026, its getQueueItem tool returned a queued build by its ID without asking \"can this user read this job?\" Version 0.202 fixes it.\n\nBefore you connect an agent:\n1️⃣ Give it its own user, not an admin token.\n2️⃣ Allow only the jobs it needs.\n3️⃣ When an advisory lands, update AI plugins first.\n\nThe way I see it, an agent is one more user on the system, and the plugin sitting in the middle decides what it actually gets to see.\n\nIf you've wired an agent into Jenkins, is it running as its own user or borrowing yours?\n\n📘 DevOps from Zero · Day 8/33\n\n#CyberSecurity #DevOps #Jenkins #ModelContextProtocol #NextToppers",
+      "sources": [
+        "https://www.jenkins.io/security/advisory/2026-12-09/",
+        "https://cvefeed.io/vuln/detail/CVE-2026-148504",
+        "https://plugins.jenkins.io/mcp-server/",
+        "https://plugins.jenkins.io/matrix-auth/",
+        "https://www.jenkins.io/doc/book/security/managing-security/",
+        "https://www.jenkins.io/doc/book/pipeline/getting-started/"
+      ],
+      "visual": {
+        "type": "bespoke",
+        "kind": "image",
+        "family": "image",
+        "title": "Handed Over By ID Alone",
+        "html": "<style>\n.pg{position:relative;width:1080px;height:1350px;overflow:hidden;background:#0f4546;}\n.a{position:absolute;}\n.mono{font-family:Mono;}\n.tall{font-family:Tall;}\n.n{color:#ffc21a;font-weight:600;}\n</style>\n<div class=\"pg\">\n  <div class=\"a mono\" style=\"left:48px;top:46px;font-size:26px;font-weight:600;color:#ffc21a;letter-spacing:1px;\">DevOps from Zero · Day 8/33</div>\n  <div class=\"a tall\" style=\"left:48px;top:96px;width:984px;font-size:116px;line-height:1.0;color:#f4ecd8;font-weight:800;\">Handed over by ID.<br><span style=\"color:#ffc21a;\">Nobody asked who.</span></div>\n  <div class=\"a mono\" style=\"left:48px;top:344px;width:984px;font-size:28px;color:#f4ecd8;\">Jenkins MCP Server plugin</div>\n\n  <svg class=\"a\" style=\"left:0;top:410px;\" width=\"1080\" height=\"460\" viewBox=\"0 0 1080 460\">\n    <!-- sign above hatch -->\n    <rect x=\"325\" y=\"8\" width=\"380\" height=\"68\" rx=\"6\" fill=\"#ff3d2e\"/>\n    <text x=\"515\" y=\"54\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"600\" font-size=\"34\" fill=\"#fffaf0\">getQueueItem</text>\n    <!-- hatch -->\n    <rect x=\"310\" y=\"104\" width=\"410\" height=\"300\" fill=\"#06201f\" stroke=\"#f4ecd8\" stroke-width=\"12\"/>\n    <!-- folder sliding out -->\n    <path d=\"M393 262 h70 l14 -16 h56 l14 16 h90 v142 h-244 z\" fill=\"#ff3d2e\"/>\n    <text x=\"515\" y=\"300\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"600\" font-size=\"28\" fill=\"#fffaf0\">locked job</text>\n    <path d=\"M499 336 v-10 a16 16 0 0 1 32 0 v10\" fill=\"none\" stroke=\"#fffaf0\" stroke-width=\"6\"/>\n    <rect x=\"489\" y=\"334\" width=\"52\" height=\"40\" rx=\"5\" fill=\"#fffaf0\"/>\n    <circle cx=\"515\" cy=\"352\" r=\"5\" fill=\"#ff3d2e\"/>\n    <!-- counter + one thin shadow -->\n    <rect x=\"48\" y=\"404\" width=\"984\" height=\"36\" rx=\"4\" fill=\"#f4ecd8\"/>\n    <rect x=\"70\" y=\"440\" width=\"940\" height=\"8\" rx=\"4\" fill=\"#0a3233\"/>\n    <!-- agent: label, robot head, arm, ticket -->\n    <text x=\"48\" y=\"226\" font-family=\"Mono\" font-weight=\"600\" font-size=\"28\" fill=\"#f4ecd8\">AI agent</text>\n    <line x1=\"84\" y1=\"248\" x2=\"84\" y2=\"262\" stroke=\"#9fb8b5\" stroke-width=\"5\"/>\n    <circle cx=\"84\" cy=\"246\" r=\"6\" fill=\"#ffc21a\"/>\n    <rect x=\"48\" y=\"262\" width=\"74\" height=\"66\" rx=\"12\" fill=\"#9fb8b5\"/>\n    <circle cx=\"70\" cy=\"292\" r=\"7\" fill=\"#0f4546\"/>\n    <circle cx=\"100\" cy=\"292\" r=\"7\" fill=\"#0f4546\"/>\n    <rect x=\"68\" y=\"310\" width=\"34\" height=\"5\" rx=\"2\" fill=\"#0f4546\"/>\n    <rect x=\"48\" y=\"334\" width=\"74\" height=\"70\" rx=\"8\" fill=\"#9fb8b5\"/>\n    <rect x=\"118\" y=\"294\" width=\"34\" height=\"14\" rx=\"7\" fill=\"#9fb8b5\"/>\n    <g transform=\"rotate(-7 215 300)\">\n      <rect x=\"140\" y=\"261\" width=\"150\" height=\"78\" rx=\"4\" fill=\"#fffaf0\"/>\n      <circle cx=\"140\" cy=\"300\" r=\"8\" fill=\"#0f4546\"/>\n      <circle cx=\"290\" cy=\"300\" r=\"8\" fill=\"#0f4546\"/>\n      <text x=\"215\" y=\"309\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"600\" font-size=\"26\" fill=\"#0f4546\">queue ID</text>\n    </g>\n    <!-- forgotten sign -->\n    <g transform=\"translate(780 110) rotate(9)\">\n      <rect x=\"0\" y=\"0\" width=\"240\" height=\"236\" rx=\"6\" fill=\"none\" stroke=\"#f4ecd8\" stroke-width=\"3\" stroke-dasharray=\"10 7\"/>\n      <text x=\"22\" y=\"48\" font-family=\"Mono\" font-size=\"28\" fill=\"#f4ecd8\">Can this</text>\n      <text x=\"22\" y=\"86\" font-family=\"Mono\" font-size=\"28\" fill=\"#f4ecd8\">user read</text>\n      <text x=\"22\" y=\"124\" font-family=\"Mono\" font-size=\"28\" fill=\"#f4ecd8\">this job?</text>\n      <g transform=\"rotate(-4 120 180)\">\n        <rect x=\"26\" y=\"158\" width=\"188\" height=\"44\" fill=\"none\" stroke=\"#ffc21a\" stroke-width=\"4\"/>\n        <text x=\"120\" y=\"190\" text-anchor=\"middle\" font-family=\"Mono\" font-weight=\"600\" font-size=\"26\" fill=\"#ffc21a\">never asked</text>\n      </g>\n    </g>\n  </svg>\n\n  <div class=\"a tall\" data-fit=\"56\" style=\"left:48px;top:896px;width:600px;height:76px;font-size:72px;line-height:1.0;color:#ffc21a;font-weight:800;white-space:nowrap;\">Version 0.202 fixes it.</div>\n  <div class=\"a mono\" data-fit=\"26\" style=\"left:48px;top:994px;width:590px;height:244px;font-size:30px;line-height:1.3;color:#f4ecd8;\">\n    <div style=\"margin-bottom:14px;\"><span class=\"n\">1</span> Give it its own user, not an admin token.</div>\n    <div style=\"margin-bottom:14px;\"><span class=\"n\">2</span> Allow only the jobs it needs.</div>\n    <div><span class=\"n\">3</span> Update AI plugins first.</div>\n  </div>\n  <div class=\"a mono\" style=\"left:48px;top:1262px;font-size:26px;font-weight:600;color:#ffc21a;\">Sagar Kerhalkar</div>\n\n  <div class=\"a\" style=\"left:676px;top:896px;width:360px;height:410px;overflow:hidden;border:8px solid #f4ecd8;box-sizing:border-box;background:#f4ecd8;\">\n    <img src='{{photo-051}}' style='width:520px;position:absolute;left:-60px;top:-6px;'>\n  </div>\n</div>",
+        "object": "a pass-through hatch at a counter: an AI agent holds up a queue ID ticket, and a locked job folder slides out under a getQueueItem sign, with the 'Can this user read this job?' sign left unchecked",
+        "layout": "headline at top, the counter scene across the middle with the agent icon and ticket on the left, the hatch in the centre and the tilted sign on the right; under it, the fix line, three numbered steps and the name at bottom left, with the framed photo at bottom right",
+        "photo": "photo-051: photo-051 in a cream-bordered square frame at bottom right, head and both ears complete, lowest part hidden",
+        "inspired_by": ""
+      },
+      "series_style": "what AI changes",
+      "repeat_note": "",
+      "blueprint": {
+        "hook": "myth",
+        "body": "explain_kid",
+        "closing": "disagree",
+        "voice": "curious",
+        "length": "medium"
+      },
+      "format": "series",
+      "image_style": "series",
+      "series": {
+        "name": "DevOps from Zero",
+        "ep": 8,
+        "total": 33,
+        "pos": 17
+      },
+      "reserved_slot": [
+        "2027-01-03",
+        "13:00"
+      ],
+      "design_note": "⚠️ Video nahi ban paya, isme sirf ek picture hai. Reject karo to naya lesson banega.\n\n",
+      "photo": "assets/photos/photo-002.jpg",
+      "photo_seed": 539005,
+      "theme": "light",
+      "image": "data/images/post-110-539005.jpg",
+      "tg_cards": [
+        1212,
+        1213
+      ],
+      "tg_buttons": 1213,
+      "tg_shown": "pending"
     }
   ],
   "last_reminder_date": null,
@@ -9253,7 +9362,7 @@
     "14": 6,
     "15": 7,
     "16": 3,
-    "17": 3,
+    "17": 4,
     "18": 4,
     "19": 5,
     "20": 6,
@@ -9265,7 +9374,7 @@
     ]
   },
   "today_draft": 34,
-  "visual_index_series": 37,
+  "visual_index_series": 38,
   "hold_sends": false,
   "lane_done": {
     "2026-12-30:it_leadership": true,

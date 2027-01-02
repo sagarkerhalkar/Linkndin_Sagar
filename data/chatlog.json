@@ -1,25 +1,5 @@
 [
 {
-"t": "31 Dec 14:00",
-"who": "bot",
-"text": "✅ Photo saved (33 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
-"t": "31 Dec 14:01",
-"who": "bot",
-"text": "✅ Photo saved (34 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
-"t": "31 Dec 14:01",
-"who": "bot",
-"text": "✅ Photo saved (35 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
-"t": "31 Dec 14:06",
-"who": "bot",
-"text": "✅ Photo saved (36 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
 "t": "31 Dec 14:06",
 "who": "bot",
 "text": "✅ Photo saved (37 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
@@ -598,5 +578,25 @@
 "t": "02 Jan 08:10",
 "who": "bot",
 "text": "🔍 Post analysis #91 Global New Year 2027\n\n*Hinglish summary: Warm aur timely post, par \"changed my mind\" wala twist missing hai, aur trends thode generic lagte hain.*\n\n## Score\n- **Hook: 7/10.** \"On call so everyone else can celebrate\" is warm and specific, but \"Happy New Year\" as the first line reads like every other post that day.\n- **Value: 6/10.** The four trends are clear and simple, but most readers have seen them in other 2027 lists.\n- **Originality: 5/10.** The format was \"changed my mind,\" yet no belief actually changes. \"Judgment over tools\" is a common take.\n- **Reach potential: 6/10.** New Year's Day brings high volume and heavy competition. The on-call angle and the one-word CTA help.\n\n## What worked\n- The on-call thank-you makes readers feel seen. SREs and ops people may share it.\n- The Micron 75% figure is concrete and memorable.\n- The city list signals global reach without feeling forced.\n- The one-word CTA is low-effort, which is good for comments.\n\n## What to improve\n- Deliver the format. Try this structure: \"In 2026 I thought X. Now I think Y, because Z.\"\n- Cite sources in the first comment (the Gartner list and Micron's October call), so readers can check the claims.\n- Give one trend your own example from real work.\n\n## Hashtags\n#HappyNewYear will be drowned out on New Year's Day, and #NextToppers is too niche for discovery. Better options: **#AIAgents #CyberSecurity #SRE #CloudComputing #TechTrends**.\n\n## Next post idea\n**\"Who approved this agent?\"** Walk"
+},
+{
+"t": "02 Jan 09:00",
+"who": "bot",
+"text": "🚀 Posted on LinkedIn: #109 Linux command sheet\nhttps://www.linkedin.com/feed/update/urn:li:ugcPost:7544968281116450816/"
+},
+{
+"t": "02 Jan 09:00",
+"who": "bot",
+"text": "📊 #89 \"World IT 2026 in 8 numbers\" ko 2 din ho gaye. Agar 10 second ho to bas numbers likh do (screenshot zaroori nahi): 'stats 89 2500 views 40 likes 6 comments'. Ye optional hai; analysis main waise bhi deta rahunga."
+},
+{
+"t": "02 Jan 10:05",
+"who": "bot",
+"text": "[photo /home/runner/work/Linkndin_Sagar/Linkndin_Sagar/data/images/post-110-539005.jpg] 📝 Draft #110 · Askfirst Jenkins AI plugin"
+},
+{
+"t": "02 Jan 10:05",
+"who": "bot",
+"text": "🎓 Learning series: DevOps from Zero, Day 8/33 · approve karo to Sun 03 Jan 13:00 ko jayega\n\n⚠️ Video nahi ban paya, isme sirf ek picture hai. Reject karo to naya lesson banega.\n\nDraft #110 · Askfirst Jenkins AI plugin\n\n\"An AI assistant can only see what you can see.\" That's wrong.\nOne could see work its user was locked out of, and nobody had to break in to make it happen.\n\nSome context: Jenkins is free build software you run yourself, extended with add-ons called plugins. Its MCP Server plugin lets AI agents talk to it. According to the Jenkins advisory of 9 December 2026, its getQueueItem tool returned a queued build by its ID without asking \"can this user read this job?\" Version 0.202 fixes it.\n\nBefore you connect an agent:\n1️⃣ Give it its own user, not an admin token.\n2️⃣ Allow only the jobs it needs.\n3️⃣ When an advisory lands, update AI plugins first.\n\nThe way I see it, an agent is one more user on the system, and the plugin sitting in the middle decides what it actually gets to see.\n\nIf you've wired an agent into Jenkins, is it running as its own user or borrowing yours?\n\n📘 DevOps from Zero · Day 8/33\n\n#CyberSecurity #DevOps #Jenkins #ModelContextProtocol #NextToppers\n\nSources:\nhttps://www.jenkins.io/security/advisory/2026-12-09/\nhttps://cvefeed.io/vuln/detail/CVE-2026-148504\nhttps://plugins.jenkins.io/mcp-server/\nhttps://plugins.jenkins.io/matrix-auth/\nhttps://www.jenkins.io/doc/book/security/managing-security/\nhttps://www.jenkins.io/doc/book/pipeline/getting-started/\n"
 }
 ]

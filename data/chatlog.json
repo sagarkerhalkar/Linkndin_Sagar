@@ -1,10 +1,5 @@
 [
 {
-"t": "31 Dec 14:06",
-"who": "bot",
-"text": "✅ Photo saved (48 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
-},
-{
 "t": "31 Dec 14:07",
 "who": "bot",
 "text": "✅ Photo saved (49 photos). Har naye post me inme se alag photo lekar professional photo banaunga."
@@ -598,5 +593,10 @@
 "t": "02 Jan 13:00",
 "who": "bot",
 "text": "🔍 Post analysis #103 GitHub Actions kitchen film\n\n**Hinglish summary:** Analogy badiya hai, par \"Happy New Year\" hook generic hai aur holiday pe reach kam milegi.\n\n## Score\n- **Hook: 5/10.** \"Happy New Year\" blends into a feed full of greetings. Line 2 is the real hook.\n- **Value: 8/10.** A full working file and 4 steps to run it free in 10 minutes is practical.\n- **Originality: 7/10.** The restaurant analogy (push = order, file = recipe) is clean and memorable.\n- **Reach potential: 5/10.** Posting on 1 Jan at 1 PM IST, Day 6 of a series, means low feed activity.\n\n## What worked\n- Simple English with a clear analogy, good for beginners.\n- The \"save the last picture\" CTA fits the way people bookmark carousels.\n- The series tag (Day 6/33) builds habit and return visits.\n\n## What to improve\n- Lead with the pain, not the greeting: *\"Still testing by hand before every release? One file fixes that.\"*\n- \"The dish that says Bye\" is vague without the images. Say it in the text: the build fails, so nothing ships.\n- The question offers 3 options but none is clearly the right one. Ask something people can actually debate, like: *\"Do you block merges on failing tests?\"*\n- There are no numbers for this post or your other posts, so no comparison is possible. Track impressions and saves manually each week.\n\n## Hashtags\n#DevOps, #GitHubActions and #CICD are right. #NextToppers is your brand tag, so keep it, but it gives no global reach. Swap in **#SoftwareEngineering** or **#LearnInPublic**.\n"
+},
+{
+"t": "02 Jan 13:01",
+"who": "bot",
+"text": "📈 Aapke posts ke numbers dekhe. Kya chal raha hai:\nViews ka data hai hi nahi, isliye yeh analysis sirf reactions aur comments par based hai, aur sample bhi chhota hai. NexTToppers wale real, behind-the-scenes posts sabse zyada reactions laate hain (12, 6, 5), aur blunt 'yeh galat hai' type opinions sabse zyada comments (7). Shell scripting series aur news-stat posts lagbhag flat hain, 1-2 reactions aur zero comments.\n\nAb se zyada: Week mein 2 NexTToppers posts likho jo real numbers ya lessons se bhare ho, jaise #7 (teachers se product lessons, 12 reactions), #53 (Copilot review story, 6) aur #64 (2.1M views capacity story, 5). Aapki personal edtech-scale angle hi differentiator hai.; Comments ke liye hook mein ek common belief ko seedha galat bolo aur ek clear stand lo, jaise #61 ('Agent access is plumbing the vendor will sort out. That's wrong.', 7 comments), #4 ('Who did this?', 3) aur #68 ('Patching before freeze could leave you worse off', 3). End mein ek specific sawaal poocho jo log apne experience se answer kar sakein.; 'This vs that' aur 'changed my mind' posts mein khud aazmaya hua comparison likho, jaise #27 (mesh vs wired Wi-Fi, 3 comments) aur #17 (Helm vs Kustomize, 4 reactions).; Har post ke impressions 48 ghante baad record karo, taaki agli baar views par faisla ho sake. Test plan: 09:00 vs 18:00 slot (9 baje wale #53, #64, #61 thode better lag rahe hain) aur 3 vs 8 hashtags, har ek ke 4-4 posts.\nKam: Ek din mein ek se zyada post mat karo. 12 Dec ko ek hi minut"
 }
 ]

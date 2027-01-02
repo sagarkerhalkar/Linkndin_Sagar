@@ -4,6 +4,7 @@ A design is a small piece of HTML with its own <style>; one page with data-film 
 His photos are used through {{names}} from PHOTOS, so a design can't reach any other file or website."""
 import re
 import shutil
+from html.parser import HTMLParser
 from pathlib import Path
 
 from PIL import Image
@@ -47,10 +48,41 @@ def photos():
     return out
 
 
+class _Parts(HTMLParser):
+    """Collects what a page would load or run. Words and code shown on the page are free: a lesson may show http://localhost:8080."""
+    TAGS = {"script", "iframe", "object", "embed", "link", "meta", "base", "form"}
+    LOADS = re.compile(r"javascript:|@import|https?:(?!//www\.w3\.org/)|file:", re.I)
+
+    def __init__(self):
+        super().__init__()
+        self.bad, self.css = [], False
+
+    def handle_starttag(self, tag, attrs):
+        self.css = tag == "style"
+        if tag in self.TAGS:
+            self.bad.append(f"<{tag}>")
+        for k, v in attrs:
+            if k.startswith("on"):
+                self.bad.append(f"{k}= in <{tag}>")
+            elif self.LOADS.search(v or ""):
+                self.bad.append(f"{self.LOADS.search(v)[0]} in {k}= of <{tag}>")
+
+    def handle_endtag(self, tag):
+        self.css = False
+
+    def handle_data(self, data):
+        if self.css and self.LOADS.search(data):
+            self.bad.append(f"{self.LOADS.search(data)[0]} in <style>")
+
+
 def pages_of(source):
     """html source -> ([page], css); refuses anything that could load or run something."""
-    if re.search(r"<\s*(script|iframe|object|embed|link|meta|base|form)\b|\bon\w+\s*=|javascript:|@import|https?:(?!//www\.w3\.org/)|file:", source, re.I):
-        raise ValueError("design may only hold plain HTML, CSS and inline SVG")
+    parts = _Parts()
+    parts.feed(source)
+    parts.close()
+    hidden = re.search(r"<\s*(script|iframe|object|embed)\b", source, re.I)
+    if parts.bad or hidden:
+        raise ValueError("design may only hold plain HTML, CSS and inline SVG, not allowed: " + ", ".join(dict.fromkeys(parts.bad or [hidden[0]])) [:200])
     known = photos()
     for tag in re.findall(r"<img[^>]*>", source, re.I):  # a photo larger than its file is a blurred face
         m, w = re.search(r"\{\{([\w-]+)\}\}", tag), re.search(r"[;'\"\s]width:\s*(\d+)px", tag)

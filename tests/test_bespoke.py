@@ -18,6 +18,10 @@ class BespokeTest(unittest.TestCase):
                 bespoke.pages_of(bad)
         pages, css = bespoke.pages_of("<style>.a{top:0}</style>" + IMG % 600 + "<!--page--><svg xmlns='http://www.w3.org/2000/svg'/>")
         self.assertEqual((len(pages), css), (2, ".a{top:0}"))
+        # a lesson shows addresses and settings as words (Day 8, Jenkins: 4 films were lost because of http://localhost:8080)
+        self.assertEqual(len(bespoke.pages_of("<p>Open http://localhost:8080, file: Jenkinsfile, online = true</p>")[0]), 1)
+        with self.assertRaisesRegex(ValueError, "https: in src= of <img>"):  # the next try must know what to change
+            bespoke.pages_of("<img src='https://x.y/a.png' style='width:9px'>")
 
     @unittest.skipUnless(has_chrome(), "needs Chrome")
     def test_every_saved_design_draws(self):

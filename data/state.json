@@ -9004,12 +9004,6 @@
       "photo_seed": 539005,
       "theme": "light",
       "image": "data/images/post-110-539005.jpg",
-      "tg_cards": [
-        1212,
-        1213
-      ],
-      "tg_buttons": 1213,
-      "tg_shown": "rejected",
       "reject_reason": "",
       "replace_tries": 1,
       "replaced_by": 111
